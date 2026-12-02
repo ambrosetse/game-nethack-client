@@ -312,7 +312,7 @@ class Dat(unittest.TestCase):
             self.put(loc, "data.base", "newt\n\t" + "名" * 47 + "\n~orc ??m*\norc*\n\t" + "名" * 48 + "\n")
             self.put(loc, "oracles.txt", "a" * 78 + "\n" + "a" * 79 + "\n")
             self.put(loc, "help", "a" * 254 + "\n" + "a" * 255)
-        problems = i18n_dat.check(self.tr, self.nh)
+        problems = [p.replace(os.sep, "/") for p in i18n_dat.check(self.tr, self.nh)]
         for loc in i18n_dat.LOCALES:
             mine = [p.split("/%s/" % loc)[1] for p in problems if "/%s/" % loc in p]
             self.assertEqual(mine, [
