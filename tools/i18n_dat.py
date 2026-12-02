@@ -115,6 +115,13 @@ def encyclopedia_keys(lines):
             if ln.strip() and not ln.startswith(("#", "\t", " "))]
 
 
+def tribute_markers(lines):
+    """tribute's % lines (%section, %title, %passage, %e).  The game finds a
+    novel's passage by matching them against the English title and passage
+    number, so they must stay exactly as in English, in the same order."""
+    return [ln.rstrip("\r\n") for ln in lines if ln.startswith("%")]
+
+
 def check(root=DAT_I18N, nh_dat=NH_DAT):
     """Problems with the translated data files, as strings."""
     problems = []
@@ -156,6 +163,18 @@ def check(root=DAT_I18N, nh_dat=NH_DAT):
                 if encyclopedia_keys(lines) != want:
                     problems.append("%s: lookup keys differ from the English data.base "
                                     "(translate only the indented text)" % rel)
+            if name == "tribute" and os.path.exists(english):
+                with open(english, encoding="latin-1") as f:
+                    want = tribute_markers(f.readlines())
+                got = tribute_markers(lines)
+                for n, (g, w) in enumerate(zip(got, want), 1):
+                    if g != w:
+                        problems.append("%s: %% line %d is %r, English has %r "
+                                        "(keep every %% line as in English)" % (rel, n, g, w))
+                        break
+                else:
+                    if len(got) != len(want):
+                        problems.append("%s: %d %% lines, English has %d" % (rel, len(got), len(want)))
     return problems
 
 
