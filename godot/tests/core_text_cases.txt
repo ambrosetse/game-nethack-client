@@ -32,6 +32,8 @@ fixture	ja	2 food rations	食料 2 個
 fixture	zh_TW	You see here a foo.	You see here a foo.
 fixture	zh_TW	The door opens.	The door opens.
 fixture	ko	3 arrows hit you	3 arrows hit you
+fixture	zh_TW	a +0 dagger (lit)	一份+0 匕首（點亮）
+fixture	ja	2 food rations (y)	食料 2 個 (y)
 fixture	ko	You have 120 gold pieces.	금화 120개를 가지고 있다.
 fixture	ko	You have many gold pieces.	You have many gold pieces.
 fixture	en	The newt bites!	The newt bites!
