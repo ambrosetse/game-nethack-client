@@ -2,9 +2,9 @@
 #
 # Monster, object (incl. unidentified appearances), artifact, role, race
 # and dungeon-feature names, and the patterns that compose them ("a {1:t}",
-# "{1:d} {2:t}" ...).  Owner: the names subtask (S4).  Searched after the
+# "{1:d} {2:t}" ...).  One file per area.  Searched after the
 # message files, so generic name patterns never shadow a message pattern.
-# Format, placeholders and ownership: i18n/README.md.  After editing run
+# Format, placeholders and areas: i18n/README.md.  After editing run
 #   python3 tools/build_core_text.py
 
 # --- roles, races, genders, alignments ------------------------------------

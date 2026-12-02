@@ -1,8 +1,8 @@
 # Core-text catalogue: messages: everything else  (english|zh_TW|zh_CN|ko|ja)
 #
-# Messages from every source file not owned by msg_combat, msg_items or
-# names (see the area table in i18n/README.md).  Owner: S7.
-# Format, placeholders and ownership: i18n/README.md.  After editing run
+# Messages from every source file not in msg_combat, msg_items or names
+# (see the area table in i18n/README.md).  One file per area.
+# Format, placeholders and areas: i18n/README.md.  After editing run
 #   python3 tools/build_core_text.py
 
 # --- status line -------------------------------------------------------------

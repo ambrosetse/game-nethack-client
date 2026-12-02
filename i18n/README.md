@@ -10,23 +10,23 @@ Everything the NetHack core shows the player is translated here, into
 | `core_text/*.txt` | Translation rows, one file per area. `tools/build_core_text.py` compiles them into `godot/locale/core_text.json` and `native/bridge/core_text_table.inc`. |
 | `dat/<locale>/<file>` | Translated copies of NetHack's data files: help and text files, rumours, oracles and the encyclopedia. |
 
-## Areas and owners
+## Areas
 
-Each area has its own file, and each file has one owner, so subtasks never
-edit the same file. A row lives in the file of the area that produces it. The
+Each area has exactly one file, and a row lives in the file of the area whose
+source produces it, so work on one area never touches another area's file. The
 `area` column of `engine_strings.txt` gives the area of every extracted
 string. A string used in several source files belongs to the area with most
 of the uses; ties go to the earlier area in this table.
 
-| Area | File | Source files | Owner |
-|---|---|---|---|
-| Names | `core_text/names.txt` | Monster names (`include/monsters.h`), objects and their unidentified appearances (`include/objects.h`), artifacts (`include/artilist.h`), dungeon features (`include/defsym.h`), roles, ranks, gods and races (`src/role.c`); the name-building code in `objnam.c` and `do_name.c` | S4 |
-| Messages: combat and monsters | `core_text/msg_combat.txt` | `uhitm.c mhitu.c mhitm.c mthrowu.c dothrow.c explode.c mcastu.c monmove.c mon.c dog.c dogmove.c makemon.c muse.c steal.c were.c worm.c minion.c wizard.c weapon.c dokick.c` | S5 |
-| Messages: items and inventory | `core_text/msg_items.txt` | `invent.c pickup.c mkobj.c o_init.c do_wear.c wield.c worn.c eat.c potion.c read.c apply.c zap.c artifact.c write.c music.c` | S6 |
-| Messages: everything else | `core_text/msg_other.txt` | every other `src/*.c`, including `decl.c`'s shared messages | S7 |
-| Help and text files | `dat/<locale>/help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp tribute porthelp`, and `dat/<locale>/*.lua` for quest text | `dat/` | S8 |
-| Rumours and oracles | `dat/<locale>/rumors.tru rumors.fal oracles.txt engrave.txt epitaph.txt bogusmon.txt` | `dat/` | S8 |
-| Encyclopedia | `dat/<locale>/data.base` | `dat/data.base` | S9 |
+| Area | File | Source files |
+|---|---|---|
+| Names | `core_text/names.txt` | Monster names (`include/monsters.h`), objects and their unidentified appearances (`include/objects.h`), artifacts (`include/artilist.h`), dungeon features (`include/defsym.h`), roles, ranks, gods and races (`src/role.c`); the name-building code in `objnam.c` and `do_name.c` |
+| Messages: combat and monsters | `core_text/msg_combat.txt` | `uhitm.c mhitu.c mhitm.c mthrowu.c dothrow.c explode.c mcastu.c monmove.c mon.c dog.c dogmove.c makemon.c muse.c steal.c were.c worm.c minion.c wizard.c weapon.c dokick.c` |
+| Messages: items and inventory | `core_text/msg_items.txt` | `invent.c pickup.c mkobj.c o_init.c do_wear.c wield.c worn.c eat.c potion.c read.c apply.c zap.c artifact.c write.c music.c` |
+| Messages: everything else | `core_text/msg_other.txt` | every other `src/*.c`, including `decl.c`'s shared messages |
+| Help and text files | `dat/<locale>/help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp tribute porthelp`, and `dat/<locale>/*.lua` for quest text | `dat/` |
+| Rumours and oracles | `dat/<locale>/rumors.tru rumors.fal oracles.txt engrave.txt epitaph.txt bogusmon.txt` | `dat/` |
+| Encyclopedia | `dat/<locale>/data.base` | `dat/data.base` |
 
 The area lists are `AREA_OF_FILE` in `tools/extract_core_strings.py`. If you
 change them, regenerate `engine_strings.txt` and update this table.
@@ -89,20 +89,21 @@ capture translates such a name like this:
 
 1. as an exact row (`newt`);
 2. else through the pattern rows, up to four levels deep (`the {1:t}` →
-   `newt`). Inside a capture, a pattern only counts when all of its own
-   `{n:t}` captures translate, so a half-known name is never half-translated;
+   `newt`);
 3. else word by word, which suits short phrases such as "neutral female
    human".
 
-If none of these translates the whole name, it stays in English, article
-included.
+A pattern only matches when every one of its `{n:t}` captures translates.
+Otherwise the next pattern is tried, and a line that no pattern fully covers
+stays in English: with no row for `door`, "The door opens." is not turned
+into a half-translated line by the `The {1:t}` name pattern.
 
 So names are translated in two parts:
 
-- **Name rows** (S4, `names.txt`): every monster, object, appearance and
+- **Name rows** (`names.txt`): every monster, object, appearance and
   artifact, singular and plural (`food ration`, `food rations`). Capitalised
   forms only when the engine prints them at the start of a sentence.
-- **Composition patterns** (S4, `names.txt`) for what `doname()`/`xname()`
+- **Composition patterns** (`names.txt`) for what `doname()`/`xname()`
   and `x_monnam()` add: articles (`a {1:t}`, `an {1:t}`, `the {1:t}`,
   `The {1:t}`), counts (`{1:d} {2:t}`), BUC and erosion (`uncursed {1:t}`,
   `rusty {1:t}`), enchantment (`+{1:d} {2:t}`), and suffixes (`{1:t} (being
@@ -110,7 +111,7 @@ So names are translated in two parts:
   "2 uncursed food rations" from `{1:d} {2:t}`, then `uncursed {1:t}`, then
   `food rations`. Use `{n:d}` for numbers so that a count pattern only
   matches a count.
-- **Message rows** (S5–S7) mark the name slots `{n:t}`:
+- **Message rows** (the three `msg_*.txt` files) mark the name slots `{n:t}`:
   `You see here {1:t}.`, `{1:t} bites!`. Mark only the slots that hold a
   name: a `{n}` slot is copied as it is.
 

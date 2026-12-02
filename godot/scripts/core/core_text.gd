@@ -310,8 +310,9 @@ class Matcher extends RefCounted:
 				uniq.append(idx)
 		return uniq
 
-	## The first pattern matching s.  At depth > 0 (inside a {n:t} capture) a
-	## pattern only counts when each of its {n:t} captures translates.
+	## The first pattern matching s whose {n:t} captures all translate: a
+	## pattern with a capture it cannot translate does not match, so a line
+	## no row covers stays English rather than half-translated.
 	func _patterns_match(s: String, li: int, depth: int) -> Variant:
 		if s.is_empty():
 			return null
@@ -349,7 +350,7 @@ class Matcher extends RefCounted:
 					var t = _capture(v, li, depth + 1)
 					if t != null:
 						v = t
-					elif depth > 0:
+					else:
 						ok = false
 				result += v
 			if not ok:

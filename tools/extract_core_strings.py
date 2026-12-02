@@ -18,6 +18,10 @@ i18n/engine_strings.txt: one line per distinct string, sorted by area,
            built    - Sprintf / Snprintf / Strcpy / Strcat literals (text
                       assembled into a buffer that may reach the player)
            cmdassist- the direction-key help (help_dir) message argument
+           literal  - any other string literal in src/*.c that reads like
+                      player text: messages kept in variables ("nomovemsg =
+                      ...", "mesg = ...") or tables, and fragments filled
+                      into a format; single words only from string tables
            name     - monster, object (incl. unidentified appearances),
                       artifact, role, race and dungeon-feature names
   english  the string in catalogue form: whitespace collapsed, printf
@@ -85,6 +89,28 @@ CALLS = {
     "help_dir": (2, "cmdassist", ""),
 }
 SUFFIX = {"verbalize": '"'}
+
+# Calls whose string arguments never reach the player: comparisons, debug
+# and error logs, file and environment names, scanning, the Lua bindings.
+# A literal anywhere inside one of these is not extracted as kind "literal".
+QUIET_CALLS = set("""
+    impossible panic paniclog debugpline0 debugpline1 debugpline2 debugpline3
+    debugpline4 config_error_add config_error_init sanity_check
+    strcmp strcmpi strncmp strncmpi strcasecmp strncasecmp str_start_is
+    str_end_is strstri strstr strchr strrchr index rindex strspn strcspn
+    sscanf fopen dlb_fopen fopen_datafile fopen_config_file freopen getenv
+    nh_getenv setenv fprintf Fprintf printf puts fputs perror
+    match_optname fqname load_lua nhl_loadlua nhl_error nhl_add_table_entry_int
+    nhl_add_table_entry_str nhl_add_table_entry_bool nhl_add_table_entry_char
+    nhl_add_table_entry_region nhl_get_field_str get_table_str
+    get_table_str_opt get_table_int get_table_int_opt get_table_boolean
+    get_table_boolean_opt get_table_option get_table_mapchr
+    get_table_mapchr_opt lua_getfield lua_setfield lua_pushstring
+    lua_setglobal lua_getglobal luaL_error luaL_checkoption luaL_newmetatable
+    luaL_checkudata luaL_testudata luaL_setfuncs luaL_requiref lua_pushliteral
+    l_selection_check nhl_push_anything Sfo_char Sfi_char Sfo_int Sfi_int
+    Sfo_string Sfi_string livelog_printf gamelog_add
+""".split())
 
 # Message sources by area.  A string used in several files belongs to the
 # area most of its uses are in (ties: the order of AREAS).  Files not listed
@@ -214,14 +240,16 @@ def call_args(toks, i):
     return args, j
 
 
-def literal_groups(arg):
+def literal_groups(arg, used=None):
     """The string-literal groups (adjacent literals concatenated) in one
-    argument, skipping literals that are arguments of nested calls."""
+    argument, skipping literals that are arguments of nested calls.  The
+    tokens taken are added to the set used (by id)."""
     groups = []
     cur = None
     stack = []  # True for a call's parentheses, False for grouping
     prev = None
-    for kind, val, _ in arg:
+    for tok in arg:
+        kind, val, _ = tok
         if kind == "punct" and val == "(":
             stack.append(prev is not None and prev[0] == "ident")
         elif kind == "punct" and val == ")":
@@ -229,6 +257,8 @@ def literal_groups(arg):
                 stack.pop()
         in_call = any(stack)
         if kind == "string" and not in_call:
+            if used is not None:
+                used.add(id(tok))
             s = c_unescape(val[1:-1])
             if cur is None:
                 cur = s
@@ -283,9 +313,9 @@ HAS_WORD = re.compile(r"[A-Za-z]{2}")
 def wanted(kind, text):
     if not HAS_WORD.search(CONV_RE.sub("", text)):
         return False
-    if kind == "built":
-        # buffers also build file names, option names and debug text; keep
-        # what reads like words shown to a player
+    if kind in ("built", "literal"):
+        # buffers and literals also hold file names, option names and debug
+        # text; keep what reads like words shown to a player
         plain = CONV_RE.sub("", text)
         if " " not in plain.strip() and not re.search(r"[.!?:]$", plain.strip()):
             return False
@@ -298,6 +328,7 @@ def scan_calls(path, rel):
     with open(path, encoding="latin-1") as f:
         toks = tokens(f.read())
     found = []
+    used = set()
     for i, (kind, val, line) in enumerate(toks):
         if kind != "ident" or val not in CALLS:
             continue
@@ -311,10 +342,73 @@ def scan_calls(path, rel):
         args, _ = call_args(toks, i + 1)
         if idx >= len(args):
             continue
-        for g in literal_groups(args[idx]):
+        for g in literal_groups(args[idx], used):
             text = prefix + g + SUFFIX.get(val, "")
             if wanted(kind_, text):
                 found.append((kind_, text, rel))
+    return found + scan_literals(toks, rel, used)
+
+
+def string_table_ranges(toks):
+    """{index of an initialiser's "{": index of its "}"} for initialisers
+    holding only string literals ("= { "a", "b" "c", ... }")."""
+    out = {}
+    for i, (kind, val, _) in enumerate(toks):
+        if not (kind == "punct" and val == "{" and i > 0 and toks[i - 1][1] == "="):
+            continue
+        j = i + 1
+        expect_str = True
+        ok = False
+        while j < len(toks):
+            k, v, _ = toks[j]
+            if k == "string":
+                ok = True
+                expect_str = False
+            elif k == "punct" and v == "," and not expect_str:
+                expect_str = True
+            elif k == "punct" and v == "}":
+                break
+            else:
+                ok = False
+                break
+            j += 1
+        if ok and j < len(toks):
+            out[i] = j
+    return out
+
+
+def scan_literals(toks, rel, used):
+    """The string literals not already taken as a call's text: messages held
+    in variables and tables.  Skips literals inside QUIET_CALLS."""
+    found = []
+    tables = string_table_ranges(toks)
+    stack = []  # callee name (or None) per open "(", "[" or "{"
+    table_end = -1
+    cur = None
+    prev = None
+    for i, tok in enumerate(toks):
+        kind, val, _ = tok
+        if kind == "string" and id(tok) not in used:
+            s = c_unescape(val[1:-1])
+            cur = s if cur is None else cur + s
+            prev = tok
+            continue
+        if cur is not None:
+            quiet = any(c in QUIET_CALLS or (c or "").startswith(("lua", "nhl_"))
+                        for c in stack)
+            in_table = i <= table_end
+            if not quiet and (wanted("literal", cur)
+                              or (in_table and HAS_WORD.search(cur)
+                                  and not FILECODE_RE.match(cur))):
+                found.append(("literal", cur, rel))
+            cur = None
+        if kind == "punct" and val in "([{":
+            stack.append(prev[1] if val == "(" and prev and prev[0] == "ident" else None)
+            if i in tables:
+                table_end = tables[i]
+        elif kind == "punct" and val in ")]}" and stack:
+            stack.pop()
+        prev = tok
     return found
 
 
@@ -374,7 +468,7 @@ def extract(nh):
     return merge(raw)
 
 
-KIND_ORDER = ["message", "prompt", "window", "cmdassist", "built", "name"]
+KIND_ORDER = ["message", "prompt", "window", "cmdassist", "built", "name", "literal"]
 
 
 def merge(raw):
