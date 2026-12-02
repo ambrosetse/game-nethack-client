@@ -60,8 +60,15 @@ jobs:
       - name: Native test - restore the save
         run: build/${{ matrix.platform }}/nethack_native_test --play build/nhtest --seed 42 --expect-restore
 
-      - name: Native test - core-text translation
-        run: build/${{ matrix.platform }}/nethack_native_test --core-text
+      - name: Native test - core-text translation (shared cases, 10,000-row timing bound)
+        run: build/${{ matrix.platform }}/nethack_native_test --core-text godot/tests
+
+      - name: Native test - translated data files open for the language
+        run: build/${{ matrix.platform }}/nethack_native_test --dat-i18n build/dat-i18n-test
+
+      - name: Extracted engine strings are current
+        if: matrix.platform == 'linux'
+        run: python tools/extract_core_strings.py --check
 
       - name: Regenerate tilesets into a scratch directory
         run: |
@@ -76,7 +83,7 @@ jobs:
       - name: Glyph -> tile coverage test (committed tilesets)
         run: python tools/check_glyph_coverage.py build/GLYPHS.tsv godot/assets/tiles
 
-      - name: Translation coverage test
+      - name: Translation catalogue check and coverage report
         run: python tools/check_translations.py
 
       - name: Tool unit tests
@@ -150,7 +157,7 @@ jobs:
       - name: Import project
         run: godot --headless --path godot --import
 
-      - name: GDScript tests (translations, CJK font, glyph coverage)
+      - name: GDScript tests (translations, core text, CJK font, glyph coverage)
         run: godot --headless --path godot --script res://tests/run_tests.gd
 
       - name: Export Windows, macOS and Linux builds

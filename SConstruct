@@ -193,12 +193,16 @@ host_env.Append(CPPDEFINES=["NOCWD_ASSUMPTIONS"])
 makedefs_src = [NH + "/util/makedefs.c", NH + "/util/panic.c"] + [
     NH + "/src/" + f for f in ("monst.c", "objects.c", "date.c", "alloc.c", "hacklib.c")
 ]
-makedefs = host_env.Program(
-    "build/host/util/makedefs",
-    [
-        host_env.Object("build/host/obj/" + os.path.splitext(os.path.basename(f))[0], f)
-        for f in makedefs_src
-    ],
+makedefs_objs = [
+    host_env.Object("build/host/obj/" + os.path.splitext(os.path.basename(f))[0], f)
+    for f in makedefs_src
+]
+makedefs = host_env.Program("build/host/util/makedefs", makedefs_objs)
+# the same without the non-ASCII filter, for translated (UTF-8) data files
+makedefs_utf8 = host_env.Program(
+    "build/host/util/makedefs_utf8",
+    [host_env.Object("build/host/obj/makedefs_utf8", "native/tools/makedefs_utf8.c")]
+    + makedefs_objs[1:],
 )
 
 MAKEDEFS_OUT = ["data", "rumors", "oracles", "engrave", "epitaph", "bogusmon", "options"]
@@ -209,6 +213,10 @@ DAT_FILES = (
 )
 if is_windows:
     DAT_FILES.append("porthelp")
+
+
+sys.path.insert(0, os.path.abspath("tools"))
+import i18n_dat  # noqa: E402
 
 
 def stage_data(target, source, env):
@@ -230,9 +238,12 @@ def stage_data(target, source, env):
         )
         shutil.copy2(src, out_dir)
     shutil.copy2("native/data/sysconf", out_dir)
+    names = sorted(set(MAKEDEFS_OUT + DAT_FILES + ["sysconf"]))
+    # translated copies (i18n/dat, see tools/i18n_dat.py) under i18n/<locale>/
+    md_utf8 = os.path.abspath(str(source[1]))
+    names += i18n_dat.stage(md_utf8, NH + "/dat", out_dir, os.path.abspath("build"))
     # Godot only exports files it knows about; a manifest lets the game
     # copy every data file out of the PCK without directory listing.
-    names = sorted(set(MAKEDEFS_OUT + DAT_FILES + ["sysconf"]))
     with open(os.path.join(out_dir, "manifest.txt"), "w", newline="\n") as fh:
         fh.write("\n".join(names) + "\n")
     return None
@@ -241,9 +252,10 @@ def stage_data(target, source, env):
 data_targets = ["godot/nethack_data/manifest.txt"]
 data = env.Command(
     data_targets,
-    [makedefs]
+    [makedefs, makedefs_utf8]
     + glob.glob(NH + "/dat/*")
-    + ["native/data/sysconf"],
+    + glob.glob("i18n/dat/*/*")
+    + ["native/data/sysconf", "tools/i18n_dat.py"],
     Action(stage_data, "Staging NetHack data files into godot/nethack_data"),
 )
 Default(data)

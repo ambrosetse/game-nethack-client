@@ -1,0 +1,44 @@
+# Core-text catalogue: names  (english|zh_TW|zh_CN|ko|ja)
+#
+# Monster, object (incl. unidentified appearances), artifact, role, race
+# and dungeon-feature names, and the patterns that compose them ("a {1:t}",
+# "{1:d} {2:t}" ...).  Owner: the names subtask (S4).  Searched after the
+# message files, so generic name patterns never shadow a message pattern.
+# Format, placeholders and ownership: i18n/README.md.  After editing run
+#   python3 tools/build_core_text.py
+
+# --- roles, races, genders, alignments ------------------------------------
+archeologist|考古學家|考古学家|고고학자|考古学者
+barbarian|野蠻人|野蛮人|야만인|バーバリアン
+caveman|穴居人|穴居人|원시인|洞窟人
+cavewoman|穴居人|穴居人|원시인|洞窟人
+caveman/cavewoman|穴居人|穴居人|원시인|洞窟人
+healer|醫者|医者|치유사|ヒーラー
+knight|騎士|骑士|기사|騎士
+monk|武僧|武僧|수도사|モンク
+priest|祭司|祭司|사제|僧侶
+priestess|女祭司|女祭司|여사제|尼僧
+priest/priestess|祭司|祭司|사제|僧侶
+ranger|遊俠|游侠|레인저|レンジャー
+rogue|盜賊|盗贼|도적|盗賊
+samurai|武士|武士|사무라이|侍
+tourist|觀光客|观光客|관광객|観光客
+valkyrie|女武神|女武神|발키리|ワルキューレ
+wizard|巫師|巫师|마법사|魔法使い
+human|人類|人类|인간|人間
+elf|精靈|精灵|엘프|エルフ
+elven|精靈|精灵|엘프|エルフ
+dwarf|矮人|矮人|드워프|ドワーフ
+dwarvish|矮人|矮人|드워프|ドワーフ
+gnome|地精|地精|노움|ノーム
+gnomish|地精|地精|노움|ノーム
+orc|獸人|兽人|오크|オーク
+orcish|獸人|兽人|오크|オーク
+male|男性|男性|남성|男性
+female|女性|女性|여성|女性
+lawful|守序|守序|질서|秩序
+neutral|中立|中立|중립|中立
+chaotic|混亂|混乱|혼돈|混沌
+unaligned|無陣營|无阵营|무성향|無属性
+god|神|神|신|神
+goddess|女神|女神|여신|女神

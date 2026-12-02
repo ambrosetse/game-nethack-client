@@ -65,15 +65,46 @@ nhgodot_configure(const char *game_dir, unsigned long seed)
     }
 }
 
+#undef fopen
+
+/* Language of the data files whose offsets the core keeps for the whole
+ * game (rumours per game, oracles in the save file): fixed when the game
+ * starts, so a language change mid-game cannot mix two files' offsets. */
+static char nhg_dat_lang[16];
+
+/* A translated copy of a data file, opened in place of the English one:
+ * <game dir>i18n/<lang>/<name> (staged from godot/nethack_data/i18n, built
+ * from i18n/dat by SConstruct).  `rel` is the name relative to the game
+ * directory; null when there is no copy for the current language. */
+static FILE *
+nhg_fopen_translated(const char *rel, const char *mode)
+{
+    char path[PATHLEN + BUFSZ];
+    const char *lang;
+
+    if (mode[0] != 'r' || !*rel || strpbrk(rel, "/\\"))
+        return (FILE *) 0;
+    lang = (!strcmp(rel, "rumors") || !strcmp(rel, "oracles"))
+               ? (*nhg_dat_lang ? nhg_dat_lang : (const char *) 0)
+               : nhb_core_lang();
+    if (!lang
+        || strlen(nhg_game_dir) + strlen(lang) + strlen(rel) + 8 >= sizeof path)
+        return (FILE *) 0;
+    Snprintf(path, sizeof path, "%si18n/%s/%s", nhg_game_dir, lang, rel);
+    return fopen(path, mode);
+}
+
 /* Every fopen() in the core ends up here (see nhgodot_force.h): a relative
  * name is taken to be relative to the game directory, as if the process had
- * changed directory there the way the Unix and Windows ports do. */
-#undef fopen
+ * changed directory there the way the Unix and Windows ports do.  A data
+ * file with a translated copy for the current language opens the copy. */
 FILE *
 nhgodot_fopen(const char *name, const char *mode)
 {
     char path[PATHLEN + BUFSZ];
     boolean absolute;
+    size_t gdlen = strlen(nhg_game_dir);
+    FILE *fp;
 
     if (!name || !*nhg_game_dir)
         return fopen(name, mode);
@@ -81,9 +112,16 @@ nhgodot_fopen(const char *name, const char *mode)
                 || (name[0] && name[1] == ':'));
     /* fqname() results already carry the game directory, which is itself
      * relative when the caller passed a relative one */
-    if (absolute || !strncmp(name, nhg_game_dir, strlen(nhg_game_dir)))
+    if (!strncmp(name, nhg_game_dir, gdlen)) {
+        if ((fp = nhg_fopen_translated(name + gdlen, mode)) != 0)
+            return fp;
         return fopen(name, mode);
-    if (strlen(nhg_game_dir) + strlen(name) >= sizeof path)
+    }
+    if (absolute)
+        return fopen(name, mode);
+    if ((fp = nhg_fopen_translated(name, mode)) != 0)
+        return fp;
+    if (gdlen + strlen(name) >= sizeof path)
         return (FILE *) 0;
     Strcpy(path, nhg_game_dir);
     Strcat(path, name);
@@ -140,6 +178,12 @@ nhgodot_run(int argc, char **argv)
         return nhg_exit_status;
     }
     nhg_running = TRUE;
+    {
+        const char *lang = nhb_core_lang();
+
+        (void) strncpy(nhg_dat_lang, lang ? lang : "", sizeof nhg_dat_lang - 1);
+        nhg_dat_lang[sizeof nhg_dat_lang - 1] = '\0';
+    }
 
     early_init(argc, argv);
 

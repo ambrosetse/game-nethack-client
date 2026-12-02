@@ -168,8 +168,10 @@ godot/scripts/ui/   HUD (message log, status, conditions, inventory),
   `user://nethack/`. The data files are copied there from
   `res://nethack_data/` on first run.
 - **Translation.** Every message from the core passes through a single hook,
-  `GameSession.core_text()`, which calls the native `core_text`. UI strings
-  use `tr()`.
+  `GameSession.core_text()`, which calls the native `core_text`. Data files
+  the core reads (help, rumours, the encyclopedia) open a translated copy
+  when one exists (`nhgodot_fopen`). UI strings use `tr()`. See
+  [`i18n/README.md`](i18n/README.md).
 
 ## Controls
 
@@ -202,6 +204,31 @@ English, Traditional Chinese (`zh_TW`), Simplified Chinese (`zh_CN`), Korean
 main menu or Options. The change applies straight away and is saved.
 CJK text falls back to Noto Sans CJK.
 
+The game's own text comes from two places:
+
+- **The frontend** (menus, HUD, dialogs) uses `tools/locale_table.txt`.
+- **The NetHack core** (messages, prompts, names, help files, rumours,
+  oracles and the encyclopedia) uses the catalogue in [`i18n/`](i18n/README.md).
+  It holds translation rows by area (`i18n/core_text/`) and translated copies
+  of data files (`i18n/dat/<locale>/`). `i18n/engine_strings.txt` lists every
+  string the engine can show.
+
+Any core text without a translation is shown in English. Values such as
+names and numbers are kept. Rumours and oracles use the language the game
+was started in. Everything else follows a language change straight away.
+
+### Translating core text
+
+1. Find the string in `i18n/engine_strings.txt`. Its `area` column names the
+   file the row goes in.
+2. Add the row (`english|zh_TW|zh_CN|ko|ja`) to that file in
+   `i18n/core_text/`, or add a translated data file under `i18n/dat/`.
+   [`i18n/README.md`](i18n/README.md) explains placeholders and how names
+   inside messages are translated.
+3. Run `python3 tools/build_core_text.py`, then
+   `python3 tools/check_translations.py`. The check fails on a missing
+   language or a mismatched placeholder, and prints coverage.
+
 ### Adding a language
 
 1. Add a column for the new locale code to `tools/locale_table.txt`.
@@ -220,9 +247,12 @@ a compatible licence and record it in `assets/LICENSES.md`.
 |---|---|
 | Native, headless, fixed seed and scripted keys (plays, saves, then restores) | `python3 tools/stage_gamedir.py godot/nethack_data build/nhtest`<br>`build/<platform>/nethack_native_test --play build/nhtest --seed 42`<br>`build/<platform>/nethack_native_test --play build/nhtest --seed 42 --expect-restore` |
 | Glyph → tile coverage | `python3 tools/check_glyph_coverage.py build/GLYPHS.tsv godot/assets/tiles` |
-| Translation coverage | `python3 tools/check_translations.py` |
+| Translation catalogue (every language, placeholders, compiled tables current; prints coverage) | `python3 tools/check_translations.py` |
+| Extracted engine strings are current | `python3 tools/extract_core_strings.py --check` |
+| Core-text matcher (cases shared with the GDScript tests; time bound on 10,000 rows) | `build/<platform>/nethack_native_test --core-text godot/tests` |
+| Translated data files open for the language | `build/<platform>/nethack_native_test --dat-i18n build/dat-i18n-test` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
-| Godot-side checks (translations, CJK font, atlases, tileset settings) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
+| Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset settings) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
 | Exported build loads the illustrated tileset | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
 
 ## Licensing

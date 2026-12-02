@@ -12,13 +12,20 @@
  *       save file exists.  With --expect-restore, asserts that the run
  *       restored the previous save instead of starting a new character.
  *
- *   nethack_native_test --core-text
- *       Checks the core-text translator (nhb_core_text) on fixed cases.
+ *   nethack_native_test --core-text [DIR]
+ *       Checks the core-text translator (nhb_core_text and its matcher) on
+ *       DIR/core_text_cases.txt (default godot/tests, the cases the GDScript
+ *       tests also run), and bounds its lookup time on 10,000 rows.
+ *
+ *   nethack_native_test --dat-i18n SCRATCHDIR
+ *       Checks that data files open their translated copy for the current
+ *       language (nhgodot_fopen), using SCRATCHDIR as the game directory.
  *
  * Exit status 0 = pass.  Uses only the bridge (no Godot).
  *
  * NetHack may be freely redistributed.  See license for details.
  */
+#include <array>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -27,6 +34,7 @@
 #include <string>
 #include <vector>
 
+#include "core_text_matcher.h"
 #include "nhbridge_cpp.h"
 
 namespace fs = std::filesystem;
@@ -231,39 +239,240 @@ static int play(const std::string &game_dir, unsigned long seed,
     return fails ? 1 : 0;
 }
 
-/* nhb_core_text(): table lookups, patterns, suffixes and English fallback.
- * godot/tests/run_tests.gd checks the GDScript mirror on the same cases. */
-static int core_text() {
-    struct Case {
-        const char *lang, *in, *want;
+/* --- core text ------------------------------------------------------------ */
+
+static std::string unescape(const std::string &s) {
+    std::string out;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] == '\\' && i + 1 < s.size()) {
+            char n = s[++i];
+            out += n == 'n' ? '\n' : n == 't' ? '\t' : n;
+        } else {
+            out += s[i];
+        }
+    }
+    return out;
+}
+
+static std::vector<std::string> split(const std::string &s, char sep) {
+    std::vector<std::string> out;
+    size_t start = 0;
+    for (;;) {
+        size_t at = s.find(sep, start);
+        out.push_back(s.substr(start, at == std::string::npos ? std::string::npos : at - start));
+        if (at == std::string::npos)
+            return out;
+        start = at + 1;
+    }
+}
+
+static bool read_lines(const std::string &path, std::vector<std::string> &lines) {
+    FILE *f = std::fopen(path.c_str(), "rb");
+    if (!f) {
+        std::perror(path.c_str());
+        return false;
+    }
+    std::string cur;
+    int c;
+    while ((c = std::fgetc(f)) != EOF) {
+        if (c == '\n') {
+            lines.push_back(cur);
+            cur.clear();
+        } else if (c != '\r') {
+            cur += (char)c;
+        }
+    }
+    if (!cur.empty())
+        lines.push_back(cur);
+    std::fclose(f);
+    return true;
+}
+
+/* Rows owned by the caller, viewed as the matcher's row array. */
+struct OwnedRows {
+    std::vector<std::array<std::string, nhb_text::kLangCount + 1>> text;
+    std::vector<std::array<const char *, nhb_text::kLangCount + 1>> ptrs;
+
+    void add(const std::array<std::string, nhb_text::kLangCount + 1> &row) { text.push_back(row); }
+    const char *const (*view())[nhb_text::kLangCount + 1] {
+        ptrs.clear();
+        for (auto &r : text) {
+            std::array<const char *, nhb_text::kLangCount + 1> p;
+            for (int k = 0; k <= nhb_text::kLangCount; ++k)
+                p[k] = r[k].c_str();
+            ptrs.push_back(p);
+        }
+        return reinterpret_cast<const char *const (*)[nhb_text::kLangCount + 1]>(ptrs.data());
+    }
+};
+
+static std::string collapse(const std::string &s) {
+    std::string out;
+    bool pending = false;
+    for (char c : s) {
+        if (c == ' ' || c == '\t') {
+            pending = !out.empty();
+        } else {
+            if (pending)
+                out += ' ';
+            pending = false;
+            out += c;
+        }
+    }
+    return out;
+}
+
+static std::string trim(const std::string &s) {
+    size_t a = s.find_first_not_of(" \t"), b = s.find_last_not_of(" \t");
+    return a == std::string::npos ? "" : s.substr(a, b - a + 1);
+}
+
+/* A catalogue file (english|zh_TW|zh_CN|ko|ja) read the way
+ * tools/build_core_text.py reads it. */
+static bool read_catalogue(const std::string &path, OwnedRows &rows) {
+    std::vector<std::string> lines;
+    if (!read_lines(path, lines))
+        return false;
+    for (const std::string &line : lines) {
+        if (trim(line).empty() || line[0] == '#')
+            continue;
+        std::vector<std::string> cols = split(line, '|');
+        if (cols.size() != nhb_text::kLangCount + 1) {
+            std::printf("FAIL %s: bad row %s\n", path.c_str(), line.c_str());
+            return false;
+        }
+        std::array<std::string, nhb_text::kLangCount + 1> row;
+        row[0] = collapse(cols[0]);
+        for (int k = 1; k <= nhb_text::kLangCount; ++k)
+            row[k] = trim(cols[k]);
+        rows.add(row);
+    }
+    return true;
+}
+
+static int lang_index(const std::string &lang) {
+    static const char *const langs[] = {"zh_TW", "zh_CN", "ko", "ja"};
+    for (int i = 0; i < nhb_text::kLangCount; ++i)
+        if (lang == langs[i])
+            return i;
+    return -1;
+}
+
+/* 10,000 synthetic rows (half exact, half patterns of every shape the
+ * index handles) and a fixed mix of messages; fails when a lookup takes
+ * longer than kBoundUs on average, which a scan of every pattern would. */
+static int core_text_bench() {
+    constexpr int kRowsHalf = 5000;
+    constexpr int kLookups = 20000;
+    /* well above an indexed lookup, well below trying every pattern */
+    constexpr double kBoundUs = 40.0;
+    static const char *const verbs[] = {"hit", "miss", "bite", "kick", "zap", "read", "drop",
+                                        "wield", "quaff", "eat", "see", "hear", "feel", "push"};
+    const int nverbs = (int)(sizeof verbs / sizeof verbs[0]);
+    OwnedRows rows;
+    auto add = [&](const std::string &en) {
+        std::string tr = en;
+        for (const char *m : {":t}", ":d}"}) {
+            size_t at;
+            while ((at = tr.find(m)) != std::string::npos)
+                tr.replace(at, 3, "}");
+        }
+        rows.add({en, "T " + tr, "S " + tr, "K " + tr, "J " + tr});
     };
-    const Case cases[] = {
-        {"en", "Really save?", "Really save?"},
-        {"ja", "Really save? [yn] (n)",
-         "\xe6\x9c\xac\xe5\xbd\x93\xe3\x81\xab\xe3\x82\xbb\xe3\x83\xbc\xe3\x83\x96"
-         "\xe3\x81\x97\xe3\x81\xbe\xe3\x81\x99\xe3\x81\x8b\xef\xbc\x9f [yn] (n)"},
-        {"zh_TW", "Dlvl:3", "\xe5\x9c\xb0\xe4\xb8\x8b 3 \xe5\xb1\xa4"},
-        {"zh_TW", "Hello Agnes, welcome to NetHack! You are a neutral female human Valkyrie.",
-         "\xe4\xbd\xa0\xe5\xa5\xbd\xef\xbc\x8c" "Agnes\xef\xbc\x8c\xe6\xad\xa1\xe8\xbf\x8e"
-         "\xe4\xbe\x86\xe5\x88\xb0 NetHack\xef\xbc\x81\xe4\xbd\xa0\xe6\x98\xaf"
-         "\xe4\xb8\xad\xe7\xab\x8b\xe5\xa5\xb3\xe6\x80\xa7\xe4\xba\xba\xe9\xa1\x9e"
-         "\xe5\xa5\xb3\xe6\xad\xa6\xe7\xa5\x9e\xe3\x80\x82"},
-        /* an unknown word keeps the capture in English */
-        {"ko", "Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.",
-         "\xec\x95\x88\xeb\x85\x95\xed\x95\x98\xec\x84\xb8\xec\x9a\x94, Agnes\xeb\x8b\x98. "
-         "NetHack\xec\x97\x90 \xec\x98\xa4\xec\x8b\xa0 \xea\xb2\x83\xec\x9d\x84 "
-         "\xed\x99\x98\xec\x98\x81\xed\x95\xa9\xeb\x8b\x88\xeb\x8b\xa4! \xeb\x8b\xb9\xec\x8b\xa0"
-         "\xec\x9d\x80 neutral female hobbit Valkyrie\xec\x9e\x85\xeb\x8b\x88\xeb\x8b\xa4."},
-        {"zh_CN", "You hit the newt.", "You hit the newt."},
-        {"zh_CN", "", ""},
-    };
+    for (int i = 0; i < kRowsHalf; ++i)
+        add("Synthetic message number " + std::to_string(i) + " is here.");
+    /* pattern shapes in roughly the proportions of i18n/engine_strings.txt:
+     * mostly a leading literal, a fifth a leading capture, ~1% captures at
+     * both ends (scanned with a substring prefilter) */
+    auto shape = [](int i) { return i % 100 == 2 ? 2 : i % 5 == 1 ? 1 : i % 2 ? 3 : 0; };
+    for (int i = 0; i < kRowsHalf; ++i) {
+        std::string v = verbs[i % nverbs], n = std::to_string(i);
+        switch (shape(i)) {
+        case 0: add("You " + v + " the {1:t} number " + n + " with {2}."); break;
+        case 1: add("{1} " + v + "s you number " + n + "!"); break;
+        case 2: add("{1} and " + v + " " + n + " {2}"); break;
+        default: add("The {1:t} " + v + "s {2:d} times, " + n + "."); break;
+        }
+    }
+    nhb_text::Matcher m(rows.view(), rows.text.size());
+    std::vector<std::string> msgs;
+    unsigned long x = 12345;
+    int want = 0;
+    for (int k = 0; k < kLookups; ++k) {
+        x = x * 1103515245UL + 12345UL;
+        int i = (int)((x >> 8) % kRowsHalf);
+        std::string n = std::to_string(i);
+        if (k % 6 == 5) {
+            msgs.push_back("Nothing in the table looks like message " + n + " at all.");
+            continue;
+        }
+        ++want;
+        if (k % 6 == 4) {
+            msgs.push_back("Synthetic message number " + n + " is here.");
+            continue;
+        }
+        std::string v = verbs[i % nverbs];
+        switch (shape(i)) {
+        case 0: msgs.push_back("You " + v + " the newt number " + n + " with a dagger."); break;
+        case 1: msgs.push_back("The gnome lord " + v + "s you number " + n + "!"); break;
+        case 2: msgs.push_back("You hear a door open and " + v + " " + n + " far away"); break;
+        default: msgs.push_back("The jackal " + v + "s 3 times, " + n + "."); break;
+        }
+    }
+    int translated = 0;
+    auto t0 = std::chrono::steady_clock::now();
+    for (int k = 0; k < kLookups; ++k)
+        if (m.translate(msgs[k], k % nhb_text::kLangCount) != msgs[k])
+            ++translated;
+    auto t1 = std::chrono::steady_clock::now();
+    double us = std::chrono::duration<double, std::micro>(t1 - t0).count() / kLookups;
     int fails = 0;
-    for (const Case &c : cases) {
-        nhb_set_core_lang(c.lang);
-        const char *got = nhb_core_text(c.in);
-        if (std::strcmp(got, c.want) != 0) {
-            std::printf("FAIL core_text[%s] %s\n  got  %s\n  want %s\n", c.lang, c.in, got,
-                        c.want);
+    std::printf("core_text bench: %zu rows, %d lookups, %.2f us/lookup (bound %.0f), "
+                "%d translated\n",
+                rows.text.size(), kLookups, us, kBoundUs, translated);
+    if (us > kBoundUs) {
+        std::printf("FAIL core_text bench: %.2f us/lookup is over the bound\n", us);
+        ++fails;
+    }
+    if (translated != want) {
+        std::printf("FAIL core_text bench: %d of %d messages matched\n", translated, want);
+        ++fails;
+    }
+    return fails;
+}
+
+/* nhb_core_text() and the matcher on the cases in DIR/core_text_cases.txt
+ * ("real": the compiled-in catalogue through the C API; "fixture": a matcher
+ * on DIR/core_text_fixture.txt).  godot/tests/run_tests.gd checks the
+ * GDScript matcher on the same file, so the two give identical results. */
+static int core_text(const std::string &dir) {
+    std::vector<std::string> lines;
+    OwnedRows fixture_rows;
+    if (!read_lines(dir + "/core_text_cases.txt", lines)
+        || !read_catalogue(dir + "/core_text_fixture.txt", fixture_rows))
+        return 2;
+    nhb_text::Matcher fixture(fixture_rows.view(), fixture_rows.text.size());
+    int fails = 0, n = 0;
+    for (const std::string &line : lines) {
+        if (line.empty() || line[0] == '#')
+            continue;
+        std::vector<std::string> c = split(line, '\t');
+        if (c.size() != 4) {
+            std::printf("FAIL core_text_cases.txt: bad line %s\n", line.c_str());
+            ++fails;
+            continue;
+        }
+        std::string in = unescape(c[2]), want = unescape(c[3]), got;
+        if (c[0] == "fixture") {
+            got = fixture.translate(in, lang_index(c[1]));
+        } else {
+            nhb_set_core_lang(c[1].c_str());
+            got = nhb_core_text(in.c_str());
+        }
+        ++n;
+        if (got != want) {
+            std::printf("FAIL core_text[%s %s] %s\n  got  %s\n  want %s\n", c[0].c_str(),
+                        c[1].c_str(), in.c_str(), got.c_str(), want.c_str());
             ++fails;
         }
     }
@@ -274,8 +483,90 @@ static int core_text() {
         std::printf("FAIL core_text: unknown text was copied\n");
         ++fails;
     }
+    if (std::strcmp(nhb_core_lang(), "ja") != 0) {
+        std::printf("FAIL core_text: nhb_core_lang() is not ja\n");
+        ++fails;
+    }
     nhb_set_core_lang(nullptr);
+    if (nhb_core_lang() != nullptr) {
+        std::printf("FAIL core_text: nhb_core_lang() is set after clearing it\n");
+        ++fails;
+    }
+    std::printf("core_text: %d cases\n", n);
+    fails += core_text_bench();
     std::printf(fails ? "core_text FAILED (%d)\n" : "core_text PASSED\n", fails);
+    return fails ? 1 : 0;
+}
+
+extern "C" {
+void nhgodot_configure(const char *game_dir, unsigned long seed);
+FILE *nhgodot_fopen(const char *name, const char *mode);
+}
+
+static std::string read_via_port(const std::string &name) {
+    FILE *f = nhgodot_fopen(name.c_str(), "r");
+    if (!f)
+        return "<none>";
+    char buf[64] = {0};
+    size_t n = std::fread(buf, 1, sizeof buf - 1, f);
+    std::fclose(f);
+    return std::string(buf, n);
+}
+
+/* nhgodot_fopen(): a data file opens its translated copy
+ * (<game dir>i18n/<lang>/<name>) while that language is set, by bare name
+ * and by the full name fqname() builds; English otherwise; never for
+ * writing.  rumors/oracles follow the language the game started in. */
+static int dat_i18n(const std::string &dir) {
+    fs::remove_all(dir);
+    fs::create_directories(dir + "/i18n/ja");
+    auto put = [](const std::string &path, const char *text) {
+        FILE *f = std::fopen(path.c_str(), "wb");
+        std::fputs(text, f);
+        std::fclose(f);
+    };
+    put(dir + "/hh", "english help");
+    put(dir + "/i18n/ja/hh", "japanese help");
+    put(dir + "/rumors", "english rumours");
+    put(dir + "/i18n/ja/rumors", "japanese rumours");
+    nhgodot_configure(dir.c_str(), 0);
+    std::string full = dir + "/hh";
+    struct Case {
+        const char *lang;
+        std::string name, want;
+    };
+    const Case cases[] = {
+        {"ja", "hh", "japanese help"},
+        {"ja", full, "japanese help"},
+        {"ko", "hh", "english help"},
+        {nullptr, "hh", "english help"},
+        /* no game has started, so no language is fixed for these */
+        {"ja", "rumors", "english rumours"},
+        {"ja", "missing", "<none>"},
+    };
+    int fails = 0;
+    for (const Case &c : cases) {
+        nhb_set_core_lang(c.lang);
+        std::string got = read_via_port(c.name);
+        if (got != c.want) {
+            std::printf("FAIL dat_i18n[%s] %s: got \"%s\", want \"%s\"\n", c.lang ? c.lang : "en",
+                        c.name.c_str(), got.c_str(), c.want.c_str());
+            ++fails;
+        }
+    }
+    /* writing never goes to the translated copy */
+    nhb_set_core_lang("ja");
+    FILE *w = nhgodot_fopen("hh", "a");
+    if (w) {
+        std::fputs(" appended", w);
+        std::fclose(w);
+    }
+    nhb_set_core_lang(nullptr);
+    if (read_via_port("hh") != "english help appended") {
+        std::printf("FAIL dat_i18n: append did not go to the English file\n");
+        ++fails;
+    }
+    std::printf(fails ? "dat_i18n FAILED (%d)\n" : "dat_i18n PASSED\n", fails);
     return fails ? 1 : 0;
 }
 
@@ -286,8 +577,10 @@ int main(int argc, char **argv) {
     for (int k = 1; k < argc; ++k) {
         if (!std::strcmp(argv[k], "--dump-glyphs") && k + 1 < argc)
             return dump_glyphs(argv[++k]);
+        if (!std::strcmp(argv[k], "--dat-i18n") && k + 1 < argc)
+            return dat_i18n(argv[k + 1]);
         if (!std::strcmp(argv[k], "--core-text"))
-            return core_text();
+            return core_text(k + 1 < argc ? argv[k + 1] : "godot/tests");
         if (!std::strcmp(argv[k], "--play") && k + 1 < argc)
             game_dir = argv[++k];
         else if (!std::strcmp(argv[k], "--seed") && k + 1 < argc)
@@ -297,7 +590,7 @@ int main(int argc, char **argv) {
     }
     if (game_dir.empty()) {
         std::fprintf(stderr,
-                     "usage: %s --dump-glyphs OUT.tsv | --core-text | --play GAMEDIR "
+                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --dat-i18n DIR | --play GAMEDIR "
                      "[--seed N] [--expect-restore]\n",
                      argv[0]);
         return 2;

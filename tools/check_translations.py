@@ -3,6 +3,12 @@
 
     python3 tools/check_translations.py [GODOT_DIR]
 
+Also checks the core-text catalogue (i18n/core_text: every row has every
+language, placeholders match the English, generated tables current) and the
+translated data files (i18n/dat, tools/i18n_dat.py), and prints catalogue
+coverage of the extracted engine strings (i18n/engine_strings.txt), which is
+informational and never fails.
+
 Keys are UPPER_SNAKE string literals with a known prefix found in .gd and
 .tscn files (tr("KEY"), Label.text = "KEY", ...), plus the keys built at run
 time from tables (ROLE_*, RACE_*, COND_* ...), which must already be in the
@@ -64,20 +70,19 @@ def check(godot_dir):
 
 
 def check_core_text(godot_dir):
-    """The core-text table parses (every row has all four translations with
-    matching placeholders) and its generated outputs are current."""
+    """The core-text catalogue parses (every row has all four translations
+    with the English placeholders) and its generated outputs are current."""
     here = os.path.dirname(os.path.abspath(__file__))
     sys.path.insert(0, here)
     import build_core_text
 
-    table = os.path.join(here, "core_text_table.txt")
     try:
-        rows, js, inc = build_core_text.outputs(table)
+        rows, js, inc = build_core_text.outputs(build_core_text.DEFAULT_CATALOGUE)
     except ValueError as e:
-        return 0, ["core_text_table.txt: %s" % e]
+        return [], ["core-text catalogue: %s" % e]
     problems = []
     for path, want in ((os.path.join(godot_dir, "locale", "core_text.json"), js),
-                       (os.path.join(here, "..", "native", "bridge", "core_text_table.inc"), inc)):
+                       (build_core_text.DEFAULT_INC, inc)):
         try:
             with open(path, encoding="utf-8") as f:
                 have = f.read()
@@ -85,17 +90,51 @@ def check_core_text(godot_dir):
             have = None
         if have != want:
             problems.append("%s is out of date: run python3 tools/build_core_text.py"
-                            % os.path.relpath(path, os.path.join(here, "..")))
-    return len(rows), problems
+                            % os.path.relpath(path, build_core_text.ROOT))
+    return rows, problems
+
+
+def strip_kinds(english):
+    """{n:t} and {n:d} as {n}, so coverage does not depend on the marker a
+    row's author chose."""
+    return re.sub(r"\{(\d+):[td]\}", r"{\1}", english)
+
+
+def coverage(rows):
+    """Lines reporting, per area, how many extracted engine strings
+    (i18n/engine_strings.txt) have a catalogue row.  Informational."""
+    here = os.path.dirname(os.path.abspath(__file__))
+    import extract_core_strings
+
+    path = extract_core_strings.DEFAULT_OUT
+    if not os.path.exists(path):
+        return ["coverage: %s missing (run tools/extract_core_strings.py)" % path]
+    have = {strip_kinds(e) for e, _ in rows}
+    totals, covered = {}, {}
+    for area, _kind, english, _adj, _files in extract_core_strings.read_list(path):
+        totals[area] = totals.get(area, 0) + 1
+        if strip_kinds(" ".join(english.split())) in have:
+            covered[area] = covered.get(area, 0) + 1
+    lines = []
+    for area in extract_core_strings.AREAS:
+        t, c = totals.get(area, 0), covered.get(area, 0)
+        lines.append("coverage %-10s %5d / %5d  %5.1f%%" % (area, c, t, 100.0 * c / t if t else 0))
+    t, c = sum(totals.values()), sum(covered.values())
+    lines.append("coverage %-10s %5d / %5d  %5.1f%%" % ("all", c, t, 100.0 * c / t if t else 0))
+    return lines
 
 
 def main(argv):
     here = os.path.dirname(os.path.abspath(__file__))
     godot_dir = argv[1] if len(argv) > 1 else os.path.join(here, "..", "godot")
     keys, problems = check(godot_dir)
-    core_rows, core_problems = check_core_text(godot_dir)
+    rows, core_problems = check_core_text(godot_dir)
     problems += core_problems
-    print("%d core-text rows" % core_rows)
+    import i18n_dat
+    problems += i18n_dat.check()
+    print("%d core-text rows" % len(rows))
+    for line in coverage(rows):
+        print(line)
     for p in problems:
         print("MISSING " + p)
     print("%d keys used, %d languages, %d problems" % (len(keys), len(LANGS), len(problems)))
