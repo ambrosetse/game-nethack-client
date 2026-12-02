@@ -1,0 +1,160 @@
+y k u   7 8 9   移動指令：
+ \|/     \|/            yuhjklbn：朝指定方向走一步
+h-.-l   4-.-6           YUHJKLBN：朝指定方向一直走，直到
+ /|\     /|\                        撞到牆或碰到東西為止
+b j n   1 2 3           g<dir>：  朝 <dir> 方向奔跑，直到看見
+      數字鍵盤                      有趣的東西為止
+                        G<dir>，  同上，但走廊的分岔
+ <  上                  ^<dir>：    不算有趣（這裡的 ^ 指的是
+                                    Control 鍵，不是脫字符號）
+ >  下                  m<dir>：  移動但不撿起物品／不戰鬥
+                        F<dir>：  即使沒察覺到怪物也要攻擊
+                如果設定了 number_pad 選項，則改用數字鍵移動。
+                視平台而定，Shift 加數字（數字鍵盤上）、
+                Meta 加數字或 Alt 加數字會執行 YUHJKLBN 指令。
+                啟用 number_pad 時，Control <dir> 不一定有效，
+                取決於平台的能力。
+                數字 '5' 的作用是 'G' 前綴，除非 number_pad 設為 2，
+                此時它改為 'g' 的作用。
+                如果 number_pad 設為 3，1,2,3 與 7,8,9 的角色會
+                對調；設為 4 時，等同 3 再加上 2 的效果。
+                如果 number_pad 設為 -1，使用字母移動指令，
+                但 'y' 與 'z' 互換。
+
+一般指令：
+?     help      顯示數種說明文字之一
+#quit quit      不存檔就結束遊戲
+S     save      存檔（以後再繼續）並離開
+                [要繼續遊戲，請再玩一次並使用相同的角色名稱；
+                用 #quit 可不存檔離開]
+!     sh        跳到 SHELL（若允許；用 'exit' 回到遊戲）
+^Z    suspend   暫停遊戲（與你目前的暫停字元無關）
+                [在 UNIX(tm) 類系統上，用 'fg' 指令繼續]
+O     options   設定選項
+/     what-is   說明地圖符號代表什麼
+\     known     顯示已發現事物的清單
+|     perminv   操作常駐物品欄視窗，而非角色與地圖
+v     chronicle 顯示重要事件的清單
+V     version   顯示版本號碼
+^A    again     重做上一個指令
+^R    redraw    重繪畫面
+^P    prevmsg   重複上一則訊息（連續按 ^P 會重複更早的訊息）
+#               開始輸入延伸指令（#? 可列出所有延伸指令）
+&     what-does 說明某個按鍵會執行哪個指令
+
+控制字元以 '^' 後接一個字母表示。像按 Shift 一樣按住 Ctrl
+或 Control，再輸入該字母。控制字元不分大小寫；
+^D 等同 ^d，Ctrl+d 等同 Ctrl+Shift+d。
+另有少數非字母的控制字元；nethack 把 ^[ 當作 Escape 的同義字
+（反之亦然），^_ 則是 #retravel，其他的都不使用。
+
+遊戲指令：
+^D    kick      踢（門或其他東西）
+^T    Tport     傳送（如果你能夠的話）
+^X    show      顯示你的屬性
+a     apply     使用工具（鶴嘴鋤、鑰匙、相機等）
+A     takeoffall  選擇多件護甲、飾品與武器
+                來脫下、取下、放下（所花的遊戲時間與
+                用 T、R、w- 逐一處理相同）
+c     close     關門
+C     call      為怪物、單一物品或某類物品命名
+d     drop      丟下物品。d7a：丟下 7 個物品 'a'
+D     Drop      丟下選定種類的物品
+e     eat       吃東西
+E     engrave   在地板的灰塵上寫字（E- 用手指）
+f     fire      從箭袋射出彈藥
+F     fight     接著輸入方向，攻擊怪物
+i     invent    列出你的物品欄（你攜帶的所有物品）
+I     Invent    列出物品欄的指定部分；例如
+                  I(  列出所有工具，或  I"  列出所有護身符
+                  IB  列出所有已知受祝福的物品
+                  IU  未受詛咒，或  IC  受詛咒，或  IX  祝福狀態未知
+                  Iu  在商店中，列出身上未付款的物品
+                  Ix  在商店中，列出各項費用與已用掉的店家物品
+o     open      開門
+p     pay       支付帳單（在商店中）
+P     puton     戴上飾品（戒指、護身符等；也可用來穿護甲，
+                但護甲不會列為建議選項）
+q     quaff     喝東西（藥水、水等）
+Q     quiver    選擇放進箭袋的彈藥（離開遊戲請用 '#quit'）
+r     read      閱讀卷軸或魔法書
+R     remove    取下飾品（戒指、護身符等；也可用來脫下
+                護甲）
+s     search    搜尋暗門、隱藏的陷阱與怪物
+t     throw     投擲或射出武器
+T     takeoff   脫下護甲；也可用來取下飾品，
+                但飾品不會列為建議選項）
+w     wield     裝備武器（w- 什麼都不拿，即放下目前的武器）
+W     wear      穿上護甲；也可用來戴上飾品，
+                但飾品不會列為建議選項）
+x     xchange   交換主武器與副武器
+X     twoweapon 切換雙武器戰鬥（若職業允許）
+z     zap       揮動魔杖（若 number_pad 為 -1，用 y 代替 z）
+Z     Zap       施放法術（若 number_pad 為 -1，用 Y 代替 Z）
+<     up        走上樓梯
+>     down      走下樓梯
+^     trap_id   辨識先前發現的陷阱
+),[,=,",(       顯示目前使用中、屬於指定符號的物品
+*               一次顯示 ),[,=,",( 的組合
+$     gold      數一數你的金子
++     spells    列出你知道的法術；也可依需要重新排列
+`     classkn   顯示某一類物品中已知的物品
+_     travel    以最短路徑移動到地圖上的某一點
+^_    retravel  繼續前往先前指定的目的地
+.     rest      稍等片刻
+,     pickup    撿起所有你拿得動的東西
+@               切換 "pickup"（自動撿拾）選項的開關
+:     look      查看這裡有什麼
+;     farlook   選擇地圖上的位置，查看別處有什麼
+                （怪物站在一或多件物品上時，只描述
+                該怪物；一堆物品則只描述最上面那件）
+
+有 meta 鍵的鍵盤（有些用 Alt 當作 meta 鍵，把 Alt 當 Shift 按住
+再輸入 'e' 就會產生 'M-e'）也可以用 meta 修飾鍵
+代替 # 前綴來使用這些延伸指令。與控制字元
+不同，meta 字元區分大小寫，所以 M-a 與 M-A 不同。
+後者要把兩個鍵當 Shift 按住來輸入：Meta+Shift+a。
+
+M-?             顯示延伸指令說明（若平台允許）
+M-2   twoweapon 切換雙武器戰鬥（除非啟用了 number_pad）
+M-a   adjust    調整物品欄字母
+M-A   annotate  為目前的地城樓層加上一行註記（見 M-O）
+M-c   chat      與人交談
+M-C   conduct   檢視自選挑戰
+M-d   dip       把物品浸入某物
+M-e   enhance   顯示武器與法術技能，符合條件時可以提升
+M-f   force     撬鎖
+M-g   genocided 列出已滅絕與已絕種的怪物種類（如果有）
+M-i   invoke    發動物品的特殊力量
+M-j   jump      跳到另一個位置
+M-l   loot      搜刮地上的箱子
+M-m   monster   變身時，使用怪物的特殊能力
+M-n   name      為怪物、單一物品或某類物品命名
+M-N   name      M-n 的同義指令（兩者都等同 C）
+M-o   offer     向神明獻上祭品
+M-O   overview  顯示已造訪樓層的資訊與註記
+M-p   pray      向神明祈求幫助
+M-q   quit      不存檔就停止遊戲（用 S 存檔並離開）
+M-r   rub       摩擦燈或石頭
+M-R   ride      騎上或下來裝了鞍的坐騎
+M-s   sit       坐下
+M-t   turn      驅散不死生物（若職業允許）
+M-T   tip       把容器倒過來，倒出裡面的東西
+M-u   untrap    解除某物的陷阱
+M-V   vanquished 列出已擊敗怪物的數量與種類
+M-v   version   印出此版本的編譯選項
+M-w   wipe      擦臉
+M-X   explore   從一般遊戲切換到不計分的探索模式
+
+如果開啟了 'number_pad' 選項，通常用來移動的按鍵
+可用於各種指令：
+
+n               後接下一個指令要重複的次數
+h     help      顯示數種說明文字之一，同 '?'
+j     jump      跳到另一個位置
+k     kick      踢東西（通常是門）
+l     loot      搜刮地上的箱子
+N     name      為物品或某類物品命名
+u     untrap    解除某物的陷阱（通常是設了陷阱的物品）
+
+除錯模式（又稱巫師模式）中還有其他指令可用。

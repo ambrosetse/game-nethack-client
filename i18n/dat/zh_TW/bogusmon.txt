@@ -1,0 +1,562 @@
+# NetHack 5.0  bogusmon.txt       $NHDT-Date: 1596498237 2020/08/03 23:43:57 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.10 $
+# Copyright (c) 2016 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+#
+# Hallucinatory monsters
+#
+#
+# prefix codes:
+# dash          -  female, personal name
+# underscore    _  female, general name
+# plus          +  male, personal name
+# vertical bar  |  male, general name
+# equals        =  gender not specified, personal name
+
+# misc.
+巨無霸小蝦
+巨型矮人
+牛羚
+殺手企鵝
+巨型蟑螂
+巨型蛞蝓
+蛆
+翼手龍
+暴龍
+巴西利斯克蛇怪
+眼魔
+夢魘
+伊夫利特
+馬立德
+腐爛蛆
+書蟲
+地衣大師
+暗影
+全像投影
+弄臣
+律師
+猥瑣怪
+殺人番茄
+亞馬遜女戰士
+機器人
+戰鬥機甲
+鼻病毒
+鷹身女妖
+獅子狗
+鼠蟻
+千禧蟲
+憤怒的墨西哥街頭樂手
+大學究
+幸福青鳥
+紙板魔像
+大力膠帶魔像
+斜著走的網格蟲
+邪惡大魔王
+新聞群組酸民
+忍者海盜殭屍機器人
+八彩色龍
+格紋獨角獸
+荒誕派記者
+延遲怪
+放高利貸的鯊魚
+附魔鬆餅機
+家禽騷靈
+浣熊布偶
+維京人
+綠色小團團
+鴨嘴獸人
+粗體老巫婆
+牛奶凍
+暴怒的書呆子
+拼字蜂
+陸地章魚
+青蛙王子
+飛天豬
+_半蛇髮女妖
+會議參加者
+大型小蝙蝠
+小型大蝙蝠
+超級巨人
+豆腐火雞
++達德利
+縮小紫羅蘭
+淺潛者
+球形乳牛
+電動長頸鹿
+蒸汽龍
+公共馬車
+彈簧圈
+巨牛人
+毫牛人
+八面體
+地城核心
+感質
+凹陷古道
+交錯配列
+巨型四足動物
+拱石
+吠叫蜘蛛
+青蛙雲
+齒言家
+第三隻眼
+貓頭鷹巴哥
+飛天巴哥
+橡實
+小紅點
+機器雞
+建築小精靈
+毒笑怪
+魯苟夫
+費達格利夫
+提塔利克魚
+鬍子人
+刺劍貘
+小肉排
+劍柄蟲
+任務幼苗
+
+# Quendor (Zork, &c.)
+格魯
+聖誕樹怪
+吸運怪
+帕斯卡德
+布羅格莫伊德
+多恩獸
+
+# Moria
+遠古多彩龍
++邪惡伊吉
+
+# Rogue V5 http://rogue.rogueforge.net/vade-mecum/
+響尾蛇
+冰怪
+幻影
+斑驢
+水妖
+獅鷲
+鴯鶓
+紅隼
+捷羅克
+捕蠅草
+
+# Wizardry
+爬行金幣
+
+# Greek legend
+九頭蛇
+賽蓮
+
+# Monty Python
+殺手兔
+
+# The Princess Bride
+超大號齧齒動物
+
+# Wallace & Gromit
+兔人
+
+# "Only you can prevent forest fires!
++護林熊
+
+# Discworld
+行李箱
+吸血西瓜
+
+# Lord of the Rings
+樹人
+
+# Xanth
+纏結樹
+鎳足蟲
+扭扭蟲
+
+# Lewis Carroll
+白兔
+蛇鯊
+
+# Dr. Dolittle
+推我拉你
+
+# The Smurfs
+藍色小精靈
+
+# Star Trek
+毛球族
+克林貢人
+博格人
+
+# Star Wars
+伊沃克族
+
+# Tonari no Totoro
+龍貓
+
+# Nausicaa
+王蟲
+
+# Sailor Moon
+妖魔
+
+# Pokemon (Meowth)
+喵喵
+
+# monster movies
+-哥吉拉
++金剛
+
+# old L of SH
+地震獸
+
+# Robotech
+因維特
+
+# The Terminator
+魔鬼終結者
+
+# Bubblegum Crisis
+爆破者
+
+# Dr. Who ("Exterminate!")
+戴立克
+
+# HGttG
+微型太空艦隊
+崔歐的貪婪蟲噬獸
+
+# The Tough Guide to Fantasyland
+皮翼鳥類
+
+# TMNT
+忍者龜
+
+# Usagi Yojimbo
+武士兔
+
+# Cerebus
+土豚
+
+# Little Shop of Horrors
+=奧黛莉二號
+
+# 50's rock 'n' roll
+巫醫
+獨眼獨角紫色飛天食人怪
+
+# saccharine kiddy TV
++恐龍邦尼
+
+# Angband
++魔苟斯
+
+# Babylon 5
+沃倫人
+
+# King Arthur
+尋水獸
+
+# Movie
+終極戰士
+
+# Harry Potter
+催狂魔
+
+# common pest
+岳母
+
+# Actual creatures
+螳螂
+白鯨
+雞
+腔棘魚
+星鼻鼴
+肺魚
+懶猴
+海參
+絛蟲
+獅虎
+迅猛龍
+肥胖的鼠海豚
+短尾矮袋鼠
+林鴟
+旅鼠
+豺
+
+# european cryptids
+沃珀丁格
+艾爾維德里奇
+翼兔
++尼斯湖水怪
+塔佐蠕蟲
+達胡
+
+# fictitious beasts
+落熊
+野生哈吉斯
+鹿角兔
+飛猴
+飛豬
+海馬
+鷹馬
+水馬精
+卡托布萊帕斯
+鳳凰
+雙頭蛇
+
+# Unusually animate body parts
+彈跳眼
+浮鼻
+游移的眼睛
+
+# Computerese
+緩衝區溢位
+懸置指標
+會走的磁碟機
+浮點數
+正規表示式引擎
+網路分裂
+維基
+對等節點
+COBOL
+線鯊
+迷途的 Tab 字元
+
+# bugs
+波耳蟲
+曼德蟲
+薛丁格蟲
+海森堡蟲
+
+# DooM
+卡柯惡魔
+斯克拉格
+
+# MST3K
++機器烏鴉 T
+
+# Items and stuff
+西洋棋兵
+巧克力布丁
+歐不裂
+兵馬俑
+靈車
+掃地機器人
+迷你飛船
+灰塵粒
+
+# DnD monster
+涼亭
+
+# SciFi elements
+灰色黏質
+磁單極子
+第一類永動機
+大型呆物
+
+# Ultima
++不列顛王
+
+# They Might Be Giants
+粒子人
+
+# Robot Finds Kitten
+找小貓的機器人
+
+# Typography
+書名號
+斜線號
+除號
+裝飾符號
+粗體字
+牛耕式書寫
+合字
+畫謎
+段落分隔號
+
+# Their actual character
+撇號魔像
+豐滿的 & 符號
+
+# Web comics and animation
++憤怒的花鮑伯
++壞壞強
++魔法崔佛
+
+# Girl Genius
+斯馬肯
+米獁
+
+# KoL
+單翼去翼刺蝠
+
+# deities
+隱形粉紅獨角獸
+飛天義大利麵怪物
+
+# Monkey Island
+三頭猴
++惡魔雞
+
+# modern folklore
+小綠人
+
+# Portal
+加重同伴方塊
+
+# South Park
+人熊豬
+
+# internet memes
+盆栽貓
+領帶克蘇魯
++多摩君
+長長長長長長長長長貓
+彩虹貓
+
+# the Internet is made for cat pix
+天花板貓
+地下室貓
+單軌貓
+
+# POWDER
+三人兄
+
+# Radomir Dopieralski
+宇宙奧迦斯
+
+# Angband
+伊克
+奎爾蘇格
+大地獄獸
+
+# Souljazz
++伊薩德商人
+
+# Dungeon Crawl Stone Soup
++西格蒙德
+勒拿九頭蛇
+-伊吉布
+=格盧克斯·弗洛克
++獸人布洛克
+
+# Wil Wheaton, John Scalzi
+獨角獸飛馬小貓
+
+# Minecraft
+終界使者
+
+# Pun
+屍妖至上主義者
+
+# Starcraft 2
+異化蟲
+
+# Feelings
+存在焦慮
+你想像出來的東西
+靈光一閃
+
+# Fish
+ghoti 魚
+
+# Roald Dahl
+惡蟲尼德
+
+# Carcassonne
+米寶
+
+# The Wombles
+溫布
+
+# Fraggle Rock
+布偶小精靈
+
+# Harry Harrison
+不鏽鋼老鼠
+
+# The Culture
+敵對十一邊形弦
+
+# Spoonerism
+假角色
+
+# Truly scary things
+小丑
+默劇演員
+小販
+討價還價的人
+
+# soundex and typos of monsters
+幸災樂禍眼
+沖水魔像
+殉道獸人
+迫擊砲獸人
+酸液部落格
+急性團
+詠嘆調元素
+混疊祭司
+陣營寄生蟲
+陣營木地板
+陣營監考官
+倔強幼龍
+產後憂鬱幼龍
+幼年諷刺畫
+幼年鉤針編織
+顆粒幼龍
+幼年水煙蟲
+幼年長單字
+幼年寓言蟲
+嘔吐惡魔
+啤酒屍妖
+粗人屍妖
+壯碩黴菌
+銳舞蜘蛛
+線索魔像
+胸像漩渦
+勘誤元素
+彈性鰻
+心電圖鰻
+冷杉元素
+輪胎元素
+紅鶴球
+謬誤魔像
+捲毛半人馬
+森林拉頁女郎
+兇猛球
+糖霜巨人
+老年蛇
+蚋蟻
+巨型浴缸
+補助金甲蟲
+大蛇
+磨練蟲
+巨型芒果
+亮面魔像
+桂冠地精
+地精假人
+更黏的軟泥
+綠色溜滑梯
+守護玉米片
+地獄犬雙關語
+高階純粹主義者
+髮網惡魔
+冰鏝刀
+殺手甜菜
+羽毛魔像
+沙發蟲
+山地淋巴
+呼叫器魔像
+派餅惡鬼
+預防性蟲
+襪子鼴鼠
+叛逆穿刺者
+蹺蹺板球
+明喻擬態怪
+更發霉的螞蟻
+污漬漩渦
+司康巨人
+雨傘巨人
+吸血鬼釘頭錘
+口頭炸脖龍
+水檸檬
+水甜瓜
+有翼灰熊
+黃色屍妖

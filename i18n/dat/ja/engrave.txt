@@ -1,0 +1,93 @@
+# NetHack 5.0  engrave.txt       $NHDT-Date: 1596498240 2020/08/03 23:44:00 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.5 $
+# Copyright (c) 2015 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+# Random engravings on the floor
+#
+Elbereth
+# trap engravings
+ヴラド参上
+ad aerarium
+
+# take-offs and other famous engravings
+Owlbreath
+ガラドリエル
+キルロイ参上
+フロドは生きている
+
+# Journey to the Center of the Earth
+A.S. ->
+<- A.S.
+# Adventure
+それを階段の上へは運べないぞ
+# Inferno
+この門をくぐる者は一切の希望を捨てよ。
+# Prisoner
+よう こそ
+# God's Final Message to His Creation (from "So Long, and Thanks for All
+# the Fish" by Douglas Adams):
+ご不便をおかけして申し訳ありません。
+# Thriller
+また来週の水曜日に
+# Smokey Stover
+notary sojak
+
+楽しい時間をお望みなら 8?7-5309 へ
+# Various zoos around the world
+動物にエサを与えないでください。
+# A palindrome
+Madam, in Eden, I'm Adam.
+# Siskel & Ebert
+両手で親指を立てて大絶賛！
+# The First C Program
+Hello, World!
+^?MAIL
+# AOL
+メールが届いています！
+^.
+# Clueless
+まさか！
+# 200x incarnation of Dr.Who
+BAD WOLF
+
+# Gang tag
+アオーン！イェンダーの狼男！
+
+# Strategy and pun
+勝利のためにここを掘れ
+
+# Pompeii
+ガイウス・ユリウス・プリミゲニウス参上。なぜ遅れた？
+
+# Helpful guiding
+こっちへ行くな
+左へ行け --->
+<--- 右へ行け
+X 印の場所だ
+X <--- 現在地。
+ここに竜あり
+今すぐセーブして宿題をしなさい！
+ここには穴があった。今はもうない。
+振動する床
+これは落とし穴だ！
+これはおまえの探しているダンジョンではない。
+気をつけろ、あの扉の向こうに死の杖を持ったノームがいるぞ！
+
+# Misc fun
+このマスは意図的に空白にしてあります。
+
+# Viking graffiti
+ハエルムンド・ハルダクセがこのルーンを刻んだ
+
+# Advertising
+明かりが必要？イツハク照明店の鉱山町支店へどうぞ！
+『アストラル界のヘビ』――近日、お近くのダンジョンで公開
+あなたはここの百万人目の来訪者です！願いの杖をお渡しするまで 200 ターンお待ちください。
+
+# DnD
+警告：爆発するルーン！
+
+# "Whispers Underground" Ben Aaronovitch
+この文字が読めるなら、おまえはオタクなだけでなく、たぶん死んでいる。
+
+# Portal
+ケーキは嘘だ

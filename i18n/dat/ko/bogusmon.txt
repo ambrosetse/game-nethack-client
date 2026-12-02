@@ -1,0 +1,562 @@
+# NetHack 5.0  bogusmon.txt       $NHDT-Date: 1596498237 2020/08/03 23:43:57 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.10 $
+# Copyright (c) 2016 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+#
+# Hallucinatory monsters
+#
+#
+# prefix codes:
+# dash          -  female, personal name
+# underscore    _  female, general name
+# plus          +  male, personal name
+# vertical bar  |  male, general name
+# equals        =  gender not specified, personal name
+
+# misc.
+점보 새우
+거대 피그미
+누
+살인 펭귄
+거대 바퀴벌레
+거대 민달팽이
+구더기
+익룡
+티라노사우루스 렉스
+바실리스크
+비홀더
+나이트메어
+이프리트
+마리드
+썩은 굼벵이
+책벌레
+이끼 달인
+그림자
+홀로그램
+어릿광대
+변호사
+추잡이
+살인 토마토
+아마존 전사
+로봇
+배틀메크
+리노바이러스
+하피
+사자개
+쥐개미
+Y2K 버그
+성난 마리아치
+대(大)현학자
+행복의 파랑새
+골판지 골렘
+덕트 테이프 골렘
+대각선으로 움직이는 그리드 버그
+사악한 대군주
+뉴스그룹 트롤
+닌자 해적 좀비 로봇
+옥타린 드래곤
+체크무늬 유니콘
+곤조 저널리스트
+랙 몬스터
+고리대금 상어
+빙의된 와플 기계
+닭귀신
+너구리 인형
+바이킹
+작은 초록 방울이
+오리너구리 인간
+굵은 글씨 마녀
+블라망주
+분노한 너드
+철자 꿀벌
+육지 문어
+개구리 왕자
+페가돼지
+_세미고르곤
+컨벤션 참가자
+큰 작은박쥐
+작은 큰박쥐
+우버헐크
+두부 칠면조
++더들리
+수줍은 제비꽃
+얕은 자
+구형 젖소
+전기 기린
+증기 드래곤
+옴니버스
+슬링키
+맥소타우로스
+밀리타우로스
+팔면체
+던전 코어
+감각질
+움푹 길
+교차 대구법
+거대 네발동물
+홍예석
+짖는 거미
+개구리 구름
+이빨 예언자
+제3의 눈
+부엉이 퍼그
+퍼가수스
+도토리
+빨간 점
+로봇 치킨
+두저
+독 웃음꾼
+루르고이프
+펠다그리프
+틱타알릭
+콧수염 인간
+레이피어 맥
+찹렛
+폼멜벌레
+퀘스트 새싹
+
+# Quendor (Zork, &c.)
+그루
+크리스마스트리 괴물
+행운 흡입자
+파스칼드
+브로그모이드
+돈비스트
+
+# Moria
+고대 다색 드래곤
++사악한 이기
+
+# Rogue V5 http://rogue.rogueforge.net/vade-mecum/
+방울뱀
+얼음 괴물
+팬텀
+콰가
+아쿠아토르
+그리핀
+에뮤
+황조롱이
+제록
+파리지옥
+
+# Wizardry
+기어 다니는 동전
+
+# Greek legend
+히드라
+세이렌
+
+# Monty Python
+살인 토끼
+
+# The Princess Bride
+비정상적으로 큰 설치류
+
+# Wallace & Gromit
+토끼 인간
+
+# "Only you can prevent forest fires!
++스모키 베어
+
+# Discworld
+짐 가방
+흡혈 수박
+
+# Lord of the Rings
+엔트
+
+# Xanth
+엉킴 나무
+니켈지네
+꿈틀이
+
+# Lewis Carroll
+흰 토끼
+스나크
+
+# Dr. Dolittle
+밀어끌어
+
+# The Smurfs
+스머프
+
+# Star Trek
+트리블
+클링온
+보그
+
+# Star Wars
+이웍
+
+# Tonari no Totoro
+토토로
+
+# Nausicaa
+오무
+
+# Sailor Moon
+요마
+
+# Pokemon (Meowth)
+나옹
+
+# monster movies
+-고질라
++킹콩
+
+# old L of SH
+지진 괴수
+
+# Robotech
+인비드
+
+# The Terminator
+터미네이터
+
+# Bubblegum Crisis
+부머
+
+# Dr. Who ("Exterminate!")
+달렉
+
+# HGttG
+미세 우주 함대
+트랄의 굶주린 버그블래터 짐승
+
+# The Tough Guide to Fantasyland
+가죽 날개 조류
+
+# TMNT
+닌자 거북이
+
+# Usagi Yojimbo
+사무라이 토끼
+
+# Cerebus
+땅돼지
+
+# Little Shop of Horrors
+=오드리 2세
+
+# 50's rock 'n' roll
+주술사
+외눈 외뿔 하늘을 나는 보라색 식인 괴물
+
+# saccharine kiddy TV
++공룡 바니
+
+# Angband
++모르고스
+
+# Babylon 5
+볼론
+
+# King Arthur
+탐색의 짐승
+
+# Movie
+프레데터
+
+# Harry Potter
+디멘터
+
+# common pest
+시어머니
+
+# Actual creatures
+사마귀
+흰돌고래
+닭
+실러캔스
+별코두더지
+폐어
+늘보로리스
+해삼
+촌충
+라이거
+벨로키랍토르
+뚱뚱한 쇠돌고래
+쿼카
+포투
+레밍
+승냥이
+
+# european cryptids
+볼퍼팅거
+엘베드리체
+스크바데르
++네시
+타첼부름
+다위
+
+# fictitious beasts
+드롭베어
+야생 해기스
+재컬로프
+날개 달린 원숭이
+날아다니는 돼지
+히포캄포스
+히포그리프
+켈피
+카토블레파스
+불사조
+암피스바이나
+
+# Unusually animate body parts
+튀는 눈
+떠다니는 코
+떠도는 눈
+
+# Computerese
+버퍼 오버플로
+댕글링 포인터
+걸어 다니는 디스크 드라이브
+부동 소수점
+정규식 엔진
+넷스플릿
+위키
+피어
+COBOL
+와이어 상어
+길 잃은 탭 문자
+
+# bugs
+보어버그
+만델버그
+슈뢰딘버그
+하이젠버그
+
+# DooM
+카코데몬
+스크래그
+
+# MST3K
++크로 T. 로봇
+
+# Items and stuff
+체스 폰
+초콜릿 푸딩
+우블렉
+병마용
+영구차
+룸바
+소형 비행선
+먼지 티끌
+
+# DnD monster
+정자
+
+# SciFi elements
+그레이 구
+자기 홀극
+제1종 영구 기관
+거대한 바보 물체
+
+# Ultima
++로드 브리티시
+
+# They Might Be Giants
+입자 인간
+
+# Robot Finds Kitten
+새끼 고양이 찾는 로봇
+
+# Typography
+겹화살괄호
+빗금
+나눗셈 기호
+딩뱃
+굵은 글꼴
+부스트로페돈
+합자
+그림 수수께끼
+딩커스
+
+# Their actual character
+아포스트로피 골렘
+풍만한 앰퍼샌드
+
+# Web comics and animation
++화난 꽃 밥
++스트롱 배드
++마법사 트레버
+
+# Girl Genius
+스마켄
+미모스
+
+# KoL
+외날개 날개 없는 찌르기 박쥐
+
+# deities
+보이지 않는 분홍 유니콘
+날아다니는 스파게티 괴물
+
+# Monkey Island
+머리 셋 달린 원숭이
++엘 포요 디아블로
+
+# modern folklore
+작은 초록 인간
+
+# Portal
+가중 동반자 큐브
+
+# South Park
+맨베어피그
+
+# internet memes
+분재 고양이
+넥타이툴루
++도모군
+기이이이이이이이인 고양이
+냥캣
+
+# the Internet is made for cat pix
+천장 고양이
+지하실 고양이
+모노레일 고양이
+
+# POWDER
+트라이듀드
+
+# Radomir Dopieralski
+오르쿠스 코스미쿠스
+
+# Angband
+이크
+퀼툴그
+상급 지옥 짐승
+
+# Souljazz
++이자드의 상인
+
+# Dungeon Crawl Stone Soup
++지그문트
+레르나의 히드라
+-이지브
+=글루르크스 블로크
++오크 블로크
+
+# Wil Wheaton, John Scalzi
+유니콘 페가수스 새끼 고양이
+
+# Minecraft
+엔더맨
+
+# Pun
+와이트 우월주의자
+
+# Starcraft 2
+저글링
+
+# Feelings
+실존적 불안
+네 상상의 산물
+번뜩이는 통찰
+
+# Fish
+고티
+
+# Roald Dahl
+버미셔스 크니드
+
+# Carcassonne
+미플
+
+# The Wombles
+웜블
+
+# Fraggle Rock
+프래글
+
+# Harry Harrison
+스테인리스 스틸 쥐
+
+# The Culture
+적대적 십일각형 끈
+
+# Spoonerism
+가짜 역할
+
+# Truly scary things
+광대
+마임 배우
+행상인
+흥정꾼
+
+# soundex and typos of monsters
+고소해하는 눈
+물 내리는 골렘
+순교자 오크
+박격포 오크
+산성 블로그
+급성 덩어리
+아리아 정령
+앨리어싱 사제
+성향 기생충
+성향 쪽마루
+성향 시험 감독관
+고집 센 새끼 드래곤
+산후 우울 새끼 드래곤
+새끼 캐리커처
+새끼 코바늘 뜨개
+오돌토돌 새끼 드래곤
+새끼 물담배 벌레
+새끼 긴 단어
+새끼 우화 벌레
+토한 악마
+맥주 와이트
+무례한 와이트
+건장한 곰팡이
+레이브 거미
+단서 골렘
+흉상 소용돌이
+정오표 정령
+고무줄 뱀장어
+심전도 뱀장어
+전나무 정령
+타이어 정령
+플라밍고 구체
+오류 골렘
+곱슬머리 켄타우로스
+숲속 화보 모델
+사나움 구체
+설탕 입힌 거인
+노인 뱀
+각다귀 개미
+거대 욕조
+보조금 딱정벌레
+상급 뱀
+노가다 벌레
+거대 망고
+광택 골렘
+계관 노움
+노움 마네킹
+더 끈적한 진흙
+초록 미끄럼틀
+수호 나초
+지옥견 말장난
+고위 순수주의자
+헤어망 악마
+얼음 흙손
+살인 비트
+깃털 골렘
+라운지 벌레
+산 림프액
+삐삐 골렘
+파이 악귀
+예방 벌레
+양말 두더지
+불량 피어서
+시소 구체
+직유 미믹
+더 곰팡이 핀 개미
+얼룩 소용돌이
+스콘 거인
+우산 헐크
+흡혈귀 철퇴
+말로만 재버워크
+물 레몬
+물 멜론
+날개 달린 회색곰
+노란 와이트

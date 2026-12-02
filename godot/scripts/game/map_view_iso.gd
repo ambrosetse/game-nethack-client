@@ -1,0 +1,273 @@
+extends Node2D
+## Isometric renderer over the same GameModel as the 2D and 3D views.
+##
+## Draws one sprite of the isometric atlas per map cell (the sprite already
+## holds the floor under a creature or item), placed and ordered by the
+## projection fields of the atlas's glyph map: cell (x, y) has its ground
+## centre at x * step_x + y * step_y and its sprite's anchor there, and cells
+## are drawn by increasing x + y, so a wall or creature nearer the viewer
+## covers what stands behind it.  Raised terrain (walls, doors, trees) just in
+## front of the hero is drawn see-through so the hero is never hidden.
+##
+## Clicks pick the cell whose drawn pixel is under the mouse, front to back,
+## so the top of a raised wall picks the wall and not the floor behind it;
+## where nothing is drawn, the diamond under the mouse.  Left = step/travel,
+## right = inspect, through `clicked` like the other views.
+
+signal clicked(cell: Vector2i, button: int)
+## Emitted once, on the core's first map draw.
+signal first_drawn
+
+const NhConst = preload("res://scripts/core/nh_const.gd")
+## Remembered-but-not-visible cells.
+const DIM := Color(0.5, 0.5, 0.62)
+## Alpha of raised terrain in front of the hero.
+const SEE_THROUGH := 0.35
+## A drawn pixel counts for picking from this alpha.
+const PICK_ALPHA := 0.5
+
+var model
+var atlas
+var glyph_table := {}
+var _drawn := false
+var _camera: Camera2D
+var _order: Array[Vector2i] = []
+## atlas cell -> true when its sprite rises above its floor diamond
+var _raised := {}
+
+
+func setup(p_model, p_atlas, p_glyph_table: Dictionary) -> void:
+	model = p_model
+	glyph_table = p_glyph_table
+	_camera = Camera2D.new()
+	_camera.position_smoothing_enabled = true
+	add_child(_camera)
+	set_atlas(p_atlas)
+	model.cell_changed.connect(_on_cell)
+	model.map_cleared.connect(redraw)
+	model.vision_changed.connect(queue_redraw)
+	model.hero_moved.connect(func(_x, _y):
+		_center()
+		queue_redraw())
+
+
+func set_atlas(p_atlas) -> void:
+	atlas = p_atlas
+	_raised.clear()
+	redraw()
+
+
+func activate(on: bool) -> void:
+	visible = on
+	_camera.enabled = on
+	if on:
+		_camera.make_current()
+		_center(true)
+
+
+func is_active() -> bool:
+	return visible and _camera.enabled
+
+
+func camera() -> Camera2D:
+	return _camera
+
+
+## True once the core has drawn at least one map cell.
+func has_drawn() -> bool:
+	return _drawn
+
+
+func redraw() -> void:
+	_order = draw_order(model.width, model.height)
+	queue_redraw()
+
+
+func _on_cell(x: int, y: int) -> void:
+	queue_redraw()
+	if not _drawn and atlas.cell_of(model.glyph_at(x, y)) >= 0:
+		_drawn = true
+		_on_first_draw()
+
+
+## The core's first map draw: show the map and centre on the hero right away.
+func _on_first_draw() -> void:
+	if _camera.enabled:
+		_camera.make_current()
+	_center(true)
+	first_drawn.emit()
+
+
+# --- projection (static, shared with the tests) ---------------------------
+
+## Screen position of a cell's ground centre (the anchor of its sprite).
+static func ground_point(cell: Vector2, iso: Dictionary) -> Vector2:
+	return cell.x * iso.step_x + cell.y * iso.step_y
+
+
+## The inverse of ground_point: fractional map coordinates of a screen point.
+static func ground_coords(p: Vector2, iso: Dictionary) -> Vector2:
+	return Transform2D(iso.step_x, iso.step_y, Vector2.ZERO).affine_inverse() * p
+
+
+## The cell whose floor diamond contains a screen point.
+static func ground_cell(p: Vector2, iso: Dictionary) -> Vector2i:
+	var u := ground_coords(p, iso)
+	return Vector2i(floori(u.x + 0.5), floori(u.y + 0.5))
+
+
+## Top-left corner of a cell's sprite on screen.
+static func sprite_origin(cell: Vector2i, iso: Dictionary) -> Vector2:
+	return ground_point(Vector2(cell), iso) - iso.anchor
+
+
+## Every cell of a w x h map, back to front: by x + y, then by x.
+static func draw_order(w: int, h: int) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for s in w + h - 1:
+		for x in range(maxi(0, s - h + 1), mini(w - 1, s) + 1):
+			out.append(Vector2i(x, s - x))
+	return out
+
+
+## Drawn later = nearer the viewer.
+static func in_front(a: Vector2i, b: Vector2i) -> bool:
+	return a.x + a.y > b.x + b.y or (a.x + a.y == b.x + b.y and a.x > b.x)
+
+
+## The cell under a screen point: of the cells whose sprite covers it, the
+## frontmost for which `opaque.call(cell, point_in_sprite)` is true, else the
+## cell whose floor diamond holds the point.
+static func pick(p: Vector2, iso: Dictionary, cell_size: Vector2, opaque: Callable) -> Vector2i:
+	# a sprite covers p when its ground point lies in [p + anchor - cell_size, p + anchor]
+	var lo: Vector2 = p + iso.anchor - cell_size
+	var hi: Vector2 = p + iso.anchor
+	var box := Rect2(lo, hi - lo)
+	var corners := [ground_coords(lo, iso), ground_coords(hi, iso),
+			ground_coords(Vector2(lo.x, hi.y), iso), ground_coords(Vector2(hi.x, lo.y), iso)]
+	var mn: Vector2 = corners[0]
+	var mx: Vector2 = corners[0]
+	for c in corners:
+		mn = mn.min(c)
+		mx = mx.max(c)
+	var cands: Array[Vector2i] = []
+	for y in range(floori(mn.y), ceili(mx.y) + 1):
+		for x in range(floori(mn.x), ceili(mx.x) + 1):
+			var gp := ground_point(Vector2(x, y), iso)
+			if gp.x >= box.position.x and gp.y >= box.position.y \
+					and gp.x < box.end.x and gp.y < box.end.y:
+				cands.append(Vector2i(x, y))
+	cands.sort_custom(in_front)
+	for c in cands:
+		if opaque.call(c, p - sprite_origin(c, iso)):
+			return c
+	return ground_cell(p, iso)
+
+
+## True for a cell drawn see-through: raised terrain whose sprite can cover
+## the hero standing at `hero` (just in front of it).
+static func covers_hero(hero: Vector2i, cell: Vector2i) -> bool:
+	var d := cell - hero
+	return hero.x >= 0 and d != Vector2i.ZERO and d.x >= 0 and d.y >= 0 \
+		and d.x <= 2 and d.y <= 2
+
+
+# --- drawing --------------------------------------------------------------
+
+func _draw() -> void:
+	if atlas == null or atlas.iso.is_empty():
+		return
+	var tex: Texture2D = atlas.texture
+	var size := Vector2(atlas.cell_size)
+	for c in _order:
+		var g: int = model.glyph_at(c.x, c.y)
+		if atlas.cell_of(g) < 0:
+			continue
+		var mod := Color.WHITE
+		if not model.is_visible(c.x, c.y):
+			mod = DIM
+		if _see_through(c, g):
+			mod.a = SEE_THROUGH
+		draw_texture_rect_region(tex, Rect2(sprite_origin(c, atlas.iso), size),
+				atlas.region(g), mod)
+
+
+func _see_through(c: Vector2i, g: int) -> bool:
+	return covers_hero(model.hero, c) and _is_raised_terrain(g)
+
+
+## Terrain (not a creature or item) whose sprite rises above its floor.
+func _is_raised_terrain(g: int) -> bool:
+	var cats: PackedInt32Array = glyph_table.get("category", PackedInt32Array())
+	if g < cats.size() and cats[g] != NhConst.Category.CMAP:
+		return false
+	var cell: int = atlas.cell_of(g)
+	if cell < 0:
+		return false
+	if not _raised.has(cell):
+		_raised[cell] = _rises(g)
+	return _raised[cell]
+
+
+## Any drawn pixel at least half a wall above the floor diamond's top corner.
+func _rises(g: int) -> bool:
+	var r: Rect2 = atlas.region(g)
+	var top := int(atlas.iso.footprint_origin.y - maxf(atlas.iso.wall_height, 2.0) * 0.5)
+	for y in maxi(top, 0):
+		for x in int(r.size.x):
+			if atlas.image.get_pixel(int(r.position.x) + x, int(r.position.y) + y).a >= PICK_ALPHA:
+				return true
+	return false
+
+
+## True when the sprite drawn at `cell` has a visible pixel at `local`.
+func is_opaque(cell: Vector2i, local: Vector2) -> bool:
+	if not model.in_bounds(cell.x, cell.y):
+		return false
+	var g: int = model.glyph_at(cell.x, cell.y)
+	if atlas.cell_of(g) < 0 or _see_through(cell, g):
+		return false
+	var p := Vector2i(local.floor())
+	if p.x < 0 or p.y < 0 or p.x >= atlas.cell_size.x or p.y >= atlas.cell_size.y:
+		return false
+	var r: Rect2 = atlas.region(g)
+	return atlas.image.get_pixel(int(r.position.x) + p.x, int(r.position.y) + p.y).a >= PICK_ALPHA
+
+
+## The map cell under a point in this node's coordinates.
+func cell_at(local: Vector2) -> Vector2i:
+	return pick(local, atlas.iso, Vector2(atlas.cell_size), is_opaque)
+
+
+# --- camera and input -----------------------------------------------------
+
+## Centre the camera on the hero (or the cursor; the middle of the map until
+## the core has placed either).  `snap` skips the smoothing pan.
+func _center(snap := false) -> void:
+	var c: Vector2i = model.hero if model.hero.x >= 0 else model.cursor
+	var p := Vector2(model.width - 1, model.height - 1) * 0.5
+	if c.x >= 0:
+		p = Vector2(c)
+	_camera.position = ground_point(p, atlas.iso)
+	if snap and _camera.is_inside_tree():
+		_camera.reset_smoothing()
+
+
+func zoom_by(f: float) -> void:
+	_camera.zoom = (_camera.zoom * f).clamp(Vector2(0.4, 0.4), Vector2(3, 3))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not visible:
+		return
+	if event is InputEventMouseButton and event.pressed:
+		match event.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				zoom_by(1.1)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				zoom_by(1.0 / 1.1)
+			MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT:
+				var cell := cell_at(make_canvas_position_local(event.position))
+				if model.in_bounds(cell.x, cell.y):
+					clicked.emit(cell, event.button_index)
+					get_viewport().set_input_as_handled()

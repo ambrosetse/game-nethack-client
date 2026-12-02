@@ -1,0 +1,562 @@
+# NetHack 5.0  bogusmon.txt       $NHDT-Date: 1596498237 2020/08/03 23:43:57 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.10 $
+# Copyright (c) 2016 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+#
+# Hallucinatory monsters
+#
+#
+# prefix codes:
+# dash          -  female, personal name
+# underscore    _  female, general name
+# plus          +  male, personal name
+# vertical bar  |  male, general name
+# equals        =  gender not specified, personal name
+
+# misc.
+巨无霸小虾
+巨型矮人
+牛羚
+杀手企鹅
+巨型蟑螂
+巨型蛞蝓
+蛆
+翼手龙
+霸王龙
+巴西利斯克蛇怪
+眼魔
+梦魇
+伊夫利特
+马立德
+腐烂蛆
+书虫
+地衣大师
+暗影
+全息投影
+弄臣
+律师
+猥琐怪
+杀人番茄
+亚马逊女战士
+机器人
+战斗机甲
+鼻病毒
+鹰身女妖
+狮子狗
+鼠蚁
+千年虫
+愤怒的墨西哥街头乐手
+大学究
+幸福青鸟
+纸板魔像
+大力胶带魔像
+斜着走的网格虫
+邪恶大魔王
+新闻组喷子
+忍者海盗僵尸机器人
+八彩色龙
+格纹独角兽
+荒诞派记者
+延迟怪
+放高利贷的鲨鱼
+附魔华夫饼机
+家禽骚灵
+浣熊布偶
+维京人
+绿色小团团
+鸭嘴兽人
+粗体老巫婆
+牛奶冻
+暴怒的书呆子
+拼字蜂
+陆地章鱼
+青蛙王子
+飞天猪
+_半蛇发女妖
+会议参加者
+大型小蝙蝠
+小型大蝙蝠
+超级巨人
+豆腐火鸡
++达德利
+缩小紫罗兰
+浅潜者
+球形奶牛
+电动长颈鹿
+蒸汽龙
+公共马车
+彩虹圈
+巨牛人
+毫牛人
+八面体
+地城核心
+感质
+凹陷古道
+交错配列
+巨型四足动物
+拱石
+吠叫蜘蛛
+青蛙云
+齿言家
+第三只眼
+猫头鹰巴哥
+飞天巴哥
+橡子
+小红点
+机器鸡
+建筑小精灵
+毒笑怪
+鲁苟夫
+费达格利夫
+提塔利克鱼
+胡子人
+刺剑貘
+小肉排
+剑柄虫
+任务幼苗
+
+# Quendor (Zork, &c.)
+格鲁
+圣诞树怪
+吸运怪
+帕斯卡德
+布罗格莫伊德
+多恩兽
+
+# Moria
+远古多彩龙
++邪恶伊吉
+
+# Rogue V5 http://rogue.rogueforge.net/vade-mecum/
+响尾蛇
+冰怪
+幻影
+斑驴
+水妖
+狮鹫
+鸸鹋
+红隼
+捷罗克
+捕蝇草
+
+# Wizardry
+爬行金币
+
+# Greek legend
+九头蛇
+塞壬
+
+# Monty Python
+杀手兔
+
+# The Princess Bride
+超大号啮齿动物
+
+# Wallace & Gromit
+兔人
+
+# "Only you can prevent forest fires!
++护林熊
+
+# Discworld
+行李箱
+吸血西瓜
+
+# Lord of the Rings
+树人
+
+# Xanth
+缠结树
+镍足虫
+扭扭虫
+
+# Lewis Carroll
+白兔
+蛇鲨
+
+# Dr. Dolittle
+推我拉你
+
+# The Smurfs
+蓝精灵
+
+# Star Trek
+毛球族
+克林贡人
+博格人
+
+# Star Wars
+伊沃克族
+
+# Tonari no Totoro
+龙猫
+
+# Nausicaa
+王虫
+
+# Sailor Moon
+妖魔
+
+# Pokemon (Meowth)
+喵喵
+
+# monster movies
+-哥斯拉
++金刚
+
+# old L of SH
+地震兽
+
+# Robotech
+因维特
+
+# The Terminator
+终结者
+
+# Bubblegum Crisis
+爆破者
+
+# Dr. Who ("Exterminate!")
+戴立克
+
+# HGttG
+微型太空舰队
+崔欧的贪婪虫噬兽
+
+# The Tough Guide to Fantasyland
+皮翼鸟类
+
+# TMNT
+忍者神龟
+
+# Usagi Yojimbo
+武士兔
+
+# Cerebus
+土豚
+
+# Little Shop of Horrors
+=奥黛莉二号
+
+# 50's rock 'n' roll
+巫医
+独眼独角紫色飞天食人怪
+
+# saccharine kiddy TV
++恐龙巴尼
+
+# Angband
++魔苟斯
+
+# Babylon 5
+沃伦人
+
+# King Arthur
+寻水兽
+
+# Movie
+铁血战士
+
+# Harry Potter
+摄魂怪
+
+# common pest
+岳母
+
+# Actual creatures
+螳螂
+白鲸
+鸡
+腔棘鱼
+星鼻鼹
+肺鱼
+懒猴
+海参
+绦虫
+狮虎兽
+伶盗龙
+肥胖的鼠海豚
+短尾矮袋鼠
+林鸱
+旅鼠
+豺
+
+# european cryptids
+沃珀丁格
+艾尔维德里奇
+翼兔
++尼斯湖水怪
+塔佐蠕虫
+达胡
+
+# fictitious beasts
+落熊
+野生哈吉斯
+鹿角兔
+飞猴
+飞猪
+海马
+鹰马
+水马精
+卡托布莱帕斯
+凤凰
+双头蛇
+
+# Unusually animate body parts
+弹跳眼
+浮鼻
+游移的眼睛
+
+# Computerese
+缓冲区溢出
+悬空指针
+会走的磁盘驱动器
+浮点数
+正则表达式引擎
+网络分裂
+维基
+对等节点
+COBOL
+线鲨
+迷途的 Tab 字符
+
+# bugs
+玻尔虫
+曼德虫
+薛定谔虫
+海森堡虫
+
+# DooM
+卡柯恶魔
+斯克拉格
+
+# MST3K
++机器乌鸦 T
+
+# Items and stuff
+国际象棋兵
+巧克力布丁
+欧不裂
+兵马俑
+灵车
+扫地机器人
+迷你飞艇
+灰尘粒
+
+# DnD monster
+凉亭
+
+# SciFi elements
+灰色粘质
+磁单极子
+第一类永动机
+大型呆物
+
+# Ultima
++不列颠王
+
+# They Might Be Giants
+粒子人
+
+# Robot Finds Kitten
+找小猫的机器人
+
+# Typography
+书名号
+斜线号
+除号
+装饰符号
+粗体字
+牛耕式书写
+合字
+画谜
+段落分隔号
+
+# Their actual character
+撇号魔像
+丰满的 & 符号
+
+# Web comics and animation
++愤怒的花鲍勃
++坏坏强
++魔法崔佛
+
+# Girl Genius
+斯马肯
+米犸
+
+# KoL
+单翼去翼刺蝠
+
+# deities
+隐形粉红独角兽
+飞天意大利面怪物
+
+# Monkey Island
+三头猴
++恶魔鸡
+
+# modern folklore
+小绿人
+
+# Portal
+加重同伴方块
+
+# South Park
+人熊猪
+
+# internet memes
+盆栽猫
+领带克苏鲁
++多摩君
+长长长长长长长长长猫
+彩虹猫
+
+# the Internet is made for cat pix
+天花板猫
+地下室猫
+单轨猫
+
+# POWDER
+三人兄
+
+# Radomir Dopieralski
+宇宙奥迦斯
+
+# Angband
+伊克
+奎尔苏格
+大地狱兽
+
+# Souljazz
++伊萨德商人
+
+# Dungeon Crawl Stone Soup
++西格蒙德
+勒拿九头蛇
+-伊吉布
+=格卢克斯·弗洛克
++兽人布洛克
+
+# Wil Wheaton, John Scalzi
+独角兽飞马小猫
+
+# Minecraft
+末影人
+
+# Pun
+尸妖至上主义者
+
+# Starcraft 2
+跳虫
+
+# Feelings
+存在焦虑
+你想象出来的东西
+灵光一闪
+
+# Fish
+ghoti 鱼
+
+# Roald Dahl
+恶虫尼德
+
+# Carcassonne
+米宝
+
+# The Wombles
+温布
+
+# Fraggle Rock
+布偶小精灵
+
+# Harry Harrison
+不锈钢老鼠
+
+# The Culture
+敌对十一边形弦
+
+# Spoonerism
+假角色
+
+# Truly scary things
+小丑
+哑剧演员
+小贩
+讨价还价的人
+
+# soundex and typos of monsters
+幸灾乐祸眼
+冲水魔像
+殉道兽人
+迫击炮兽人
+酸液博客
+急性团
+咏叹调元素
+混叠祭司
+阵营寄生虫
+阵营木地板
+阵营监考官
+倔强幼龙
+产后忧郁幼龙
+幼年讽刺画
+幼年钩针编织
+颗粒幼龙
+幼年水烟虫
+幼年长单词
+幼年寓言虫
+呕吐恶魔
+啤酒尸妖
+粗人尸妖
+壮硕霉菌
+锐舞蜘蛛
+线索魔像
+胸像漩涡
+勘误元素
+弹性鳗
+心电图鳗
+冷杉元素
+轮胎元素
+火烈鸟球
+谬误魔像
+卷毛半人马
+森林插页女郎
+凶猛球
+糖霜巨人
+老年蛇
+蚋蚁
+巨型浴缸
+补助金甲虫
+大蛇
+磨练虫
+巨型芒果
+亮面魔像
+桂冠地精
+地精假人
+更黏的软泥
+绿色滑梯
+守护玉米片
+地狱犬双关语
+高阶纯粹主义者
+发网恶魔
+冰抹子
+杀手甜菜
+羽毛魔像
+沙发虫
+山地淋巴
+寻呼机魔像
+派饼恶鬼
+预防性虫
+袜子鼹鼠
+叛逆穿刺者
+跷跷板球
+明喻拟态怪
+更发霉的蚂蚁
+污渍漩涡
+司康巨人
+雨伞巨人
+吸血鬼钉头锤
+口头炸脖龙
+水柠檬
+水甜瓜
+有翼灰熊
+黄色尸妖

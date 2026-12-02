@@ -5,6 +5,10 @@ extends RefCounted
 ## The preferred set is Settings.tileset; when it is missing the other sets are
 ## tried in ORDER, and when all are missing a flat-colour atlas is built
 ## from the core's glyph table so the game stays playable.
+##
+## The isometric set (tools/make_isometric_tileset.py) is loaded only by
+## load_isometric() for the isometric view.  It is not in SETS or ORDER, so it
+## is never a fallback for the 2D or 3D views, which draw square tiles.
 
 const NhConst = preload("res://scripts/core/nh_const.gd")
 const DIR := "res://assets/tiles/"
@@ -15,6 +19,7 @@ const SETS := {
 }
 ## Tried in this order after the preferred set.
 const ORDER := ["illustrated", "original", "classic"]
+const ISOMETRIC := ["tiles_isometric.png", "glyph_map_isometric.json"]
 
 var texture: Texture2D
 var image: Image
@@ -22,6 +27,14 @@ var tile_size := 32
 var columns := 100
 var cells := PackedInt32Array()
 var source := ""
+## One atlas cell; tile_size square except in an isometric atlas.
+var cell_size := Vector2i(32, 32)
+## Isometric atlases only: where a map square's diamond sits in a cell and
+## how cells step across the screen, read from the glyph map:
+##   footprint_size, footprint_origin, anchor, step_x, step_y (Vector2),
+##   wall_height (float), draw_order (String).
+var iso := {}
+var _meta := {}
 
 
 static func load_preferred(preferred: String, glyph_table: Dictionary) -> RefCounted:
@@ -40,8 +53,23 @@ static func load_preferred(preferred: String, glyph_table: Dictionary) -> RefCou
 	return atlas
 
 
+## The isometric atlas, or flat diamonds built from the glyph table when it
+## is missing or its glyph map lacks the projection fields.
+static func load_isometric(glyph_table: Dictionary) -> RefCounted:
+	var atlas = new()
+	if atlas._load_files("isometric", ISOMETRIC) and atlas._read_iso():
+		return atlas
+	push_warning("isometric tileset failed to load, using flat diamonds")
+	atlas = new()
+	atlas._build_iso_fallback(glyph_table)
+	return atlas
+
+
 func _load_set(name: String) -> bool:
-	var files: Array = SETS.get(name, [])
+	return _load_files(name, SETS.get(name, []))
+
+
+func _load_files(name: String, files: Array) -> bool:
 	if files.is_empty():
 		return false
 	var map_path: String = DIR + files[1]
@@ -55,10 +83,43 @@ func _load_set(name: String) -> bool:
 		return false
 	image = img
 	tile_size = int(data.get("tile_size", 32))
+	var cs = data.get("cell_size", [tile_size, tile_size])
+	cell_size = Vector2i(tile_size, tile_size)
+	if typeof(cs) == TYPE_ARRAY and cs.size() == 2:
+		cell_size = Vector2i(int(cs[0]), int(cs[1]))
 	columns = int(data.get("columns", 100))
 	cells = PackedInt32Array(data.get("cells", []))
+	_meta = data
 	texture = ImageTexture.create_from_image(image)
 	source = name
+	return true
+
+
+static func _vec(v) -> Vector2:
+	if typeof(v) != TYPE_ARRAY or v.size() != 2:
+		return Vector2.INF
+	return Vector2(float(v[0]), float(v[1]))
+
+
+## Reads the projection fields of an isometric glyph map into `iso`.
+func _read_iso() -> bool:
+	var fp = _meta.get("footprint", {})
+	if typeof(fp) != TYPE_DICTIONARY:
+		return false
+	iso = {
+		"footprint_size": _vec(fp.get("size")),
+		"footprint_origin": _vec(fp.get("origin")),
+		"anchor": _vec(_meta.get("anchor")),
+		"step_x": _vec(_meta.get("step_x")),
+		"step_y": _vec(_meta.get("step_y")),
+		"wall_height": float(_meta.get("wall_height", 0)),
+		"draw_order": str(_meta.get("draw_order", "")),
+	}
+	if _meta.get("projection", "") != "isometric" or iso.draw_order != "x+y":
+		return false
+	for k in ["footprint_size", "footprint_origin", "anchor", "step_x", "step_y"]:
+		if iso[k] == Vector2.INF:
+			return false
 	return true
 
 
@@ -79,6 +140,7 @@ func _build_fallback(glyph_table: Dictionary) -> void:
 	var cols: PackedInt32Array = glyph_table.get("color", PackedInt32Array())
 	var count := maxi(cats.size(), 1)
 	tile_size = 16
+	cell_size = Vector2i(tile_size, tile_size)
 	columns = 64
 	var rows := int(ceil(float(count) / columns))
 	image = Image.create_empty(columns * tile_size, rows * tile_size, false, Image.FORMAT_RGBA8)
@@ -96,6 +158,41 @@ func _build_fallback(glyph_table: Dictionary) -> void:
 	source = "fallback"
 
 
+## Flat diamonds in each glyph's colour, laid out like a generated isometric
+## atlas (2:1 diamond in the lower half of a square cell).
+func _build_iso_fallback(glyph_table: Dictionary) -> void:
+	var cats: PackedInt32Array = glyph_table.get("category", PackedInt32Array())
+	var cols: PackedInt32Array = glyph_table.get("color", PackedInt32Array())
+	var count := maxi(cats.size(), 1)
+	var w := 32
+	tile_size = w
+	cell_size = Vector2i(w, w)
+	columns = 64
+	iso = {
+		"footprint_size": Vector2(w, w / 2.0), "footprint_origin": Vector2(0, w / 2.0),
+		"anchor": Vector2(w / 2.0, w * 0.75), "step_x": Vector2(w / 2.0, w / 4.0),
+		"step_y": Vector2(-w / 2.0, w / 4.0), "wall_height": 0.0, "draw_order": "x+y",
+	}
+	var rows := int(ceil(float(count) / columns))
+	image = Image.create_empty(columns * w, rows * w, false, Image.FORMAT_RGBA8)
+	cells.resize(count)
+	var a: Vector2 = iso.anchor
+	var half: Vector2 = iso.footprint_size * 0.5
+	for g in count:
+		cells[g] = g
+		if g >= cats.size() or cats[g] == NhConst.Category.UNEXPLORED \
+				or cats[g] == NhConst.Category.NOTHING:
+			continue
+		var c := NhConst.color_of(cols[g] if g < cols.size() else 7)
+		var o := Vector2i((g % columns) * w, (g / columns) * w)
+		for y in range(w / 2, w):
+			for x in w:
+				if absf(x + 0.5 - a.x) / half.x + absf(y + 0.5 - a.y) / half.y <= 0.9:
+					image.set_pixel(o.x + x, o.y + y, c)
+	texture = ImageTexture.create_from_image(image)
+	source = "isometric-fallback"
+
+
 func cell_of(glyph: int) -> int:
 	return cells[glyph] if glyph >= 0 and glyph < cells.size() else -1
 
@@ -107,8 +204,8 @@ func atlas_coords(glyph: int) -> Vector2i:
 
 func region(glyph: int) -> Rect2:
 	var a := atlas_coords(glyph)
-	return Rect2(a * tile_size, Vector2(tile_size, tile_size))
+	return Rect2(Vector2(a * cell_size), Vector2(cell_size))
 
 
 func grid_size() -> Vector2i:
-	return Vector2i(columns, image.get_height() / tile_size)
+	return Vector2i(columns, image.get_height() / cell_size.y)

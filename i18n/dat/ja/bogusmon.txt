@@ -1,0 +1,562 @@
+# NetHack 5.0  bogusmon.txt       $NHDT-Date: 1596498237 2020/08/03 23:43:57 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.10 $
+# Copyright (c) 2016 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+#
+# Hallucinatory monsters
+#
+#
+# prefix codes:
+# dash          -  female, personal name
+# underscore    _  female, general name
+# plus          +  male, personal name
+# vertical bar  |  male, general name
+# equals        =  gender not specified, personal name
+
+# misc.
+ジャンボ小エビ
+巨大ピグミー
+ヌー
+殺人ペンギン
+巨大ゴキブリ
+巨大ナメクジ
+ウジ虫
+プテロダクティルス
+ティラノサウルス・レックス
+バジリスク
+ビホルダー
+ナイトメア
+イフリート
+マリッド
+腐れ地虫
+本の虫
+地衣類の達人
+シャドウ
+ホログラム
+道化師
+弁護士
+ゲス野郎
+殺人トマト
+アマゾネス
+ロボット
+バトルメック
+ライノウイルス
+ハーピー
+獅子犬
+ネズミアリ
+2000 年問題バグ
+怒れるマリアッチ
+大衒学者
+幸せの青い鳥
+段ボールゴーレム
+ダクトテープゴーレム
+斜めに動くグリッドバグ
+悪の大魔王
+ニュースグループの荒らし
+忍者海賊ゾンビロボット
+八色目のドラゴン
+チェック柄のユニコーン
+ゴンゾー記者
+ラグの怪物
+高利貸しのサメ
+取り憑かれたワッフル焼き器
+ニワトリポルターガイスト
+アライグマのぬいぐるみ
+ヴァイキング
+ちっちゃな緑のぷよぷよ
+ワーカモノハシ
+太字の鬼婆
+ブラマンジェ
+怒れるオタク
+スペリング蜂
+陸ダコ
+カエルの王子
+ピガサス
+_セミゴルゴン
+大会参加者
+大きな小コウモリ
+小さな大コウモリ
+ウーバーハルク
+豆腐ターキー
++ダドリー
+縮むスミレ
+浅きもの
+球形の牛
+電気キリン
+蒸気ドラゴン
+乗合馬車
+スリンキー
+マクソタウロス
+ミリタウロス
+正八面体
+ダンジョンコア
+クオリア
+切り通しの古道
+交差配列法
+巨大四肢動物
+迫石
+吠えるクモ
+カエル雲
+歯言者
+第三の目
+フクロウパグ
+パガサス
+ドングリ
+赤い点
+ロボットチキン
+ドーザー
+毒の高笑い屋
+ルアゴイフ
+フェルダグリフ
+ティクターリク
+ワー口ひげ
+レイピアバク
+チョップレット
+柄頭虫
+クエストの芽
+
+# Quendor (Zork, &c.)
+グルー
+クリスマスツリーの怪物
+運吸い
+パスカルド
+ブログモイド
+ドーンビースト
+
+# Moria
+古代の多色竜
++邪悪なイギー
+
+# Rogue V5 http://rogue.rogueforge.net/vade-mecum/
+ガラガラヘビ
+氷の怪物
+ファントム
+クアッガ
+アクエイター
+グリフィン
+エミュー
+チョウゲンボウ
+ゼロック
+ハエトリグサ
+
+# Wizardry
+這い回る金貨
+
+# Greek legend
+ヒドラ
+セイレーン
+
+# Monty Python
+殺人ウサギ
+
+# The Princess Bride
+異常な大きさの齧歯類
+
+# Wallace & Gromit
+ワーラビット
+
+# "Only you can prevent forest fires!
++スモーキー・ベア
+
+# Discworld
+ラゲッジ
+吸血スイカ
+
+# Lord of the Rings
+エント
+
+# Xanth
+絡みつく木
+ニッケルムカデ
+うねうね
+
+# Lewis Carroll
+白ウサギ
+スナーク
+
+# Dr. Dolittle
+オシツオサレツ
+
+# The Smurfs
+スマーフ
+
+# Star Trek
+トリブル
+クリンゴン
+ボーグ
+
+# Star Wars
+イウォーク
+
+# Tonari no Totoro
+トトロ
+
+# Nausicaa
+王蟲
+
+# Sailor Moon
+妖魔
+
+# Pokemon (Meowth)
+ニャース
+
+# monster movies
+-ゴジラ
++キングコング
+
+# old L of SH
+地震獣
+
+# Robotech
+インビッド
+
+# The Terminator
+ターミネーター
+
+# Bubblegum Crisis
+ブーマ
+
+# Dr. Who ("Exterminate!")
+ダーレク
+
+# HGttG
+微小宇宙艦隊
+トラールの貪欲なバグブラッター獣
+
+# The Tough Guide to Fantasyland
+革の翼の鳥類
+
+# TMNT
+ミュータント・ニンジャ・タートル
+
+# Usagi Yojimbo
+侍ウサギ
+
+# Cerebus
+ツチブタ
+
+# Little Shop of Horrors
+=オードリー II
+
+# 50's rock 'n' roll
+呪術医
+一つ目一本角の空飛ぶ紫の人食い
+
+# saccharine kiddy TV
++恐竜バーニー
+
+# Angband
++モルゴス
+
+# Babylon 5
+ヴォーロン
+
+# King Arthur
+唸る獣
+
+# Movie
+プレデター
+
+# Harry Potter
+吸魂鬼
+
+# common pest
+姑
+
+# Actual creatures
+カマキリ
+シロイルカ
+ニワトリ
+シーラカンス
+ホシバナモグラ
+肺魚
+スローロリス
+ナマコ
+サナダムシ
+ライガー
+ヴェロキラプトル
+でぶっちょネズミイルカ
+クオッカ
+タチヨタカ
+レミング
+ドール
+
+# european cryptids
+ヴォルパーティンガー
+エルヴェドリッチェ
+スクヴァーダー
++ネッシー
+タッツェルヴルム
+ダユ
+
+# fictitious beasts
+ドロップベア
+野生のハギス
+ジャッカロープ
+空飛ぶサル
+空飛ぶブタ
+ヒッポカンプス
+ヒッポグリフ
+ケルピー
+カトブレパス
+フェニックス
+アンフィスバエナ
+
+# Unusually animate body parts
+跳ねる目玉
+浮遊鼻
+さまよう目
+
+# Computerese
+バッファオーバーフロー
+ダングリングポインタ
+歩くディスクドライブ
+浮動小数点
+正規表現エンジン
+ネットスプリット
+ウィキ
+ピア
+COBOL
+ワイヤーシャーク
+迷子のタブ文字
+
+# bugs
+ボーアバグ
+マンデルバグ
+シュレディンバグ
+ハイゼンバグ
+
+# DooM
+カコデーモン
+スクラッグ
+
+# MST3K
++クロウ・T・ロボット
+
+# Items and stuff
+チェスのポーン
+チョコレートプリン
+ウーブレック
+兵馬俑
+霊柩車
+ルンバ
+ミニ飛行船
+ほこりの粒
+
+# DnD monster
+あずまや
+
+# SciFi elements
+グレイ・グー
+磁気単極子
+第一種永久機関
+ビッグ・ダム・オブジェクト
+
+# Ultima
++ロード・ブリティッシュ
+
+# They Might Be Giants
+粒子男
+
+# Robot Finds Kitten
+子猫探しロボット
+
+# Typography
+ギュメ
+スラッシュ
+オベロス
+ディングバット
+太字
+牛耕式書法
+合字
+判じ絵
+ディンカス
+
+# Their actual character
+アポストロフィゴーレム
+豊満なアンパサンド
+
+# Web comics and animation
++怒れる花ボブ
++ストロング・バッド
++マジカル・トレバー
+
+# Girl Genius
+スマッケン
+ミモス
+
+# KoL
+片翼の翼なし刺しコウモリ
+
+# deities
+見えないピンクのユニコーン
+空飛ぶスパゲッティ・モンスター
+
+# Monkey Island
+三つ首のサル
++エル・ポヨ・ディアブロ
+
+# modern folklore
+小さな緑の人
+
+# Portal
+加重コンパニオン・キューブ
+
+# South Park
+マンベアピッグ
+
+# internet memes
+盆栽子猫
+ネクタイトゥルー
++どーもくん
+なが～～～～～～い猫
+ニャンキャット
+
+# the Internet is made for cat pix
+天井猫
+地下室猫
+モノレール猫
+
+# POWDER
+トライデュード
+
+# Radomir Dopieralski
+オルクス・コスミクス
+
+# Angband
+イーク
+クイルスルグ
+上級地獄獣
+
+# Souljazz
++イザードの商人
+
+# Dungeon Crawl Stone Soup
++ジグムント
+レルネーのヒドラ
+-イジブ
+=グルークス・ヴロク
++オークのブロルク
+
+# Wil Wheaton, John Scalzi
+ユニコーン・ペガサス・子猫
+
+# Minecraft
+エンダーマン
+
+# Pun
+ワイト至上主義者
+
+# Starcraft 2
+ザーグリング
+
+# Feelings
+実存的不安
+想像の産物
+ひらめき
+
+# Fish
+ゴティ
+
+# Roald Dahl
+ヴァーミシャス・クニッド
+
+# Carcassonne
+ミープル
+
+# The Wombles
+ウォンブル
+
+# Fraggle Rock
+フラグル
+
+# Harry Harrison
+ステンレス・スチール・ラット
+
+# The Culture
+敵対的十一角形ひも
+
+# Spoonerism
+偽の役
+
+# Truly scary things
+ピエロ
+パントマイム芸人
+行商人
+値切り屋
+
+# soundex and typos of monsters
+ほくそ笑む目玉
+水洗ゴーレム
+殉教オーク
+迫撃砲オーク
+アシッドブログ
+急性ブロブ
+アリアの精霊
+エイリアシング僧侶
+属性寄生虫
+属性寄木細工
+属性試験監督
+強情なベビードラゴン
+マタニティブルーのベビードラゴン
+ベビー似顔絵
+ベビーかぎ針編み
+ざらざらベビードラゴン
+ベビー水パイプ虫
+ベビー長単語
+ベビー寓話虫
+ゲロ悪魔
+ビールワイト
+無作法ワイト
+筋骨たくましいカビ
+レイヴグモ
+手がかりゴーレム
+胸像の渦
+正誤表の精霊
+伸縮ウナギ
+心電図ウナギ
+モミの木の精霊
+タイヤの精霊
+フラミンゴ球
+誤謬ゴーレム
+縮れ毛ケンタウロス
+森のグラビアモデル
+獰猛球
+砂糖がけ巨人
+老人ヘビ
+ブヨアリ
+巨大風呂
+助成金カブトムシ
+上級ヘビ
+レベル上げ虫
+巨大マンゴー
+つやつやゴーレム
+桂冠ノーム
+ノームのダミー
+よりねばねばしたウーズ
+緑の滑り台
+守護ナチョス
+ヘルハウンドのダジャレ
+高位純粋主義者
+ヘアネット悪魔
+氷のこて
+殺人ビート
+羽ゴーレム
+ラウンジワーム
+山のリンパ
+ポケベルゴーレム
+パイの悪鬼
+予防ワーム
+靴下モグラ
+ならず者ピアサー
+シーソー球
+直喩ミミック
+よりカビたアリ
+染みの渦
+スコーン巨人
+傘ハルク
+吸血鬼メイス
+口先ジャバウォック
+水レモン
+水メロン
+翼のあるハイイログマ
+黄色いワイト

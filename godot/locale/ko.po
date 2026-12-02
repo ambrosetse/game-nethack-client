@@ -108,6 +108,9 @@ msgstr "렌더러"
 msgid "OPTIONS_RENDERER_2D"
 msgstr "2D 타일"
 
+msgid "OPTIONS_RENDERER_ISO"
+msgstr "아이소메트릭"
+
 msgid "OPTIONS_RENDERER_3D"
 msgstr "3D"
 
@@ -133,7 +136,7 @@ msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "일러스트"
 
 msgid "OPTIONS_HINT"
-msgstr "게임 중 F2로 2D/3D를 전환합니다. 이동 키는 다음 게임부터 적용됩니다."
+msgstr "게임 중 F2로 2D / 아이소메트릭 / 3D를 차례로 전환합니다. 이동 키는 다음 게임부터 적용됩니다."
 
 msgid "HUD_MESSAGES"
 msgstr "메시지"
