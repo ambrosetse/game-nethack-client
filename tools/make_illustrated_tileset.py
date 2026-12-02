@@ -556,7 +556,6 @@ def humanoid(cv, cloth, s=1.0, bulky=False, skin=None, **o):
                   (hx + hr * 1.25, hy + hr * 2.0), (hx - hr * 1.25, hy + hr * 2.0)], hc,
              outline=0.7)
 
-    # legs, or a robe down to the feet
     if o.get("robe"):
         rc = o.get("robec") or cloth
         for x in (14.2, 17.8):
@@ -578,7 +577,6 @@ def humanoid(cv, cloth, s=1.0, bulky=False, skin=None, **o):
                 a, b = P(bx - 2.1 * w, 25.2), P(bx + 2.1 * w, 29)
                 rrect(cv, a[0], a[1], b[0], b[1], 1.0 * s, boots, outline=0.8)
 
-    # torso
     poly(cv, [P(16 - 5.3 * w, 12.6), P(16 + 5.3 * w, 12.6), P(16 + 4.8 * w, 22.4),
               P(16 - 4.8 * w, 22.4)], cloth)
     if o.get("neck", True):
@@ -590,7 +588,6 @@ def humanoid(cv, cloth, s=1.0, bulky=False, skin=None, **o):
         rrect(cv, c[0] - 1.1 * s, c[1] - 1.1 * s, c[0] + 1.1 * s, c[1] + 1.1 * s, 0.4,
               GOLD, outline=0.4)
 
-    # arms and hands
     if o.get("reach"):
         hands = (P(16 - 9.2 * w, 13), P(16 + 9.2 * w, 13))
     elif o.get("longarms"):
@@ -614,7 +611,6 @@ def humanoid(cv, cloth, s=1.0, bulky=False, skin=None, **o):
         ball(cv, x + 0.4 * s, y - 2.5 * s, 3.6 * s, 4.6 * s, o["shield"])
         ball(cv, x + 0.4 * s, y - 2.5 * s, 1.2 * s, 1.2 * s, GOLD, outline=0.4)
 
-    # head
     ears = o.get("ears")
     if ears:
         big = 1.0 if ears == "pointy" else 1.6
@@ -794,7 +790,6 @@ def bird(cv, col, n):
         ball(cv, hx + 2, hy + 2.6, 0.9, 1.3, (220, 40, 40), outline=0.3, gloss=False)
         eyes(cv, hx + 0.6, hx + 0.6, hy - 0.6, 0.9)
         return (hx, hy, 3.2), (15.5, 19)
-    # bats and other flyers: spread wings
     batlike = "bat" in n
     wc = mul(col, 0.8)
     if batlike:

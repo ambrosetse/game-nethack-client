@@ -143,12 +143,13 @@ class IllustratedTilesetTest(unittest.TestCase):
         self.check(SAMPLE)
 
     def test_class_letter_is_not_drawn(self):
-        # 'b' and 'P' both fall through to the same blob figure, so with the
-        # same name and colour their tiles differ only if a letter is drawn.
-        rows = [("125", "2", str(ord("b")), "0", "S_BLOB", "acid blob"),
-                ("125", "2", str(ord("P")), "0", "S_PUDDING", "acid blob"),
-                ("125", "2", str(ord("b")), "1", "S_BLOB", "tame acid blob"),
-                ("125", "2", str(ord("P")), "1", "S_PUDDING", "tame acid blob")]
+        # '1' and '2' are not NetHack monster classes, so no class will ever give
+        # them a figure of its own: with the same name and colour, their tiles
+        # can differ only if the letter itself is drawn.
+        rows = [("125", "2", str(ord("1")), "0", "S_BLOB", "acid blob"),
+                ("125", "2", str(ord("2")), "0", "S_BLOB", "acid blob"),
+                ("125", "2", str(ord("1")), "1", "S_BLOB", "tame acid blob"),
+                ("125", "2", str(ord("2")), "1", "S_BLOB", "tame acid blob")]
         with tempfile.TemporaryDirectory() as out:
             js, _ = self.generate(rows, out)
             data = json.loads(js)
