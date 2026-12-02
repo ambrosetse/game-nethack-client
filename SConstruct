@@ -122,7 +122,12 @@ for name in sorted(NH_PATCHES):
         "build/nhsrc/" + name, upstream,
         Action(patch_source, "Patching %s for the port" % upstream))
     env.Depends(patched, env.Value(repr(NH_PATCHES[name])))
-    core_src[core_src.index(upstream)] = str(patched[0])
+    # glob gives Windows separators there, so compare by file name
+    found = [i for i, f in enumerate(core_src) if os.path.basename(f) == name]
+    if len(found) != 1:
+        print("ERROR: NH_PATCHES: %s is not one of the core sources" % upstream)
+        Exit(1)
+    core_src[found[0]] = str(patched[0])
 # cfgfiles.c gets NHGODOT_CFGFILES so nhgodot_force.h can make its sysconf
 # check look in the game directory (see that header).
 cfg_src = [f for f in core_src if os.path.basename(f) == "cfgfiles.c"]
