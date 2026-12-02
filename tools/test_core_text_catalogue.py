@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import build_core_text  # noqa: E402
+import check_translations  # noqa: E402
 import extract_core_strings as ex  # noqa: E402
 import i18n_dat  # noqa: E402
 
@@ -90,6 +91,69 @@ class Catalogue(unittest.TestCase):
         self.write("msg_other.txt", "{1}{2}|{1}{2}|{1}{2}|{1}{2}|{1}{2}\n")
         with self.assertRaisesRegex(ValueError, "adjacent"):
             build_core_text.read_catalogue(self.dir)
+
+
+def row(english):
+    return "%s|x|x|x|x\n" % english if "{" not in english else "%s|%s|%s|%s|%s\n" % (
+        (english,) + (" ".join("{%s}" % n for n in build_core_text.placeholders(english)),) * 4)
+
+
+class Shadowed(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        shutil.rmtree(self.dir)
+
+    def write(self, name, *rows):
+        with open(os.path.join(self.dir, name), "w", encoding="utf-8") as f:
+            f.write("".join(row(r) for r in rows))
+
+    def shadowed(self):
+        return [p.split(": pattern ", 1)[1] for p in check_translations.shadowed(self.dir)]
+
+    def test_shipped_catalogue_has_none(self):
+        self.assertEqual(check_translations.shadowed(build_core_text.DEFAULT_CATALOGUE), [])
+
+    def test_general_row_first_shadows(self):
+        self.write("msg_items.txt", "Contents of {1:t}", "Contents of the {1:t}",
+                   "You have {1:d} {2:t}.", "You have {1:d} gold.")
+        self.write("names.txt", "gold", "the {1:t}")
+        got = self.shadowed()
+        self.assertEqual(len(got), 2)
+        self.assertTrue(got[0].startswith("'Contents of the {1:t}' can never match: "))
+        self.assertTrue(got[0].endswith("msg_items.txt:1 'Contents of {1:t}' matches it first"))
+        self.assertTrue(got[1].startswith("'You have {1:d} gold.' can never match"))
+
+    def test_specific_row_first_passes(self):
+        self.write("msg_items.txt", "Contents of the {1:t}", "Contents of {1:t}")
+        self.write("names.txt", "the {1:t}")
+        self.assertEqual(self.shadowed(), [])
+
+    def test_across_files_in_matcher_order(self):
+        self.write("msg_combat.txt", "{1:t} disappears!")
+        self.write("msg_other.txt", "The {1:t} disappears!")
+        self.write("names.txt", "The {1:t}")
+        got = self.shadowed()
+        self.assertEqual(len(got), 1)
+        self.assertIn("msg_combat.txt:1 '{1:t} disappears!'", got[0])
+
+    def test_untranslatable_capture_does_not_shadow(self):
+        # "You see {1:t}." only wins when "here <text>" translates, which
+        # it does not without a row for "here"; a copied {n} sample never
+        # translates
+        self.write("msg_items.txt", "You see {1:t}.", "You see here {1:t}.", "You feel {1:t}.",
+                   "You feel {1}.")
+        self.assertEqual(self.shadowed(), [])
+        self.write("names.txt", "here")
+        self.assertEqual(len(self.shadowed()), 1)
+
+    def test_copy_and_number_slots_always_match(self):
+        self.write("msg_other.txt", "You hear {1}.", "You hear the {1:t}.", "Gold: {1:d}",
+                   "Gold: {1:d} pieces")
+        got = self.shadowed()
+        self.assertEqual(len(got), 1)
+        self.assertIn("'You hear the {1:t}.'", got[0])
 
 
 class Printf(unittest.TestCase):
@@ -218,7 +282,7 @@ class Dat(unittest.TestCase):
 
     def put(self, loc, name, text):
         os.makedirs(os.path.join(self.tr, loc), exist_ok=True)
-        with open(os.path.join(self.tr, loc, name), "w", encoding="utf-8") as f:
+        with open(os.path.join(self.tr, loc, name), "w", encoding="utf-8", newline="") as f:
             f.write(text)
 
     def test_complete_set_passes(self):
@@ -241,6 +305,33 @@ class Dat(unittest.TestCase):
         self.assertIn("i18n/dat/fr: not a locale", problems)
         self.assertIn("lookup keys differ", problems)
         self.assertIn("oracles.txt:1: line is over 78 bytes", problems)
+
+    def test_line_limits(self):
+        # 3-byte characters: 47 of them is 141 bytes, 48 is 144
+        for loc in i18n_dat.LOCALES:
+            self.put(loc, "rumors.tru", "名" * 47 + "x\n" + "名" * 47 + "xy\n")
+            self.put(loc, "data.base", "newt\n\t" + "名" * 47 + "\n~orc ??m*\norc*\n\t" + "名" * 48 + "\n")
+            self.put(loc, "oracles.txt", "a" * 78 + "\n" + "a" * 79 + "\n")
+            self.put(loc, "help", "a" * 254 + "\n" + "a" * 255)
+        problems = [p.replace(os.sep, "/") for p in i18n_dat.check(self.tr, self.nh)]
+        for loc in i18n_dat.LOCALES:
+            mine = [p.split("/%s/" % loc)[1] for p in problems if "/%s/" % loc in p]
+            self.assertEqual(mine, [
+                "data.base:5: line is over 142 bytes",
+                "help:2: line is over 254 bytes",
+                "oracles.txt:2: line is over 78 bytes",
+                "rumors.tru:2: line is over 142 bytes",
+            ])
+
+    def test_line_limits_ignore_crlf(self):
+        # a Windows checkout ends lines with CRLF; makedefs strips both bytes
+        for loc in i18n_dat.LOCALES:
+            self.put(loc, "oracles.txt", "a" * 78 + "\r\n" + "a" * 79 + "\r\n")
+        problems = [p.replace(os.sep, "/") for p in i18n_dat.check(self.tr, self.nh)]
+        for loc in i18n_dat.LOCALES:
+            mine = [p.split("/%s/" % loc)[1] for p in problems
+                    if "/%s/" % loc in p and "line is over" in p]
+            self.assertEqual(mine, ["oracles.txt:2: line is over 78 bytes"])
 
     def test_stage_copies(self):
         self.put("ja", "help", "ヘルプ\n")
@@ -270,6 +361,26 @@ class Dat(unittest.TestCase):
             lines = [xcrypt(ln.rstrip(b"\r")).rstrip(b"_").rstrip(b"\r") for ln in f.read().split(b"\n")]
         # the UTF-8 text survives makedefs (the stock one turns it into '#')
         self.assertIn("번역된 소문입니다.".encode("utf-8"), lines)
+
+    def test_makedefs_keeps_a_line_at_the_limit(self):
+        """The longest line check() allows in a compiled file comes through
+        makedefs whole, and so does the line after it."""
+        util = os.path.join(HERE, "..", "build", "host", "util")
+        makedefs = glob.glob(os.path.join(util, "makedefs_utf8")) + glob.glob(
+            os.path.join(util, "makedefs_utf8.exe"))
+        nh_dat = os.path.join(HERE, "..", "thirdparty", "NetHack", "dat")
+        if not makedefs or not os.path.isdir(nh_dat):
+            self.skipTest("makedefs_utf8 not built (scons) or NetHack source missing")
+        longest = "명" * 47 + "x"  # 142 bytes
+        self.assertEqual(len(longest.encode("utf-8")), i18n_dat.COMPILED_LINE_LIMIT)
+        self.put("ko", "engrave.txt", longest + "\n" + "다음 줄\n")
+        out = os.path.join(self.root, "out")
+        os.makedirs(out)
+        i18n_dat.stage(makedefs[0], nh_dat, out, self.root, self.tr)
+        with open(os.path.join(out, "i18n", "ko", "engrave"), "rb") as f:
+            lines = [xcrypt(ln.rstrip(b"\r")).rstrip(b"_").rstrip(b"\r") for ln in f.read().split(b"\n")]
+        self.assertIn(longest.encode("utf-8"), lines)
+        self.assertIn("다음 줄".encode("utf-8"), lines)
 
 
 def xcrypt(line):

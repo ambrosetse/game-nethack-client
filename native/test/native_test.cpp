@@ -7,10 +7,24 @@
  *
  *   nethack_native_test --play GAMEDIR [--seed N] [--expect-restore]
  *       Starts a game with a fixed seed, plays a scripted key sequence,
- *       answers every prompt, asserts that map, status and message events
- *       arrived, then saves (S, y) and checks the game exited cleanly and a
- *       save file exists.  With --expect-restore, asserts that the run
- *       restored the previous save instead of starting a new character.
+ *       answers every prompt, asserts that map, status, message and
+ *       inventory events arrived (the inventory before the first command),
+ *       then saves (S, y) and checks the game exited cleanly and a save file
+ *       exists.  With --expect-restore, asserts that the run restored the
+ *       previous save instead of starting a new character.
+ *
+ *   nethack_native_test --sweep play|death GAMEDIR --lang LANG [--seed N]
+ *                       [--role ROLE]
+ *       Plays a fixed tour of the game in LANG for tools/collect_i18n_
+ *       misses.py: "play" covers character selection, the tutorial query,
+ *       the intro, the status lines, '?' and every item of its menu, 'O',
+ *       '#', 'i', ':', ';', moves, pickups and saving; "death" covers the
+ *       quit prompt and a death in wizard mode (DYWYPI, disclosure,
+ *       tombstone), as a neutral female human Valkyrie or, with --role,
+ *       as ROLE with the rest left random.  Text the frontend translates itself (status fields,
+ *       inventory names, data files) goes through nhb_core_text() here too,
+ *       so with NETHACK_I18N_MISSLOG set every untranslated line is logged.
+ *       Exit status 0 when the tour ran to its end.
  *
  *   nethack_native_test --core-text [DIR]
  *       Checks the core-text translator (nhb_core_text and its matcher) on
@@ -18,9 +32,18 @@
  *       tests also run), and bounds its lookup time on a large synthetic
  *       table.
  *
+ *   nethack_native_test --tombstone
+ *       Checks that the window port's tombstone, with no language set, is
+ *       the core's genl_outrip line for line, over causes of death that
+ *       wrap at a space, mid-word and not at all.
+ *
  *   nethack_native_test --dat-i18n SCRATCHDIR
  *       Checks that data files open their translated copy for the current
  *       language (nhgodot_fopen), using SCRATCHDIR as the game directory.
+ *
+ *   nethack_native_test --wipeout
+ *       Checks that wearing an engraving (wipeout_text, nhgodot_engrave.c)
+ *       rubs out whole UTF-8 characters, so translated text stays valid.
  *
  * Exit status 0 = pass.  Uses only the bridge (no Godot).
  *
@@ -113,6 +136,9 @@ static int play(const std::string &game_dir, unsigned long seed,
     size_t pos = 0;
     bool saving = false;
     int n_glyph = 0, n_status = 0, n_msg = 0, n_req = 0, n_menu = 0;
+    /* inventory events with items before the first command prompt */
+    int n_inv_start = 0;
+    bool commanded = false;
     bool restored = false, game_over = false;
     int status = -1;
     std::string all_msgs;
@@ -134,6 +160,10 @@ static int play(const std::string &game_dir, unsigned long seed,
             case NHB_EV_STATUS_UPDATE:
                 ++n_status;
                 break;
+            case NHB_EV_INVENTORY:
+                if (!commanded && !ev.items.empty())
+                    ++n_inv_start;
+                break;
             case NHB_EV_PUTSTR:
                 if (ev.i[2] == 1 /* NHW_MESSAGE */) {
                     ++n_msg;
@@ -154,6 +184,8 @@ static int play(const std::string &game_dir, unsigned long seed,
                 break;
             case NHB_EV_REQ_KEY:
                 ++n_req;
+                if (ev.i[0] == 1)
+                    commanded = true;
                 if (script[pos]) {
                     nhb::send_key((unsigned char) script[pos++]);
                 } else if (!saving) {
@@ -196,8 +228,8 @@ static int play(const std::string &game_dir, unsigned long seed,
     nhb::join(5000);
 
     std::printf("events: glyphs=%d status=%d messages=%d requests=%d "
-                "menus=%d exit=%d restored=%d\n",
-                n_glyph, n_status, n_msg, n_req, n_menu, status,
+                "menus=%d inventory-at-start=%d exit=%d restored=%d\n",
+                n_glyph, n_status, n_msg, n_req, n_menu, n_inv_start, status,
                 restored ? 1 : 0);
     std::printf("--- messages ---\n%s----------------\n", all_msgs.c_str());
 
@@ -212,6 +244,12 @@ static int play(const std::string &game_dir, unsigned long seed,
     }
     if (n_msg == 0) {
         std::fprintf(stderr, "FAIL: no message window output\n");
+        ++fails;
+    }
+    /* perm_invent is on by default, so the frontend's inventory panel is
+     * filled before the player's first command, new game or restored */
+    if (n_inv_start == 0) {
+        std::fprintf(stderr, "FAIL: no inventory event before the first command\n");
         ++fails;
     }
     if (!saving) {
@@ -503,9 +541,287 @@ static int core_text(const std::string &dir) {
     return fails ? 1 : 0;
 }
 
+/* --- translation sweep ----------------------------------------------------- */
+
+/* One command typed at the command prompt, and the answers to the prompts it
+ * raises, in order.  Answer tokens:
+ *   y<c>      a y/n or object prompt: key c
+ *   y@<text>  an object prompt: the letter of the inventory item whose
+ *             (English) name contains <text>
+ *   l<text>   a text prompt: <text>
+ *   m<c>      a menu: the item whose accelerator is c
+ *   m#<n>     a menu: the n-th selectable item
+ *   x<name>   the extended command list: <name>
+ *   k<c>      a key read outside the command prompt: c
+ * A prompt with no answer queued gets ESC (or its cancel); answers left over
+ * when the next command prompt arrives are dropped. */
+struct SweepStep {
+    std::string key;
+    std::vector<std::string> answers;
+};
+
+/* index of "The NetHack license." in the help menu outside wizard mode */
+constexpr int kHelpLicense = 13;
+
+static std::vector<SweepStep> sweep_script(const std::string &which, int help_items) {
+    std::vector<SweepStep> out;
+    auto add = [&](const std::string &k, std::vector<std::string> a = {}) {
+        out.push_back({k, a});
+    };
+    if (which == "death") {
+        add("#", {"xquit", "yn"});       /* Really quit? no */
+        add("\x17", {"lwand of death"}); /* ^W: wish (wizard mode) */
+        add("z", {"y@wand", "y."});      /* zap it at yourself */
+        return out;
+    }
+    add("i");
+    add(":");
+    add(";");
+    add(".");
+    /* the help menu and every item of it; the license is exempt */
+    for (int n = 0; n < help_items; ++n) {
+        if (n == kHelpLicense)
+            continue;
+        add("?", {"m#" + std::to_string(n)});
+        add("\x1b");
+        add("\x1b");
+    }
+    add("O");
+    add("m");
+    add("O");
+    add("#", {"x?"});
+    add("#");
+    add("\x18"); /* ^X: attributes */
+    add("\\");   /* discoveries */
+    for (const char *k : {"h", "j", "k", "l", "y", "u", "b", "n", "s", ","})
+        add(k);
+    add("d", {"y@dagger"});
+    add(",", {"m#0"});
+    add("E", {"y-", "lElbereth"});
+    add("x");
+    add("x");
+    add("w", {"y-"});
+    add("w", {"y@long sword"});
+    add("F", {"yh"});
+    add("_", {"k\x1b"});
+    add("\x10"); /* ^P */
+    add("S", {"yy"});
+    return out;
+}
+
+static std::string sweep_answer(std::vector<std::string> &queue, char kind) {
+    if (queue.empty() || queue.front()[0] != kind)
+        return std::string();
+    std::string a = queue.front().substr(1);
+    queue.erase(queue.begin());
+    return a;
+}
+
+static int sweep(const std::string &which, const std::string &game_dir, const std::string &lang,
+                 unsigned long seed, const std::string &role) {
+    nhb::Config cfg;
+    cfg.game_dir = game_dir;
+    if (cfg.game_dir.back() != '/' && cfg.game_dir.back() != '\\')
+        cfg.game_dir += '/';
+    cfg.seed = seed;
+    bool death = which == "death";
+    if (death) {
+        cfg.name = "wizard";
+        cfg.role = role.empty() ? "Valkyrie" : role;
+        cfg.race = role.empty() ? "human" : "random";
+        cfg.gender = role.empty() ? "female" : "random";
+        cfg.align = role.empty() ? "neutral" : "random";
+        cfg.extra_options = "playmode:debug,!autopickup,pettype:none,time,showexp";
+    } else {
+        /* no role: the core asks, as when the player leaves it to the game */
+        cfg.name = "tester";
+        cfg.extra_options = "!autopickup,time,showexp";
+    }
+    nhb_set_core_lang(lang.c_str());
+    if (!nhb::start(cfg)) {
+        std::fprintf(stderr, "FAIL: could not start the worker\n");
+        return 1;
+    }
+    /* before the first command: "Shall I pick?" no, then Valkyrie, human,
+     * neutral (a Valkyrie is always female, so no gender menu), "Is this
+     * ok?" yes, and no tutorial */
+    std::vector<std::string> queue;
+    if (!death)
+        queue = {"yn", "mv", "mh", "mn", "my", "mn"};
+    std::vector<SweepStep> script;
+    size_t pos = 0;
+    bool scripted = false, game_over = false;
+    int help_items = 0, status = -1;
+    std::vector<nhb::MenuItem> inventory;
+    auto t0 = std::chrono::steady_clock::now();
+    auto tr = [](const std::string &s) { (void) nhb_core_text(s.c_str()); };
+
+    while (!game_over) {
+        if (std::chrono::steady_clock::now() - t0 > std::chrono::seconds(300)) {
+            std::fprintf(stderr, "FAIL: sweep timed out at step %zu\n", pos);
+            nhb::request_save_quit();
+            nhb::join(5000);
+            return 1;
+        }
+        for (const nhb::Event &ev : nhb::wait(200)) {
+            if (std::getenv("SWEEP_TRACE") && (ev.type >= 100 || ev.type == NHB_EV_GAME_OVER || ev.type == NHB_EV_RAW_PRINT))
+                std::fprintf(stderr, "TRACE %d a=%ld s=%s | queue=%zu pos=%zu\n", ev.type, ev.i[0], ev.s.c_str(), queue.size(), pos);
+            switch (ev.type) {
+            /* text the frontend passes through core_text itself */
+            case NHB_EV_STATUS_UPDATE:
+                tr(ev.s);
+                break;
+            case NHB_EV_INVENTORY:
+                inventory = ev.items;
+                for (const nhb::MenuItem &it : ev.items)
+                    tr(it.text);
+                break;
+            case NHB_EV_DISPLAY_FILE:
+            case NHB_EV_DISPLAY_WINDOW:
+                if (std::getenv("SWEEP_TRACE"))
+                    std::fprintf(stderr, "%s\n", ev.s.c_str());
+                tr(ev.s);
+                if (ev.i[2])
+                    nhb::send_key(27);
+                break;
+            case NHB_EV_RAW_PRINT:
+                tr(ev.s);
+                break;
+            case NHB_EV_REQ_KEY:
+                if (ev.i[0] == 1) {
+                    if (!scripted) {
+                        script = sweep_script(which, 1);
+                        scripted = true;
+                    }
+                    queue.clear();
+                    if (pos < script.size()) {
+                        const SweepStep &st = script[pos++];
+                        queue = st.answers;
+                        for (char c : st.key)
+                            nhb::send_key((unsigned char) c);
+                    } else {
+                        nhb::send_key(27);
+                        if (!death)
+                            nhb::request_save_quit();
+                    }
+                } else {
+                    std::string a = sweep_answer(queue, 'k');
+                    nhb::send_key(a.empty() ? 27 : (unsigned char) a[0]);
+                }
+                break;
+            case NHB_EV_REQ_YN: {
+                std::string a = sweep_answer(queue, 'y');
+                int key = 27;
+                if (!a.empty() && a[0] == '@') {
+                    /* the last match: an item just wished for has the newest
+                     * letter, after any of the same kind the role started with */
+                    for (const nhb::MenuItem &it : inventory)
+                        if (it.text.find(a.substr(1)) != std::string::npos)
+                            key = it.ch;
+                } else if (!a.empty()) {
+                    key = (unsigned char) a[0];
+                } else if (death && scripted && pos >= script.size()) {
+                    key = 'y'; /* Die?, DYWYPI and every disclosure */
+                }
+                nhb::send_key(key);
+                break;
+            }
+            case NHB_EV_REQ_LINE: {
+                std::string a = sweep_answer(queue, 'l');
+                if (ev.i[0] == 1)
+                    nhb::send_text(cfg.name, false);
+                else
+                    nhb::send_text(a, a.empty());
+                break;
+            }
+            case NHB_EV_REQ_EXTCMD: {
+                std::string a = sweep_answer(queue, 'x');
+                int id = -1;
+                for (const nhb::MenuItem &it : ev.items)
+                    if (!a.empty() && it.text == a)
+                        id = it.identifier;
+                nhb::send_extcmd(id);
+                break;
+            }
+            case NHB_EV_REQ_MENU: {
+                tr(ev.s2);
+                std::vector<int> selectable;
+                for (size_t k = 0; k < ev.items.size(); ++k)
+                    if (ev.items[k].identifier)
+                        selectable.push_back((int) k);
+                /* the first help menu sets how many items the tour opens */
+                if (scripted && !help_items && pos >= 1 && script[pos - 1].key == "?") {
+                    help_items = (int) selectable.size();
+                    script = sweep_script(which, help_items); /* same steps so far */
+                }
+                std::string a = sweep_answer(queue, 'm');
+                int pick = -1;
+                if (a.size() > 1 && a[0] == '#') {
+                    int n = std::atoi(a.c_str() + 1);
+                    if (n < (int) selectable.size())
+                        pick = selectable[n];
+                } else if (!a.empty()) {
+                    for (int k : selectable)
+                        if (ev.items[k].ch == (unsigned char) a[0])
+                            pick = k;
+                }
+                if (pick >= 0)
+                    nhb::send_menu({pick}, {-1}, false);
+                else
+                    nhb::send_menu({}, {}, true);
+                break;
+            }
+            case NHB_EV_GAME_OVER:
+                game_over = true;
+                status = (int) ev.i[0];
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    nhb::join(5000);
+    std::printf("sweep %s %s: %zu of %zu steps, help items %d, exit %d\n", which.c_str(),
+                lang.c_str(), pos, script.size(), help_items, status);
+    return pos >= script.size() ? 0 : 1;
+}
+
 extern "C" {
 void nhgodot_configure(const char *game_dir, unsigned long seed);
 FILE *nhgodot_fopen(const char *name, const char *mode);
+int nhgodot_rip_check(const char *name, const char *killer, int format, long gold, char *why,
+                      size_t whysize);
+}
+
+/* killer.format values (include/hack.h) */
+enum { KILLED_BY_AN = 0, KILLED_BY = 1, NO_KILLER_PREFIX = 2 };
+
+static int tombstone() {
+    struct Case {
+        const char *name, *killer;
+        int format;
+        long gold;
+    };
+    const Case cases[] = {
+        {"wizard", "jackal", KILLED_BY_AN, 0},
+        /* "killed by an orc" fills the line and a space follows it */
+        {"wizard", "orc shaman", KILLED_BY_AN, 12},
+        {"tester", "shot herself with a death ray", NO_KILLER_PREFIX, 1529},
+        {"Agnes", "the wrath of an angry god while praying", KILLED_BY, 999999999},
+        {"Abcdefghijklmnopqrstuvwxyz", "supercalifragilisticexpialidocious", NO_KILLER_PREFIX, 7},
+        {"x", "a cockatrice corpse", KILLED_BY, 3},
+    };
+    nhb_set_core_lang(nullptr);
+    int fails = 0;
+    char why[2048];
+    for (const Case &c : cases)
+        if (nhgodot_rip_check(c.name, c.killer, c.format, c.gold, why, sizeof why)) {
+            std::printf("FAIL tombstone: %s\n", why);
+            ++fails;
+        }
+    std::printf(fails ? "tombstone FAILED (%d)\n" : "tombstone PASSED (%zu causes)\n",
+                fails ? fails : sizeof cases / sizeof cases[0]);
+    return fails ? 1 : 0;
 }
 
 static std::string read_via_port(const std::string &name) {
@@ -813,19 +1129,127 @@ static int quest_entry(const std::string &game_dir_in, const std::string &lang,
     return fails ? 1 : 0;
 }
 
+extern "C" {
+void wipeout_text(char *engr, int cnt, unsigned seed);
+void nhgodot_wipeout_bytes(char *engr, int cnt, unsigned seed);
+unsigned nhgodot_utf8_len(const char *s);
+}
+
+/* The UTF-8 characters of s, or an empty vector when s is not valid UTF-8. */
+static std::vector<std::string> utf8_chars(const std::string &s, bool &valid) {
+    std::vector<std::string> out;
+    valid = true;
+    for (size_t i = 0; i < s.size();) {
+        unsigned char c = (unsigned char)s[i];
+        size_t n = c < 0x80 ? 1 : (c >= 0xC2 && c < 0xE0) ? 2 : (c >= 0xE0 && c < 0xF0) ? 3
+                 : (c >= 0xF0 && c <= 0xF4) ? 4 : 0;
+        for (size_t k = 1; n && k < n; ++k)
+            if (i + k >= s.size() || ((unsigned char)s[i + k] & 0xC0) != 0x80)
+                n = 0;
+        if (!n) {
+            valid = false;
+            return {};
+        }
+        out.push_back(s.substr(i, n));
+        i += n;
+    }
+    return out;
+}
+
+/* wipeout_text() on translated engravings: every result is valid UTF-8 and
+ * each of its characters is the original one or an ASCII rub-out; some
+ * characters do get worn; all-ASCII text is worn exactly as NetHack's own
+ * wipeout_text() wears it. */
+static int wipeout() {
+    const char *const texts[] = {
+        "\xe3\x82\xa8\xe3\x83\xab\xe3\x83\x99\xe3\x83\xac\xe3\x82\xb9",                 /* エルベレス */
+        "\xe9\x80\x99\xe8\xa3\xa1\xe9\x95\xb7\xe7\x9c\xa0\xe8\x91\x97\xe4\xb8\x80\xe4\xbd\x8d"
+        "\xe5\x8b\x87\xe8\x80\x85\xe3\x80\x82",                                         /* 這裡長眠著一位勇者。 */
+        "\xec\x97\xac\xea\xb8\xb0\xec\x97\x90 \xec\x9a\xa9\xec\x82\xac\xea\xb0\x80 "
+        "\xec\x9e\xa0\xeb\x93\xa4\xeb\x8b\xa4",                                         /* 여기에 용사가 잠들다 */
+        "Elbereth \xec\x97\x98\xeb\xb2\xa0\xeb\xa0\x88\xec\x8a\xa4, ok?",               /* Elbereth 엘베레스, ok? */
+    };
+    int fails = 0, worn = 0;
+    for (const char *text : texts) {
+        bool valid;
+        std::vector<std::string> want = utf8_chars(text, valid);
+        if (nhgodot_utf8_len(text) != want.size()) {
+            std::printf("FAIL wipeout: nhgodot_utf8_len(\"%s\") = %u, want %zu\n", text,
+                        nhgodot_utf8_len(text), want.size());
+            ++fails;
+        }
+        for (unsigned seed = 0; seed < 400; ++seed) {
+            /* seed 0 is the random (rn2) path; the rest are predictable */
+            int cnt = 1 + (int)(seed % (want.size() + 2));
+            char buf[256];
+            std::snprintf(buf, sizeof buf, "%s", text);
+            wipeout_text(buf, cnt, seed % 200);
+            std::vector<std::string> got = utf8_chars(buf, valid);
+            bool ok = valid && got.size() <= want.size();
+            for (size_t k = 0; ok && k < got.size(); ++k) {
+                if (got[k] == want[k])
+                    continue;
+                ++worn;
+                ok = got[k].size() == 1 && (unsigned char)got[k][0] < 0x80;
+            }
+            if (!ok) {
+                std::printf("FAIL wipeout(\"%s\", %d, %u): \"%s\"\n", text, cnt, seed % 200, buf);
+                ++fails;
+            }
+        }
+    }
+    if (!worn) {
+        std::printf("FAIL wipeout: no character was ever worn\n");
+        ++fails;
+    }
+    const char *ascii = "Elbereth, the Ancient Name.";
+    for (unsigned seed = 1; seed < 200; ++seed) {
+        char a[64], b[64];
+        std::snprintf(a, sizeof a, "%s", ascii);
+        std::snprintf(b, sizeof b, "%s", ascii);
+        wipeout_text(a, 5, seed);
+        nhgodot_wipeout_bytes(b, 5, seed);
+        if (std::strcmp(a, b) != 0) {
+            std::printf("FAIL wipeout ASCII seed %u: \"%s\", NetHack's gives \"%s\"\n", seed, a, b);
+            ++fails;
+        }
+    }
+    std::printf(fails ? "wipeout FAILED (%d)\n" : "wipeout PASSED (%d characters worn)\n",
+                fails ? fails : worn);
+    return fails ? 1 : 0;
+}
+
 int main(int argc, char **argv) {
     std::string game_dir;
     unsigned long seed = 42;
     bool expect_restore = false;
+    std::string sweep_which, lang, role;
     for (int k = 1; k < argc; ++k) {
+        if (!std::strcmp(argv[k], "--sweep") && k + 2 < argc) {
+            sweep_which = argv[++k];
+            game_dir = argv[++k];
+            continue;
+        }
+        if (!std::strcmp(argv[k], "--lang") && k + 1 < argc) {
+            lang = argv[++k];
+            continue;
+        }
+        if (!std::strcmp(argv[k], "--role") && k + 1 < argc) {
+            role = argv[++k];
+            continue;
+        }
         if (!std::strcmp(argv[k], "--dump-glyphs") && k + 1 < argc)
             return dump_glyphs(argv[++k]);
+        if (!std::strcmp(argv[k], "--tombstone"))
+            return tombstone();
         if (!std::strcmp(argv[k], "--dat-i18n") && k + 1 < argc)
             return dat_i18n(argv[k + 1]);
         if (!std::strcmp(argv[k], "--quest-lua") && k + 1 < argc)
             return quest_lua(argv[k + 1]);
         if (!std::strcmp(argv[k], "--quest") && k + 3 < argc)
             return quest_entry(argv[k + 1], argv[k + 2], argv[k + 3]);
+        if (!std::strcmp(argv[k], "--wipeout"))
+            return wipeout();
         if (!std::strcmp(argv[k], "--core-text"))
             return core_text(k + 1 < argc ? argv[k + 1] : "godot/tests");
         if (!std::strcmp(argv[k], "--play") && k + 1 < argc)
@@ -835,10 +1259,12 @@ int main(int argc, char **argv) {
         else if (!std::strcmp(argv[k], "--expect-restore"))
             expect_restore = true;
     }
+    if (!sweep_which.empty())
+        return sweep(sweep_which, game_dir, lang, seed, role);
     if (game_dir.empty()) {
         std::fprintf(stderr,
-                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --dat-i18n DIR | --play GAMEDIR "
-                     "[--seed N] [--expect-restore]\n",
+                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --tombstone | --dat-i18n DIR | --wipeout | --play GAMEDIR "
+                     "[--seed N] [--expect-restore] | --sweep play|death GAMEDIR --lang LANG [--seed N] [--role ROLE]\n",
                      argv[0]);
         return 2;
     }
