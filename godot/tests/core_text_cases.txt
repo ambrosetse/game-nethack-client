@@ -50,3 +50,4 @@ real	ja	The Orb of Fate is already called Bob.	運命の宝珠はすでにBobと
 real	zh_CN	There doesn't seem to be any object there.	那里似乎没有任何物品。
 real	zh_TW	a foo	a foo
 real	ko	The foo resists the attempt.	The foo resists the attempt.
+real	zh_TW	an oil lamp (lit)	油燈（點燃中）
