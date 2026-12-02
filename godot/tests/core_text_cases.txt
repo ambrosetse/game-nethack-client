@@ -78,3 +78,4 @@ real	zh_TW	In what direction do you want to dig? [yuhjklbn<>]	你要往哪個方
 real	zh_TW	You write in the dust with your fingertip.	你用你的指尖在塵土上寫字。
 real	zh_TW	Drop the cockatrice corpse without hand protection on?	不戴手防護就放下雞蛇屍體嗎？
 real	ko	You see Delphi, far away.	멀리 델포이가 보인다.
+real	zh_TW	You stop. Your kitten can't move out of that bear trap.	你停了下來。你的小貓無法離開那個捕熊陷阱。
