@@ -1,0 +1,258 @@
+        NetHack 5.0 的 Microsoft Windows 專用說明檔
+        Copyright (c) NetHack PC Development Team 1993-2025.
+        NetHack 可以自由散布。詳情請見授權條款。
+                   （最後修訂：2025 年 8 月 19 日）
+
+本檔詳細說明 Windows 版 NetHack 的一些特有事項。
+
+新玩家請務必閱讀 GuideBook.txt，其中有遊玩 NetHack 的
+重要資訊。它與你的 NetHack 執行檔放在
+同一個目錄中。
+
+Windows 版 NetHack 支援一些額外或強化的指令，
+以及一些 NetHack 設定檔選項。
+
+目前使用的 NetHack 設定檔存放在使用者設定檔資料夾的
+nethack 子資料夾中。在舊式 CMD 命令提示字元中，
+這個設定檔可以表示為：
+    %USERPROFILE%\nethack\.nethackrc
+
+在 powershell 下，使用者的設定檔可以表示為：
+    $env:USERPROFILE\nethack\.nethackrc
+
+有些選項只適用於「圖形介面」。
+它們會在各自的章節中另外說明。
+
+目錄
+1. ALT 組合鍵
+2. 圖形介面——可以指定值的選項
+3. 圖形介面——額外／強化的指令
+4. 圖形介面——選單
+5. 數字鍵盤（用於 number_pad 模式）
+
+
+1. ALT 組合鍵
+----------------------------------------------
+非圖形（tty）介面一律以「NetHack 模式」運作，
+而「NetHack for Windows - Graphical Interface」則可以
+切換此模式。在非 NetHack 模式下，所有 ALT 組合鍵
+都會送給 Windows 本身，而不是 NetHack。
+
+在 NetHack 模式下遊玩時，你可以按 ALT 鍵加上
+另一個鍵來執行延伸指令，作為輸入 # 按鍵序列
+之外的另一種方法。
+可用的指令有：
+
+    Alt-2    #twoweapon      - 切換雙武器戰鬥（設定了 number_pad
+                               模式時無法使用）
+    Alt-a    #adjust         - 調整物品欄字母。
+    Alt-c    #chat           - 與某人或某物交談。
+    Alt-d    #dip            - 把物品浸入某物。
+    Alt-e    #enhance        - 提升你的武器技能。
+    Alt-f    #force          - 撬鎖。
+    Alt-i    #invoke         - 發動物品的力量。
+    Alt-j    #jump           - 跳到某個位置。
+    Alt-l    #loot           - 搜刮地上的箱子。
+    Alt-m    #monster        - 使用怪物的特殊能力。
+    Alt-n    #name           - 為物品或某類物品命名。
+    Alt-o    #offer          - 向神明獻上祭品。
+    Alt-p    #pray           - 向神明祈求幫助。
+    Alt-q    #quit           - 離開遊戲。（同 #quit）
+    Alt-r    #rub            - 摩擦燈。
+    Alt-s    #sit            - 坐下。
+    Alt-t    #turn           - 驅散不死生物。
+    Alt-u    #untrap         - 解除某物的陷阱。
+    Alt-v    #version        - 列出此版本 NetHack 的
+                               編譯選項。
+    Alt-w    #wipe           - 擦臉。
+    Alt-?    #?              - 顯示延伸選單指令的清單
+
+2. 可以指定值的選項（僅限圖形介面）
+----------------------------------------------------------------
+
+「NetHack for Windows - Graphical Interface」認得下列
+額外的選項，非圖形（tty）版本會默默忽略它們。
+這些選項指定各種視窗的屬性。你可以調整的視窗包括
+選單視窗（例如物品欄清單）、文字視窗（例如
+「It is written in the book of ...」畫面）、訊息視窗（顯示
+遊戲中發生的事件）、狀態視窗（顯示你的角色名稱
+與屬性），以及地圖視窗（繪製地圖的地方）。
+
+視窗對齊選項：
+
+    align_message  指定訊息視窗對齊 NetHack 畫面的哪一側。
+                   此選項可把視窗對齊到
+                   "top"（上）或 "bottom"（下）。
+                   預設值：[TOP]
+
+    align_status   指定狀態視窗對齊 NetHack 畫面的哪一側。
+                   此選項可把視窗對齊到
+                   "top"（上）或 "bottom"（下）。
+                   預設值：[BOTTOM]
+
+地圖視窗選項：
+
+    map_mode       指定要使用的地圖模式。
+                   可用的地圖模式有：
+                   tiles（用彩色圖塊顯示地圖上的東西）、
+                   ascii4x6、ascii6x8、ascii8x8、ascii16x8、ascii7x12、
+                   ascii8x12、ascii16x12、ascii12x16、ascii10x18
+                   （用該大小的字型顯示地圖上的東西），
+                   或 fit_to_screen（一種強迫所有東西
+                   放進單一畫面的 ascii 模式）。
+                   預設值：[tiles]
+
+    scroll_margin  指定距離地圖視窗邊緣多少個地圖格時
+                   開始捲動。
+                   預設值：[5]
+
+    tile_file      另一個用作圖塊的點陣圖檔。
+                   這個檔案應為 .bmp 檔，並且應排成
+                   每列 40 個矩形圖塊。說明 .bmp 中每個圖塊
+                   的確切內容超出本文件的範圍；它們必須
+                   與建置 NetHack 時使用的物品清單相符。
+
+    tile_height    與 tile_file 搭配使用，以像素指定每個圖塊
+                   的高度。此選項只能在 defaults.nh
+                   設定檔中指定。
+                   預設值：[16]
+
+    tile_width     與 tile_file 搭配使用，以像素指定每個圖塊
+                   的寬度。此選項只能在 defaults.nh
+                   設定檔中指定。
+                   預設值：[16]
+
+其他視窗選項：
+
+    windowcolors   指定各種視窗的顏色。
+                   此選項只能在 defaults.nh
+                   設定檔中指定，格式如下：
+                       window-type foreground/background
+                   注意：
+                      - 前景色與背景色都必須指定，
+                        而且兩者之間必須以斜線分隔。
+                      - "window-type" 是 "message" 或 "status"
+                        （簡寫為 "msg" 或 "sts"）。
+                      - "foreground" 與 "background" 可以用
+                        顏色名稱（例如 "blue"）或六位數的
+                        十六進位 RGB 顏色值（例如 "#8F8F8F"）
+                        指定
+                      - 可用的顏色名稱有：
+                        black, red, green, brown, blue, magenta,
+                        cyan, gray (or grey), orange, brightgreen,
+                        yellow, brightblue, brightmagenta, brightcyan,
+                        white, trueblack, purple, silver, maroon, fuchsia,
+                        lime, olive, navy, teal, aqua。此外，你也可以
+                        用下列名稱表示 Windows 的預設設定：
+                        activeborder, activecaption, \
+                        appworkspace, background, btnface, btnshadow, btntext,
+                        captiontext, graytext, highlight, highlighttext,
+                        inactiveborder, inactivecaption, menu, menutext,
+                        scrollbar, window, windowframe, windowtext。
+
+                        範例：
+                        OPTIONS=windowcolors:sts #00FF80/blue msg menutext/menu
+
+    font_menu      指定選單字型的名稱。
+    font_message   指定訊息字型的名稱。
+    font_status    指定狀態字型的名稱。
+    font_text      指定文字字型的名稱。
+
+    font_size_menu 指定選單字型的大小。
+
+    font_size_message
+                   指定訊息字型的大小。
+
+    font_size_status
+                   指定狀態字型的大小。
+
+    font_size_text 指定文字字型的大小。
+
+其他選項：
+
+    vary_msgcount  訊息視窗中要顯示的行數。
+
+
+3. NetHack for Windows - 圖形介面，額外／強化的指令
+-------------------------------------------------------------------------
+
+在「NetHack for Windows - Graphical Interface」中，
+下列功能鍵可以使用：
+
+    F4             切換樓層總覽模式的開關
+                   這個鍵會讓地圖在兩種畫面之間切換：一種是
+                   縮放到剛好符合視窗大小，另一種是
+                   以正常大小顯示各種符號。這有助於了解
+                   你在樓層中的位置。
+
+    F5             切換圖塊顯示的開關。
+                   這個鍵會在圖塊與傳統 ASCII 顯示之間
+                   切換。等同於使用 "map_mode" 選項。
+
+    F10            啟用選單列。
+                   這個鍵會啟用選單列，讓你在這些選單之間
+                   選擇：File、Map、Window Settings 與 Help。
+
+4. 圖形介面的選單
+-----------------------
+
+File（檔案）
+  Save - 存檔並離開遊戲
+  Quit - 離開遊戲
+
+Map（地圖）- 選擇地圖模式。等同於使用
+map_mode 選項。
+
+Window Settings（視窗設定）- 修改目前登入使用者的 NetHack 設定。
+只有一個設定可用：NetHack 模式，可以勾選或
+取消勾選。NetHack 模式讓你能用 ALT 鍵
+下達遊戲按鍵指令［見上面的清單］。在 NetHack 模式下，
+你可以用 F10 使用選單列。你也可以清除目前登入
+使用者的 NetHack 設定。此視窗中的設定會儲存在
+目前登入使用者的登錄檔中。
+
+Help（說明）- 提供 NetHack 各部分的說明。
+
+
+5. 數字鍵盤（用於 "OPTION=number_pad" 模式）
+------------------------------------------------
+
+數字鍵盤及周圍的按鍵，在 NetHack 中可作為各種指令的巨集。
+要充分利用這些按鍵，應把 Num Lock 切換為「開」：
+
+          按鍵        一般         Shift 加按鍵
+       ----------   ----------    -------------
+       1, 2, 3, 4   朝該方向      朝該方向
+       6, 7, 8, 9   移動          奔跑
+
+        0 (Ins)     物品欄        分類的
+                                  物品欄
+
+        . (Del)     等待一回合    : - 查看這裡
+
+        +           法術清單      P - 戴上
+                                  飾品
+
+        -           m - 只移動    上一則
+                                  訊息
+
+    NetHack for Windows - tty 介面特有的行為：
+    ------------------------------------------------------
+
+      在非圖形（tty）介面中，Ctrl 鍵加上方向鍵
+      （1, 2, 3, 4, 6, 7, 8, 9）表示「朝指定方向一直走，
+      直到撞到牆或碰到有趣的東西為止」。
+
+    NetHack for Windows - 圖形介面特有的行為：
+    ------------------------------------------------------------
+
+      可以把地圖朝特定方向捲動（平移）：
+
+        Ctrl-Shift-Left  (4)     把地圖往左捲動（平移）
+        Ctrl-Shift-Right (6)     把地圖往右捲動（平移）
+        Ctrl-Shift-Up    (8)     把地圖往上捲動（平移）
+        Ctrl-Shift-Down  (2)     把地圖往下捲動（平移）
+        Ctrl-Shift-Home  (7)     把地圖捲動（平移）到最左邊
+        Ctrl-Shift-End   (1)     把地圖捲動（平移）到最右邊
+        Ctrl-Shift-PgUp  (9)     把地圖捲動（平移）到最上邊
+        Ctrl-Shift-PgDn  (3)     把地圖捲動（平移）到最下邊
