@@ -37,12 +37,16 @@ class Exemptions(unittest.TestCase):
             "!autopickup,!tombstone,name:Gandalf,scores:own/3 top/2 around",
             "h- . -l",
             "Unix NetHack Version 5.0.0 Work-in-progress",
+            "Ron Van Iwaarden Dylan O'Donnell Jon W{tte",
+            "| 1529 Au |",
+            "| wizard |",
         ]:
             _, exempt = cim.split_exempt([line], self.patterns)
             self.assertEqual(exempt, [line], line)
 
     def test_messages_are_not_exempt(self):
-        for line in ["Do not pass Go.", "You are dead.", "Status", "Map"]:
+        for line in ["Do not pass Go.", "You are dead.", "Status", "Map", "REST IN PEACE",
+                     "/ REST \\", "| shot herself |", "| with a death ray |"]:
             misses, _ = cim.split_exempt([line], self.patterns)
             self.assertEqual(misses, [line], line)
 

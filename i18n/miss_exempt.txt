@@ -3,7 +3,9 @@
 # against the whole (whitespace-collapsed) line; '#' lines are comments.
 
 # People's names: the credits in the version and history texts
-^(?:[A-Z][\w.'{\-]*,? ?){3,}$
+^(?:(?:and )?[A-Z][\w.'{\-]*(?: (?:[A-Z][\w.'{\-]*|van|de|von))+, )+(?:and )?[A-Z][\w.'{\-]*(?: (?:[A-Z][\w.'{\-]*|van|de|von))+[,.]?$
+# and the contributor list in columns: two or three names, every word capitalised
+^[A-Z][\w.'{\-]*(?: [A-Z][\w.'{\-]*){1,3}(?: [A-Z][\w.'{\-]*(?: [A-Z][\w.'{\-]*){1,3}){1,2}$
 # Paths of the playground directories (--showpaths, the 'O' menu)
 ^\w+dir \[.*\]$
 # Option names and their values in the 'O' menu: the names are what a
@@ -18,9 +20,11 @@
 ^(?:popup_dialog|splash_screen) curses, Qt, Windows GUI$
 # Command-line syntax in the usage help
 ^nethack(?: .*)?$
-# Pictures drawn with characters: the movement keys, the tombstone
+# Pictures drawn with characters: the movement keys
 ^[ykubjnhl.\- ]+$
-^[/|] .* [\\|]$
+# The tombstone's gold (Au, the chemical symbol) and the tours' player names
+^\| [0-9]+ Au \|$
+^\| (?:tester|wizard) \|$
 # Build-dependent details in the version information
 ^Unix NetHack Version .*$
 ^(?:I32LP64|of hangup signal|logging support|file, news file|matching via|strong PRNG|clipping, shell|windowport with|run-time, save|basic NetHack features).*$
