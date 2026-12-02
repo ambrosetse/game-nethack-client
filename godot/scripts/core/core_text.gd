@@ -375,8 +375,9 @@ class Matcher extends RefCounted:
 			var start := body.rfind(open, end - 1)
 			if start <= 0 or body[start - 1] != " ":
 				break
-			# "(y)" defaults are short; longer parentheses are part of the text
-			if open == "(" and end - start > 5:
+			# a prompt's default is one character, "(n)"; any other parenthesis
+			# ("(lit)", "(being worn)") is part of the text
+			if open == "(" and end - start != 3:
 				break
 			var cut := start - 1
 			while cut > 0 and _is_space(body[cut - 1]):
