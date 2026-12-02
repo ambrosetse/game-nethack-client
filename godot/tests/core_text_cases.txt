@@ -6,7 +6,8 @@ real	en	Really save?	Really save?
 real	ja	Really save? [yn] (n)	本当にセーブしますか？ [yn] (n)
 real	zh_TW	Dlvl:3	地下 3 層
 real	zh_TW	Hello Agnes, welcome to NetHack! You are a neutral female human Valkyrie.	你好，Agnes，歡迎來到 NetHack！你是中立女性人類女武神。
-real	ko	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.
+real	ko	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.	안녕하세요, Agnes님. NetHack에 오신 것을 환영합니다! 당신은 중립 여성 호빗 발키리입니다.
+real	ko	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.
 real	zh_CN	You hit the newt.	You hit the newt.
 real	zh_TW	The door opens.	The door opens.
 real	zh_TW	3 arrows hit you	3 arrows hit you
