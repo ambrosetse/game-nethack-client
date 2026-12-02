@@ -44,6 +44,13 @@ fixture	ja	2 food rations (y)	食料 2 個 (y)
 fixture	ko	You have 120 gold pieces.	금화 120개를 가지고 있다.
 fixture	ko	You have many gold pieces.	You have many gold pieces.
 fixture	en	The newt bites!	The newt bites!
+real	zh_TW	You have no money.	你沒有錢。
+real	ja	What do you want to eat? [fg or ?*]	何を食べる？ [fg or ?*]
+real	zh_CN	Your movements are slowed slightly because of your load.	你的行动因负重而稍微变慢了。
+real	zh_TW	You hear 3 tumblers click.	你聽到 3 個鎖簧喀嚓作響。
+real	ko	There are 5 objects here.	여기에 물건이 5개 있다.
+real	ko	You don't have anything to eat.	먹을 것이 없다.
+real	ja	The tin opens like magic!	缶詰が魔法のように開いた！
 real	zh_TW	a blessed +2 long sword (weapon in hand)	祝福的+2 長劍（手持武器）
 real	ja	2 uncursed potions of see invisible	呪われていない透明視の薬2個
 real	ko	a +1 ring of protection (on left hand)	+1 보호의 반지 (왼손에 낌)
