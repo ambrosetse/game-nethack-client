@@ -86,3 +86,5 @@ real	ko	The foo resists the attempt.	The foo resists the attempt.
 real	zh_TW	an oil lamp (lit)	油燈（點燃中）
 real	zh_TW	It is written in the Book of Amaterasu Omikami:	天照大御神之書中如此記載：
 real	ko	It is written in the Book of Amaterasu Omikami:	아마테라스 오미카미의 책에 이렇게 쓰여 있다:
+real	ko	You are wielding a dagger.	단검을 장비하고 있다.
+real	ko	You are wielding a long sword.	롱소드를 장비하고 있다.
