@@ -75,7 +75,19 @@ jobs:
           build/${{ matrix.platform }}/nethack_native_test --dump-glyphs build/GLYPHS.tsv
           python tools/make_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/make_illustrated_tileset.py build/GLYPHS.tsv build/tiles-regen
+          python tools/make_isometric_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/convert_share_tiles.py build/GLYPHS.tsv thirdparty/NetHack/win/share build/tiles-regen
+          cp build/GLYPHS.tsv build/tiles-regen/
+
+      # Uploaded before the staleness check so a stale atlas can be refreshed
+      # from this artifact on a machine without the native toolchain.
+      - name: Upload regenerated tilesets and glyph table
+        if: matrix.platform == 'linux'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: tiles-regen
+          path: build/tiles-regen/
+          if-no-files-found: error
 
       - name: Committed tilesets match the regeneration
         run: python tools/check_tiles_current.py godot/assets/tiles build/tiles-regen
