@@ -1,0 +1,136 @@
+nethack 명령줄 인수에 대한 간단한 설명입니다.
+UNIX(linux, macOS 등 그 후손 포함)를 기준으로 하며
+다른 플랫폼에서는 정확하지 않을 수 있습니다.
+
+게임을 시작할 때 선택한 캐릭터 이름의 저장 파일이 있으면
+그것을 복원하고, 없으면 그 이름으로 새 게임을 시작합니다.
+
+nethack
+  인수 없음. 실행 시 설정 파일의 OPTIONS=name:character-name
+  항목의 캐릭터 이름을, 없으면 플레이어의 사용자 이름을 씁니다.
+
+nethack -u character-name [-X or -D]
+  '-u character-name' 이번 게임 캐릭터의 이름을 지정.
+       -u는 소문자여야 하며, character-name과의 사이 공백은
+       생략할 수 있음.
+  '-X' 점수가 없는 탐험 모드(발견 모드)로 플레이.
+       -X는 대문자여야 함. 캐릭터는 소원의 지팡이를 가지고
+       시작하며, 캐릭터가 죽으면 되살아나 계속할지 고를 수 있음.
+  '-D' 디버그 모드(위저드 모드)로 실행. -D는 대문자여야 함.
+       플레이어가 허용되지 않았다면 nethack은 -X로 바꾸고,
+       허용되었다면 캐릭터 이름이 "wizard"로 바뀜.
+
+  캐릭터 이름 뒤에 직업, 종족, 성별, 성향의 일부나 전부를 지정하는
+  접미사를 붙일 수 있습니다. 예: -u Conan-Bar-Hum-Mal-Neu 또는 -u Tim-Wiz.
+  각 부분은 적어도 세 글자여야 하며 더 길어도 되고,
+  대소문자는 상관없습니다. 다음의 -p와 -r도 참고하세요.
+
+nethack -p Ppp -r Rrr [-@]
+  '-p Ppp' 직업을 지정. -r이 이미 쓰이고 있어서 "profession"의
+       p를 씀. 'Ppp'는 직업 이름의 세 글자 이상. 예: Valkyrie(발키리)는
+       Val. -p 자체와 달리 Ppp는 대소문자를 가리지 않음
+  '-r Rrr' 종족을 지정: Hum[an], Elf, Orc, Dwa[rf], Gno[me].
+  '-@' 비대화식 시작을 강제. 명령줄이나 실행 시 설정 파일에서
+       지정하지 않은 직업, 종족, 성별, 성향은
+       묻지 않고 무작위로 정해짐.
+       @ 기호는 앞에 역슬래시를 붙여 따옴표 처리해야 할 수도 있음.
+
+  예전의 직업 지정 방식도 여전히 쓸 수 있습니다: -A 또는 -Arc[heologist],
+  -B 또는 -Bar[barian], -C 또는 -Cav[eman] 또는 -Cavew[oman], -H 또는 -Hea[ler],
+  -K 또는 -Kni[ght], -M 또는 -Mon[k], -P 또는 -Pri[est] 또는 -Prieste[ss],
+  -Ran[ger], -R 또는 -Rog[ue], -S 또는 -Sam[urai], -T 또는 -Tou[rist],
+  -V 또는 -Val[kyrie], -W 또는 -Wiz[ard]. 한 글자 형식은
+  대문자여야 하고, 세 글자 이상 형식은 대소문자를 가리지 않습니다.
+  레인저 직업에는 한 글자 옵션이 없습니다.
+
+nethack -DEC[graphics]
+nethack -IBM[graphics]
+  텍스트 지도에 선 그리기 문자를 쓰도록 DEC 또는 IBM 기호 세트를
+  선택. 인터페이스에 따라 무시되거나, 디스플레이 성능에 따라 효과가
+  없거나 깨질 수도 있음. -DECgraphics와 -IBMgraphics는 함께 쓸 수
+  없음. 대소문자는 상관없지만 적어도 세 글자는 써야 함.
+
+nethack -wIii
+nethack --windowtype:Iii
+  'Iii'는 인터페이스 이름: tty, curses, X11, 또는
+  Qt. 프로그램이 두 가지 이상의 인터페이스를 지원하도록 빌드된
+  경우에만 쓸모 있음(게임의 '#version' 명령으로 확인 가능).
+  실행 시 설정 파일의 OPTIONS=windowtype:Iii와 빌드 시
+  기본값보다 우선함. '-w'나 '--windowtype'은 소문자여야 하고,
+  인터페이스 이름 자체는 대소문자를 가리지 않음. '--windowtype Iii'와
+  '-w Iii' 형식도 됨.
+
+  Windows에서 nethack.exe는 소스에서 빌드할 때의 설정에 따라
+  tty나 curses 또는 둘 다를 지원하고, nethackW.exe는
+  mswin(Win GUI라고도 함)과 선택적으로 curses를 지원합니다.
+  MS-DOS에서는 tty나 curses 또는 둘 다를 지원합니다.
+
+nethack -n
+  nethack의 디렉터리에 'news' 파일이 있어도 보여 주지 않음.
+
+nethack --nethackrc:RC-file
+  기본 실행 시 설정 파일(보통 '~/.nethackrc') 대신 RC-file을 사용.
+  nethack의 디렉터리에 있지 않다면 파일 이름에 전체 경로를
+  포함해야 함.
+nethack --no-nethackrc
+  실행 시 설정 파일을 전혀 쓰지 않음.
+  빈 파일처럼 동작하는 --nethackrc:/dev/null과 같음.
+
+nethack -dDir
+nethack --directory:Dir
+  빌드 시의 NETHACKDIR 값을 위치 Dir로 덮어쓸 수 있음.
+  쓴다면 다른 명령줄 인수보다 앞에 두어야 함.
+
+위의 여러 옵션은 한 명령줄에서 함께 쓸 수 있습니다.
+읽기 쉽도록 따로 나열했을 뿐입니다.
+
+*******
+
+게임을 하지 않고 어떤 동작을 한 뒤 끝나는 그 밖의 옵션:
+
+nethack -s
+nethack --scores
+  기본 캐릭터의 점수를 보여 줌. 선택적인 추가 인수:
+nethack -s -v
+  최고 점수 파일(record)에 이전 버전의 점수가 있다면 모든 버전의
+  점수를 보여 줌. 기본적으로는 현재 버전 nethack의 점수만
+  보여 줌. '-v'를 쓸 때는 -s나 --scores 바로 뒤,
+  이름이나 -p, -r보다 앞에 두어야 함.
+nethack -s character-name [character-name2 [character-name3 [...]]]
+  하나 이상의 특정 캐릭터 이름의 점수를 보여 줌(nethack의 sysconf
+  파일에 PERS_IS_UID=1이 지정되어 있으면 효과가 없을 수 있음).
+  캐릭터 이름 앞에 '-u'를 붙여도 되지만 꼭 필요하지는 않음.
+  특별한 캐릭터 이름 "all"은 다른 조건을 통과하는
+  모든 점수를 보여 줌.
+nethack -s -p Ppp -r Rrr
+  특정 직업이나 종족의 점수를 보여 줌. 여러 번 쓸 수 있음.
+  '-p'와 '-r'을 함께 쓰면 둘 다 맞는 점수가 아니라
+  어느 하나라도 맞는 점수를 보여 줌.
+nethack -dDir -s
+nethack --directory:Dir -s
+  위와 같음. 다른 디렉터리를 지정한다면 맨 앞에 두어야 함.
+
+nethack --version or --version:copy or --version:dump or --version:show
+  '--version' 프로그램의 버전 번호와 소스 코드에서 빌드한
+  날짜와 시간을 보여 주고 끝냄.
+  '--version:copy' 버전 번호를 보여 주고 시스템 클립보드에도
+  복사함(macOS와 Windows에서는 될 것이고, 다른 시스템에서는 안 될
+  수도 있음). 이후 이메일이나 웹 문의 양식에 붙여 넣을 수 있게
+  한 뒤 끝냄.
+  '--version:dump' 몇 가지 내부 값을 보여 주고 끝냄.
+  '--version:show' '--version'과 같음.
+
+nethack --showpaths
+  여러 파일과 디렉터리의 예상 위치를 나열하고 끝냄.
+  플랫폼마다 다를 수 있는 실행 시 설정 파일의
+  이름과 위치도 포함함.
+
+nethack --usage
+nethack --help
+  이 글을 보여 줌. 'nethack -?'와 'nethack ?'도 되지만, 셸이
+  물음표를 가로채지 않도록 따옴표로 감싸야 할 수도 있음.
+
+*******
+
+이 글은 게임 중 '?' 명령의 메뉴에서 볼 수 있고,
+셸 프롬프트에서 'nethack --usage | more'로도 볼 수 있습니다.
