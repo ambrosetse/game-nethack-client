@@ -1,0 +1,36 @@
+# Lines tools/collect_i18n_misses.py does not count as misses: text that
+# stays English on purpose.  One Python regular expression per line, matched
+# against the whole (whitespace-collapsed) line; '#' lines are comments.
+
+# People's names: the credits in the version and history texts
+^(?:(?:and )?[A-Z][\w.'{\-]*(?: (?:[A-Z][\w.'{\-]*|van|de|von))+, )+(?:and )?[A-Z][\w.'{\-]*(?: (?:[A-Z][\w.'{\-]*|van|de|von))+[,.]?$
+# and the contributor list in columns: two or three names, every word capitalised
+^[A-Z][\w.'{\-]*(?: [A-Z][\w.'{\-]*){1,3}(?: [A-Z][\w.'{\-]*(?: [A-Z][\w.'{\-]*){1,3}){1,2}$
+# Paths of the playground directories (--showpaths, the 'O' menu)
+^\w+dir \[.*\]$
+# Option names and their values in the 'O' menu: the names are what a
+# configuration file uses, and the values are mostly identifiers too
+^[A-Za-z_]+(?: [a-z]+){0,2} \[.*\](?: \(for autopickup\))?$
+# The boolean option list and examples of option strings in the option help
+^(?:[A-Za-z0-9_]+, )+[A-Za-z0-9_]+[,.]?$
+^[!a-z_]+(?:,[!A-Za-z_:/0-9 ]+)+$
+^guicolor curses$
+# The encumbrance levels pickup_burden takes, in the Korean option help
+^\(Unencumbered, Burdened, streSsed, straiNed, overTaxed,$
+^(?:popup_dialog|splash_screen) curses, Qt, Windows GUI$
+# Command-line syntax in the usage help
+^nethack(?: .*)?$
+# Pictures drawn with characters: the movement keys
+^[ykubjnhl.\- ]+$
+# The tombstone's gold (Au, the chemical symbol) and the tours' player names
+^\| [0-9]+ Au \|$
+^\| (?:tester|wizard) \|$
+# Build-dependent details in the version information
+^Unix NetHack Version .*$
+^(?:I32LP64|of hangup signal|logging support|file, news file|matching via|strong PRNG|clipping, shell|windowport with|run-time, save|basic NetHack features).*$
+^"shim" \(NetHack Library Windowing Shim\)\.$
+^"nosound"\.$
+^Lua [0-9.]+ Copyright .*$
+# The Lua licence quoted in the version information (licences are exempt)
+^"Permission is hereby granted.*$
+^(?:a copy of this software|"Software"\), to deal|without limitation the rights|distribute, sublicense|permit persons to whom|the following conditions:|The above copyright notice|included in all copies).*$

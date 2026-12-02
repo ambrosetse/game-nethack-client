@@ -222,6 +222,42 @@ msgstr "入力して絞り込み…"
 msgid "DIALOG_TOMBSTONE"
 msgstr "安らかに眠れ"
 
+msgid "DIALOG_FILE_HELP"
+msgstr "ゲームとコマンドの解説"
+
+msgid "DIALOG_FILE_HH"
+msgstr "ゲームコマンド一覧"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "各キーの働き"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "キーコマンドのヘルプ"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "NetHack の歴史"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "ゲームオプションの解説"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "オプションコマンドの使い方"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "コマンドライン"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "ウィザードモードのコマンド"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "このバージョンのヘルプ"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "NetHack ライセンス"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "トリビュート"
+
 msgid "ROLE_ARC"
 msgstr "考古学者"
 

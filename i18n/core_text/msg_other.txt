@@ -52,11 +52,11 @@ aloha|阿囉哈|阿啰哈|알로하|アロハ
 velkommen|歡迎|欢迎|환영합니다|ようこそ
 
 # --- the legend (quest.lua) --------------------------------------------------
-It is written in the Book of {1}:|{1}之書中如此記載：|{1}之书中如此记载：|{1}의 책에 이렇게 쓰여 있다:|{1}の書にこう記されている：
+It is written in the Book of {1:t}:|{1}之書中如此記載：|{1}之书中如此记载：|{1}의 책에 이렇게 쓰여 있다:|{1}の書にこう記されている：
 After the Creation, the cruel god Moloch rebelled against the authority of Marduk the Creator. Moloch stole from Marduk the most powerful of all the artifacts of the gods, the Amulet of Yendor, and he hid it in the dark cavities of Gehennom, the Under World, where he now lurks, and bides his time.|創世之後，殘暴之神摩洛反抗造物主馬爾杜克的權威。摩洛從馬爾杜克手中盜走了眾神神器中最強大的一件──彥多護身符，並將它藏在冥界葛汗諾姆的幽暗洞穴中；如今他潛伏於彼，等待時機。|创世之后，残暴之神摩洛反抗造物主马尔杜克的权威。摩洛从马尔杜克手中盗走了众神神器中最强大的一件——彦多护身符，并将它藏在冥界葛汗诺姆的幽暗洞穴中；如今他潜伏于彼，等待时机。|창조 이후, 잔혹한 신 몰록은 창조주 마르두크의 권위에 반기를 들었다. 몰록은 마르두크에게서 신들의 유물 중 가장 강력한 옌더의 부적을 훔쳐, 지하 세계 게헨놈의 어두운 동굴에 숨겼다. 그는 지금 그곳에 숨어 때를 기다리고 있다.|天地創造の後、残忍なる神モロクは創造主マルドゥクの権威に背いた。モロクはマルドゥクから神々の秘宝のうち最も強力なもの、イェンダーの魔除けを盗み、冥界ゲヘナの暗い洞穴に隠した。彼は今もそこに潜み、時を待っている。
-Your {1:t} {2} seeks to possess the Amulet, and with it to gain deserved ascendance over the other gods.|你的{1}{2}渴望得到護符，藉此獲得凌駕諸神之上、理所應得的地位。|你的{1}{2}渴望得到护符，借此获得凌驾诸神之上、理所应得的地位。|당신의 {1} {2}은(는) 부적을 손에 넣어 다른 신들 위에 마땅한 자리를 차지하고자 한다.|汝の{1}{2}は魔除けを手に入れ、それによって他の神々を凌ぐ当然の地位を得ようとしている。
-You, a newly trained {1:t}, have been heralded from birth as the instrument of {2}. You are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位初出茅廬的{1}，自出生起便被預言為{2}的使者。你注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位初出茅庐的{1}，自出生起便被预言为{2}的使者。你注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|갓 수련을 마친 {1}인 당신은 태어날 때부터 {2}의 도구로 예언되었다. 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|新たに修行を終えた{1}であるあなたは、生まれながらにして{2}の使いと告げられてきた。あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
-You, an untrained {1:t}, have been unable to adequately prepare to be the instrument of {2}. Nevertheless, you are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位未經訓練的{1}，未能充分準備成為{2}的使者。儘管如此，你仍注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位未经训练的{1}，未能充分准备成为{2}的使者。尽管如此，你仍注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|수련을 받지 못한 {1}인 당신은 {2}의 도구가 될 준비를 제대로 하지 못했다. 그럼에도 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|修行を積んでいない{1}であるあなたは、{2}の使いとなる備えが十分にできなかった。それでもなお、あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
+Your {1:t} {2:t} seeks to possess the Amulet, and with it to gain deserved ascendance over the other gods.|你的{1}{2}渴望得到護符，藉此獲得凌駕諸神之上、理所應得的地位。|你的{1}{2}渴望得到护符，借此获得凌驾诸神之上、理所应得的地位。|당신의 {1} {2}은(는) 부적을 손에 넣어 다른 신들 위에 마땅한 자리를 차지하고자 한다.|汝の{1}{2}は魔除けを手に入れ、それによって他の神々を凌ぐ当然の地位を得ようとしている。
+You, a newly trained {1:t}, have been heralded from birth as the instrument of {2:t}. You are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位初出茅廬的{1}，自出生起便被預言為{2}的使者。你注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位初出茅庐的{1}，自出生起便被预言为{2}的使者。你注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|갓 수련을 마친 {1}인 당신은 태어날 때부터 {2}의 도구로 예언되었다. 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|新たに修行を終えた{1}であるあなたは、生まれながらにして{2}の使いと告げられてきた。あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
+You, an untrained {1:t}, have been unable to adequately prepare to be the instrument of {2:t}. Nevertheless, you are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位未經訓練的{1}，未能充分準備成為{2}的使者。儘管如此，你仍注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位未经训练的{1}，未能充分准备成为{2}的使者。尽管如此，你仍注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|수련을 받지 못한 {1}인 당신은 {2}의 도구가 될 준비를 제대로 하지 못했다. 그럼에도 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|修行を積んでいない{1}であるあなたは、{2}の使いとなる備えが十分にできなかった。それでもなお、あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
 
 # --- prompts -----------------------------------------------------------------
 Really save?|確定要存檔嗎？|确定要保存吗？|정말 저장하시겠습니까?|本当にセーブしますか？
@@ -2234,7 +2234,6 @@ Whoa! Everything seems different.|哇！一切似乎都不一樣了。|哇！一
 You are surrounded by twisty little passages, all alike.|你被一模一樣、彎彎曲曲的小通道包圍了。|你被一模一样、弯弯曲曲的小通道包围了。|당신은 모두 똑같이 생긴 구불구불한 작은 통로들에 둘러싸였다.|あなたはどれも同じような曲がりくねった小道に囲まれている。
 Gee, this looks like uncle Conan's place...|哎呀，這裡看起來像柯南叔叔家……|哎呀，这里看起来像柯南叔叔家……|이런, 여긴 코난 삼촌네 같아 보이네...|おや、ここはコナンおじさんの家みたいだ……
 Gee, this seems like uncle Conan's place...|哎呀，這裡好像是柯南叔叔家……|哎呀，这里好像是柯南叔叔家……|이런, 여긴 코난 삼촌네 같은데...|おや、ここはコナンおじさんの家のようだ……
-The Quest|任務|任务|퀘스트|クエスト
 Several flies buzz angrily around the sink.|幾隻蒼蠅在水槽周圍憤怒地嗡嗡飛著。|几只苍蝇在水槽周围愤怒地嗡嗡飞着。|파리 몇 마리가 싱크대 주위를 성난 듯 윙윙거린다.|数匹のハエが流しの周りを怒ったように飛び回っている。
 Several {1:t} buzz angrily around the sink.|幾隻{1}在水槽周圍憤怒地嗡嗡飛著。|几只{1}在水槽周围愤怒地嗡嗡飞着。|{1} 몇 마리가 싱크대 주위를 성난 듯 윙윙거린다.|数匹の{1}が流しの周りを怒ったように飛び回っている。
 Suddenly, {1:t} vanishes from the sink!|突然，{1}從水槽裡消失了！|突然，{1}从水槽里消失了！|갑자기 {1}이(가) 싱크대에서 사라졌다!|突然、{1}が流しから消えた！
@@ -2383,7 +2382,6 @@ Plane of Fire|火之界|火之界|불의 차원|火の界
 Plane of Air|風之界|风之界|바람의 차원|風の界
 Plane of Earth|土之界|土之界|대지의 차원|地の界
 Dlvl:|地下層數：|地下层数：|지하층:|地下階：
-Final resting place for|最後的安息之地：|最后的安息之地：|최후의 안식처:|最期の地：
 One way stair|單向樓梯|单向楼梯|일방통행 계단|一方通行の階段
 One way stairs down|單向下樓梯|单向下楼梯|일방통행 내려가는 계단|一方通行の下り階段
 One way stairs up|單向上樓梯|单向上楼梯|일방통행 올라가는 계단|一方通行の上り階段
@@ -2392,9 +2390,6 @@ Stairs down|下樓梯|下楼梯|내려가는 계단|下り階段
 Stairs up|上樓梯|上楼梯|올라가는 계단|上り階段
 Portal|傳送門|传送门|차원문|魔法の門
 Connection|連接|连接|연결|接続
-The Gnomish Mines|地精礦坑|地精矿坑|노움 광산|ノームの鉱山
-The Tutorial|教學|教学|튜토리얼|チュートリアル
-Vlad's Tower|弗拉德之塔|弗拉德之塔|블라드의 탑|ヴラドの塔
 to Vlad's tower|通往弗拉德之塔|通往弗拉德之塔|블라드의 탑으로|ヴラドの塔へ
 You sense something below your {1:t}.|你感覺到{1}下方有東西。|你感觉到{1}下方有东西。|{1} 아래에 무언가가 느껴진다.|{1}の下に何かを感じた。
 air bubble|氣泡|气泡|공기 방울|空気の泡
@@ -2411,9 +2406,6 @@ untended shop|無人看管的商店|无人看管的商店|주인 없는 상점|�
 this dungeon level|這層地城|这层地城|이 던전 층|このダンジョンの階
 {1:t}: levels {2:d} to {3:d}|{1}：第 {2} 至 {3} 層|{1}：第 {2} 至 {3} 层|{1}: {2}층에서 {3}층까지|{1}：{2} 階から {3} 階
 {1:t}: levels {2:d} up to {3:d}|{1}：第 {2} 層往上至第 {3} 層|{1}：第 {2} 层往上至第 {3} 层|{1}: {2}층에서 위로 {3}층까지|{1}：{2} 階から上へ {3} 階
-Level {1:d}:|第 {1} 層：|第 {1} 层：|{1}층:|{1} 階：
-Level {1:d}: <- You are here.|第 {1} 層：<- 你在這裡。|第 {1} 层：<- 你在这里。|{1}층: <- 현재 위치.|{1} 階：<- 現在地。
-Level {1:d}: <- You were here.|第 {1} 層：<- 你曾在這裡。|第 {1} 层：<- 你曾在这里。|{1}층: <- 당신이 있던 곳.|{1} 階：<- あなたがいた場所。
 Level {1:d}: <- You left from here.|第 {1} 層：<- 你從這裡離開。|第 {1} 层：<- 你从这里离开。|{1}층: <- 당신이 떠난 곳.|{1} 階：<- あなたが去った場所。
 Level {1:d}: "{2}"|第 {1} 層：「{2}」|第 {1} 层：“{2}”|{1}층: "{2}"|{1} 階：「{2}」
 Level {1:d}: "{2}" <- You are here.|第 {1} 層：「{2}」<- 你在這裡。|第 {1} 层：“{2}”<- 你在这里。|{1}층: "{2}" <- 현재 위치.|{1} 階：「{2}」<- 現在地。
@@ -2448,16 +2440,9 @@ Portal to {1:t}.|傳送門通往{1}。|传送门通往{1}。|{1}(으)로 가는 
 Portal to {1:t}, level {2:d}.|傳送門通往{1}，第 {2} 層。|传送门通往{1}，第 {2} 层。|{1}(으)로 가는 차원문, {2}층.|{1}への魔法の門、{2} 階。
 Sealed portal to {1:t}.|封印的傳送門通往{1}。|封印的传送门通往{1}。|{1}(으)로 가는 봉인된 차원문.|{1}への封印された魔法の門。
 left from|從這裡離開|从这里离开|떠난 곳|去った場所
-The Dungeons of Doom|毀滅地城|毁灭地城|파멸의 던전|運命のダンジョン
-Gehennom|葛汗諾姆|葛汗诺姆|게헨놈|ゲヘナ
-Sokoban|倉庫番|仓库番|소코반|倉庫番
-Fort Ludios|盧迪奧斯堡|卢迪奥斯堡|루디오스 요새|ルディオス砦
-The Elemental Planes|元素界|元素界|원소 차원|元素界
 
 # --- end.c: the end-of-game screen ------------------------------------------
-You died in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}第 {2} 層死去了，得分 {3}，|你在{1}第 {2} 层死去了，得分 {3}，|{1} {2}층에서 죽었다. 점수 {3}점,|{1}の地下 {2} 階で死んだ。得点 {3}、
 You died in {1:t} with {2:d} points,|你在{1}死去了，得分 {2}，|你在{1}死去了，得分 {2}，|{1}에서 죽었다. 점수 {2}점,|{1}で死んだ。得点 {2}、
-You were level {1:d} with a maximum of {2:d} hit points when you died.|你死亡時是等級 {1}，最大生命值 {2}。|你死亡时是等级 {1}，最大生命值 {2}。|죽었을 때 레벨 {1}, 최대 체력 {2}이었다.|死んだとき、レベル {1}、最大HP {2} だった。
 You choked in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}第 {2} 層噎死了，得分 {3}，|你在{1}第 {2} 层噎死了，得分 {3}，|{1} {2}층에서 질식해 죽었다. 점수 {3}점,|{1}の地下 {2} 階で窒息死した。得点 {3}、
 You choked in {1:t} with {2:d} points,|你在{1}噎死了，得分 {2}，|你在{1}噎死了，得分 {2}，|{1}에서 질식해 죽었다. 점수 {2}점,|{1}で窒息死した。得点 {2}、
 You were level {1:d} with a maximum of {2:d} hit points when you choked.|你噎死時是等級 {1}，最大生命值 {2}。|你噎死时是等级 {1}，最大生命值 {2}。|질식해 죽었을 때 레벨 {1}, 최대 체력 {2}이었다.|窒息死したとき、レベル {1}、最大HP {2} だった。
@@ -2494,7 +2479,6 @@ You were level {1:d} with a maximum of {2:d} hit points when you panicked.|你�
 You were tricked in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}第 {2} 層被騙了，得分 {3}，|你在{1}第 {2} 层被骗了，得分 {3}，|{1} {2}층에서 속았다. 점수 {3}점,|{1}の地下 {2} 階でだまされた。得点 {3}、
 You were tricked in {1:t} with {2:d} points,|你在{1}被騙了，得分 {2}，|你在{1}被骗了，得分 {2}，|{1}에서 속았다. 점수 {2}점,|{1}でだまされた。得点 {2}、
 You were level {1:d} with a maximum of {2:d} hit points when you were tricked.|你被騙時是等級 {1}，最大生命值 {2}。|你被骗时是等级 {1}，最大生命值 {2}。|속았을 때 레벨 {1}, 최대 체력 {2}이었다.|だまされたとき、レベル {1}、最大HP {2} だった。
-You quit in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}第 {2} 層放棄了，得分 {3}，|你在{1}第 {2} 层放弃了，得分 {3}，|{1} {2}층에서 포기했다. 점수 {3}점,|{1}の地下 {2} 階でやめた。得点 {3}、
 You quit in {1:t} with {2:d} points,|你在{1}放棄了，得分 {2}，|你在{1}放弃了，得分 {2}，|{1}에서 포기했다. 점수 {2}점,|{1}でやめた。得点 {2}、
 You were level {1:d} with a maximum of {2:d} hit points when you quit.|你放棄時是等級 {1}，最大生命值 {2}。|你放弃时是等级 {1}，最大生命值 {2}。|포기했을 때 레벨 {1}, 최대 체력 {2}이었다.|やめたとき、レベル {1}、最大HP {2} だった。
 You escaped in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}第 {2} 層逃離了，得分 {3}，|你在{1}第 {2} 层逃离了，得分 {3}，|{1} {2}층에서 탈출했다. 점수 {3}점,|{1}の地下 {2} 階で脱出した。得点 {3}、
@@ -2503,13 +2487,6 @@ You were level {1:d} with a maximum of {2:d} hit points when you escaped.|你逃
 You ascended in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}第 {2} 層飛升了，得分 {3}，|你在{1}第 {2} 层飞升了，得分 {3}，|{1} {2}층에서 승천했다. 점수 {3}점,|{1}の地下 {2} 階で昇天した。得点 {3}、
 You ascended in {1:t} with {2:d} points,|你在{1}飛升了，得分 {2}，|你在{1}飞升了，得分 {2}，|{1}에서 승천했다. 점수 {2}점,|{1}で昇天した。得点 {2}、
 You were level {1:d} with a maximum of {2:d} hit points when you ascended.|你飛升時是等級 {1}，最大生命值 {2}。|你飞升时是等级 {1}，最大生命值 {2}。|승천했을 때 레벨 {1}, 최대 체력 {2}이었다.|昇天したとき、レベル {1}、最大HP {2} だった。
-Goodbye {1} the {2:t}...|再見了，{2}{1}……|再见了，{2}{1}……|안녕히, {2} {1}...|さようなら、{2}の{1}……
-Fare thee well {1} the {2:t}...|別了，{2}{1}……|别了，{2}{1}……|잘 가시오, {2} {1}...|さらばじゃ、{2}の{1}……
-Sayonara {1} the {2:t}...|撒喲娜啦，{2}{1}……|撒哟娜啦，{2}{1}……|사요나라, {2} {1}...|さよなら、{2}の{1}……
-Aloha {1} the {2:t}...|阿囉哈，{2}{1}……|阿啰哈，{2}{1}……|알로하, {2} {1}...|アロハ、{2}の{1}……
-Farvel {1} the {2:t}...|再會了，{2}{1}……|再会了，{2}{1}……|파르벨, {2} {1}...|ファーヴェル、{2}の{1}……
-and {1:d} pieces of gold, after {2:d} moves.|以及 {1} 枚金幣，共 {2} 回合。|以及 {1} 枚金币，共 {2} 回合。|그리고 금화 {1}개, {2}턴 후.|そして金貨 {1} 枚、{2} ターン経過。
-and {1:d} piece of gold, after {2:d} moves.|以及 {1} 枚金幣，共 {2} 回合。|以及 {1} 枚金币，共 {2} 回合。|그리고 금화 {1}개, {2}턴 후.|そして金貨 {1} 枚、{2} ターン経過。
 You passed away beyond the confines of the dungeon with {1:d} points,|你在地城之外的地方逝去，得分 {1}，|你在地城之外的地方逝去，得分 {1}，|던전의 경계 너머에서 세상을 떠났다. 점수 {1}점,|ダンジョンの外で息を引き取った。得点 {1}、
 You died beyond the confines of the dungeon with {1:d} points,|你在地城之外的地方死去，得分 {1}，|你在地城之外的地方死去，得分 {1}，|던전의 경계 너머에서 죽었다. 점수 {1}점,|ダンジョンの外で死んだ。得点 {1}、
 You went to your reward with {1:d} points,|你前往領受你的獎賞，得分 {1}，|你前往领受你的奖赏，得分 {1}，|보상을 받으러 떠났다. 점수 {1}점,|あなたは報いを受けに旅立った。得点 {1}、
@@ -3113,32 +3090,12 @@ You started out without possessions.|你一開始就身無分文。|你一开始
 You are without possessions.|你身無分文。|你身无分文。|소지품이 없다.|持ち物がない。
 You have been faithfully nudist.|你一直忠實地奉行裸體主義。|你一直忠实地奉行裸体主义。|충실한 나체주의자로 지내 왔다.|忠実な裸族を貫いている。
 You were faithfully nudist.|你一直忠實地奉行裸體主義。|你一直忠实地奉行裸体主义。|충실한 나체주의자였다.|忠実な裸族を貫いた。
-You have gone without food.|你一直沒有進食。|你一直没有进食。|음식 없이 지내 왔다.|何も食べずに過ごしている。
-You went without food.|你一直沒有進食。|你一直没有进食。|음식 없이 지냈다.|何も食べずに過ごした。
 You have followed a strict vegan diet.|你一直嚴格遵守純素飲食。|你一直严格遵守纯素饮食。|엄격한 완전 채식을 지켜 왔다.|厳格な完全菜食を守っている。
 You followed a strict vegan diet.|你一直嚴格遵守純素飲食。|你一直严格遵守纯素饮食。|엄격한 완전 채식을 지켰다.|厳格な完全菜食を守った。
 You have been vegetarian.|你一直吃素。|你一直吃素。|채식주의자로 지내 왔다.|菜食主義を守っている。
 You were vegetarian.|你一直吃素。|你一直吃素。|채식주의자였다.|菜食主義を守った。
-You have been an atheist.|你一直是無神論者。|你一直是无神论者。|무신론자로 지내 왔다.|無神論者を貫いている。
-You were an atheist.|你一直是無神論者。|你一直是无神论者。|무신론자였다.|無神論者を貫いた。
-You have never hit with a wielded weapon.|你從未用手持武器攻擊。|你从未用手持武器攻击。|든 무기로 공격한 적이 없다.|手に持った武器で攻撃したことがない。
-You never hit with a wielded weapon.|你從未用手持武器攻擊。|你从未用手持武器攻击。|든 무기로 공격한 적이 없었다.|手に持った武器で攻撃したことがなかった。
-You have been a pacifist.|你一直是和平主義者。|你一直是和平主义者。|평화주의자로 지내 왔다.|平和主義を貫いている。
-You were a pacifist.|你一直是和平主義者。|你一直是和平主义者。|평화주의자였다.|平和主義を貫いた。
-You have been illiterate.|你一直是文盲。|你一直是文盲。|글을 모르는 채로 지내 왔다.|読み書きをせずにいる。
-You were illiterate.|你一直是文盲。|你一直是文盲。|글을 모르는 채로 지냈다.|読み書きをせずに過ごした。
-You have never had a pet.|你從未養過寵物。|你从未养过宠物。|애완동물을 둔 적이 없다.|ペットを連れたことがない。
-You never had a pet.|你從未養過寵物。|你从未养过宠物。|애완동물을 둔 적이 없었다.|ペットを連れたことがなかった。
-You have never genocided any monsters.|你從未滅絕任何怪物。|你从未灭绝任何怪物。|괴물을 학살한 적이 없다.|怪物を虐殺したことがない。
-You never genocided any monsters.|你從未滅絕任何怪物。|你从未灭绝任何怪物。|괴물을 학살한 적이 없었다.|怪物を虐殺したことがなかった。
-You have never polymorphed an object.|你從未讓物品變形。|你从未让物品变形。|물건을 변이시킨 적이 없다.|物を変化させたことがない。
-You never polymorphed an object.|你從未讓物品變形。|你从未让物品变形。|물건을 변이시킨 적이 없었다.|物を変化させたことがなかった。
-You have never changed form.|你從未變身。|你从未变身。|모습을 바꾼 적이 없다.|姿を変えたことがない。
-You never changed form.|你從未變身。|你从未变身。|모습을 바꾼 적이 없었다.|姿を変えたことがなかった。
 You have used no wishes.|你沒有用過任何願望。|你没有用过任何愿望。|소원을 하나도 쓰지 않았다.|願いを一度も使っていない。
 You used no wishes.|你沒有用過任何願望。|你没有用过任何愿望。|소원을 하나도 쓰지 않았다.|願いを一度も使わなかった。
-You have not wished for any artifacts.|你沒有許願要任何神器。|你没有许愿要任何神器。|아티팩트를 소원으로 빈 적이 없다.|アーティファクトを願ったことはない。
-You did not wish for any artifacts.|你沒有許願要任何神器。|你没有许愿要任何神器。|아티팩트를 소원으로 빈 적이 없었다.|アーティファクトを願ったことはなかった。
 You haven't wished for any artifacts.|你沒有許願要任何神器。|你没有许愿要任何神器。|아티팩트를 소원으로 빈 적이 없다.|アーティファクトを願ったことはない。
 You didn't wish for any artifacts.|你沒有許願要任何神器。|你没有许愿要任何神器。|아티팩트를 소원으로 빈 적이 없었다.|アーティファクトを願ったことはなかった。
 You have not violated any of the special Sokoban rules.|你沒有違反任何倉庫番特殊規則。|你没有违反任何仓库番特殊规则。|소코반 특별 규칙을 하나도 어기지 않았다.|倉庫番の特別ルールを一度も破っていない。
@@ -3217,7 +3174,6 @@ You delivered the Amulet of Yendor.|你交付了彥多護身符。|你交付了�
 You ascended!|你飛升了！|你飞升了！|승천했다!|昇天した！
 Achievements:|成就：|成就：|업적:|実績：
 Achievement:|成就：|成就：|업적:|実績：
-Character rerolling was not enabled.|未啟用角色重擲。|未启用角色重掷。|캐릭터 다시 굴리기가 켜져 있지 않았다.|キャラクターの振り直しは有効ではなかった。
 Your character was not rerolled.|你的角色沒有重擲過。|你的角色没有重掷过。|캐릭터를 다시 굴리지 않았다.|キャラクターは振り直されなかった。
 Your character was rerolled once.|你的角色重擲過一次。|你的角色重掷过一次。|캐릭터를 한 번 다시 굴렸다.|キャラクターは1回振り直された。
 Your character was rerolled {1:d} times.|你的角色重擲過 {1} 次。|你的角色重掷过 {1} 次。|캐릭터를 {1}번 다시 굴렸다.|キャラクターは {1} 回振り直された。
@@ -3241,26 +3197,13 @@ You have changed form {1:d} time.|你已變身 {1} 次。|你已变身 {1} 次�
 You have changed form {1:d} times.|你已變身 {1} 次。|你已变身 {1} 次。|모습을 {1}번 바꿨다.|姿を {1} 回変えた。
 You changed form {1:d} time.|你變身了 {1} 次。|你变身了 {1} 次。|모습을 {1}번 바꿨다.|姿を {1} 回変えた。
 You changed form {1:d} times.|你變身了 {1} 次。|你变身了 {1} 次。|모습을 {1}번 바꿨다.|姿を {1} 回変えた。
-You have used {1:d} wish.|你已用了 {1} 個願望。|你已用了 {1} 个愿望。|소원을 {1}번 썼다.|願いを {1} 回使った。
-You have used {1:d} wishes.|你已用了 {1} 個願望。|你已用了 {1} 个愿望。|소원을 {1}번 썼다.|願いを {1} 回使った。
-You used {1:d} wish.|你用了 {1} 個願望。|你用了 {1} 个愿望。|소원을 {1}번 썼다.|願いを {1} 回使った。
-You used {1:d} wishes.|你用了 {1} 個願望。|你用了 {1} 个愿望。|소원을 {1}번 썼다.|願いを {1} 回使った。
 You have used {1:d} wish (for an artifact).|你已用了 {1} 個願望（許願要神器）。|你已用了 {1} 个愿望（许愿要神器）。|소원을 {1}번 썼다 (아티팩트에).|願いを {1} 回使った（アーティファクトに）。
 You used {1:d} wish (for an artifact).|你用了 {1} 個願望（許願要神器）。|你用了 {1} 个愿望（许愿要神器）。|소원을 {1}번 썼다 (아티팩트에).|願いを {1} 回使った（アーティファクトに）。
-Attributes:|屬性：|属性：|능력치:|能力：
-Final Attributes:|最終屬性：|最终属性：|최종 능력치:|最終能力：
-Background:|背景：|背景：|배경:|経歴：
-Basics:|基本：|基本：|기본:|基本：
-Status:|狀態：|状态：|상태:|状態：
-Final Status:|最終狀態：|最终状态：|최종 상태:|最終状態：
-Miscellaneous:|其他：|其他：|기타:|その他：
-Characteristics:|特性：|特性：|특성:|特性：
 Bad luck|壞運氣|坏运气|불운|不運
 Good luck|好運氣|好运气|행운|幸運
 You died from strangulation.|你被勒死了。|你被勒死了。|목이 졸려 죽었다.|窒息して死んだ。
 You turned into slime.|你變成了史萊姆。|你变成了史莱姆。|슬라임이 되었다.|スライムになった。
 You turned into stone.|你變成了石頭。|你变成了石头。|돌이 되었다.|石になった。
-You have just started your adventure.|你的冒險才剛開始。|你的冒险才刚开始。|모험을 막 시작했다.|冒険は始まったばかりだ。
 No creatures have been genocided.|沒有任何生物被滅絕。|没有任何生物被灭绝。|학살된 생물이 없다.|虐殺された生物はいない。
 No creatures have been genocided or become extinct.|沒有任何生物被滅絕或絕種。|没有任何生物被灭绝或绝种。|학살되거나 멸종된 생물이 없다.|虐殺されたり絶滅したりした生物はいない。
 {1:d} creatures vanquished.|擊敗了 {1} 隻生物。|击败了 {1} 只生物。|생물 {1}마리를 처치했다.|{1} 体の生物を倒した。
@@ -3293,28 +3236,22 @@ the midnight hour|午夜時分|午夜时分|자정|真夜中
 wet towel|濕毛巾|湿毛巾|젖은 수건|濡れたタオル
 You are fire resistant.|你具有火焰抗性。|你具有火焰抗性。|화염 저항이 있다.|火炎耐性がある。
 You were fire resistant.|你曾具有火焰抗性。|你曾具有火焰抗性。|화염 저항이 있었다.|火炎耐性があった。
-fire resistant|具有火焰抗性|具有火焰抗性|화염 저항이 있다|火炎耐性がある
 You are cold resistant.|你具有寒冷抗性。|你具有寒冷抗性。|냉기 저항이 있다.|冷気耐性がある。
 You were cold resistant.|你曾具有寒冷抗性。|你曾具有寒冷抗性。|냉기 저항이 있었다.|冷気耐性があった。
 cold resistant|具有寒冷抗性|具有寒冷抗性|냉기 저항이 있다|冷気耐性がある
 You are sleep resistant.|你具有睡眠抗性。|你具有睡眠抗性。|수면 저항이 있다.|睡眠耐性がある。
 You were sleep resistant.|你曾具有睡眠抗性。|你曾具有睡眠抗性。|수면 저항이 있었다.|睡眠耐性があった。
-sleep resistant|具有睡眠抗性|具有睡眠抗性|수면 저항이 있다|睡眠耐性がある
 You are disintegration resistant.|你具有分解抗性。|你具有分解抗性。|분해 저항이 있다.|分解耐性がある。
 You were disintegration resistant.|你曾具有分解抗性。|你曾具有分解抗性。|분해 저항이 있었다.|分解耐性があった。
 disintegration resistant|具有分解抗性|具有分解抗性|분해 저항이 있다|分解耐性がある
 You are shock resistant.|你具有電擊抗性。|你具有电击抗性。|전격 저항이 있다.|電撃耐性がある。
 You were shock resistant.|你曾具有電擊抗性。|你曾具有电击抗性。|전격 저항이 있었다.|電撃耐性があった。
-shock resistant|具有電擊抗性|具有电击抗性|전격 저항이 있다|電撃耐性がある
 You are poison resistant.|你具有毒素抗性。|你具有毒素抗性。|독 저항이 있다.|毒耐性がある。
 You were poison resistant.|你曾具有毒素抗性。|你曾具有毒素抗性。|독 저항이 있었다.|毒耐性があった。
-poison resistant|具有毒素抗性|具有毒素抗性|독 저항이 있다|毒耐性がある
 You are acid resistant.|你具有酸抗性。|你具有酸抗性。|산 저항이 있다.|酸耐性がある。
 You were acid resistant.|你曾具有酸抗性。|你曾具有酸抗性。|산 저항이 있었다.|酸耐性があった。
-acid resistant|具有酸抗性|具有酸抗性|산 저항이 있다|酸耐性がある
 You are petrification resistant.|你具有石化抗性。|你具有石化抗性。|석화 저항이 있다.|石化耐性がある。
 You were petrification resistant.|你曾具有石化抗性。|你曾具有石化抗性。|석화 저항이 있었다.|石化耐性があった。
-petrification resistant|具有石化抗性|具有石化抗性|석화 저항이 있다|石化耐性がある
 You are level-drain resistant.|你具有等級吸取抗性。|你具有等级吸取抗性。|레벨 흡수 저항이 있다.|レベル吸収耐性がある。
 You were level-drain resistant.|你曾具有等級吸取抗性。|你曾具有等级吸取抗性。|레벨 흡수 저항이 있었다.|レベル吸収耐性があった。
 level-drain resistant|具有等級吸取抗性|具有等级吸取抗性|레벨 흡수 저항이 있다|レベル吸収耐性がある
@@ -3333,7 +3270,6 @@ You were invisible to others.|你曾別人看不見你。|你曾别人看不见�
 invisible to others|別人看不見你|别人看不见你|다른 이에게 보이지 않는다|他者から見えない
 You are very fast.|你行動非常迅速。|你行动非常迅速。|매우 빠르다.|とても素早い。
 You were very fast.|你曾行動非常迅速。|你曾行动非常迅速。|매우 빨랐다.|とても素早かった。
-very fast|行動非常迅速|行动非常迅速|매우 빠르다|とても素早い
 You are fast.|你行動迅速。|你行动迅速。|빠르다.|素早い。
 You were fast.|你曾行動迅速。|你曾行动迅速。|빨랐다.|素早かった。
 You are harmed by silver.|你會被銀傷害。|你会被银伤害。|은에 해를 입는다.|銀で傷つく。
@@ -3351,10 +3287,6 @@ terminally sick from food poisoning|因食物中毒而病危|因食物中毒而�
 You are terminally sick from illness.|你因疾病而病危。|你因疾病而病危。|병으로 위독하다.|病気で危篤だ。
 You were terminally sick from illness.|你曾因疾病而病危。|你曾因疾病而病危。|병으로 위독했다.|病気で危篤だった。
 terminally sick from illness|因疾病而病危|因疾病而病危|병으로 위독하다|病気で危篤だ
-You are guarded.|你受到守護。|你受到守护。|수호받고 있다.|守護されている。
-You were guarded.|你曾受到守護。|你曾受到守护。|수호받고 있었다.|守護されていた。
-You are warded.|你受到庇護。|你受到庇护。|가호를 받고 있다.|加護を受けている。
-You were warded.|你曾受到庇護。|你曾受到庇护。|가호를 받고 있었다.|加護を受けていた。
 You are protected from shape changers.|你免受變形者影響。|你免受变形者影响。|변신자로부터 보호받고 있다.|変身生物から守られている。
 You were protected from shape changers.|你曾免受變形者影響。|你曾免受变形者影响。|변신자로부터 보호받고 있었다.|変身生物から守られていた。
 protected from shape changers|免受變形者影響|免受变形者影响|변신자로부터 보호받고 있다|変身生物から守られている
@@ -3431,7 +3363,6 @@ a box|一個箱子|一个箱子|상자|箱
 
 # --- cmd.c: command descriptions and prompts --------------------------------
 "Yes" or "No":|「是」或「否」：|“是”或“否”：|"예" 또는 "아니오":|「はい」か「いいえ」：
-(also commands with no key assignment)|（也包括未指定按鍵的指令）|（也包括未指定按键的指令）|(키가 지정되지 않은 명령 포함)|（キー未割り当てのコマンドも含む）
 '{1}' prefix has no effect for the {2:t} command.|「{1}」前綴對{2}指令沒有作用。|“{1}”前缀对{2}指令没有作用。|'{1}' 접두어는 {2} 명령에 효과가 없다.|「{1}」接頭辞は{2}コマンドには効果がない。
 Double {1} prefix, canceled.|重複的 {1} 前綴，已取消。|重复的 {1} 前缀，已取消。|{1} 접두어가 중복되어 취소되었다.|{1} 接頭辞が重複したので取り消した。
 The {1:t} command does not accept '{2}' prefix.|{1}指令不接受「{2}」前綴。|{1}指令不接受“{2}”前缀。|{1} 명령은 '{2}' 접두어를 받지 않는다.|{1}コマンドは「{2}」接頭辞を受け付けない。
@@ -3441,8 +3372,6 @@ Extended command list search phrase|擴充指令清單搜尋字詞|扩展指令�
 Switch back from search|從搜尋切換回來|从搜索切换回来|검색에서 돌아가기|検索から戻る
 Switch to showing all alphabetically, including debugging commands|切換為依字母顯示全部，包括除錯指令|切换为按字母显示全部，包括调试指令|디버그 명령을 포함해 모두 알파벳순으로 보기|デバッグコマンドを含め全部をアルファベット順に表示
 Switch to showing debugging commands in separate section|切換為在獨立區段顯示除錯指令|切换为在单独区段显示调试指令|디버그 명령을 별도 구역에 보기|デバッグコマンドを別の区分に表示
-Switch to including commands that don't autocomplete|切換為包含不會自動完成的指令|切换为包含不会自动补全的指令|자동 완성되지 않는 명령 포함하기|自動補完されないコマンドを含める
-Switch to excluding commands that don't autocomplete|切換為排除不會自動完成的指令|切换为排除不会自动补全的指令|자동 완성되지 않는 명령 제외하기|自動補完されないコマンドを除外する
 Debugging Extended Commands|除錯用擴充指令|调试用扩展指令|디버그 확장 명령|デバッグ用拡張コマンド
 Prefix: for digits when preceding a command with a count|前綴：在指令前輸入次數時使用的數字|前缀：在指令前输入次数时使用的数字|접두어: 명령 앞에 횟수를 붙일 때의 숫자|接頭辞：コマンドの前に回数を付けるときの数字
 start of, or continuation of, a count|次數的開頭或延續|次数的开头或延续|횟수의 시작 또는 이어짐|回数の始まりまたは続き
@@ -3451,8 +3380,6 @@ You can't guess the size of {1:t} area.|你無法估計{1}區域的大小。|你
 You guess {1:t} to be {2:d} {3:t}.|你估計{1}有 {2} {3}。|你估计{1}有 {2} {3}。|{1}이(가) {2} {3}일 거라고 짐작한다.|{1}は {2} {3}だと見当をつけた。
 {1:t} achievement revoked.|{1}成就已撤銷。|{1}成就已撤销。|{1} 업적이 취소되었다.|{1}の実績が取り消された。
 nothing: unbind the key|無：解除按鍵綁定|无：解除按键绑定|없음: 키 지정 해제|なし：キー割り当てを解除
-an obstacle.|一個障礙物。|一个障碍物。|장애물.|障害物。
-interesting is seen.|值得注意的東西出現。|值得注意的东西出现。|흥미로운 것이 보일 때까지.|気になるものが見えるまで。
 as specified in the Guidebook|如指南中所述|如指南中所述|안내서에 적힌 대로|ガイドブックにあるとおり
 in your current form|以你目前的形態|以你目前的形态|현재 모습으로는|今の姿では
 other than up or down|上下以外|上下以外|위나 아래 말고|上下以外

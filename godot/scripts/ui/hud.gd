@@ -236,8 +236,10 @@ func toggle_inventory() -> void:
 func _refresh_inventory() -> void:
 	_inventory.clear()
 	for it in model.inventory:
-		var text: String = it.text if it.header else "%s - %s" % [it.letter, it.text]
-		var idx := _inventory.add_item(Session.core_text(text), _icon(it.glyph), not it.header)
+		var text: String = Session.core_text(it.text)
+		if not it.header:
+			text = "%s - %s" % [it.letter, text]
+		var idx := _inventory.add_item(text, _icon(it.glyph), not it.header)
 		if it.header:
 			_inventory.set_item_custom_fg_color(idx, Color(0.95, 0.75, 0.35))
 
