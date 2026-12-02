@@ -12,6 +12,48 @@ the HUD, menus and localisation.
 | SCons | 4.11.1 |
 | Noto Sans CJK (fetched) | `Sans2.004` |
 
+## Download
+
+You don't need a compiler or Godot to play. CI builds the game for each
+platform on every push to `main`. To get the newest build:
+
+1. Open [CI's successful runs on `main`](https://github.com/ambrosetse/game-nethack-client/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
+   and click the top run.
+2. Under **Artifacts**, download the one for your platform:
+
+| Platform | Artifact | Contents |
+|---|---|---|
+| Windows x86_64 | `NetHackGodot-windows-x86_64` | `NetHackGodot.exe`, `NetHackGodot.pck`, `libnethack.windows.*.dll` |
+| macOS universal (Intel and Apple silicon) | `NetHackGodot-macos-universal` | `NetHackGodot.zip`, which holds `NetHack (Godot frontend).app` |
+| Linux x86_64 | `NetHackGodot-linux-x86_64` | `NetHackGodot.x86_64`, `NetHackGodot.pck`, `libnethack.linux.*.so` |
+
+GitHub only lets you download artifacts when you are signed in. Artifacts
+expire after 90 days; if the newest run's have expired, re-run that workflow
+or push to `main` to get fresh ones.
+
+Each artifact arrives as a zip. Unzip it into a folder and keep the files
+together: the game needs its `.pck` and library next to the executable.
+
+- **Windows:** run `NetHackGodot.exe`.
+- **macOS:** unzip `NetHackGodot.zip` as well. The app is not signed by an
+  Apple developer or notarized, so the first time, right-click it and choose
+  **Open**, then confirm. If macOS says the app is damaged, run
+  `xattr -dr com.apple.quarantine "NetHack (Godot frontend).app"` once.
+- **Linux:** run `./NetHackGodot.x86_64`. If unzipping dropped the
+  executable bit, run `chmod +x NetHackGodot.x86_64` first.
+
+### From the command line
+
+`tools/fetch_build.py` downloads the newest successful build into a folder
+without the browser. It needs the GitHub CLI (`gh auth login`):
+
+```sh
+# The Windows build of the checked-out branch, into a folder of your choice
+python3 tools/fetch_build.py /path/to/folder
+# A given branch or platform; --force replaces files already in the folder
+python3 tools/fetch_build.py --branch main --platform linux --force /path/to/folder
+```
+
 ## Building
 
 You need Python 3, SCons (`pip install scons==4.11.1`), a C/C++ compiler and
@@ -93,26 +135,7 @@ godot --headless --path godot --export-release "Linux" export/linux/NetHackGodot
 
 CI (`.github/workflows/ci.yml`) runs all of these steps on each OS. It
 uploads the Windows x86_64, macOS universal and Linux x86_64 builds as
-workflow artifacts.
-
-## Getting the Windows executable
-
-You don't need a compiler or Godot to play on Windows. CI builds the game on
-every push. `tools/fetch_build.py` downloads the newest successful build into
-a folder. It needs the GitHub CLI (`gh auth login`):
-
-```sh
-# The Windows build of the checked-out branch, into a folder of your choice
-python3 tools/fetch_build.py /path/to/folder
-# A given branch or platform; --force replaces files already in the folder
-python3 tools/fetch_build.py --branch main --platform linux --force /path/to/folder
-```
-
-The folder then holds `NetHackGodot.exe`, `NetHackGodot.pck` and the
-`libnethack.windows.*.dll` GDExtension. Keep them together and run
-`NetHackGodot.exe`. You can also download the `NetHackGodot-windows-x86_64`
-artifact from the CI run's page on GitHub. Artifacts expire after 90 days, so
-push again (or re-run CI) to get a fresh one.
+workflow artifacts (see [Download](#download)).
 
 ## Architecture
 
