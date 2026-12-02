@@ -1,16 +1,17 @@
 extends Node
-## Root of the game scene: builds the tile atlas, both map renderers (2D and
-## 3D, sharing Session.model), the HUD, the dialogs and the input mapper, then
-## starts the game chosen in the main menu.
+## Root of the game scene: builds the tile atlases, the three map renderers
+## (2D, isometric and 3D, sharing Session.model), the HUD, the dialogs and the
+## input mapper, then starts the game chosen in the main menu.
 ##
 ## Frontend hotkeys (function keys, so they never clash with NetHack commands):
-##   F1 help (NetHack's '?')   F2 switch 2D/3D   F3 3D camera mode
+##   F1 help (NetHack's '?')   F2 cycle 2D / isometric / 3D   F3 3D camera mode
 ##   F4 inventory panel        F5 message history
 ##   Esc at the command prompt opens the in-game menu.
 
 const TileAtlas = preload("res://scripts/game/tile_atlas.gd")
 const MapView2D = preload("res://scripts/game/map_view_2d.gd")
 const MapView3D = preload("res://scripts/game/map_view_3d.gd")
+const MapViewIso = preload("res://scripts/game/map_view_iso.gd")
 const Hud = preload("res://scripts/ui/hud.gd")
 const Dialogs = preload("res://scripts/ui/dialogs.gd")
 const InputMapper = preload("res://scripts/game/input_mapper.gd")
@@ -18,7 +19,10 @@ const OptionsPanel = preload("res://scripts/ui/options_panel.gd")
 const MENU_SCENE := "res://scenes/main_menu.tscn"
 
 var atlas
+## The isometric view's own atlas; Settings.tileset does not change it.
+var iso_atlas
 var view_2d: Node2D
+var view_iso: Node2D
 var view_3d: Node3D
 var hud: Control
 var dialogs: Control
@@ -40,6 +44,10 @@ func _ready() -> void:
 	view_2d = MapView2D.new()
 	add_child(view_2d)
 	view_2d.setup(model, atlas)
+	iso_atlas = TileAtlas.load_isometric(Session.glyph_table)
+	view_iso = MapViewIso.new()
+	add_child(view_iso)
+	view_iso.setup(model, iso_atlas, Session.glyph_table)
 	view_3d = MapView3D.new()
 	add_child(view_3d)
 	view_3d.setup(model, atlas, Session.glyph_table)
@@ -65,8 +73,10 @@ func _ready() -> void:
 	mapper.setup(model)
 	mapper.blocked = func(): return _modal_open()
 	view_2d.clicked.connect(mapper.on_map_clicked)
+	view_iso.clicked.connect(mapper.on_map_clicked)
 	view_3d.clicked.connect(mapper.on_map_clicked)
 	view_2d.first_drawn.connect(_apply_renderer)
+	view_iso.first_drawn.connect(_apply_renderer)
 
 	Settings.changed.connect(_on_setting)
 	Session.show_history.connect(hud.show_history)
@@ -120,9 +130,9 @@ func _modal_open() -> bool:
 # --- renderers ------------------------------------------------------------
 
 func _apply_renderer() -> void:
-	var three := Settings.renderer == "3d"
-	view_3d.activate(three)
-	view_2d.activate(not three)
+	view_3d.activate(Settings.renderer == "3d")
+	view_2d.activate(Settings.renderer == "2d")
+	view_iso.activate(Settings.renderer != "3d" and Settings.renderer != "2d")
 
 
 func _on_setting(key: String) -> void:
@@ -252,7 +262,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			if not _modal_open():
 				_send_help()
 		KEY_F2:
-			Settings.set_value("renderer", "2d" if Settings.renderer == "3d" else "3d")
+			Settings.set_value("renderer", Settings.next_renderer(Settings.renderer))
 		KEY_F3:
 			view_3d.toggle_camera()
 		KEY_F4:

@@ -7,10 +7,14 @@ extends Node
 signal changed(key: String)
 
 const PATH := "user://settings.cfg"
-## Written as [meta] version.  Files without it come from builds whose
-## default tileset was "original" and saved it whatever the player chose;
-## _migrate() moves them to "illustrated" once.
-const VERSION := 2
+## Written as [meta] version; _migrate() upgrades older files once.
+##   1 (no version): saved the old default tileset "original" whatever the
+##     player chose; moved to "illustrated".
+##   2: saved the old default renderer "2d" whatever the player chose;
+##     moved to "isometric".
+const VERSION := 3
+## F2 and Options cycle through these in order.
+const RENDERERS := ["2d", "isometric", "3d"]
 const LOCALES := ["en", "zh_TW", "zh_CN", "ko", "ja"]
 ## Native names, shown untranslated in the language picker.
 const LOCALE_NAMES := {
@@ -20,7 +24,7 @@ const LOCALE_NAMES := {
 const CJK_FONT := "res://assets/fonts/NotoSansCJKsc-Regular.otf"
 
 var language := "en"
-var renderer := "2d"          # "2d" or "3d"
+var renderer := "isometric"   # one of RENDERERS
 var number_pad := false       # false = vi-keys, true = numpad digits
 ## "illustrated" (default), "original" or "classic" (win/share tiles)
 var tileset := "illustrated"
@@ -51,7 +55,9 @@ func load_settings() -> void:
 	language = _cfg.get_value("ui", "language", _default_language())
 	if not LOCALES.has(language):
 		language = "en"
-	renderer = _cfg.get_value("ui", "renderer", "2d")
+	renderer = _cfg.get_value("ui", "renderer", "isometric")
+	if not RENDERERS.has(renderer):
+		renderer = "isometric"
 	tileset = _cfg.get_value("ui", "tileset", "illustrated")
 	number_pad = _cfg.get_value("input", "number_pad", false)
 	player_name = _cfg.get_value("player", "name", "")
@@ -60,16 +66,25 @@ func load_settings() -> void:
 	gender = _cfg.get_value("player", "gender", "random")
 	align = _cfg.get_value("player", "align", "random")
 	pending_start = _cfg.get_value("boot", "pending_start", {})
-	if int(_cfg.get_value("meta", "version", 1)) < VERSION:
-		_migrate()
+	var version := int(_cfg.get_value("meta", "version", 1))
+	if version < VERSION:
+		_migrate(version)
 		save_settings()
 
 
-## Upgrades settings saved by an older build.  Runs once: save_settings()
-## then writes the current VERSION, so a later explicit choice is kept.
-func _migrate() -> void:
-	if tileset == "original":
+## Upgrades settings saved by an older build (see VERSION).  Runs once:
+## save_settings() then writes the current VERSION, so a later explicit
+## choice is kept.
+func _migrate(from_version: int) -> void:
+	if from_version < 2 and tileset == "original":
 		tileset = "illustrated"
+	if from_version < 3 and renderer == "2d":
+		renderer = "isometric"
+
+
+## The renderer after `current` in the F2 / Options cycle.
+static func next_renderer(current: String) -> String:
+	return RENDERERS[(RENDERERS.find(current) + 1) % RENDERERS.size()]
 
 
 func save_settings() -> void:
