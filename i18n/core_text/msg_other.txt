@@ -1851,6 +1851,179 @@ You touch the {1:t} corpse.|你碰到了{1}的屍體。|你碰到了{1}的尸体
 After losing your gloves, you touch the {1:t} corpse.|手套掉了之後，你碰到了{1}的屍體。|手套掉了之后，你碰到了{1}的尸体。|장갑을 잃은 뒤 {1}의 시체를 만졌다.|手袋を失ったあと、{1}の死体に触れた。
 Falling, {1:t} touches {2:t}.|{1}在跌落時碰到了{2}。|{1}在跌落时碰到了{2}。|떨어지면서 {1}이(가) {2}을(를) 만졌다.|落ちながら{1}は{2}に触れた。
 
+# --- options.c: the options menu and its help ---
+'m' prefix necessary to deliberately walk into lava or water|需要 'm' 前綴才能故意走進熔岩或水中|需要 'm' 前缀才能故意走进熔岩或水中|용암이나 물에 일부러 들어가려면 'm' 접두가 필요|溶岩や水に故意に入るには 'm' 接頭辞が必要
+'single' for first two, then 'full']|前兩次用 'single'，之後用 'full']|前两次用 'single'，之后用 'full']|처음 두 번은 'single', 그다음은 'full']|最初の 2 回は 'single'、その後は 'full']
+('perm_invent' is Off)|（'perm_invent' 已關閉）|（'perm_invent' 已关闭）|('perm_invent' 꺼짐)|（'perm_invent' はオフ）
+(<options> is a list of options separated by commas)|（<options> 是以逗號分隔的選項清單）|（<options> 是以逗号分隔的选项列表）|(<options>는 쉼표로 구분한 옵션 목록)|（<options> はカンマ区切りのオプション一覧）
+(chests/boxes only)|（僅限箱子）|（仅限箱子）|(상자 전용)|（箱のみ）
+(doors only)|（僅限門）|（仅限门）|(문 전용)|（扉のみ）
+(for autopickup)|（用於自動拾取）|（用于自动拾取）|(자동 줍기용)|（自動拾い用）
+(might fail)|（可能會失敗）|（可能会失败）|(실패할 수 있음)|（失敗する場合あり）
+(not applicable)|（不適用）|（不适用）|(해당 없음)|（該当なし）
+(not available)|（無法使用）|（无法使用）|(사용할 수 없음)|（利用不可）
+(see "status highlight rules" below)|（見下方的「狀態醒目規則」）|（见下方的“状态高亮规则”）|(아래 "상태 강조 규칙" 참고)|（下の「ステータス強調ルール」を参照）
+(to be done)|（尚未實作）|（尚未实现）|(구현 예정)|（未実装）
+(via alias: {1})|（經由別名：{1}）|（经由别名：{1}）|(별칭: {1})|（別名経由：{1}）
+({1:d} currently set)|（目前已設定 {1} 項）|（当前已设置 {1} 项）|(현재 {1}개 설정됨)|（現在 {1} 件設定済み）
+, with one exception|，有一個例外|，有一个例外|, 예외 하나 있음|、例外ひとつあり
+, with some exceptions|，有一些例外|，有一些例外|, 예외 몇 개 있음|、例外いくつかあり
+-1 (off, 'z' to move upper-left, 'y' to zap wands)|-1（關閉，'z' 往左上移動，'y' 揮動魔杖）|-1（关闭，'z' 往左上移动，'y' 挥动魔杖）|-1 (끄기, 'z'는 왼쪽 위로 이동, 'y'는 지팡이 휘두르기)|-1（オフ、'z' で左上へ移動、'y' で杖を振る）
+-1=off, y & z swapped|-1=關閉，y 與 z 互換|-1=关闭，y 与 z 互换|-1=끄기, y와 z 바꿈|-1=オフ、y と z を入れ替え
+0 (off)|0（關閉）|0（关闭）|0 (끄기)|0（オフ）
+0 (off: don't highlight status fields)|0（關閉：不醒目顯示狀態欄位）|0（关闭：不高亮显示状态栏位）|0 (끄기: 상태 칸 강조 안 함)|0（オフ：ステータス欄を強調しない）
+0=off|0=關閉|0=关闭|0=끄기|0=オフ
+1 (on)|1（開啟）|1（开启）|1 (켜기)|1（オン）
+1=on|1=開啟|1=开启|1=켜기|1=オン
+2 (on, MSDOS compatible)|2（開啟，相容 MSDOS）|2（开启，兼容 MSDOS）|2 (켜기, MSDOS 호환)|2（オン、MSDOS 互換）
+2=on, MSDOS compatible|2=開啟，相容 MSDOS|2=开启，兼容 MSDOS|2=켜기, MSDOS 호환|2=オン、MSDOS 互換
+3 (on, phone-style digit layout)|3（開啟，電話式數字排列）|3（开启，电话式数字排列）|3 (켜기, 전화기식 숫자 배열)|3（オン、電話式の数字配列）
+3=on, except off for perm_invent|3=開啟，perm_invent 除外|3=开启，perm_invent 除外|3=켜기, perm_invent는 끄기|3=オン、perm_invent はオフ
+3=on, phone-style layout|3=開啟，電話式排列|3=开启，电话式排列|3=켜기, 전화기식 배열|3=オン、電話式配列
+4 (on, phone-style layout, MSDOS compatible)|4（開啟，電話式排列，相容 MSDOS）|4（开启，电话式排列，兼容 MSDOS）|4 (켜기, 전화기식 배열, MSDOS 호환)|4（オン、電話式配列、MSDOS 互換）
+4=auto, except off for perm_invent|4=自動，perm_invent 除外|4=自动，perm_invent 除外|4=자동, perm_invent는 끄기|4=自動、perm_invent はオフ
+4=on, phone layout, MSDOS compatible|4=開啟，電話式排列，相容 MSDOS|4=开启，电话式排列，兼容 MSDOS|4=켜기, 전화기식 배열, MSDOS 호환|4=オン、電話式配列、MSDOS 互換
+Accept current choice(s) and dismiss menu|接受目前的選擇並關閉選單|接受当前的选择并关闭菜单|현재 선택을 확정하고 메뉴 닫기|現在の選択を確定してメニューを閉じる
+Advanced|進階|高级|고급|上級
+Always disclose, pick sort order from menu|一律揭露，從選單選擇排序方式|一律揭示，从菜单选择排序方式|항상 공개, 메뉴에서 정렬 순서 선택|常に表示、並び順はメニューで選ぶ
+Always disclose, without prompting|一律揭露，不詢問|一律揭示，不询问|항상 공개, 묻지 않음|常に表示、確認しない
+Auto, except forced off for perm_invent|自動，perm_invent 強制關閉|自动，perm_invent 强制关闭|자동, perm_invent는 강제로 끄기|自動、perm_invent は強制オフ
+Auto, on if display is at least (24+2)x(80+2)|自動，螢幕至少 (24+2)x(80+2) 時開啟|自动，屏幕至少 (24+2)x(80+2) 时开启|자동, 화면이 (24+2)x(80+2) 이상이면 켜기|自動、画面が (24+2)x(80+2) 以上ならオン
+Autopickup what?|自動拾取什麼？|自动拾取什么？|무엇을 자동으로 주울까?|何を自動で拾いますか？
+Autopickup: {1}.|自動拾取：{1}。|自动拾取：{1}。|자동 줍기: {1}.|自動拾い：{1}。
+Behavior|行為|行为|동작|動作
+Boolean options (which can be negated by prefixing them with '!' or "no"):|布林選項（可在前面加上 '!' 或 "no" 來取消）：|布尔选项（可在前面加上 '!' 或 "no" 来取消）：|불리언 옵션 (앞에 '!'나 "no"를 붙이면 반대가 됨):|真偽値オプション（前に '!' か "no" を付けると否定）：
+Cancel menu without making any choice(s)|不做任何選擇並取消選單|不做任何选择并取消菜单|아무것도 선택하지 않고 메뉴 취소|何も選ばずにメニューを取り消す
+Disclosure options for {1}:|{1}的揭露選項：|{1}的揭示选项：|{1}의 공개 옵션:|{1}の表示オプション：
+Do not repeat the message|不重複顯示此訊息|不重复显示此消息|메시지를 반복하지 않음|メッセージを繰り返さない
+Exter a target string and invert all matching entries|輸入目標字串並反轉所有符合的項目|输入目标字符串并反转所有匹配的项目|대상 문자열을 입력하고 일치하는 항목을 모두 반전|対象文字列を入力し、一致する項目をすべて反転
+First page|第一頁|第一页|첫 페이지|最初のページ
+For a brief explanation of how this works, type '?' to select|如需簡短說明，請輸入 '?' 選取|如需简短说明，请输入 '?' 选取|작동 방식의 간단한 설명을 보려면 '?'를 눌러 선택하고|仕組みの簡単な説明を見るには、'?' で選択し
+General|一般|常规|일반|一般
+Go to|前往|前往|이동|移動
+Go to first page|前往第一頁|前往第一页|첫 페이지로 이동|最初のページへ
+Go to last page|前往最後一頁|前往最后一页|마지막 페이지로 이동|最後のページへ
+Go to next page|前往下一頁|前往下一页|다음 페이지로 이동|次のページへ
+Go to previous page|前往上一頁|前往上一页|이전 페이지로 이동|前のページへ
+Hide message|隱藏訊息|隐藏消息|메시지 숨기기|メッセージを隠す
+How to highlight menu headings:|選單標題的醒目方式：|菜单标题的高亮方式：|메뉴 제목 강조 방식:|メニュー見出しの強調方法：
+If not on last page, advance one page;|若不在最後一頁，前進一頁；|若不在最后一页，前进一页；|마지막 페이지가 아니면 한 페이지 넘김;|最後のページでなければ 1 ページ進む；
+Invert current page's selections|反轉本頁的選擇|反转本页的选择|현재 페이지의 선택 반전|現在のページの選択を反転
+Invert selection for all items|反轉所有項目的選擇|反转所有项目的选择|모든 항목의 선택 반전|全項目の選択を反転
+Last page|最後一頁|最后一页|마지막 페이지|最後のページ
+NetHack Options Help:|NetHack 選項說明：|NetHack 选项说明：|NetHack 옵션 도움말:|NetHack オプションのヘルプ：
+Never disclose, without prompting|一律不揭露，不詢問|一律不揭示，不询问|공개하지 않음, 묻지 않음|表示しない、確認しない
+Next page|下一頁|下一页|다음 페이지|次のページ
+No, just start play|不用，直接開始遊戲|不用，直接开始游戏|아니요, 바로 시작|いいえ、すぐに始める
+Off, never show borders|關閉，永不顯示邊框|关闭，永不显示边框|끄기, 테두리 표시 안 함|オフ、枠を表示しない
+On, always show borders|開啟，一律顯示邊框|开启，一律显示边框|켜기, 항상 테두리 표시|オン、常に枠を表示
+On, except forced off for perm_invent|開啟，perm_invent 強制關閉|开启，perm_invent 强制关闭|켜기, perm_invent는 강제로 끄기|オン、perm_invent は強制オフ
+Pan current page to left (perm_invent only)|將本頁向左捲動（僅限 perm_invent）|将本页向左滚动（仅限 perm_invent）|현재 페이지를 왼쪽으로 이동 (perm_invent 전용)|現在のページを左へスクロール（perm_invent のみ）
+Pan current page to right (perm_invent only)|將本頁向右捲動（僅限 perm_invent）|将本页向右滚动（仅限 perm_invent）|현재 페이지를 오른쪽으로 이동 (perm_invent 전용)|現在のページを右へスクロール（perm_invent のみ）
+Pan view|捲動檢視|滚动视图|보기 이동|表示をスクロール
+Previous page|上一頁|上一页|이전 페이지|前のページ
+Prompt for more after the message|訊息後提示「更多」|消息后提示“更多”|메시지 뒤에 더 보기 확인|メッセージの後に続きを確認
+Prompt, with default answer of "Ask" to request sort menu|詢問，預設回答「Ask」以要求排序選單|询问，默认回答“Ask”以请求排序菜单|묻기, 기본 응답은 정렬 메뉴를 요청하는 "Ask"|確認する、既定の答えは並び替えメニューを求める "Ask"
+Prompt, with default answer of "No"|詢問，預設回答「No」|询问，默认回答“No”|묻기, 기본 응답 "No"|確認する、既定の答えは "No"
+Prompt, with default answer of "Yes"|詢問，預設回答「Yes」|询问，默认回答“Yes”|묻기, 기본 응답 "Yes"|確認する、既定の答えは "Yes"
+Remove which|移除哪一個|移除哪一个|무엇을 제거할까|どれを削除
+Right (perm_invent only)|右（僅限 perm_invent）|右（仅限 perm_invent）|오른쪽 (perm_invent 전용)|右（perm_invent のみ）
+Same as Return|與 Return 相同|与 Return 相同|Return과 같음|Return と同じ
+Search and invert matching items|搜尋並反轉符合的項目|搜索并反转匹配的项目|검색해서 일치하는 항목 반전|検索して一致する項目を反転
+See NetHack's "Guidebook" for details.|詳情請參閱 NetHack 的《Guidebook》。|详情请参阅 NetHack 的《Guidebook》。|자세한 내용은 NetHack의 "Guidebook"을 참고하라.|詳しくは NetHack の「Guidebook」を参照。
+Select '{1}' actions:|選擇 '{1}' 的動作：|选择 '{1}' 的动作：|'{1}' 동작 선택:|'{1}' の動作を選択：
+Select all items in entire menu|選取整個選單的所有項目|选取整个菜单的所有项目|메뉴 전체의 모든 항목 선택|メニュー全体の全項目を選択
+Select all items on current page|選取本頁的所有項目|选取本页的所有项目|현재 페이지의 모든 항목 선택|現在のページの全項目を選択
+Select pet highlight attribute|選擇寵物的醒目屬性|选择宠物的高亮属性|애완동물 강조 속성 선택|ペットの強調属性を選択
+Select {1} window placement relative to the map:|選擇{1}視窗相對於地圖的位置：|选择{1}窗口相对于地图的位置：|지도를 기준으로 {1} 창의 위치 선택:|マップに対する{1}ウィンドウの位置を選択：
+Set options as OPTIONS=<options> in {1}|在{1}中以 OPTIONS=<options> 設定選項|在{1}中以 OPTIONS=<options> 设置选项|{1}에서 OPTIONS=<options> 형식으로 옵션 설정|{1}で OPTIONS=<options> としてオプションを設定
+Set {1} to what?|要把{1}設定成什麼？|要把{1}设置成什么？|{1}을(를) 무엇으로 설정할까?|{1}を何に設定しますか？
+Show message normally|正常顯示訊息|正常显示消息|메시지를 평소대로 표시|メッセージを通常どおり表示
+Some of the options can only be set before the game is started;|有些選項只能在遊戲開始前設定；|有些选项只能在游戏开始前设置；|일부 옵션은 게임 시작 전에만 설정할 수 있다;|一部のオプションはゲーム開始前にしか設定できない；
+Some options are stored in a game's save file, and will keep saved|有些選項存在遊戲的存檔中，即使你更新了設定檔，|有些选项存在游戏的存档中，即使你更新了配置文件，|일부 옵션은 게임 저장 파일에 기록되어, 설정 파일을 바꿔도|一部のオプションはセーブファイルに保存され、設定ファイルを
+Status|狀態|状态|상태|ステータス
+Status highlighting not supported for {1} interface.|{1}介面不支援狀態醒目顯示。|{1}界面不支持状态高亮显示。|{1} 인터페이스는 상태 강조를 지원하지 않는다.|{1}インターフェースはステータス強調に対応していない。
+The "other settings" can be set with 'O', but when set within the|「其他設定」可以用 'O' 設定，但若在|“其他设置”可以用 'O' 设置，但若在|"기타 설정"은 'O'로 바꿀 수 있지만,|「その他の設定」は 'O' で設定できるが、
+Unselect all items in entire menu|取消選取整個選單的所有項目|取消选取整个菜单的所有项目|메뉴 전체의 모든 항목 선택 해제|メニュー全体の全項目の選択を解除
+Unselect all items on current page|取消選取本頁的所有項目|取消选取本页的所有项目|현재 페이지의 모든 항목 선택 해제|現在のページの全項目の選択を解除
+Use command '#optionsfull' to get the complete options list.|使用指令 '#optionsfull' 取得完整的選項清單。|使用命令 '#optionsfull' 获取完整的选项列表。|전체 옵션 목록은 '#optionsfull' 명령으로 볼 수 있다.|全オプション一覧は '#optionsfull' コマンドで表示できる。
+Yes, do a tutorial|好，進行教學|好，进行教程|예, 튜토리얼 진행|はい、チュートリアルをする
+You can't disable new feature alerts for future versions.|你無法停用未來版本的新功能提醒。|你无法停用未来版本的新功能提醒。|앞으로 나올 버전의 새 기능 알림은 끌 수 없다.|将来のバージョンの新機能通知は無効にできない。
+[To suppress this menu help, toggle off the 'cmdassist' option.]|［若不想顯示此選單說明，請關閉 'cmdassist' 選項。］|［若不想显示此菜单说明，请关闭 'cmdassist' 选项。］|[이 메뉴 도움말을 숨기려면 'cmdassist' 옵션을 끄라.]|［このメニューのヘルプを出さないには 'cmdassist' オプションをオフに。］
+[for consecutive ^P requests, use|［連續按 ^P 時，使用|［连续按 ^P 时，使用|[^P를 연달아 누를 때 사용|［^P を続けて押したときに使う
+[prompt for object class(es), then|［先詢問物品類別，然後|［先询问物品类别，然后|[물건 종류를 먼저 묻고,|［物の種類を尋ねてから、
+[show all available messages,|［顯示所有可用的訊息，|［显示所有可用的消息，|[볼 수 있는 메시지를 모두 표시,|［表示できるメッセージをすべて表示、
+[show one old message at a time,|［一次顯示一則舊訊息，|［一次显示一条旧消息，|[지난 메시지를 하나씩 표시,|［過去のメッセージを 1 件ずつ表示、
+[skip class filtering; always|［略過類別篩選；一律|［跳过类别筛选；一律|[종류 필터링을 건너뛰고 항상|［種類の絞り込みを省略し、常に
+[use menu to choose class(es), then|［用選單選擇類別，然後|［用菜单选择类别，然后|[메뉴로 종류를 고른 다음|［メニューで種類を選んでから、
+add new {1}|新增{1}|新增{1}|새 {1} 추가|{1}を追加
+all except gold, plus unused letters|金幣以外的全部，加上未使用的字母|金币以外的全部，加上未使用的字母|금화를 제외한 전부와 사용하지 않은 글자|金貨以外のすべてと未使用の文字
+all inventory except for gold|金幣以外的所有物品|金币以外的所有物品|금화를 제외한 모든 소지품|金貨以外の全持ち物
+always pick from inventory for Remove and Takeoff|卸下與脫下時一律從物品清單中選取|卸下与脱下时一律从物品列表中选取|벗기와 빼기는 항상 소지품에서 고름|外す・脱ぐときは常に持ち物から選ぶ
+ask y/n for each item in those classes]|逐一詢問這些類別中的每件物品]|逐一询问这些类别中的每件物品]|해당 종류의 물건마다 y/n으로 묻기]|その種類の物ごとに y/n で確認する]
+autopickup exception|自動拾取例外|自动拾取例外|자동 줍기 예외|自動拾いの例外
+compass ('east' or '3s' or '2n,4w')|方位（'east' 或 '3s' 或 '2n,4w'）|方位（'east' 或 '3s' 或 '2n,4w'）|방위 ('east' 또는 '3s' 또는 '2n,4w')|方角（'east'、'3s'、'2n,4w' など）
+configuration file they use their own directives rather than OPTIONS.|設定檔中設定時，使用的是各自的指令而非 OPTIONS。|配置文件中设置时，使用的是各自的指令而非 OPTIONS。|설정 파일에서는 OPTIONS 대신 각자의 지시어를 쓴다.|設定ファイルでは OPTIONS ではなく専用の指示を使う。
+don't show object symbols in menus|選單中不顯示物品符號|菜单中不显示物品符号|메뉴에 물건 기호를 표시하지 않음|メニューに物の記号を表示しない
+exit this menu|離開此選單|退出此菜单|이 메뉴 나가기|このメニューを閉じる
+for "yes" confirmations, require "no" to reject|需要輸入 "yes" 確認時，要輸入 "no" 才能拒絕|需要输入 "yes" 确认时，要输入 "no" 才能拒绝|"yes" 확인에서 거절하려면 "no"를 입력해야 함|"yes" 確認のとき、拒否には "no" が必要
+full|完整|完整|전체|完全
+full compass|完整方位|完整方位|전체 방위|完全な方角
+full compass ('east' or '3south' or '2north,4west')|完整方位（'east' 或 '3south' 或 '2north,4west'）|完整方位（'east' 或 '3south' 或 '2north,4west'）|전체 방위 ('east' 또는 '3south' 또는 '2north,4west')|完全な方角（'east'、'3south'、'2north,4west' など）
+full inventory including gold|包含金幣的所有物品|包含金币的所有物品|금화를 포함한 모든 소지품|金貨を含む全持ち物
+full inventory, plus unused letters|所有物品，加上未使用的字母|所有物品，加上未使用的字母|모든 소지품과 사용하지 않은 글자|全持ち物と未使用の文字
+hide help|隱藏說明|隐藏说明|도움말 숨기기|ヘルプを隠す
+in same area|在同一區域|在同一区域|같은 구역 안|同じ区域内
+in view only|僅限視野內|仅限视野内|시야 안만|視界内のみ
+most recent first]|最新的在前]|最新的在前]|최근 것부터]|新しい順]
+no filtering|不篩選|不筛选|필터링 안 함|絞り込みなし
+no permanent inventory window|沒有常駐物品視窗|没有常驻物品窗口|고정 소지품 창 없음|常時持ち物ウィンドウなし
+none (no coordinates displayed)|無（不顯示座標）|无（不显示坐标）|없음 (좌표 표시 안 함)|なし（座標を表示しない）
+oldest first and most recent last]|最舊的在前，最新的在後]|最旧的在前，最新的在后]|오래된 것부터, 최근 것은 마지막]|古い順、新しいものは最後]
+or press "O" while playing and use the menu.|或在遊戲中按 "O" 使用選單。|或在游戏中按 "O" 使用菜单。|또는 게임 중에 "O"를 눌러 메뉴를 쓰라.|またはプレイ中に "O" を押してメニューを使う。
+or use `NETHACKOPTIONS="<options>"' in your environment|或在環境變數中使用 `NETHACKOPTIONS="<options>"'|或在环境变量中使用 `NETHACKOPTIONS="<options>"'|또는 환경 변수에 `NETHACKOPTIONS="<options>"'를 쓰라|または環境変数で `NETHACKOPTIONS="<options>"' を使う
+screen [row,column]|螢幕［列,欄］|屏幕［行,列］|화면 [행,열]|画面［行,列］
+show help|顯示說明|显示说明|도움말 보기|ヘルプを表示
+show object symbols in headers and menu entries|在標題與選單項目中顯示物品符號|在标题与菜单项目中显示物品符号|제목과 메뉴 항목에 물건 기호 표시|見出しとメニュー項目に物の記号を表示
+show object symbols in individual menu entries|在個別選單項目中顯示物品符號|在单个菜单项目中显示物品符号|각 메뉴 항목에 물건 기호 표시|各メニュー項目に物の記号を表示
+show object symbols in menu header lines|在選單標題列中顯示物品符號|在菜单标题行中显示物品符号|메뉴 제목 줄에 물건 기호 표시|メニューの見出し行に物の記号を表示
+show objsyms in entries if no headers are shown|沒有標題時在項目中顯示物品符號|没有标题时在项目中显示物品符号|제목이 없으면 항목에 물건 기호 표시|見出しがなければ項目に物の記号を表示
+show objsyms in header, in entries if no header|在標題中顯示物品符號，沒有標題時顯示在項目中|在标题中显示物品符号，没有标题时显示在项目中|제목에 물건 기호 표시, 제목이 없으면 항목에|見出しに物の記号を表示、見出しがなければ項目に
+status hilite rules|狀態醒目規則|状态高亮规则|상태 강조 규칙|ステータス強調ルール
+subset: items currently in use|子集：目前使用中的物品|子集：当前使用中的物品|일부: 지금 사용 중인 물건|一部：使用中の物
+the next menu choice, then press <enter> or <return>.|下一個選單項目，然後按 <enter> 或 <return>。|下一个菜单项目，然后按 <enter> 或 <return>。|다음 메뉴 항목을 고른 뒤 <enter>나 <return>을 누르라.|次のメニュー項目を選び、<enter> か <return> を押す。
+those items will not be selectable in the 'O' command's menu.|這些項目在 'O' 指令的選單中將無法選取。|这些项目在 'O' 命令的菜单中将无法选取。|그 항목들은 'O' 명령 메뉴에서 고를 수 없다.|それらの項目は 'O' コマンドのメニューで選べない。
+uration file to change them. Such changes will matter for new games.|也會保留存檔時的值。這類變更只對新遊戲有效。|也会保留存档时的值。这类变更只对新游戏有效。|저장된 값을 유지한다. 그런 변경은 새 게임에만 적용된다.|も保存時の値を保つ。その変更は新しいゲームでのみ有効。
+use another menu for items in those]|再用另一個選單選擇這些類別中的物品]|再用另一个菜单选择这些类别中的物品]|해당 종류의 물건을 다른 메뉴로 고르기]|その種類の物を別のメニューで選ぶ]
+use menu for items in those classes]|用選單選擇這些類別中的物品]|用菜单选择这些类别中的物品]|해당 종류의 물건을 메뉴로 고르기]|その種類の物をメニューで選ぶ]
+use menu of all available items]|使用列出所有可用物品的選單]|使用列出所有可用物品的菜单]|가능한 모든 물건의 메뉴 사용]|使える全物品のメニューを使う]
+values when restoring that game even if you have updated your config-|讀取那場遊戲時仍會保留存檔中的值，即使你更新了設定|读取那场游戏时仍会保留存档中的值，即使你更新了配置|그 게임을 불러올 때 저장된 값을 유지한다. 설정|そのゲームを再開すると保存時の値が使われる。設定
+view help for options menu|檢視選項選單的說明|查看选项菜单的说明|옵션 메뉴 도움말 보기|オプションメニューのヘルプを見る
+when on last page, treat like Return|在最後一頁時，視同 Return|在最后一页时，视同 Return|마지막 페이지에서는 Return처럼 동작|最後のページでは Return と同じ
+y required to enter known trap unless considered harmless|走進已知陷阱需要按 y，除非被視為無害|走进已知陷阱需要按 y，除非被视为无害|알려진 함정에 들어가려면 y 필요 (무해한 것 제외)|既知の罠に入るには y が必要（無害なものを除く）
+y required to pick filter choice 'A' for menustyle:Full|menustyle:Full 下選篩選項 'A' 需要按 y|menustyle:Full 下选筛选项 'A' 需要按 y|menustyle:Full에서 필터 'A'를 고르려면 y 필요|menustyle:Full で絞り込み 'A' を選ぶには y が必要
+y required to pray (supersedes old "prayconfirm" option)|祈禱需要按 y（取代舊的 "prayconfirm" 選項）|祈祷需要按 y（取代旧的 "prayconfirm" 选项）|기도하려면 y 필요 (예전 "prayconfirm" 옵션 대체)|祈るには y が必要（旧 "prayconfirm" オプションの代わり）
+yes vs y to attack a peaceful monster|攻擊友善怪物需輸入 yes 而非 y|攻击友善怪物需输入 yes 而非 y|우호적인 괴물을 공격하려면 y 대신 yes|友好的な怪物を攻撃するには y でなく yes
+yes vs y to break a wand via (a)pply|用 (a)pply 折斷魔杖需輸入 yes 而非 y|用 (a)pply 折断魔杖需输入 yes 而非 y|(a)pply로 지팡이를 부수려면 y 대신 yes|(a)pply で杖を折るには y でなく yes
+yes vs y to change form when lycanthropy is controllable|可控制獸化時變身需輸入 yes 而非 y|可控制兽化时变身需输入 yes 而非 y|수인화를 조절할 수 있을 때 변신하려면 y 대신 yes|獣化を制御できるとき変身するには y でなく yes
+yes vs y to continue eating after first bite when satiated|吃飽時咬第一口後繼續吃需輸入 yes 而非 y|吃饱时咬第一口后继续吃需输入 yes 而非 y|배부를 때 첫입 뒤 계속 먹으려면 y 대신 yes|満腹時に一口目の後も食べ続けるには y でなく yes
+yes vs y to die (explore mode or debug mode)|死亡需輸入 yes 而非 y（探索模式或除錯模式）|死亡需输入 yes 而非 y（探索模式或调试模式）|죽으려면 y 대신 yes (탐험 모드나 디버그 모드)|死ぬには y でなく yes（探検モードかデバッグモード）
+yes vs y to quit or to enter explore mode|離開遊戲或進入探索模式需輸入 yes 而非 y|退出游戏或进入探索模式需输入 yes 而非 y|그만두거나 탐험 모드에 들어가려면 y 대신 yes|ゲームをやめるか探検モードに入るには y でなく yes
+yes vs y to save bones data when dying in debug mode|除錯模式死亡時儲存骸骨資料需輸入 yes 而非 y|调试模式死亡时保存骸骨数据需输入 yes 而非 y|디버그 모드에서 죽을 때 뼈 데이터를 저장하려면 y 대신 yes|デバッグモードで死んだとき骨データを保存するには y でなく yes
+your configuration file|你的設定檔|你的配置文件|당신의 설정 파일|あなたの設定ファイル
+{1:d} (on: highlight status for {2:d} turns)|{1}（開啟：醒目顯示狀態 {2} 回合）|{1}（开启：高亮显示状态 {2} 回合）|{1} (켜기: {2}턴 동안 상태 강조)|{1}（オン：{2} ターンの間ステータスを強調）
+{1} autopickup exceptions|{1} 個自動拾取例外|{1} 个自动拾取例外|자동 줍기 예외 {1}개|自動拾いの例外 {1} 件
+{1} menu colors|{1} 個選單顏色|{1} 个菜单颜色|메뉴 색상 {1}개|メニューの色 {1} 件
+{1} message types|{1} 個訊息類型|{1} 个消息类型|메시지 유형 {1}개|メッセージの種類 {1} 件
+{1} can be set only from NETHACKOPTIONS or {2}.|{1}只能從 NETHACKOPTIONS 或{2}設定。|{1}只能从 NETHACKOPTIONS 或{2}设置。|{1}은(는) NETHACKOPTIONS나 {2}에서만 설정할 수 있다.|{1}は NETHACKOPTIONS か{2}でしか設定できない。
+"{1}" settable only from {2}.|「{1}」只能從{2}設定。|“{1}”只能从{2}设置。|"{1}"은(는) {2}에서만 설정할 수 있다.|「{1}」は{2}でしか設定できない。
+'{1}' option is not supported for '{2}'.|'{2}' 不支援 '{1}' 選項。|'{2}' 不支持 '{1}' 选项。|'{2}'에서는 '{1}' 옵션을 지원하지 않는다.|'{2}' では '{1}' オプションに対応していない。
+'{1}' option toggled on.|'{1}' 選項已開啟。|'{1}' 选项已开启。|'{1}' 옵션을 켰다.|'{1}' オプションをオンにした。
+'{1}' option toggled off.|'{1}' 選項已關閉。|'{1}' 选项已关闭。|'{1}' 옵션을 껐다.|'{1}' オプションをオフにした。
+Feature change alerts disabled for NetHack {1} features and prior.|已停用 NetHack {1} 及更早版本功能的變更提醒。|已停用 NetHack {1} 及更早版本功能的变更提醒。|NetHack {1} 및 이전 기능의 변경 알림을 껐다.|NetHack {1} 以前の機能の変更通知を無効にした。
+There is no underlying support for 'idlecheckpoint' compiled in.|編譯時未包含 'idlecheckpoint' 的底層支援。|编译时未包含 'idlecheckpoint' 的底层支持。|'idlecheckpoint'의 기반 지원이 포함되어 컴파일되지 않았다.|'idlecheckpoint' の基盤機能が組み込まれていない。
+Put "OPTIONS=!tutorial" in {1} to skip this query.|在{1}中加入 "OPTIONS=!tutorial" 即可略過此詢問。|在{1}中加入 "OPTIONS=!tutorial" 即可跳过此询问。|이 질문을 건너뛰려면 {1}에 "OPTIONS=!tutorial"을 넣으라.|この質問を省くには{1}に "OPTIONS=!tutorial" を書く。
+
 # end remaining m–z
 
 # --- status line -------------------------------------------------------------
