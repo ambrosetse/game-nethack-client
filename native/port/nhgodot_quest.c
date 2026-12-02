@@ -44,8 +44,9 @@ static const struct quest_lang quest_langs[QL_COUNT] = {
       "の", "たち" },
 };
 
-/* Values only quest text inserts, which the catalogue does not have:
- * %s, %S, %x, %Z, and the god Set (whose name is also an English word). */
+/* Values quest text inserts that are looked up here first: they are
+ * common English words ("see", "son", "Set"), so a catalogue row for
+ * the same word elsewhere would give the wrong sense. */
 static const struct {
     const char *english, *text[QL_COUNT];
 } quest_terms[] = {
@@ -62,8 +63,8 @@ static const struct {
 
 static boolean quest_english;
 
-/* stinky_nemesis() reads the nemesis' English death message (it looks for
- * words such as "noxious" in it): while set, quest.lua opens in English. */
+/* stinky_nemesis() in questpgr.c scans the nemesis' death message for
+ * English words: while set, quest.lua opens in English. */
 void
 nhgodot_quest_english(int on)
 {

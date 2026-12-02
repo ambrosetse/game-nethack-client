@@ -24,10 +24,10 @@ ENGLISH = os.path.join(ROOT, "thirdparty", "NetHack", "dat", "quest.lua")
 KEPT_KEYS = {"output"}
 KEPT_TABLES = {"msg_fallbacks"}
 
-# convert_line() in questpgr.c builds a line in BUFSZ (256) bytes; the port
-# cuts a name short rather than overflow it (native/port/nhgodot_quest.c).
-# So that no name is cut, a line plus room for its names is held to
-# LINE_BYTES.  Most names are under 30 bytes; the Tourist's artifact is 66.
+# convert_line() in questpgr.c builds each line in a BUFSZ buffer, and the
+# port cuts a name short rather than overflow it.  Holding a line plus room
+# for its names to LINE_BYTES keeps names whole; CODE_ROOM_IN raises the
+# room where a role's names run longer.
 LINE_BYTES = 250
 CODE_ROOM = 30
 CODE_ROOM_IN = {"Tou": {"o": 66, "O": 66}}
