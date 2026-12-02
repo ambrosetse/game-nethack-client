@@ -3610,3 +3610,74 @@ wield (put in use) a weapon|手持（使用）武器|手持（使用）武器|�
 wipe off your face|擦臉|擦脸|얼굴 닦기|顔をぬぐう
 zap (cast) a spell|施放法術|施放法术|주문 시전|呪文を唱える
 zap a wand|揮動魔杖|挥动魔杖|지팡이 휘두르기|杖を振る
+
+# --- insight.c: attribute screen, composed lines (part 2) ----------------
+Your items are protected from fire.|你的物品免受火焰傷害。|你的物品免受火焰伤害。|소지품이 화염(으)로부터 보호받고 있다.|持ち物は炎から守られている。
+Your items were protected from fire.|你的物品曾免受火焰傷害。|你的物品曾免受火焰伤害。|소지품이 화염(으)로부터 보호받고 있었다.|持ち物は炎から守られていた。
+Your items are somewhat protected from fire.|你的物品稍能抵禦火焰。|你的物品稍能抵御火焰。|소지품이 화염(으)로부터 어느 정도 보호받고 있다.|持ち物は炎からいくらか守られている。
+Your items were somewhat protected from fire.|你的物品曾稍能抵禦火焰。|你的物品曾稍能抵御火焰。|소지품이 화염(으)로부터 어느 정도 보호받고 있었다.|持ち物は炎からいくらか守られていた。
+Your items are protected from cold.|你的物品免受寒冷傷害。|你的物品免受寒冷伤害。|소지품이 냉기(으)로부터 보호받고 있다.|持ち物は冷気から守られている。
+Your items were protected from cold.|你的物品曾免受寒冷傷害。|你的物品曾免受寒冷伤害。|소지품이 냉기(으)로부터 보호받고 있었다.|持ち物は冷気から守られていた。
+Your items are somewhat protected from cold.|你的物品稍能抵禦寒冷。|你的物品稍能抵御寒冷。|소지품이 냉기(으)로부터 어느 정도 보호받고 있다.|持ち物は冷気からいくらか守られている。
+Your items were somewhat protected from cold.|你的物品曾稍能抵禦寒冷。|你的物品曾稍能抵御寒冷。|소지품이 냉기(으)로부터 어느 정도 보호받고 있었다.|持ち物は冷気からいくらか守られていた。
+Your items are protected from disintegration.|你的物品免受分解傷害。|你的物品免受分解伤害。|소지품이 분해(으)로부터 보호받고 있다.|持ち物は分解から守られている。
+Your items were protected from disintegration.|你的物品曾免受分解傷害。|你的物品曾免受分解伤害。|소지품이 분해(으)로부터 보호받고 있었다.|持ち物は分解から守られていた。
+Your items are somewhat protected from disintegration.|你的物品稍能抵禦分解。|你的物品稍能抵御分解。|소지품이 분해(으)로부터 어느 정도 보호받고 있다.|持ち物は分解からいくらか守られている。
+Your items were somewhat protected from disintegration.|你的物品曾稍能抵禦分解。|你的物品曾稍能抵御分解。|소지품이 분해(으)로부터 어느 정도 보호받고 있었다.|持ち物は分解からいくらか守られていた。
+Your items are protected from electric shocks.|你的物品免受電擊傷害。|你的物品免受电击伤害。|소지품이 전격(으)로부터 보호받고 있다.|持ち物は電撃から守られている。
+Your items were protected from electric shocks.|你的物品曾免受電擊傷害。|你的物品曾免受电击伤害。|소지품이 전격(으)로부터 보호받고 있었다.|持ち物は電撃から守られていた。
+Your items are somewhat protected from electric shocks.|你的物品稍能抵禦電擊。|你的物品稍能抵御电击。|소지품이 전격(으)로부터 어느 정도 보호받고 있다.|持ち物は電撃からいくらか守られている。
+Your items were somewhat protected from electric shocks.|你的物品曾稍能抵禦電擊。|你的物品曾稍能抵御电击。|소지품이 전격(으)로부터 어느 정도 보호받고 있었다.|持ち物は電撃からいくらか守られていた。
+Your items are protected from acid.|你的物品免受酸液傷害。|你的物品免受酸液伤害。|소지품이 산(으)로부터 보호받고 있다.|持ち物は酸から守られている。
+Your items were protected from acid.|你的物品曾免受酸液傷害。|你的物品曾免受酸液伤害。|소지품이 산(으)로부터 보호받고 있었다.|持ち物は酸から守られていた。
+Your items are somewhat protected from acid.|你的物品稍能抵禦酸液。|你的物品稍能抵御酸液。|소지품이 산(으)로부터 어느 정도 보호받고 있다.|持ち物は酸からいくらか守られている。
+Your items were somewhat protected from acid.|你的物品曾稍能抵禦酸液。|你的物品曾稍能抵御酸液。|소지품이 산(으)로부터 어느 정도 보호받고 있었다.|持ち物は酸からいくらか守られていた。
+You are not hungry.|你不餓。|你不饿。|배고프지 않다.|空腹ではない。
+You were not hungry.|你曾不餓。|你曾不饿。|배고프지 않았다.|空腹ではなかった。
+You are hungry.|你很餓。|你很饿。|배가 고프다.|空腹だ。
+You were hungry.|你曾很餓。|你曾很饿。|배가 고팠다.|空腹だった。
+You are satiated.|你吃得太飽。|你吃得太饱。|배가 너무 부르다.|満腹だ。
+You were satiated.|你曾吃得太飽。|你曾吃得太饱。|배가 너무 불렀다.|満腹だった。
+You are weak from severe hunger.|你因嚴重飢餓而虛弱。|你因严重饥饿而虚弱。|심한 굶주림으로 쇠약하다.|ひどい空腹で衰弱している。
+You were weak from severe hunger.|你曾因嚴重飢餓而虛弱。|你曾因严重饥饿而虚弱。|심한 굶주림으로 쇠약했다.|ひどい空腹で衰弱していた。
+You are fainting due to starvation.|你因飢餓而昏厥。|你因饥饿而昏厥。|굶주림으로 기절하고 있다.|飢えで気を失いかけている。
+You were fainting due to starvation.|你曾因飢餓而昏厥。|你曾因饥饿而昏厥。|굶주림으로 기절하고 있었다.|飢えで気を失いかけていた。
+You are fainted due to starvation.|你因飢餓而昏倒了。|你因饥饿而昏倒了。|굶주림으로 기절했다.|飢えで気絶している。
+You were fainted due to starvation.|你曾因飢餓而昏倒了。|你曾因饥饿而昏倒了。|굶주림으로 기절해 있었다.|飢えで気絶していた。
+You are levitating.|你正在飄浮。|你正在飘浮。|공중에 떠 있다.|浮遊している。
+You were levitating.|你曾正在飄浮。|你曾正在飘浮。|공중에 떠 있었다.|浮遊していた。
+You are levitating, at will.|你能隨意飄浮。|你能随意飘浮。|마음대로 공중에 떠 있다.|意のままに浮遊している。
+You were levitating, at will.|你曾能隨意飄浮。|你曾能随意飘浮。|마음대로 공중에 떠 있었다.|意のままに浮遊していた。
+You are flying.|你正在飛行。|你正在飞行。|날고 있다.|飛んでいる。
+You were flying.|你曾正在飛行。|你曾正在飞行。|날고 있었다.|飛んでいた。
+You are polymorphing periodically.|你會週期性變形。|你会周期性变形。|주기적으로 변신한다.|周期的に変化している。
+You were polymorphing periodically.|你曾會週期性變形。|你曾会周期性变形。|주기적으로 변신했다.|周期的に変化していた。
+You are not subject to light-induced blindness.|你不會因強光而失明。|你不会因强光而失明。|빛 때문에 눈이 멀지 않는다.|光で目がくらむことはない。
+You were not subject to light-induced blindness.|你曾不會因強光而失明。|你曾不会因强光而失明。|빛 때문에 눈이 멀지 않았다.|光で目がくらむことはなかった。
+You had automatic searching.|你曾擁有自動搜尋能力。|你曾拥有自动搜寻能力。|자동 탐색 능력이 있었다.|自動探索の能力があった。
+You had slower digestion.|你曾擁有較慢的消化。|你曾拥有较慢的消化。|소화가 느렸다.|消化が遅かった。
+You have fixed abilities.|你擁有固定的能力值。|你拥有固定的能力值。|능력치가 고정되어 있다.|能力値が固定されている。
+You had fixed abilities.|你曾擁有固定的能力值。|你曾拥有固定的能力值。|능력치가 고정되어 있었다.|能力値が固定されていた。
+You had extra luck.|你曾擁有額外的運氣。|你曾拥有额外的运气。|추가 행운이 있었다.|運が上乗せされていた。
+You had reduced luck.|你曾擁有較差的運氣。|你曾拥有较差的运气。|행운이 줄어 있었다.|運が下がっていた。
+You had reduced poison gas damage.|你曾擁有較少的毒氣傷害。|你曾拥有较少的毒气伤害。|독가스 피해가 줄어들었다.|毒ガスのダメージが減っていた。
+You can cling to the ceiling.|你能攀附在天花板上。|你能攀附在天花板上。|천장에 달라붙을 수 있다.|天井に張り付ける。
+You could cling to the ceiling.|你曾能攀附在天花板上。|你曾能攀附在天花板上。|천장에 달라붙을 수 있었다.|天井に張り付けた。
+You could walk on water.|你曾能在水上行走。|你曾能在水上行走。|물 위를 걸을 수 있었다.|水の上を歩けた。
+You could survive without air.|你曾能不需要空氣也能存活。|你曾能不需要空气也能存活。|공기 없이도 살 수 있었다.|空気なしでも生きられた。
+You could breathe water.|你曾能在水中呼吸。|你曾能在水中呼吸。|물속에서 숨 쉴 수 있었다.|水中で呼吸できた。
+You could walk through walls.|你曾能穿牆而過。|你曾能穿墙而过。|벽을 통과해 걸을 수 있었다.|壁をすり抜けられた。
+You could lay eggs.|你曾能產卵。|你曾能产卵。|알을 낳을 수 있었다.|卵を産めた。
+You could recognize detrimental food.|你曾能辨認有害的食物。|你曾能辨认有害的食物。|해로운 음식을 알아볼 수 있었다.|有害な食べ物を見分けられた。
+You can change shape.|你能改變形態。|你能改变形态。|모습을 바꿀 수 있다.|姿を変えられる。
+You could change shape.|你曾能改變形態。|你曾能改变形态。|모습을 바꿀 수 있었다.|姿を変えられた。
+You fall asleep uncontrollably.|你會不由自主地睡著。|你会不由自主地睡着。|주체할 수 없이 잠에 빠진다.|抑えきれずに眠り込んでしまう。
+You fell asleep uncontrollably.|你曾不由自主地睡著。|你曾不由自主地睡着。|주체할 수 없이 잠에 빠졌다.|抑えきれずに眠り込んでいた。
+You hunger rapidly.|你很快就會餓。|你很快就会饿。|금방 배가 고파진다.|すぐに腹が減る。
+You hungered rapidly.|你曾很快就會餓。|你曾很快就会饿。|금방 배가 고파졌다.|すぐに腹が減っていた。
+You would see invisible if not blind.|若沒有失明，你能看見隱形的東西。|若没有失明，你能看见隐形的东西。|눈이 멀지 않았다면 투명한 것을 볼 수 있을 것이다.|目が見えれば見えないものが見えるだろう。
+You will see invisible when not blind.|失明好了之後，你就能看見隱形的東西。|失明好了之后，你就能看见隐形的东西。|눈이 보이게 되면 투명한 것을 볼 수 있을 것이다.|目が見えるようになれば見えないものが見える。
+You would have seen invisible when not blind.|若沒有失明，你本能看見隱形的東西。|若没有失明，你本能看见隐形的东西。|눈이 멀지 않았다면 투명한 것을 볼 수 있었을 것이다.|目が見えていれば見えないものが見えただろう。
+You would have seen invisible if not blind.|若沒有失明，你本能看見隱形的東西。|若没有失明，你本能看见隐形的东西。|눈이 멀지 않았다면 투명한 것을 볼 수 있었을 것이다.|目が見えていれば見えないものが見えただろう。
+You see invisible.|你能看見隱形的東西。|你能看见隐形的东西。|투명한 것을 볼 수 있다.|見えないものが見える。
+You saw invisible.|你曾能看見隱形的東西。|你曾能看见隐形的东西。|투명한 것을 볼 수 있었다.|見えないものが見えていた。
