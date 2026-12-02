@@ -275,6 +275,7 @@ a compatible licence and record it in `assets/LICENSES.md`.
 | Extracted engine strings are current | `python3 tools/extract_core_strings.py --check` |
 | Core-text matcher (cases shared with the GDScript tests; time bound on 10,000 rows) | `build/<platform>/nethack_native_test --core-text godot/tests` |
 | Translated data files open for the language | `build/<platform>/nethack_native_test --dat-i18n build/dat-i18n-test` |
+| Worn engravings stay valid UTF-8 | `build/<platform>/nethack_native_test --wipeout` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
 | Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset and view settings, isometric picking and draw order) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
 | Exported build loads the illustrated and isometric tilesets | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |

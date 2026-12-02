@@ -26,7 +26,7 @@ real	ko	          .  direct at yourself	          .  자신에게
 real	zh_TW	cmdassist: Invalid direction key!\n\nValid direction keys are:\n          y  k  u\n           \\ | / \n          h- . -l\n           / | \\ \n          b  j  n\n\n          <  up\n          >  down\n          .  direct at yourself\n\n(Suppress this message with !cmdassist in config file.)	操作提示：無效的方向鍵！\n\n有效的方向鍵：\n          y  k  u\n           \\ | / \n          h- . -l\n           / | \\ \n          b  j  n\n\n          <  向上\n          >  向下\n          .  對自己\n\n（在設定檔中加入 !cmdassist 可關閉此訊息。）
 fixture	zh_TW	You see here a +0 dagger.	你看到這裡有一份+0 匕首。
 fixture	zh_TW	You see here 2 uncursed food rations.	你看到這裡有2 份未受詛咒的口糧。
-fixture	ko	You see here 2 uncursed food rations.	여기에 저주받지 않은 식량 2개이(가) 있다.
+fixture	ko	You see here 2 uncursed food rations.	여기에 저주받지 않은 식량 2개가 있다.
 fixture	zh_CN	The newt bites!	蝾螈咬了你！
 fixture	ja	You hit the newt!	イモリに命中した！
 fixture	ja	2 food rations	食料 2 個
@@ -38,6 +38,17 @@ fixture	ja	2 food rations (y)	食料 2 個 (y)
 fixture	ko	You have 120 gold pieces.	금화 120개를 가지고 있다.
 fixture	ko	You have many gold pieces.	You have many gold pieces.
 fixture	en	The newt bites!	The newt bites!
+fixture	ko	You hit the newt!	영원을 쳤다!
+fixture	ko	The newt bites!	영원이 물었다!
+fixture	ko	The newt turns to water.	영원은 물로 변했다.
+fixture	ko	The tree turns to the newt.	나무는 영원으로 변했다.
+fixture	ko	The tree turns to a dagger.	나무는 단검으로 변했다.
+fixture	ko	The tree and the newt fight.	나무와 영원이 싸운다.
+fixture	ko	The newt and the tree fight.	영원과 나무가 싸운다.
+fixture	ko	It is called 나무.	나무라고 불린다.
+fixture	ko	It is called 영원.	영원이라고 불린다.
+fixture	ko	It is called Agnes.	Agnes(이)라고 불린다.
+fixture	ja	The newt turns to water.	イモリは水に変わった。
 real	zh_TW	a blessed +2 long sword (weapon in hand)	祝福的+2 長劍（手持武器）
 real	ja	2 uncursed potions of see invisible	呪われていない透明視の薬2個
 real	ko	a +1 ring of protection (on left hand)	+1 보호의 반지 (왼손에 낌)

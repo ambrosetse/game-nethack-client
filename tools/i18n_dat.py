@@ -47,10 +47,21 @@ COMPILED = {
 # dat/*.lua (quest.lua's quest text) is also copied as it is
 COPIED = ["help", "hh", "cmdhelp", "keyhelp", "history", "opthelp", "optmenu",
           "usagehlp", "wizhelp", "tribute", "porthelp"]
-# the engine reads these a line at a time into fixed buffers (bytes,
-# newline included): oracles.txt into COLNO, everything else into BUFSZ
-LINE_LIMIT = {"oracles.txt": 80}
-DEFAULT_LINE_LIMIT = 256
+# The longest line each file may have, in bytes without the newline.
+# makedefs reads its input with fgetline(), which loses everything from a
+# line over 142 bytes to the end of the file (it grows its 144-byte buffer
+# but leaves the NUL from the first read in place), so that bounds every
+# file it compiles.  The game reads oracles.txt into COLNO (80) with the
+# newline, and the copied files into BUFSZ (256) with the newline.
+COMPILED_LINE_LIMIT = 142
+LINE_LIMIT = {"oracles.txt": 78}
+COPIED_LINE_LIMIT = 254
+
+
+def line_limit(name):
+    if name in LINE_LIMIT:
+        return LINE_LIMIT[name]
+    return COMPILED_LINE_LIMIT if name in COMPILED else COPIED_LINE_LIMIT
 
 
 def allowed(name):
@@ -132,7 +143,7 @@ def check(root=DAT_I18N, nh_dat=NH_DAT):
         missing = [loc for loc in LOCALES if name not in present[loc]]
         if missing:
             problems.append("i18n/dat/*/%s: missing for %s" % (name, ", ".join(missing)))
-        limit = LINE_LIMIT.get(name, DEFAULT_LINE_LIMIT)
+        limit = line_limit(name)
         english = os.path.join(nh_dat, name)
         for loc in LOCALES:
             path = os.path.join(root, loc, name)
@@ -148,8 +159,8 @@ def check(root=DAT_I18N, nh_dat=NH_DAT):
                 continue
             lines = text.splitlines(True)
             for n, ln in enumerate(lines, 1):
-                if len(ln.encode("utf-8")) + (0 if ln.endswith("\n") else 1) > limit - 1:
-                    problems.append("%s:%d: line is over %d bytes" % (rel, n, limit - 2))
+                if len(ln.rstrip("\n").encode("utf-8")) > limit:
+                    problems.append("%s:%d: line is over %d bytes" % (rel, n, limit))
             if name == "data.base" and os.path.exists(english):
                 with open(english, encoding="latin-1") as f:
                     want = encyclopedia_keys(f.readlines())

@@ -20,6 +20,9 @@
  *    trailing "," and "'s").  A pattern only matches when every one of its
  *    {n:t} captures translates; otherwise the next pattern is tried, and a
  *    line no pattern fully covers stays English.
+ *  - In Korean, a particle written in both forms right after a slot
+ *    ("{1}을(를)", "{1}(으)로") takes the form the filled value's last
+ *    syllable needs; after anything that is not Hangul it stays as written.
  *  - Patterns are indexed by their leading or trailing literal text, so a
  *    line is only tried against the few patterns that can match it.
  *  - Anything not found comes back unchanged.
@@ -106,6 +109,57 @@ void split_suffix(const std::string &s, std::string &body, std::string &suffix) 
         suffix = body.substr(cut) + suffix;
         body.resize(cut);
     }
+}
+
+/* The code point that ends s (UTF-8), or 0. */
+unsigned last_code_point(const std::string &s) {
+    size_t i = s.size();
+    while (i > 0 && ((unsigned char)s[i - 1] & 0xC0) == 0x80)
+        --i;
+    if (i == 0)
+        return 0;
+    unsigned char lead = (unsigned char)s[i - 1];
+    size_t len = lead < 0x80 ? 1 : lead >= 0xF0 ? 4 : lead >= 0xE0 ? 3 : lead >= 0xC0 ? 2 : 0;
+    if (len != s.size() - i + 1)
+        return 0;
+    unsigned cp = len == 1 ? lead : lead & (0x3F >> (len - 1));
+    for (size_t k = i; k < s.size(); ++k)
+        cp = (cp << 6) | ((unsigned char)s[k] & 0x3F);
+    return cp;
+}
+
+/* Korean particles written in both forms: as written, the form after a
+ * final consonant, the form after a vowel. */
+const char *const kParticles[][3] = {
+    {"\xec\x9d\x84(\xeb\xa5\xbc)", "\xec\x9d\x84", "\xeb\xa5\xbc"}, /* 을(를) */
+    {"\xeb\xa5\xbc(\xec\x9d\x84)", "\xec\x9d\x84", "\xeb\xa5\xbc"}, /* 를(을) */
+    {"\xec\x9d\xb4(\xea\xb0\x80)", "\xec\x9d\xb4", "\xea\xb0\x80"}, /* 이(가) */
+    {"\xea\xb0\x80(\xec\x9d\xb4)", "\xec\x9d\xb4", "\xea\xb0\x80"}, /* 가(이) */
+    {"\xec\x9d\x80(\xeb\x8a\x94)", "\xec\x9d\x80", "\xeb\x8a\x94"}, /* 은(는) */
+    {"\xeb\x8a\x94(\xec\x9d\x80)", "\xec\x9d\x80", "\xeb\x8a\x94"}, /* 는(은) */
+    {"\xea\xb3\xbc(\xec\x99\x80)", "\xea\xb3\xbc", "\xec\x99\x80"}, /* 과(와) */
+    {"\xec\x99\x80(\xea\xb3\xbc)", "\xea\xb3\xbc", "\xec\x99\x80"}, /* 와(과) */
+    {"(\xec\x9c\xbc)", "\xec\x9c\xbc", ""},                            /* (으) */
+    {"(\xec\x9d\xb4)", "\xec\x9d\xb4", ""},                            /* (이) */
+};
+const char *const kEu = "\xec\x9c\xbc"; /* 으 */
+
+/* `text`, the literal after a slot, with a leading two-form particle
+ * resolved for `value`, what filled the slot. */
+std::string ko_particle(const std::string &value, const std::string &text) {
+    unsigned cp = last_code_point(value);
+    if (cp < 0xAC00 || cp > 0xD7A3)
+        return text;
+    unsigned final_consonant = (cp - 0xAC00) % 28; /* 0 none, 8 ㄹ */
+    for (const auto &p : kParticles) {
+        size_t n = std::strlen(p[0]);
+        if (text.compare(0, n, p[0]) != 0)
+            continue;
+        /* (으)로: a final ㄹ takes the vowel form */
+        bool with_final = final_consonant != 0 && !(final_consonant == 8 && !std::strcmp(p[1], kEu));
+        return (with_final ? p[1] : p[2]) + text.substr(n);
+    }
+    return text;
 }
 
 } // namespace
@@ -342,11 +396,12 @@ bool Matcher::patterns(const std::string &s, int lang, int depth, std::string &o
         for (const Segment &seg : p.segs)
             if (seg.capture)
                 kinds[seg.num] = seg.kind;
-        std::string result;
-        bool ok = true;
+        std::string result, filled;
+        bool ok = true, after_slot = false;
         for (const Segment &seg : parse(rows_[p.row][lang + 1])) {
             if (!seg.capture) {
-                result += seg.text;
+                result += lang == kKo && after_slot ? ko_particle(filled, seg.text) : seg.text;
+                after_slot = false;
                 continue;
             }
             if (seg.num >= kMaxCaptures)
@@ -360,6 +415,8 @@ bool Matcher::patterns(const std::string &s, int lang, int depth, std::string &o
                     ok = false;
             }
             result += v;
+            filled = v;
+            after_slot = true;
         }
         if (!ok)
             continue;

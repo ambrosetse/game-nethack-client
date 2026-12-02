@@ -84,6 +84,45 @@ else:
     core_env.Append(CFLAGS=["-include", force, "-w"])
 
 core_src = sorted(glob.glob(NH + "/src/*.c"))
+
+# Core sources the port changes.  Each is compiled from a copy under
+# build/nhsrc/ with these replacements made; the build stops when one no
+# longer occurs exactly once, so a change upstream is looked at rather than
+# compiled past.
+NH_PATCHES = {
+    "engrave.c": [
+        # native/port/nhgodot_engrave.c's wipeout_text() wears whole UTF-8
+        # characters and calls the original under this name
+        ("\nwipeout_text(\n", "\nnhgodot_wipeout_bytes(\n"),
+        # wear a quarter of a random engraving's characters, not its bytes
+        ("wipeout_text(outbuf, (int) (strlen(outbuf) / 4), 0);",
+         "wipeout_text(outbuf, (int) (nhgodot_utf8_len(outbuf) / 4), 0);"),
+    ],
+}
+
+
+def patch_source(target, source, env):
+    name = os.path.basename(str(source[0]))
+    with open(str(source[0]), encoding="latin-1", newline="") as f:
+        text = f.read().replace("\r\n", "\n")  # a Windows checkout may have CRLF
+    for old, new in NH_PATCHES[name]:
+        if text.count(old) != 1:
+            print("ERROR: %s: %r occurs %d times, expected once (NH_PATCHES in SConstruct)"
+                  % (source[0], old, text.count(old)))
+            return 1
+        text = text.replace(old, new)
+    with open(str(target[0]), "w", encoding="latin-1", newline="") as f:
+        f.write('#line 1 "%s"\n' % str(source[0]).replace("\\", "/") + text)
+    return None
+
+
+for name in sorted(NH_PATCHES):
+    upstream = NH + "/src/" + name
+    patched = env.Command(
+        "build/nhsrc/" + name, upstream,
+        Action(patch_source, "Patching %s for the port" % upstream))
+    env.Depends(patched, env.Value(repr(NH_PATCHES[name])))
+    core_src[core_src.index(upstream)] = str(patched[0])
 # cfgfiles.c gets NHGODOT_CFGFILES so nhgodot_force.h can make its sysconf
 # check look in the game directory (see that header).
 cfg_src = [f for f in core_src if os.path.basename(f) == "cfgfiles.c"]
