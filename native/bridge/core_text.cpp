@@ -96,8 +96,9 @@ void split_suffix(const std::string &s, std::string &body, std::string &suffix) 
         size_t start = body.rfind(open, end - 1);
         if (start == std::string::npos || start == 0 || body[start - 1] != ' ')
             break;
-        /* "(y)" defaults are short; longer parentheses are part of the text */
-        if (open == '(' && end - start > 5)
+        /* a prompt's default is one character, "(n)"; any other parenthesis
+         * ("(lit)", "(being worn)") is part of the text */
+        if (open == '(' && end - start != 3)
             break;
         size_t cut = start - 1;
         while (cut > 0 && is_space(body[cut - 1]))

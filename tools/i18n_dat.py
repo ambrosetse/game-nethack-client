@@ -111,7 +111,7 @@ def encyclopedia_keys(lines):
     """data.base lookup keys: the lines that are not comments, not blank and
     not indented body text.  They must stay English (they are matched
     against the names the game looks up)."""
-    return [ln.rstrip("\n") for ln in lines
+    return [ln.rstrip("\r\n") for ln in lines
             if ln.strip() and not ln.startswith(("#", "\t", " "))]
 
 
