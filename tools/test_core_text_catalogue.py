@@ -225,6 +225,7 @@ class Dat(unittest.TestCase):
         for loc in i18n_dat.LOCALES:
             self.put(loc, "help", "說明\n")
             self.put(loc, "data.base", "newt\n\t小型兩棲動物。\n~orc ??m*\norc*\n\t綠色。\n")
+            self.put(loc, "quest.lua", "questtext = {}\n")
         self.assertEqual(i18n_dat.check(self.tr, self.nh), [])
 
     def test_problems(self):

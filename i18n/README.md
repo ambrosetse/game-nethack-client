@@ -24,7 +24,7 @@ of the uses; ties go to the earlier area in this table.
 | Messages: combat and monsters | `core_text/msg_combat.txt` | `uhitm.c mhitu.c mhitm.c mthrowu.c dothrow.c explode.c mcastu.c monmove.c mon.c dog.c dogmove.c makemon.c muse.c steal.c were.c worm.c minion.c wizard.c weapon.c dokick.c` |
 | Messages: items and inventory | `core_text/msg_items.txt` | `invent.c pickup.c mkobj.c o_init.c do_wear.c wield.c worn.c eat.c potion.c read.c apply.c zap.c artifact.c write.c music.c` |
 | Messages: everything else | `core_text/msg_other.txt` | every other `src/*.c`, including `decl.c`'s shared messages |
-| Help and text files | `dat/<locale>/help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp tribute porthelp`, and `dat/<locale>/*.lua` for quest text | `dat/` |
+| Help and text files | `dat/<locale>/help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp tribute porthelp`, and `dat/<locale>/quest.lua` for quest text | `dat/` |
 | Rumours and oracles | `dat/<locale>/rumors.tru rumors.fal oracles.txt engrave.txt epitaph.txt bogusmon.txt` | `dat/` |
 | Encyclopedia | `dat/<locale>/data.base` | `dat/data.base` |
 
@@ -146,6 +146,32 @@ keeps UTF-8 (`native/tools/makedefs_utf8.c`). While the game language is
   the game keeps their file offsets for the whole game. A game restored in
   a different language from the one it was saved in can show a garbled
   oracle.
+
+### Quest text (`quest.lua`)
+
+`quest.lua` holds the quest's messages: the legacy introduction, each
+role's leader, guardians, nemesis and arrival texts, and the angels' and
+demons' taunts. The game loads it each time it shows one, so it follows the
+current language.
+
+- Translate only the strings. Every table key, message name and `output`
+  value stays as in English, and every string keeps exactly the English
+  one's substitution codes (`%p`, `%l`, `%nC`, `%oh` …). CI checks both
+  (`tools/i18n_quest.py`) and loads each copy with the engine's Lua
+  (`nethack_native_test --quest-lua`).
+- The codes insert the player's name, role, rank, god, leader, nemesis,
+  guardians, artifact and places. In a translated game each name comes from
+  the names catalogue (`native/port/nhgodot_quest.c`, called from a patched
+  `questpgr.c`, see `NH_PATCHES` in SConstruct). The modifiers become:
+  `s` a possessive (的, の, 의), `p` a plural (們, たち, 들), `h`/`i`/`j`
+  a pronoun; `a`, `C` and `t` do nothing. `%x` is "see" or "sense" as a
+  verb (看見, 見える, 보인다).
+- Korean: a particle pair written right after a code (`%l을(를)`,
+  `%n이(가)`, `%d와(과)`, `%H(으)로` …) takes the form that fits the name.
+- Each line, plus about 30 bytes for each name it inserts, must fit 250
+  bytes. A text window wraps at about 33 Chinese or Japanese characters.
+- `nethack_native_test --quest GAMEDIR LANG ROLE` plays to the quest home
+  in debug mode and fails on any English left in the legacy or arrival text.
 
 ## Checks
 

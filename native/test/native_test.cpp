@@ -26,7 +26,9 @@
  *
  * NetHack may be freely redistributed.  See license for details.
  */
+#include <algorithm>
 #include <array>
+#include <cctype>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -573,6 +575,244 @@ static int dat_i18n(const std::string &dir) {
     return fails ? 1 : 0;
 }
 
+/* --- quest text ----------------------------------------------------------- */
+
+extern "C" {
+#include "lauxlib.h"
+#include "lua.h"
+#include "lualib.h"
+void nhgodot_quest_english(int on);
+}
+
+static const char *const kQuestLangs[] = {"zh_TW", "zh_CN", "ko", "ja"};
+
+/* Every key path in a Lua table, with the type of what it leads to. */
+static void lua_paths(lua_State *L, int idx, const std::string &prefix,
+                      std::vector<std::string> &out) {
+    idx = lua_absindex(L, idx);
+    lua_pushnil(L);
+    while (lua_next(L, idx)) {
+        std::string key = lua_type(L, -2) == LUA_TSTRING
+                              ? std::string(lua_tostring(L, -2))
+                              : "#" + std::to_string((long long) lua_tointeger(L, -2));
+        std::string path = prefix + "." + key;
+        if (lua_istable(L, -1))
+            lua_paths(L, -1, path, out);
+        else
+            out.push_back(path + ":" + luaL_typename(L, -1));
+        lua_pop(L, 1);
+    }
+}
+
+/* quest.lua as the game opens it now (nhgodot_fopen), run with the
+ * engine's Lua: its key paths and its source. */
+static bool load_quest_lua(std::vector<std::string> &paths, std::string &source,
+                           std::string &err) {
+    FILE *f = nhgodot_fopen("quest.lua", "rb");
+    if (!f) {
+        err = "quest.lua does not open";
+        return false;
+    }
+    std::string src;
+    char buf[8192];
+    size_t n;
+    while ((n = std::fread(buf, 1, sizeof buf, f)) > 0)
+        src.append(buf, n);
+    std::fclose(f);
+    lua_State *L = luaL_newstate();
+    bool ok = luaL_loadbuffer(L, src.data(), src.size(), "quest.lua") == LUA_OK
+              && lua_pcall(L, 0, 0, 0) == LUA_OK;
+    if (!ok) {
+        err = lua_tostring(L, -1) ? lua_tostring(L, -1) : "error";
+    } else if (lua_getglobal(L, "questtext") != LUA_TTABLE) {
+        ok = false;
+        err = "questtext is not a table";
+    } else {
+        paths.clear();
+        lua_paths(L, -1, "questtext", paths);
+        std::sort(paths.begin(), paths.end());
+        source = src;
+    }
+    lua_close(L);
+    return ok;
+}
+
+/* Each language's quest.lua opens in place of the English one, loads with
+ * the engine's Lua and has exactly the English keys; the English file opens
+ * while nhgodot_quest_english() is set (the nemesis gas-cloud check). */
+static int quest_lua(const std::string &dir) {
+    nhgodot_configure(dir.c_str(), 0);
+    int fails = 0;
+    std::vector<std::string> en_paths, paths;
+    std::string en_text, text, err;
+    nhb_set_core_lang(nullptr);
+    if (!load_quest_lua(en_paths, en_text, err)) {
+        std::printf("FAIL quest_lua[en]: %s\n", err.c_str());
+        return 1;
+    }
+    for (const char *lang : kQuestLangs) {
+        nhb_set_core_lang(lang);
+        if (!load_quest_lua(paths, text, err)) {
+            std::printf("FAIL quest_lua[%s]: %s\n", lang, err.c_str());
+            ++fails;
+            continue;
+        }
+        if (text == en_text) {
+            std::printf("FAIL quest_lua[%s]: the English quest.lua was opened\n", lang);
+            ++fails;
+        }
+        if (paths != en_paths) {
+            std::printf("FAIL quest_lua[%s]: keys differ from English (%zu vs %zu)\n", lang,
+                        paths.size(), en_paths.size());
+            ++fails;
+        }
+        nhgodot_quest_english(1);
+        bool english = load_quest_lua(paths, text, err) && text == en_text;
+        nhgodot_quest_english(0);
+        if (!english) {
+            std::printf("FAIL quest_lua[%s]: the English quest.lua did not open on request\n",
+                        lang);
+            ++fails;
+        }
+    }
+    nhb_set_core_lang(nullptr);
+    std::printf(fails ? "quest_lua FAILED (%d)\n" : "quest_lua PASSED (%zu keys)\n",
+                fails ? fails : en_paths.size());
+    return fails ? 1 : 0;
+}
+
+/* A line with ASCII letters left in it once the allowed words are taken out. */
+static bool has_english(std::string line, const std::vector<std::string> &allowed) {
+    for (const std::string &a : allowed)
+        for (size_t p; (p = line.find(a)) != std::string::npos;)
+            line.erase(p, a.size());
+    for (unsigned char c : line)
+        if (std::isalpha(c) && c < 0x80)
+            return true;
+    return false;
+}
+
+/* A debug-mode game in LANG as ROLE: the legacy introduction, then a level
+ * teleport (^V, "?" and the quest home from the menu) to the quest home,
+ * whose arrival text the game shows.  Both texts must be there and have no
+ * English letters left but the player's name. */
+static int quest_entry(const std::string &game_dir_in, const std::string &lang,
+                       const std::string &role) {
+    nhb::Config cfg;
+    cfg.game_dir = game_dir_in;
+    if (cfg.game_dir.back() != '/' && cfg.game_dir.back() != '\\')
+        cfg.game_dir += '/';
+    std::error_code ec;
+    fs::remove_all(fs::path(cfg.game_dir) / "save", ec);
+    cfg.name = "tester";
+    cfg.role = role;
+    cfg.race = "human";
+    cfg.gender = "random";
+    cfg.align = "random";
+    cfg.extra_options = "playmode:debug,legacy,!autopickup,!splash_screen,pettype:none";
+    cfg.seed = 7;
+    nhb_set_core_lang(lang.c_str());
+    if (!nhb::start(cfg)) {
+        std::fprintf(stderr, "FAIL: could not start the worker\n");
+        return 1;
+    }
+    enum { START, ASKED, CHOSE, ARRIVED } phase = START;
+    std::vector<std::string> legacy, arrival;
+    bool game_over = false;
+    auto t0 = std::chrono::steady_clock::now();
+    while (!game_over && phase != ARRIVED) {
+        if (std::chrono::steady_clock::now() - t0 > std::chrono::seconds(60)) {
+            std::fprintf(stderr, "FAIL: timed out in phase %d\n", (int) phase);
+            break;
+        }
+        for (const nhb::Event &ev : nhb::wait(200)) {
+            switch (ev.type) {
+            case NHB_EV_PUTSTR:
+                if (ev.i[2] == 5 /* NHW_TEXT */ || ev.i[2] == 4 /* NHW_MENU */)
+                    (phase == START ? legacy : arrival).push_back(ev.s);
+                break;
+            case NHB_EV_DISPLAY_WINDOW:
+            case NHB_EV_DISPLAY_FILE:
+                if (ev.i[1])
+                    nhb::send_key(27);
+                break;
+            case NHB_EV_REQ_KEY:
+                if (phase == START) {
+                    phase = ASKED;
+                    nhb::send_key(0x16); /* ^V: level teleport */
+                } else if (phase == CHOSE) {
+                    phase = ARRIVED;
+                } else {
+                    nhb::send_key(27);
+                }
+                break;
+            case NHB_EV_REQ_LINE:
+                nhb::send_text(phase == ASKED ? "?" : "", phase != ASKED);
+                break;
+            case NHB_EV_REQ_YN:
+                nhb::send_key(ev.i[0] ? (int) ev.i[0] : 'n');
+                break;
+            case NHB_EV_REQ_EXTCMD:
+                nhb::send_extcmd(-1);
+                break;
+            case NHB_EV_REQ_MENU: {
+                int pick = -1;
+                for (size_t k = 0; phase == ASKED && k < ev.items.size(); ++k)
+                    if (ev.items[k].identifier && contains(ev.items[k].text, "-strt"))
+                        pick = (int) k;
+                if (pick >= 0) {
+                    phase = CHOSE;
+                    nhb::send_menu({pick}, {-1}, false);
+                } else {
+                    nhb::send_menu({}, {}, true);
+                }
+                break;
+            }
+            case NHB_EV_GAME_OVER:
+                game_over = true;
+                break;
+            default:
+                break;
+            }
+        }
+    }
+    nhb::request_save_quit();
+    nhb::join(10000);
+    nhb_set_core_lang(nullptr);
+
+    const std::vector<std::string> allowed = {"tester"};
+    int fails = 0;
+    auto check = [&](const char *what, const std::vector<std::string> &lines) {
+        int text = 0;
+        for (const std::string &ln : lines) {
+            if (ln.find_first_not_of(" \t") == std::string::npos)
+                continue;
+            ++text;
+            std::printf("  %s| %s\n", what, ln.c_str());
+            if (has_english(ln, allowed)) {
+                std::printf("FAIL quest[%s %s] %s has English: %s\n", lang.c_str(),
+                            role.c_str(), what, ln.c_str());
+                ++fails;
+            }
+        }
+        if (text < 2) {
+            std::printf("FAIL quest[%s %s] no %s text was shown\n", lang.c_str(),
+                        role.c_str(), what);
+            ++fails;
+        }
+    };
+    if (phase != ARRIVED) {
+        std::printf("FAIL quest[%s %s] did not reach the quest home\n", lang.c_str(),
+                    role.c_str());
+        ++fails;
+    }
+    check("legacy", legacy);
+    check("arrival", arrival);
+    std::printf(fails ? "quest[%s %s] FAILED (%d)\n" : "quest[%s %s] PASSED\n", lang.c_str(),
+                role.c_str(), fails);
+    return fails ? 1 : 0;
+}
+
 int main(int argc, char **argv) {
     std::string game_dir;
     unsigned long seed = 42;
@@ -582,6 +822,10 @@ int main(int argc, char **argv) {
             return dump_glyphs(argv[++k]);
         if (!std::strcmp(argv[k], "--dat-i18n") && k + 1 < argc)
             return dat_i18n(argv[k + 1]);
+        if (!std::strcmp(argv[k], "--quest-lua") && k + 1 < argc)
+            return quest_lua(argv[k + 1]);
+        if (!std::strcmp(argv[k], "--quest") && k + 3 < argc)
+            return quest_entry(argv[k + 1], argv[k + 2], argv[k + 3]);
         if (!std::strcmp(argv[k], "--core-text"))
             return core_text(k + 1 < argc ? argv[k + 1] : "godot/tests");
         if (!std::strcmp(argv[k], "--play") && k + 1 < argc)
