@@ -1031,6 +1031,9 @@ You stagger under your heavy load. Movement is very hard.|你被沉重的負擔�
 You can barely move under your heavy load. Movement is very hard.|你被沉重的負擔壓得幾乎動不了。行動非常困難。|你被沉重的负担压得几乎动不了。行动非常困难。|무거운 짐에 거의 움직일 수 없다. 움직이기가 매우 힘들다.|重い荷物でほとんど動けない。動くのがとても難しい。
 You stagger under your load. Movement is still very hard.|你被負擔壓得搖搖晃晃。行動仍然非常困難。|你被负担压得摇摇晃晃。行动仍然非常困难。|짐에 비틀거린다. 여전히 움직이기가 매우 힘들다.|荷物によろめいた。まだ動くのがとても難しい。
 You can barely move under your load. Movement is still very hard.|你被負擔壓得幾乎動不了。行動仍然非常困難。|你被负担压得几乎动不了。行动仍然非常困难。|짐에 거의 움직일 수 없다. 여전히 움직이기가 매우 힘들다.|荷物でほとんど動けない。まだ動くのがとても難しい。
+You are beginning to feel hungry.|你開始覺得餓了。|你开始觉得饿了。|배가 고파지기 시작했다.|お腹が空いてきた。
+You feel hungry.|你覺得餓了。|你觉得饿了。|배가 고프다.|お腹が空いた。
+You only feel hungry now.|你現在只覺得餓了。|你现在只觉得饿了。|이제는 배가 고플 뿐이다.|今はお腹が空いているだけだ。
 You feel weak.|你覺得虛弱。|你觉得虚弱。|허약해졌다.|衰弱した。
 You are beginning to feel weak.|你開始覺得虛弱了。|你开始觉得虚弱了。|허약해지기 시작했다.|衰弱し始めた。
 You stop eating.|你停止進食。|你停止进食。|먹는 것을 멈췄다.|食べるのをやめた。
@@ -2465,6 +2468,10 @@ cancel|消除魔力|消除魔力|무력화|無力化
 crack|弄裂|弄裂|파손|破損
 degrade|損壞|损坏|열화|劣化
 destroy|摧毀|摧毁|파괴|破壊
+Your {1:t} dilutes further.|你的{1}被進一步稀釋了。|你的{1}被进一步稀释了。|{1}이(가) 더 묽어졌다.|{1}がさらに薄まった。
+Your {1:t} dilute further.|你的{1}被進一步稀釋了。|你的{1}被进一步稀释了。|{1}이(가) 더 묽어졌다.|{1}がさらに薄まった。
+Your {1:t} dilutes.|你的{1}被稀釋了。|你的{1}被稀释了。|{1}이(가) 묽어졌다.|{1}が薄まった。
+Your {1:t} dilute.|你的{1}被稀釋了。|你的{1}被稀释了。|{1}이(가) 묽어졌다.|{1}が薄まった。
 dilute|稀釋|稀释|희석|希釈
 disenchant|解除附魔|解除附魔|마력 제거|魔力除去
 drain|吸乾|吸干|흡수|吸収

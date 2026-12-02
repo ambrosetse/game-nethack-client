@@ -106,3 +106,9 @@ real	zh_CN	What do you want to dip the long sword into? [abc or ?*]	你要把长
 real	ko	What kinds of thing do you want to pick up? [$a%B or ?*]	어떤 종류의 물건을 집겠습니까? [$a%B or ?*]
 real	zh_TW	This newt corpse tastes terrible!	這個蠑螈的屍體難吃極了！
 real	ko	This jackal corpse is stringy.	이 자칼의 시체는 질기고 힘줄이 많다.
+real	zh_TW	You are beginning to feel hungry.	你開始覺得餓了。
+real	ko	You only feel hungry now.	이제는 배가 고플 뿐이다.
+real	ja	You feel weak.	衰弱した。
+real	zh_CN	You have a little trouble lifting d - a boulder.	你举起 d - 一块巨石 有点吃力。
+real	zh_TW	You have much trouble lifting a boulder.  Continue? [ynq] (q)	你舉起一塊巨石非常吃力。要繼續嗎？ [ynq] (q)
+real	ja	Your potion of healing dilutes.	治癒の薬が薄まった。
