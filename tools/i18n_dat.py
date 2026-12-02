@@ -20,6 +20,15 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
+
+
+def shown(path):
+    """path relative to the repository for messages, or absolute when it is
+    on another drive (Windows: relpath fails across drives)."""
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        return os.path.abspath(path)
 DAT_I18N = os.path.join(ROOT, "i18n", "dat")
 NH_DAT = os.path.join(ROOT, "thirdparty", "NetHack", "dat")
 LOCALES = ["zh_TW", "zh_CN", "ko", "ja"]
@@ -129,7 +138,7 @@ def check(root=DAT_I18N, nh_dat=NH_DAT):
             path = os.path.join(root, loc, name)
             if not os.path.exists(path):
                 continue
-            rel = os.path.relpath(path, ROOT)
+            rel = shown(path)
             with open(path, "rb") as f:
                 raw = f.read()
             try:
