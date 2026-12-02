@@ -723,7 +723,6 @@ Discoveries, by order of discovery within each class|已發現物品，依各類
 * {1:t} ({2:t})|* {1}（{2}）|* {1}（{2}）|* {1} ({2})|* {1}（{2}）
 
 # --- messages the sweep reached -------------------------------------------
-{1:t} picks up {2:t}.|{1}撿起了{2}。|{1}捡起了{2}。|{1}이(가) {2}을(를) 주웠다.|{1}は{2}を拾った。
 You write in the dust with your fingertip.|你用指尖在塵土上寫字。|你用指尖在尘土上写字。|손가락 끝으로 먼지 위에 글을 쓴다.|指先で埃に字を書いた。
 What do you want to write in the dust here?|你想在這裡的塵土上寫什麼？|你想在这里的尘土上写什么？|이곳 먼지 위에 무엇을 쓰겠는가?|ここの埃に何と書く？
 You are bare handed.|你空著手。|你空着手。|맨손이다.|素手だ。

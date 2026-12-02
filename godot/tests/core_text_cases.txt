@@ -8,7 +8,7 @@ real	zh_TW	Dlvl:3	地下 3 層
 real	zh_TW	Hello Agnes, welcome to NetHack! You are a neutral female human Valkyrie.	你好，Agnes，歡迎來到 NetHack！你是中立女性人類女武神。
 real	ko	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.	안녕하세요, Agnes님. NetHack에 오신 것을 환영합니다! 당신은 중립 여성 호빗 발키리입니다.
 real	ko	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.
-real	zh_CN	You hit the newt.	You hit the newt.
+real	zh_CN	You hit the newt.	你击中了蝾螈。
 real	zh_TW	The door opens.	門打開了。
 real	zh_TW	3 arrows hit you	3 arrows hit you
 real	zh_CN		
@@ -30,6 +30,15 @@ real	zh_CN	Your arm gets stuck in a crevice.	你的手臂卡在了裂缝里。
 real	ja	cmdassist: Invalid direction key!	操作ヘルプ：無効な方向キーです！
 real	ko	          .  direct at yourself	          .  자신에게
 real	zh_TW	cmdassist: Invalid direction key!\n\nValid direction keys are:\n          y  k  u\n           \\ | / \n          h- . -l\n           / | \\ \n          b  j  n\n\n          <  up\n          >  down\n          .  direct at yourself\n\n(Suppress this message with !cmdassist in config file.)	操作提示：無效的方向鍵！\n\n有效的方向鍵：\n          y  k  u\n           \\ | / \n          h- . -l\n           / | \\ \n          b  j  n\n\n          <  向上\n          >  向下\n          .  對自己\n\n（在設定檔中加入 !cmdassist 可關閉此訊息。）
+real	zh_TW	You kick at empty space.	你踢了個空。
+real	ja	You hit it.	それに命中した。
+real	ko	Your clumsy kick missed.	서투른 발차기가 빗나갔다.
+real	zh_CN	You kill it!	你杀死了它！
+real	zh_TW	"I'll be back."	「我會回來的。」
+real	zh_TW	You caused 50 zorkmids worth of damage!	你造成了價值 50 佐克幣的損失！
+real	ja	Kick your steed? [yn] (n)	乗騎を蹴りますか？ [yn] (n)
+real	ko	The newt bites!	영원이(가) 당신을 물었다!
+real	ko	The grue bites!	The grue bites!
 fixture	zh_TW	You see here a +0 dagger.	你看到這裡有一份+0 匕首。
 fixture	zh_TW	You see here 2 uncursed food rations.	你看到這裡有2 份未受詛咒的口糧。
 fixture	ko	You see here 2 uncursed food rations.	여기에 저주받지 않은 식량 2개이(가) 있다.
