@@ -9,18 +9,24 @@ real	zh_TW	Hello Agnes, welcome to NetHack! You are a neutral female human Valky
 real	ko	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.	안녕하세요, Agnes님. NetHack에 오신 것을 환영합니다! 당신은 중립 여성 호빗 발키리입니다.
 real	ko	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.
 real	zh_CN	You hit the newt.	You hit the newt.
-real	zh_TW	The door opens.	The door opens.
+real	zh_TW	The door opens.	門打開了。
 real	zh_TW	3 arrows hit you	3 arrows hit you
 real	zh_CN		
 real	zh_TW	Who are you?	你是誰？
 real	ja	Who are you?	あなたは誰ですか？
 real	ko	female	여성
 real	fr	Who are you?	Who are you?
-real	zh_TW	You hear the footsteps of a guard on patrol.	You hear the footsteps of a guard on patrol.
+real	zh_TW	You hear the footsteps of a guard on patrol.	你聽到守衛巡邏的腳步聲。
 real	zh_TW	This door is locked.	這扇門鎖住了。
 real	zh_CN	This door is locked.	这扇门锁住了。
 real	ko	This door is locked.	이 문은 잠겨 있다.
 real	ja	This door is locked.	この扉には鍵がかかっている。
+real	zh_TW	You find a hidden passage.	你發現了一條暗道。
+real	zh_TW	"Hello, Agnes!  Welcome to Asidonhopo's general store!"	「你好，Agnes！歡迎光臨Asidonhopo的雜貨店！」
+real	ko	There is a spider web here.	여기에 거미줄이 있다.
+real	ja	Are you sure you want to pray? [yn] (n)	本当に祈りますか？ [yn] (n)
+real	ja	You disarm your land mine.	自分の地雷を解除した。
+real	zh_CN	Your arm gets stuck in a crevice.	你的手臂卡在了裂缝里。
 real	ja	cmdassist: Invalid direction key!	操作ヘルプ：無効な方向キーです！
 real	ko	          .  direct at yourself	          .  자신에게
 real	zh_TW	cmdassist: Invalid direction key!\n\nValid direction keys are:\n          y  k  u\n           \\ | / \n          h- . -l\n           / | \\ \n          b  j  n\n\n          <  up\n          >  down\n          .  direct at yourself\n\n(Suppress this message with !cmdassist in config file.)	操作提示：無效的方向鍵！\n\n有效的方向鍵：\n          y  k  u\n           \\ | / \n          h- . -l\n           / | \\ \n          b  j  n\n\n          <  向上\n          >  向下\n          .  對自己\n\n（在設定檔中加入 !cmdassist 可關閉此訊息。）
