@@ -1,8 +1,8 @@
 # Core-text catalogue: messages: items & inventory  (english|zh_TW|zh_CN|ko|ja)
 #
 # Messages from the item and inventory sources (see the area table in
-# i18n/README.md).  Owner: S6.
-# Format, placeholders and ownership: i18n/README.md.  After editing run
+# i18n/README.md).  One file per area: a row goes in its source's area.
+# Format, placeholders and areas: i18n/README.md.  After editing run
 #   python3 tools/build_core_text.py
 
 # --- looking at the floor (invent.c) ---------------------------------------

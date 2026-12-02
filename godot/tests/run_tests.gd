@@ -68,7 +68,7 @@ func _run() -> void:
 ## 6. core text: the cases shared with native_test --core-text
 ## (tests/core_text_cases.txt) on the shipped table and on the name fixture;
 ## with the GDExtension loaded, the native and GDScript translators agree on
-## every row of the table; a lookup stays fast with 10,000 rows.
+## every row of the table; a lookup stays fast on a large synthetic table.
 func _check_core_text() -> void:
 	var fixture := CoreText.Matcher.new(_read_catalogue(CORE_TEXT_FIXTURE))
 	var n := 0
@@ -127,16 +127,20 @@ func _check_core_text_native() -> void:
 			% [inputs.size(), CoreText.LANGS.size(), differ])
 
 
-## 10,000 synthetic rows; the indexed matcher must not scan every pattern.
+## 2 * ROWS_HALF synthetic rows; the indexed matcher must not scan every pattern.
 func _check_core_text_speed() -> void:
 	# well above an indexed lookup, well below trying every pattern
 	const BOUND_US := 1000.0
+	const ROWS_HALF := 5000
 	var verbs := ["hit", "miss", "bite", "kick", "zap", "read", "drop", "wield",
 			"quaff", "eat", "see", "hear", "feel", "push"]
 	var rows := []
-	for i in 5000:
+	for i in ROWS_HALF:
 		rows.append(_synthetic_row("Synthetic message number %d is here." % i))
-	for i in 5000:
+	# the names the {1:t} captures below hold: a capture must translate
+	rows.append(_synthetic_row("newt"))
+	rows.append(_synthetic_row("jackal"))
+	for i in ROWS_HALF:
 		var v: String = verbs[i % verbs.size()]
 		match _shape(i):
 			0: rows.append(_synthetic_row("You %s the {1:t} number %d with {2}." % [v, i]))
@@ -147,7 +151,7 @@ func _check_core_text_speed() -> void:
 	var msgs := []
 	var want := 0
 	for k in 2000:
-		var i := (k * 7919) % 5000
+		var i := (k * 7919) % ROWS_HALF
 		if k % 6 == 5:
 			msgs.append("Nothing in the table looks like message %d at all." % i)
 			continue
@@ -175,8 +179,9 @@ func _check_core_text_speed() -> void:
 		_fail("core text speed: %d of %d synthetic messages matched" % [translated, want])
 
 
-## Pattern shapes in roughly the proportions of i18n/engine_strings.txt (the
-## native bench uses the same).
+## Pattern shape of synthetic row i: mostly a leading literal, a fifth a
+## leading capture, 1 in 100 captures at both ends (the native bench uses the
+## same mix).
 func _shape(i: int) -> int:
 	if i % 100 == 2:
 		return 2

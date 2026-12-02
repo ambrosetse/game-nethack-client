@@ -15,7 +15,8 @@
  *   nethack_native_test --core-text [DIR]
  *       Checks the core-text translator (nhb_core_text and its matcher) on
  *       DIR/core_text_cases.txt (default godot/tests, the cases the GDScript
- *       tests also run), and bounds its lookup time on 10,000 rows.
+ *       tests also run), and bounds its lookup time on a large synthetic
+ *       table.
  *
  *   nethack_native_test --dat-i18n SCRATCHDIR
  *       Checks that data files open their translated copy for the current
@@ -358,7 +359,7 @@ static int lang_index(const std::string &lang) {
     return -1;
 }
 
-/* 10,000 synthetic rows (half exact, half patterns of every shape the
+/* 2 * kRowsHalf synthetic rows (half exact, half patterns of every shape the
  * index handles) and a fixed mix of messages; fails when a lookup takes
  * longer than kBoundUs on average, which a scan of every pattern would. */
 static int core_text_bench() {
@@ -381,8 +382,10 @@ static int core_text_bench() {
     };
     for (int i = 0; i < kRowsHalf; ++i)
         add("Synthetic message number " + std::to_string(i) + " is here.");
-    /* pattern shapes in roughly the proportions of i18n/engine_strings.txt:
-     * mostly a leading literal, a fifth a leading capture, ~1% captures at
+    /* the names the {1:t} captures below hold: a capture must translate */
+    add("newt");
+    add("jackal");
+    /* pattern shapes: mostly a leading literal, a fifth a leading capture, ~1% captures at
      * both ends (scanned with a substring prefilter) */
     auto shape = [](int i) { return i % 100 == 2 ? 2 : i % 5 == 1 ? 1 : i % 2 ? 3 : 0; };
     for (int i = 0; i < kRowsHalf; ++i) {

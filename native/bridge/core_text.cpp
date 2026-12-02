@@ -16,9 +16,10 @@
  *    matched against the pattern rows in table order.
  *  - In a pattern, {n} is any non-empty text kept verbatim, {n:d} a number
  *    ([+-]digits) kept verbatim, and {n:t} is translated: whole, else by the
- *    pattern rows (nested up to kMaxDepth; a nested pattern only counts when
- *    all its own {n:t} captures translate), else word by word (handling a
- *    trailing "," and "'s"); if that fails too the capture stays English.
+ *    pattern rows (nested up to kMaxDepth), else word by word (handling a
+ *    trailing "," and "'s").  A pattern only matches when every one of its
+ *    {n:t} captures translates; otherwise the next pattern is tried, and a
+ *    line no pattern fully covers stays English.
  *  - Patterns are indexed by their leading or trailing literal text, so a
  *    line is only tried against the few patterns that can match it.
  *  - Anything not found comes back unchanged.
@@ -311,8 +312,9 @@ void Matcher::candidates(const std::string &s, std::vector<int> &out) const {
     out.erase(std::unique(out.begin(), out.end()), out.end());
 }
 
-/* The first pattern matching s.  At depth > 0 (inside a {n:t} capture) a
- * pattern only counts when each of its {n:t} captures translates. */
+/* The first pattern matching s whose {n:t} captures all translate: a
+ * pattern with a capture it cannot translate does not match, so a line no
+ * row covers stays English rather than half-translated. */
 bool Matcher::patterns(const std::string &s, int lang, int depth, std::string &out) const {
     if (s.empty())
         return false;
@@ -353,7 +355,7 @@ bool Matcher::patterns(const std::string &s, int lang, int depth, std::string &o
                 std::string t;
                 if (capture(v, lang, depth + 1, t))
                     v = t;
-                else if (depth > 0)
+                else
                     ok = false;
             }
             result += v;

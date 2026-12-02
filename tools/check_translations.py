@@ -90,7 +90,7 @@ def check_core_text(godot_dir):
             have = None
         if have != want:
             problems.append("%s is out of date: run python3 tools/build_core_text.py"
-                            % os.path.relpath(path, build_core_text.ROOT))
+                            % build_core_text.shown(path))
     return rows, problems
 
 

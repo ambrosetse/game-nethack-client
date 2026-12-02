@@ -39,7 +39,8 @@ class Catalogue(unittest.TestCase):
         english = [e for e, _ in rows]
         self.assertIn("This door is locked.", english)
         self.assertIn("cmdassist: {1:t}", english)
-        # the rows of the old single table were migrated, not lost
+        # the base rows the frontend relies on (status line, roles,
+        # prompts, floor messages) are present
         for e in ("Dlvl:{1}", "valkyrie", "Really save?", "You see here {1}."):
             self.assertIn(e, english)
 
@@ -107,6 +108,7 @@ class Printf(unittest.TestCase):
 class Extract(unittest.TestCase):
     SRC = r'''
 /* pline("in a comment"); */
+static const char *const insults[] = { "antic", "blackguard" };
 void
 You(const char *line, ...)
 {
@@ -125,6 +127,10 @@ static void f(void)
         help_dir(0, 0, help ? (const char *) 0 : "Invalid direction key!");
     putstr(win, 0, "line one "
                    "continued");
+    nomovemsg = "You pull free.";
+    mesg = " is locked";
+    if (!strcmp(opt, "not for players"))
+        impossible("bad lock state %d", n);
 }
 '''
 
@@ -171,6 +177,12 @@ static void f(void)
             ("msg_other", "prompt", "Kick it?"),
             ("msg_other", "cmdassist", "Invalid direction key!"),
             ("msg_other", "window", "line one continued"),
+            # held in variables and tables, or passed into a name function
+            ("msg_other", "literal", "You pull free."),
+            ("msg_other", "literal", "is locked"),
+            ("msg_other", "literal", "antic"),
+            ("msg_other", "literal", "blackguard"),
+            ("msg_other", "literal", "not a format"),
             ("names", "name", "Archeologist"),
             ("names", "name", "Digger"),
             ("names", "name", "newt"),

@@ -25,6 +25,15 @@ import sys
 LANGS = ["zh_TW", "zh_CN", "ko", "ja"]
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
+
+
+def shown(path):
+    """path relative to the repository for messages, or absolute when it is
+    on another drive (Windows: relpath fails across drives)."""
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:
+        return os.path.abspath(path)
 DEFAULT_CATALOGUE = os.path.join(ROOT, "i18n", "core_text")
 DEFAULT_JSON = os.path.join(ROOT, "godot", "locale", "core_text.json")
 DEFAULT_INC = os.path.join(ROOT, "native", "bridge", "core_text_table.inc")
@@ -74,7 +83,7 @@ def read_table(path, seen=None):
             if not line.strip() or line.startswith("#"):
                 continue
             cols = line.split("|")
-            where = "%s:%d" % (os.path.relpath(path, ROOT), n)
+            where = "%s:%d" % (shown(path), n)
             if len(cols) != len(LANGS) + 1:
                 raise ValueError("%s: expected %d columns (english|%s), got %d"
                                  % (where, len(LANGS) + 1, "|".join(LANGS), len(cols)))
@@ -108,7 +117,7 @@ def read_catalogue(directory):
     extra = [f for f in present if f not in CATALOGUE_FILES]
     if extra:
         raise ValueError("%s: unknown catalogue file(s) %s; add them to CATALOGUE_FILES"
-                         % (os.path.relpath(directory, ROOT), ", ".join(extra)))
+                         % (shown(directory), ", ".join(extra)))
     rows = []
     seen = {}
     for name in CATALOGUE_FILES:
