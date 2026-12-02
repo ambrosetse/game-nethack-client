@@ -24,6 +24,8 @@ of the uses; ties go to the earlier area in this table.
 | Messages: combat and monsters | `core_text/msg_combat.txt` | `uhitm.c mhitu.c mhitm.c mthrowu.c dothrow.c explode.c mcastu.c monmove.c mon.c dog.c dogmove.c makemon.c muse.c steal.c were.c worm.c minion.c wizard.c weapon.c dokick.c` |
 | Messages: items and inventory | `core_text/msg_items.txt` | `invent.c pickup.c mkobj.c o_init.c do_wear.c wield.c worn.c eat.c potion.c read.c apply.c zap.c artifact.c write.c music.c` |
 | Messages: everything else | `core_text/msg_other.txt` | every other `src/*.c`, including `decl.c`'s shared messages |
+| Interface text | `core_text/ui_text.txt` | Text outside the messages that the miss tool finds: character selection, help, option and command menus, the key and command lists, `^X` attributes, the end-of-game disclosure, rank titles on the status line |
+| Generic patterns | `core_text/ui_fallback.txt` | Patterns so general they would shadow a row in any other file, tried last |
 | Help and text files | `dat/<locale>/help hh cmdhelp keyhelp history opthelp optmenu usagehlp wizhelp tribute porthelp`, and `dat/<locale>/*.lua` for quest text | `dat/` |
 | Rumours and oracles | `dat/<locale>/rumors.tru rumors.fal oracles.txt engrave.txt epitaph.txt bogusmon.txt` | `dat/` |
 | Encyclopedia | `dat/<locale>/data.base` | `dat/data.base` |
@@ -115,8 +117,10 @@ So names are translated in two parts:
   `You see here {1:t}.`, `{1:t} bites!`. Mark only the slots that hold a
   name: a `{n}` slot is copied as it is.
 
-`names.txt` is searched last, so a general name pattern such as
-`{1:d} {2:t}` never wins over a message pattern.
+`names.txt` is searched after the message and interface files, so a
+general name pattern such as `{1:d} {2:t}` never wins over a message
+pattern. Only `ui_fallback.txt` comes later. The order is
+`CATALOGUE_FILES` in `tools/build_core_text.py`.
 `godot/tests/core_text_fixture.txt` is a small worked example, and the cases
 in `godot/tests/core_text_cases.txt` show what it produces.
 
@@ -159,3 +163,22 @@ python3 tools/check_translations.py          # validate everything; prints cover
 differs from the English, a duplicate row, stale compiled tables, or a bad
 data-file copy. It also prints, per area, how many extracted engine strings
 have a row. Coverage is only informational and never fails the build.
+
+### Finding untranslated text
+
+```sh
+python3 tools/collect_i18n_misses.py         # needs `scons tests=yes`
+```
+
+plays a fixed tour of the game (character selection, help, options, command
+lists, inventory, look, moves, ^X, a death and its disclosure, and the death
+again for every role) in each of the four languages and lists, per language, every line that came back still
+English, in `build/i18n-misses/<lang>.txt`. Lines that stay English on
+purpose (people's names, paths, option names, command syntax, licences) are
+regular expressions in `i18n/miss_exempt.txt` and go to
+`<lang>.exempt.txt`. Do not commit the lists.
+
+The tool uses the miss log, which also works in the game itself: set
+`NETHACK_I18N_MISSLOG` to a file path and both translators (native and
+GDScript) append each still-English line to it once. Unset, nothing is
+recorded and nothing is opened.

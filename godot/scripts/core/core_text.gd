@@ -13,6 +13,10 @@ const TABLE_PATH := "res://locale/core_text.json"
 const LANGS := ["zh_TW", "zh_CN", "ko", "ja"]
 
 static var _default: Matcher = null
+## Miss log (NETHACK_I18N_MISSLOG, the same switch as the native translator):
+## null until first used, then the open file or false when off.
+static var _miss_log: Variant = null
+static var _miss_seen := {}
 
 
 ## Index of `lang` in the table, or -1 when it is not translated.
@@ -27,7 +31,50 @@ static func translate(text: String, lang: String) -> String:
 		return text
 	if _default == null:
 		_default = Matcher.new(_load_rows())
-	return _default.translate(text, li)
+	var out := _default.translate(text, li)
+	if _miss_log == null:
+		_miss_log = _open_miss_log()
+	if _miss_log is FileAccess:
+		_record_misses(out)
+	return out
+
+
+## The file NETHACK_I18N_MISSLOG names, opened for appending, or false when
+## the variable is unset.  Lines already in it are not written again.
+static func _open_miss_log() -> Variant:
+	var path := OS.get_environment("NETHACK_I18N_MISSLOG")
+	if path.is_empty():
+		return false
+	if FileAccess.file_exists(path):
+		for l in FileAccess.get_file_as_string(path).split("\n"):
+			_miss_seen[l.strip_edges()] = true
+	var f := FileAccess.open(path, FileAccess.READ_WRITE if FileAccess.file_exists(path) else FileAccess.WRITE)
+	if f == null:
+		return false
+	f.seek_end()
+	return f
+
+
+## Append each line of `out` that is still English (ASCII with a letter).
+static func _record_misses(out: String) -> void:
+	for line in out.split("\n"):
+		var key := Matcher._normalise(line)
+		if key.is_empty() or _miss_seen.has(key) or not _still_english(key):
+			continue
+		_miss_seen[key] = true
+		_miss_log.store_line(key)
+		_miss_log.flush()
+
+
+static func _still_english(s: String) -> bool:
+	var letter := false
+	for i in s.length():
+		var c := s.unicode_at(i)
+		if c >= 128:
+			return false
+		if (c >= 65 and c <= 90) or (c >= 97 and c <= 122):
+			letter = true
+	return letter
 
 
 static func _load_rows() -> Array:

@@ -366,9 +366,13 @@ static void
 godot_putstr(winid window, int attr, const char *str)
 {
     struct nhg_window *w = nhg_win(window);
-    const char *text = nhb_core_text(str ? str : "");
+    boolean textwin = w && (w->type == NHW_TEXT || w->type == NHW_MENU);
+    /* a text window is translated whole when it is shown (the frontend's
+     * core_text), so a paragraph the core wrapped over several lines still
+     * matches its row */
+    const char *text = textwin ? (str ? str : "") : nhb_core_text(str ? str : "");
 
-    if (w && (w->type == NHW_TEXT || w->type == NHW_MENU))
+    if (textwin)
         nhg_append_text(w, text);
     if (w && w->type == NHW_MESSAGE)
         nhg_remember_message(text);
@@ -853,16 +857,172 @@ godot_get_color_string(void)
 }
 #endif
 
+/* The tombstone, as genl_outrip() draws it, but with its words translated
+ * and centred by display width: a CJK or Hangul character takes two
+ * columns, so the core's byte-based centring would push the stone's edge. */
+static const char *const nhg_rip_art[] = {
+    "                       ----------",
+    "                      /          \\",
+    "                     /    REST    \\",
+    "                    /      IN      \\",
+    "                   /     PEACE      \\",
+    "                  /                  \\",
+    "                  |                  |",
+    "                  |                  |",
+    "                  |                  |",
+    "                  |                  |",
+    "                  |                  |",
+    "                  |                  |",
+    "                  |                  |",
+    "                 *|     *  *  *      | *",
+    "        _________)/\\\\_//(\\/(/\\)/\\//\\/|_)_______",
+};
+#define NHG_RIP_LINES ((int) SIZE(nhg_rip_art))
+#define NHG_RIP_CENT  28 /* column of the centre of the stone's face */
+#define NHG_RIP_LEN   16 /* columns of text that fit on one line */
+#define NHG_RIP_WORDS 2  /* first of the REST / IN / PEACE lines */
+#define NHG_RIP_NAME  6
+#define NHG_RIP_GOLD  7
+#define NHG_RIP_DEATH 8
+#define NHG_RIP_YEAR  12
+
+/* Bytes and display columns of the UTF-8 character at s. */
+static int
+nhg_char_cols(const char *s, int *bytes)
+{
+    const unsigned char *u = (const unsigned char *) s;
+    unsigned cp;
+    int i, n;
+
+    if (u[0] < 0x80) {
+        *bytes = 1;
+        return 1;
+    }
+    n = (u[0] >= 0xF0) ? 4 : (u[0] >= 0xE0) ? 3 : 2;
+    cp = u[0] & (0x3F >> (n - 1));
+    for (i = 1; i < n; i++) {
+        if ((u[i] & 0xC0) != 0x80) {
+            *bytes = i;
+            return 1;
+        }
+        cp = (cp << 6) | (u[i] & 0x3F);
+    }
+    *bytes = n;
+    return ((cp >= 0x1100 && cp <= 0x115F) || (cp >= 0x2E80 && cp <= 0xA4CF)
+            || (cp >= 0xAC00 && cp <= 0xD7A3) || (cp >= 0xF900 && cp <= 0xFAFF)
+            || (cp >= 0xFE30 && cp <= 0xFE4F) || (cp >= 0xFF00 && cp <= 0xFF60)
+            || (cp >= 0xFFE0 && cp <= 0xFFE6)
+            || (cp >= 0x20000 && cp <= 0x3FFFD))
+               ? 2
+               : 1;
+}
+
+/* Put the first `len` bytes of `text` in the middle of art line `line`. */
+static void
+nhg_rip_center(char lines[][BUFSZ], int line, const char *text, int len)
+{
+    char art[BUFSZ];
+    int cols = 0, b, i, start;
+
+    Strcpy(art, lines[line]);
+    for (i = 0; i < len; i += b)
+        cols += nhg_char_cols(text + i, &b);
+    start = NHG_RIP_CENT - ((cols + 1) >> 1);
+    if (start < 0 || start + cols > (int) strlen(art))
+        return;
+    Snprintf(lines[line], BUFSZ, "%.*s%.*s%s", start, art, len, text,
+             art + start + cols);
+}
+
+int nhgodot_rip_lines(int how, time_t when, char lines[][BUFSZ]);
+
+/* The tombstone's lines for a death of kind `how` at `when`, into `lines`
+ * (room for 15); returns how many.  Not static: native_test
+ * compares the English result with genl_outrip's. */
+int
+nhgodot_rip_lines(int how, time_t when, char lines[][BUFSZ])
+{
+    char buf[BUFSZ], killer[BUFSZ], tmp[BUFSZ];
+    const char *p;
+    long cash;
+    int i, line;
+
+    for (i = 0; i < NHG_RIP_LINES; i++)
+        Snprintf(lines[i], BUFSZ, "%s", nhg_rip_art[i]);
+
+    /* "REST IN PEACE" is translated as one phrase, on the widest of its lines;
+       untranslated, the three words keep their own lines.  The result of
+       nhb_core_text is only valid until its next call, so it is copied. */
+    Snprintf(buf, sizeof buf, "%s", nhb_core_text("REST IN PEACE"));
+    if (strcmp(buf, "REST IN PEACE")) {
+        for (i = NHG_RIP_WORDS; i < NHG_RIP_WORDS + 3; i++) {
+            char *c = strchr(lines[i], '/');
+
+            for (c++; *c && *c != '\\'; c++)
+                *c = ' ';
+        }
+        nhg_rip_center(lines, NHG_RIP_WORDS + 2, buf, (int) strlen(buf));
+    }
+
+    Snprintf(buf, sizeof buf, "%.*s", NHG_RIP_LEN, svp.plname);
+    nhg_rip_center(lines, NHG_RIP_NAME, buf, (int) strlen(buf));
+
+    cash = max(gd.done_money, 0L);
+    if (cash > 999999999L)
+        cash = 999999999L;
+    Snprintf(buf, sizeof buf, "%ld Au", cash);
+    nhg_rip_center(lines, NHG_RIP_GOLD, buf, (int) strlen(buf));
+
+    /* the cause of death, translated whole, then wrapped at a space, or
+       between characters in a language that writes none */
+    formatkiller(killer, sizeof killer, how, FALSE);
+    Snprintf(tmp, sizeof tmp, "%s", nhb_core_text(killer));
+    p = tmp;
+    for (line = NHG_RIP_DEATH; line < NHG_RIP_YEAR && *p; line++) {
+        int cols = 0, len = 0, brk = -1, b, c;
+
+        while (p[len]) {
+            c = nhg_char_cols(p + len, &b);
+            if (cols + c > NHG_RIP_LEN)
+                break;
+            if (p[len] == ' ')
+                brk = len;
+            cols += c;
+            len += b;
+        }
+        /* a full line that ends just before a space keeps every word */
+        if (p[len] && p[len] != ' ' && brk > 0)
+            len = brk;
+        nhg_rip_center(lines, line, p, len);
+        p += len;
+        while (*p == ' ')
+            p++;
+    }
+
+    Snprintf(buf, sizeof buf, "%4d",
+             (int) ((yyyymmdd(when) / 10000L) % 10000L));
+    nhg_rip_center(lines, NHG_RIP_YEAR, buf, (int) strlen(buf));
+    return NHG_RIP_LINES;
+}
+
 static void
 godot_outrip(winid window, int how, time_t when)
 {
+    char lines[SIZE(nhg_rip_art)][BUFSZ];
+    int i;
+
     nhb_begin(NHB_EV_OUTRIP);
     nhb_int(0, window);
     nhb_int(1, how);
     nhb_str(svp.plname);
     nhb_post();
-    /* the tombstone text itself goes into the window via putstr */
-    genl_outrip(window, how, when);
+
+    nhgodot_rip_lines(how, when, lines);
+    putstr(window, 0, "");
+    for (i = 0; i < NHG_RIP_LINES; i++)
+        putstr(window, 0, lines[i]);
+    putstr(window, 0, "");
+    putstr(window, 0, "");
 }
 
 static void
@@ -975,7 +1135,7 @@ godot_ctrl_nhwindow(winid window, int request, win_request_info *wri)
 struct window_procs shim_procs = {
     WPID(shim),
     (0 | WC_COLOR | WC_HILITE_PET | WC_INVERSE | WC_EIGHT_BIT_IN
-     | WC_MOUSE_SUPPORT),
+     | WC_MOUSE_SUPPORT | WC_PERM_INVENT),
     (0
 #if defined(SELECTSAVED)
      | WC2_SELECTSAVED

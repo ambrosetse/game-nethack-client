@@ -23,6 +23,11 @@
  *  - Patterns are indexed by their leading or trailing literal text, so a
  *    line is only tried against the few patterns that can match it.
  *  - Anything not found comes back unchanged.
+ *
+ * Miss log: with NETHACK_I18N_MISSLOG set to a file path, every line that
+ * comes back still English (ASCII with a letter in it) while a language is
+ * set is appended to that file once.  Off by default; when unset the cost
+ * is one load of a cached flag per call.
  */
 
 #include "core_text_matcher.h"
@@ -31,7 +36,12 @@
 #include <algorithm>
 #include <atomic>
 #include <cctype>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
+#include <mutex>
+#include <string>
+#include <unordered_set>
 
 namespace nhb_text {
 
@@ -466,6 +476,74 @@ const nhb_text::Matcher &matcher() {
     return m;
 }
 
+/* Lines of a translation result that are still English: ASCII only and
+ * holding a letter.  Translated text, and the frontend passing it through
+ * again, always carries non-ASCII characters. */
+bool still_english(const std::string &line) {
+    bool letter = false;
+    for (unsigned char c : line) {
+        if (c >= 0x80)
+            return false;
+        if (std::isalpha(c))
+            letter = true;
+    }
+    return letter;
+}
+
+class MissLog {
+  public:
+    static MissLog *get() {
+        static MissLog *log = open();
+        return log;
+    }
+
+    void record(const std::string &out) {
+        std::lock_guard<std::mutex> lock(mu_);
+        size_t start = 0;
+        for (;;) {
+            size_t nl = out.find('\n', start);
+            std::string line = out.substr(start, nl == std::string::npos ? std::string::npos : nl - start);
+            std::string key = nhb_text::normalise(line);
+            if (still_english(key) && seen_.insert(key).second) {
+                std::fprintf(f_, "%s\n", key.c_str());
+                std::fflush(f_);
+            }
+            if (nl == std::string::npos)
+                break;
+            start = nl + 1;
+        }
+    }
+
+  private:
+    static MissLog *open() {
+        const char *path = std::getenv("NETHACK_I18N_MISSLOG");
+        if (!path || !*path)
+            return nullptr;
+        MissLog *log = new MissLog();
+        /* lines already in the file (an earlier run) are not added again */
+        if (FILE *in = std::fopen(path, "rb")) {
+            char buf[4096];
+            while (std::fgets(buf, sizeof buf, in)) {
+                std::string l(buf);
+                while (!l.empty() && (l.back() == '\n' || l.back() == '\r'))
+                    l.pop_back();
+                log->seen_.insert(l);
+            }
+            std::fclose(in);
+        }
+        log->f_ = std::fopen(path, "ab");
+        if (!log->f_) {
+            delete log;
+            return nullptr;
+        }
+        return log;
+    }
+
+    std::mutex mu_;
+    std::unordered_set<std::string> seen_;
+    FILE *f_ = nullptr;
+};
+
 } // namespace
 
 extern "C" {
@@ -488,6 +566,8 @@ const char *nhb_core_text(const char *s) {
     if (!s || !*s || lang < 0)
         return s;
     std::string out = matcher().translate(s, lang);
+    if (MissLog *log = MissLog::get())
+        log->record(out);
     if (out == s)
         return s;
     /* callers copy or use the result before translating much more text; a
