@@ -23,7 +23,6 @@ extends SceneTree
 ## 9. tileset: "illustrated" is the default and loads from the imported
 ##    resources, and settings saved by an older build with "original" move to
 ##    "illustrated" once while a later explicit choice is kept.
-##    tests/check_export.gd repeats the load check against an exported .pck.
 ##
 ## Exit status 0 = pass.
 
