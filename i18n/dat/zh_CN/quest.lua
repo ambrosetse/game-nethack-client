@@ -997,1089 +997,953 @@ questtext = {
    },
    Kni = {
       assignquest = {
-         synopsis = "[Pass through %i to reach %n.  Destroy %ni and return with %o.]",
+         synopsis = "[穿越%i找到%n。消灭%ni，带着%o回来。]",
          output = "text",
-         text = [["Ah, %p.  Thou art truly ready, as no %c before thee hath
-been.  Hear now Our words:
+         text = [[“啊，%p。汝确实已准备就绪，在汝之前没有任何%c如此。现在听朕说：
 
-"As thou noticed as thou approached %H, a great battle hath
-been fought recently in these fields.  Know thou that Merlin himself
-came to aid Us here as We battled the foul %n.  In the midst of that
-battle, %n struck Merlin a great blow, felling him.  Then, as Our
-forces were pressed back, %n stole %o.
+“汝走近%H时想必已注意到，不久前这片原野上发生过一场大战。汝要知道，
+朕与邪恶的%n交战时，梅林亲自前来助朕。在那场战斗中，%n重创梅林，将
+他击倒。接着，当朕的军队被逼退时，%n偷走了%o。
 
-"We eventually turned the tide, but lost many %cP in doing so.
-Merlin was taken off by his apprentice, but hath not recovered.  We have
-been told that so long as %n possesseth %o,
-Merlin will not regain his health.
+“朕最终扭转了战局，但也因此失去了许多%cP。梅林被他的学徒带走，至今
+仍未康复。朕得知，只要%n仍持有%o，梅林便无法恢复健康。
 
-"We hereby charge thee with this most important of duties:
+“朕在此将这项最重要的职责托付于汝：
 
-"Go forth from this place, to the fens, and there thou wilt find
-%i.  From there, thou must track down %n.  Destroy the
-beast, and return to Us %o.  Only then can
-We restore Merlin to health."]],
+“离开此地，前往沼泽，汝将在那里找到%i。从那里，汝必须追踪到%n。消
+灭那头野兽，把%o带回给朕。唯有如此，朕才能让梅林恢复健康。”]],
       },
       badalign = {
-         synopsis = "[Go and do penance.  Return when you are truly %a.]",
+         synopsis = "[去忏悔吧。等你真正%a之后再回来。]",
          output = "text",
-         text = [["Thou dishonourest Us, %p!  Thou hast strayed from the path of
-chivalry! Go from Our presence and do penance.  Only when thou art again
-pure mayst thou return hence."]],
+         text = [[“汝令朕蒙羞，%p！汝已偏离骑士之道！离开朕的面前，去忏悔吧。唯有当
+汝再次纯洁之时，方可回来。”]],
       },
       badlevel = {
-         synopsis = "[You are not prepared to face %n.  Return when you are %Ra.]",
+         synopsis = "[你还没准备好面对%n。等你成为%Ra之后再回来。]",
          output = "text",
-         text = [["Verily, %p, thou hast done well.  That thou hast survived thus
-far is a credit to thy valor, but thou art yet unprepared for
-the demands required as Our Champion.  %rA, no matter how
-pure, could never hope to defeat the foul %n.
+         text = [[“确实，%p，汝做得很好。汝能存活至今，足以证明汝的英勇，但汝尚未准
+备好承担身为朕之勇士所需的重任。%rA无论多么纯洁，都休想打倒邪恶的
+%n。
 
-"Journey forth from this place, and hone thy skills.  Return to
-Our presence when thou hast attained the noble title of %R."]],
+“离开此地，磨练汝的技艺。等汝获得%R这一高贵头衔时，再回到朕的面前。”]],
       },
       discourage = {
-         "\"A mere %r can never withstand me!\"",
-         "\"I shall kill thee now, and feast!\"",
-         "\"Puny %c.  What manner of death dost thou wish?\"",
-         "\"First thee, %p, then I shall feast upon %l.\"",
-         "\"Hah!  Thou hast failed, %r.  Now thou shalt die.\"",
-         "\"Die, %c.  Thou art as nothing against my might.\"",
-         "\"I shall suck the marrow from thy bones, %c.\"",
-         "\"Let's see...  Baked?  No.  Fried?  Nay.  Broiled?  Yea verily, that is the way I like my %c for dinner.\"",
-         "\"Thy strength waneth, %p.  The time of thy death draweth near.\"",
-         "\"Call upon thy precious %d, %p.  It shall not avail thee.\"",
+         "“区区一个%r永远挡不住我！”",
+         "“我现在就要杀了汝，然后饱餐一顿！”",
+         "“弱小的%c。汝想要哪种死法？”",
+         "“先是汝，%p，然后我要大啖%l。”",
+         "“哈！汝失败了，%r。现在汝就去死吧。”",
+         "“去死吧，%c。在我的力量面前，汝什么都不是。”",
+         "“我要吸干汝骨头里的骨髓，%c。”",
+         "“让我想想……烤的？不。炸的？不行。炙烧？没错，晚餐的%c我就喜欢这样吃。”",
+         "“汝的力气正在衰退，%p。汝的死期将近了。”",
+         "“向汝那宝贝的%d祈求吧，%p。那对汝毫无用处。”",
       },
       encourage = {
-         "\"Remember, %p, follow always the path of %d.\"",
-         "\"Though %n is verily a mighty foe, We have confidence in thy victory.\"",
-         "\"Beware, for %n hath surrounded %niself with hordes of foul creatures.\"",
-         "\"Great treasure, 'tis said, is hoarded in the lair of %n.\"",
-         "\"If thou possessest %o, %p, %ns magic shall therewith be thwarted.\"",
-         "\"The gates of %i are guarded by forces unseen, %p. Go carefully.\"",
-         "\"Return %o to Us quickly, %p.\"",
-         "\"Destroy %n, %p, else %H shall surely fall.\"",
-         "\"Call upon %d when thou art in need.\"",
-         "\"To find %i, thou must keep thy heart pure.\"",
+         "“记住，%p，永远遵循%d之道。”",
+         "“虽然%n确实是强大的敌人，但朕对汝的胜利深具信心。”",
+         "“小心，%n让成群的邪恶生物围绕在%ni身边。”",
+         "“据说，%n的巢穴里囤积着大量宝藏。”",
+         "“如果汝拥有%o，%p，%ns魔法便会因此受挫。”",
+         "“%i的大门由看不见的力量把守着，%p。小心行事。”",
+         "“尽快把%o带回给朕，%p。”",
+         "“消灭%n，%p，否则%H必将陷落。”",
+         "“当汝有需要时，向%d祈求吧。”",
+         "“要找到%i，汝必须保持内心纯洁。”",
       },
       firsttime = {
-         synopsis = "[Signs of battle include long gouges in the walls of %H.]",
+         synopsis = "[战斗的迹象包括%H墙上的长长刻痕。]",
          output = "text",
-         text = [[You materialize in the shadows of %H.  Immediately, you notice
-that something is wrong.  The fields around the castle are trampled and
-withered, as if some great battle has been recently fought.
+         text = [[你在%H的阴影中现身。你立刻注意到有些不对劲。城堡周围的田野被践踏得
+一片狼藉、枯萎凋零，仿佛不久前才发生过一场大战。
 
-Exploring further, you %x long gouges in the walls of %H.
-You know of only one creature that makes those kinds of marks...]],
+进一步探查后，你%x%H的墙上有长长的刻痕。你只知道有一种生物会留下这
+种痕迹……]],
       },
       goal_first = {
-         synopsis = "[You %x the entrance to a cavern inside a hill.]",
+         synopsis = "[你%x山丘内有一个洞窟的入口。]",
          output = "text",
-         text = [[As you exit the swamps, you %x before you a huge, gaping hole in the
-side of a hill.  From within, you smell the foul stench of carrion.
+         text = [[当你走出沼泽，你%x面前的山丘侧面有一个巨大的洞口。从里面，你闻到腐
+肉的恶臭。
 
-The pools on either side of the entrance are fouled with blood, and
-pieces of rusted metal and broken weapons show above the surface.]],
+入口两侧的水池被鲜血污染，生锈的金属碎片和断裂的武器露出水面。]],
       },
       goal_next = {
-         text = "Again, you stand at the entrance to %ns lair.",
+         text = "你又一次站在%ns巢穴入口。",
       },
       gotit = {
-         synopsis = "[You feel the magic of %o.]",
+         synopsis = "[你感觉到%o的魔力。]",
          output = "text",
-         text = [[As you pick up %o, you feel its protective fields
-form around your body.  You also feel a faint stirring in your mind, as
-if you are in two places at once, and in the second, you are waking from
-a long sleep.]],
+         text = [[当你拿起%o时，你感觉到它的防护力场在你身体周围形成。你也感觉到心中
+有一股微弱的骚动，仿佛你同时身处两个地方，而在第二个地方，你正从漫
+长的沉睡中醒来。]],
       },
       guardtalk_after = {
-         "\"Hail, %p!  Verily, thou lookest well.\"",
-         "\"So, %p, didst thou find %n in the fens near %i?\"",
-         "\"Worthy %p, hast thou proven thy right purpose on the body of %n?\"",
-         "\"Verily, %l could have no better champion, %p.\"",
-         "\"Hast thou indeed recovered %o?\"",
+         "“幸会，%p！说真的，汝看起来气色很好。”",
+         "“那么，%p，汝在%i附近的沼泽找到%n了吗？”",
+         "“可敬的%p，汝已在%n身上证明了汝的正义之志了吗？”",
+         "“说真的，%l不可能有比汝更好的勇士了，%p。”",
+         "“汝真的夺回%o了吗？”",
       },
       guardtalk_before = {
-         "\"Hail, %p!  Verily, thou lookest well.\"",
-         "\"There is word, %p, that %n hath been sighted in the fens near %i.\"",
-         "\"Thou art our only hope now, %p.\"",
-         "\"Verily, %l could have no better champion, %p.\"",
-         "\"Many brave %cP died when %n attacked.\"",
+         "“幸会，%p！说真的，汝看起来气色很好。”",
+         "“有消息说，%p，有人在%i附近的沼泽看到了%n。”",
+         "“汝现在是我们唯一的希望了，%p。”",
+         "“说真的，%l不可能有比汝更好的勇士了，%p。”",
+         "“%n来袭时，许多勇敢的%cP战死了。”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to the Astral Plane and deliver it to %d.]",
+         synopsis = "[把护身符带到星界，交给%d。]",
          output = "text",
-         text = [["Thou hast succeeded, We see, %p!  Now thou art commanded to take
-the Amulet to be sacrificed to %d in the Plane of the Astral.
+         text = [[“朕看到汝成功了，%p！现在朕命令汝把护身符带到星界，献给%d。
 
-"Merlin hath counseled Us that thou must travel always upwards through
-the Planes of the Elements, to achieve this goal.
+“梅林曾向朕建言，要达成这个目标，汝必须一路向上穿越元素诸界。
 
-"Go with %d, %p."]],
+“与%d同行吧，%p。”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC curses you as %nh dies.]",
+         synopsis = "[%nC在%nh临死前诅咒了你。]",
          output = "text",
-         text = [[As %n sinks to the ground, blood gushing from %nj open mouth, %nh
-defiantly curses you and %l:
+         text = [[%n倒向地面，鲜血从%nj张开的嘴中涌出，%nh仍不屈地诅咒你和%l：
 
-    "Thou hast not won yet, %r.  By the gods, I shall return
-    and dog thy steps to the grave!"
+    “汝还没有赢，%r。以众神之名，我会回来，
+    一路追着汝的脚步直到坟墓！”
 
-%nJ tail flailing madly, %n tries to crawl towards you, but slumps
-to the ground and dies in a pool of %nj own blood.]],
+%nJ尾巴疯狂地甩动，%n试图朝你爬过来，却瘫倒在地，死在%nj自己的血泊
+中。]],
       },
       leader_first = {
-         synopsis = "[%lC checks whether you are ready for a great undertaking.]",
+         synopsis = "[%lC确认你是否已准备好承担一项伟大的事业。]",
          output = "text",
-         text = [["Ah, %p.  We see thou hast received Our summons.
-We are in dire need of thy prowess.  But first, We must needs
-decide if thou art ready for this great undertaking."]],
+         text = [[“啊，%p。朕看到汝已收到朕的召唤。朕迫切需要汝的英勇。但首先，朕必
+须判断汝是否已准备好承担这项伟大的事业。”]],
       },
       leader_last = {
-         synopsis = "[You are a disgrace as %ca.]",
+         synopsis = "[你身为%ca实在是个耻辱。]",
          output = "text",
-         text = [["Thou disgracest this noble court with thine impure presence.  We have been
-lenient with thee, but no more.  Thy name shall be spoken no more.  We
-hereby strip thee of thy title, thy lands, and thy standing as %ca.
-Begone from Our sight!"]],
+         text = [[“汝以不洁之身玷污了这高贵的宫廷。朕一直对汝宽容，但到此为止。汝之
+名将不再被提起。朕在此剥夺汝的头衔、汝的领地，以及汝作为%ca的身份。
+从朕的眼前消失！”]],
       },
       leader_next = {
-         text = "\"Welcome again, %p.  We hope thou art ready now.\"",
+         text = "“再次欢迎汝，%p。朕希望汝现在已准备好了。”",
       },
       leader_other = {
-         text = "\"Once again, thou standest before Us, %p.  Art thou ready now?\"",
+         text = "“汝又一次站在朕的面前，%p。汝现在准备好了吗？”",
       },
       locate_first = {
-         synopsis = "[You have reached %i and can %x a shrine.]",
+         synopsis = "[你抵达了%i，可以%x一座圣祠。]",
          output = "text",
-         text = [[You stand at the foot of %i.  Atop, you can %x a shrine.
-Strange energies seem to be focused here, and the hair on the back of
-your neck stands on end.]],
+         text = [[你站在%i的山脚下。在山顶上，你可以%x一座圣祠。奇异的能量似乎汇聚在
+这里，你颈后的汗毛都竖了起来。]],
       },
       locate_next = {
-         text = "Again, you stand at the foot of %i.",
+         text = "你又一次站在%i的山脚下。",
       },
       nemesis_first = {
-         synopsis = "[%nC taunts you and issues a threat against %H.]",
+         synopsis = "[%nC嘲弄你，并威胁要攻陷%H。]",
          output = "text",
-         text = [["Hah!  Another puny %c seeks death.  I shall dine well tonight,
-then tomorrow, %H shall fall!"]],
+         text = [[“哈！又一个弱小的%c来送死。我今晚要好好饱餐一顿，然后明天，%H就要
+陷落！”]],
       },
       nemesis_next = {
-         text = "\"Again, thou challengest me, %r?  So be it.  Thou wilt die here.\"",
+         text = "“汝又来挑战我了，%r？那就这样吧。汝将死在这里。”",
       },
       nemesis_other = {
-         text = "\"Thou art truly foolish, %r.  I shall dispatch thee anon.\"",
+         text = "“汝真是愚蠢，%r。我马上就解决汝。”",
       },
       nemesis_wantsit = {
-         text = [["So, thou darest touch MY property!  I shall have that bauble back,
-puny %r.  Thou wilt die in agony!"]],
+         text = [[“所以，汝竟敢碰*我的*东西！我要把那小玩意儿拿回来，弱小的%r。汝将
+在痛苦中死去！”]],
       },
       nexttime = {
-         text = "Once again you stand in the shadows of %H.",
+         text = "你又一次站在%H的阴影中。",
       },
       offeredit = {
-         synopsis = "[%oC is yours now.  It will aid in your search for the Amulet.]",
+         synopsis = "[%oC现在是你的了。它会在你寻找护身符时助你一臂之力。]",
          output = "text",
-         text = [[As you approach %l, %lh beams at you and says:
+         text = [[当你走近%l时，%lh对你露出灿烂的笑容，说道：
 
-    "Well done!  Thou art truly the Champion of %H.  We
-    have received word that Merlin is recovering, and shall soon
-    rejoin Us.
+    “做得好！汝确实是%H的勇士。朕已收到消息，
+    梅林正在康复中，很快就会重新回到朕的身边。
 
-    "He hath instructed Us that thou art now to be the guardian of
-    %o.  He feeleth that thou mayst have need of
-    its powers in thine adventures.  It is Our wish that thou keepest
-    %o with thee as thou searchest for the fabled
-    Amulet of Yendor."]],
+    “他指示朕，从今以后由汝担任%o的守护者。
+    他认为汝在冒险中也许会需要它的力量。朕希望汝在
+    寻找传说中的彦多护身符时，将%o带在身边。”]],
       },
       offeredit2 = {
-         synopsis = "[You are the keeper of %o.  Return to %Z and find the Amulet.]",
+         synopsis = "[你是%o的守护者。回到%Z，找到护身符。]",
          output = "text",
-         text = [["Careful, %p!  %oC might break, and that would
-be a tragic loss.  Thou art its keeper now, and the time hath come
-to resume thy search for the Amulet.  %Z await thy
-return through the magic portal that brought thee here."]],
+         text = [[“小心，%p！%oC可能会碎掉，那将是悲惨的损失。汝现在是它的守护者了，
+是时候继续寻找护身符了。%Z正等着汝穿过带汝来此的魔法传送门归去。”]],
       },
       othertime = {
-         text = [[Again, you stand before %H.  You vaguely sense that this
-may be the last time you stand before %l.]],
+         text = [[你又一次站在%H前。你隐约感觉到，这也许是你最后一次站在%l面前了。]],
       },
       posthanks = {
-         text = "\"Well met, %p.  How goeth thy search for the Amulet of Yendor?\"",
+         text = "“幸会，%p。汝寻找彦多护身符的进展如何？”",
       },
    },
    Mon = {
       assignquest = {
-         synopsis = "[Find %i, then continue to %ns lair.  Defeat %ni and return with %o.]",
+         synopsis = "[找到%i，再前往%ns巢穴。打倒%ni，带着%o回来。]",
          output = "text",
-         text = [["Yes, %p.  You are truly ready now.  Attend to me and I shall
-tell you of what has transpired:
+         text = [[“是的，%p。你现在真的准备好了。仔细听我说，我会告诉你发生了什么事：
 
-"During one of the Great Meditations a short time ago, %n and
-a legion of elementals invaded %H.  Many %gP
-were killed, including the one bearing %o.
+“不久前，在一次大冥想期间，%n率领一大群元素生物入侵了%H。许多%gP遇
+害，其中包括持有%o的那一位。
 
-Now, there are barely enough %gP left to keep the elementals
-at bay.
+现在，剩下的%gP已勉强只够挡住那些元素生物。
 
-"We need you to find %i, then, from there,
-travel to %ns lair.  If you can manage to defeat %n and
-return %o here, we can then drive off the legions
-of elementals that slay our students.
+“我们需要你找到%i，然后从那里前往%ns巢穴。如果你能打倒%n并把%o带回
+这里，我们就能驱散那些杀害我们弟子的元素大军。
 
-"Go with %d as your guide, %p."]],
+“让%d做你的向导吧，%p。”]],
       },
       badalign = {
-         synopsis = "[You must atone.  Come back when you are worthy of %d.]",
+         synopsis = "[你必须赎罪。等你配得上%d时再回来。]",
          output = "text",
-         text = [["This is terrible, %p.  You have deviated from the true path!
-You know that %d requires the most strident devotion of this
-order.  The %shood must stand for utmost piety.
+         text = [[“这太可怕了，%p。你已偏离了正道！你知道%d要求本会修士最坚定的虔诚。
+身为%s，必须是至高虔敬的典范。
 
-"Go from here, atone for your sins against %d.  Return only when
-you have purified yourself."]],
+“离开这里，为你对%d犯下的罪过赎罪。唯有净化自身之后，才能回来。”]],
       },
       badlevel = {
-         synopsis = "[You are not ready to face %n.  Come back when you are %Ra.]",
+         synopsis = "[你还没准备好面对%n。等你成为%Ra之后再回来。]",
          output = "text",
-         text = [["Alas, %p, it is not yet to be.  A mere %r could never
-withstand the might of %n.  Go forth, again into the world, and
-return when you have attained the post of %R."]],
+         text = [[“唉，%p，时机未到。区区一个%r永远抵挡不了%n的力量。再次出发，到世
+间历练，等你达到%R的地位时再回来。”]],
       },
       discourage = {
-         "\"Submit to my will, %c, and I shall spare you.\"",
-         "\"Your puny powers are no match for me, %c.\"",
-         "\"I shall have you turned into a zombie for my pleasure!\"",
-         "\"Despair now, %r.  %d cannot help you.\"",
-         "\"I shall feast upon your soul for many days, %c.\"",
-         "\"Your death will be slow and painful.  That I promise!\"",
-         "\"You cannot defeat %n, you fool.  I shall kill you now.\"",
-         "\"Your precious %lt will be my next victim.\"",
-         "\"I feel your powers failing you, %r.  You shall die now.\"",
-         "\"With %o, nothing can stand in my way.\"",
+         "“臣服于我的意志吧，%c，我就饶你一命。”",
+         "“你那微不足道的力量不是我的对手，%c。”",
+         "“我要把你变成僵尸，供我取乐！”",
+         "“绝望吧，%r。%d救不了你。”",
+         "“我要享用你的灵魂好几天，%c。”",
+         "“你会死得缓慢而痛苦。这是我的承诺！”",
+         "“你打不倒%n的，蠢货。我现在就杀了你。”",
+         "“你珍视的%lt将是我的下一个牺牲品。”",
+         "“我感觉到你的力量正在衰退，%r。你现在就要死了。”",
+         "“有了%o，没有什么能挡我的路。”",
       },
       encourage = {
-         "\"You can prevail, if you rely on %d.\"",
-         "\"Remember that %n has great magic at his command.\"",
-         "\"Be pure, my %S.\"",
-         "\"Beware, %i is surrounded by hordes of earth elementals.\"",
-         "\"Remember your studies, and you will prevail!\"",
-         "\"Acquire and wear %o if you can.  They will aid you against %n.\"",
-         "\"Call upon %d when your need is greatest.  You will be answered.\"",
-         "\"Remember to use the elementals' strength against them!\"",
-         "\"Do not lose faith, %p.  If you do so, %n will grow stronger.\"",
-         "\"Wear %o.  They will assist you in your efforts.\"",
+         "“只要依靠%d，你就能获胜。”",
+         "“记住，%n掌握着强大的魔法。”",
+         "“保持纯洁，我的%S。”",
+         "“小心，%i被成群的大地元素包围着。”",
+         "“记住你所学的，你就会获胜！”",
+         "“如果可以，取得并戴上%o。它能助你对抗%n。”",
+         "“在你最需要的时候呼唤%d。你会得到回应。”",
+         "“记得利用元素生物自身的力量来对付它们！”",
+         "“不要失去信心，%p。如果你失去信心，%n就会变得更强大。”",
+         "“戴上%o。它会在你的努力中助你一臂之力。”",
       },
       firsttime = {
-         synopsis = "[You have reached %H but something is wrong.  %lC needs your aid.]",
+         synopsis = "[你抵达了%H，但情况不对劲。%lC需要你的帮助。]",
          output = "text",
-         text = [[You find yourself standing in sight of %H.
-Something is obviously wrong here.  Strange shapes lumber around
-outside %H!
+         text = [[你发现自己站在可以望见%H的地方。这里显然出了什么事。奇异的形体在%H
+外头笨重地徘徊！
 
-You realize that %l needs your assistance!]],
+你意识到%l需要你的协助！]],
       },
       goal_first = {
-         synopsis = "[You are surrounded by brimstone, lava, and elementals.]",
+         synopsis = "[你被硫磺、熔岩和元素生物包围了。]",
          output = "text",
-         text = [[The stench of brimstone is all about you, and the elementals close in
-from all sides!
+         text = [[硫磺的恶臭弥漫在你四周，元素生物从四面八方逼近！
 
-Ahead, there is a small clearing amidst the bubbling pits of lava...]],
+前方，在冒着泡的熔岩坑之间有一小片空地……]],
       },
       goal_next = {
-         text = "Again, you have invaded %ns domain.",
+         text = "你再次闯入了%ns领地。",
       },
       gotit = {
-         synopsis = "[You feel the essence of %d and realize that you should take %o to %l.]",
+         synopsis = "[你感受到%d的精髓，明白你应该把%o带给%l。]",
          output = "text",
-         text = [[As you pick up %o, you feel the essence of
-%d fill your soul.  You know now why %n stole %oi from
-%H, for with %oi, %ca of %d could
-easily defeat his plans.
+         text = [[当你拿起%o时，你感觉到%d的精髓充满了你的灵魂。你现在明白%n为什么要
+从%H偷走%oi了，因为有了%oi，%d的%ca就能轻易挫败他的阴谋。
 
-You sense a message from %d.  Though not verbal, you
-get the impression that you must return to %l as soon
-as possible.]],
+你感应到来自%d的讯息。虽然没有言语，你却感觉到自己必须尽快回到%l身
+边。]],
       },
       guardtalk_after = {
-         "\"Greetings, honorable %r.  It is good to see you again.\"",
-         "\"Ah, %p!  Our deepest gratitude for all of your help.\"",
-         "\"Greetings, %s.  Perhaps you will take some time to meditate with us?\"",
-         "\"With this test behind you, may %d bring you enlightenment.\"",
-         "\"May %d be with you, %s.\"",
+         "“你好，尊敬的%r。很高兴再次见到你。”",
+         "“啊，%p！衷心感谢你的一切帮助。”",
+         "“你好，%s。也许你愿意花些时间和我们一起冥想？”",
+         "“这场考验已经过去，愿%d为你带来开悟。”",
+         "“愿%d与你同在，%s。”",
       },
       guardtalk_before = {
-         "\"Greetings, honorable %r.  It is good to see you.\"",
-         "\"Ah, %p!  Surely you can help us in our hour of need.\"",
-         "\"Greetings, %s.  %lC has great need of your help.\"",
-         "\"Alas, it seems as if even %d has deserted us.\"",
-         "\"May %d be with you, %s.\"",
+         "“你好，尊敬的%r。很高兴见到你。”",
+         "“啊，%p！你一定能在我们危难之际帮上忙。”",
+         "“你好，%s。%lC非常需要你的帮助。”",
+         "“唉，看来就连%d都抛弃我们了。”",
+         "“愿%d与你同在，%s。”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to the Astral Plane and deliver it to %d.]",
+         synopsis = "[把护身符带到星界，交给%d。]",
          output = "text",
-         text = [["You have prevailed, %p!  %d is surely with you.  Now,
-you must take the Amulet, and sacrifice it on %ds altar on
-the Astral Plane.  I suspect that I shall never see you again in this
-life, but I hope to at %ds feet."]],
+         text = [[“你成功了，%p！%d必定与你同在。现在，你必须带着护身符，在星界的%ds
+祭坛上献上它。我想今生我再也见不到你了，但我希望能在%ds脚下与你重
+逢。”]],
       },
       killed_nemesis = {
-         synopsis = "[As %n dies, %nh threatens to return.]",
+         synopsis = "[%n死去时，%nh威胁要卷土重来。]",
          output = "text",
-         text = [[%nC gasps:
+         text = [[%nC喘着气说：
 
-    "You have only defeated this mortal body.  Know this: my spirit
-    is strong.  I shall return and reclaim what is mine!"
+    “你只是打败了这具凡人之躯。记住：我的灵魂很强大。
+    我会回来，夺回属于我的东西！”
 
-With that, %n expires.]],
+说完，%n便断了气。]],
       },
       leader_first = {
-         synopsis = "[%lC checks whether you are ready for the great challenge.]",
+         synopsis = "[%lC确认你是否已准备好迎接这项重大挑战。]",
          output = "text",
-         text = [["Ah, %p, my %S.  You have returned to us at last.
-A great blow has befallen our order; perhaps you can help us.
-First, however, I must determine if you are prepared for this
-great challenge."]],
+         text = [[“啊，%p，我的%S。你终于回到我们身边了。本会遭受了沉重的打击，也许
+你能帮助我们。不过首先，我必须确认你是否已准备好迎接这项重大挑战。”]],
       },
       leader_last = {
-         synopsis = "[You are a heretic and have failed utterly.]",
+         synopsis = "[你是异端，彻底失败了。]",
          output = "text",
-         text = [["You are a heretic, %p!  How can you, %ra, deviate so from the
-teachings of %d?  Begone from this temple.  You are no longer
-%sa to this order.  We will pray to %d for other assistance,
-as you have failed us utterly."]],
+         text = [[“你是异端，%p！身为%ra，你怎能如此背离%d的教诲？离开这座神殿。你不
+再是本会的%sa。我们会向%d祈求其他的援助，因为你彻底辜负了我们。”]],
       },
       leader_next = {
-         text = "\"Again, my %S, you stand before me.  Are you ready now to help us?\"",
+         text = "“我的%S，你又一次站在我面前。你现在准备好帮助我们了吗？”",
       },
       leader_other = {
-         text = "\"Once more, %p, you stand within the sanctum.  Are you ready now?\"",
+         text = "“%p，你再一次站在圣所之中。你现在准备好了吗？”",
       },
       locate_first = {
-         synopsis = "[You have reached %i.  %nC lurks further ahead.]",
+         synopsis = "[你抵达了%i。%nC就潜伏在更前方。]",
          output = "text",
-         text = [[You remember the descriptions of %i, given
-to you by %l.  It is ahead that you will find
-%n's trail.]],
+         text = [[你想起%l向你描述过的%i。你将在前方找到%n的踪迹。]],
       },
       locate_next = {
-         text = "Again, you stand before %i.",
+         text = "你又一次站在%i前。",
       },
       nemesis_first = {
-         synopsis = "[You are no %g.  You shall never regain %o.]",
+         synopsis = "[你不是%g。你永远也夺不回%o。]",
          output = "text",
-         text = [["Ah, so %l has sent another %g to retrieve
-%o.
+         text = [[“啊，原来%l又派了一个%g来夺回%o。
 
-"No, I see you are no %g.  Perhaps I shall have some fun today
-after all.  Prepare to die, %r!  You shall never regain
-%o."]],
+“不，我看你不是%g。看来今天我终究还是能找点乐子。准备受死吧，%r！
+你永远也夺不回%o。”]],
       },
       nemesis_next = {
-         text = "\"So, %r.  Again you challenge me.\"",
+         text = "“所以，%r。你又来挑战我了。”",
       },
       nemesis_other = {
-         text = "\"Die now, %r.  %d has no power here to aid you.\"",
+         text = "“现在就去死吧，%r。%d在这里没有力量帮你。”",
       },
       nemesis_wantsit = {
-         text = "\"You shall die, %r, and I will have %o back.\"",
+         text = "“你会死的，%r，而我会拿回%o。”",
       },
       nexttime = {
-         text = "Once again, you stand before %H.",
+         text = "你再一次站在%H前。",
       },
       offeredit = {
-         synopsis = "[Keep %o.  %oH will help you recover the Amulet of Yendor.]",
+         synopsis = "[留着%o。%oH会帮助你夺回彦多护身符。]",
          output = "text",
-         text = [["You have returned, %p.  And with %o, I see.
-Congratulations.
+         text = [[“你回来了，%p。我看你还带着%o。恭喜你。
 
-"I have been in meditation, and have received direction from
-a minion of %d.  %d commands that you retain
-%o.  With %oi, you must recover the Amulet
-of Yendor.
+“我一直在冥想，并从%d的一位使者那里得到了指示。%d命令你保留%o。你
+必须带着%oi夺回彦多护身符。
 
-"Go forth, and let %d guide your steps."]],
+“出发吧，让%d引导你的脚步。”]],
       },
       offeredit2 = {
-         synopsis = "[Keep %o and return to %Z to search for the Amulet.]",
+         synopsis = "[留着%o，回到%Z寻找护身符。]",
          output = "text",
-         text = [[%lC studies %o for a moment,
-then returns his gaze to you.
+         text = [[%lC端详了%o片刻，然后将目光转回你身上。
 
-"%oC must remain with you.  Use %oi
-as you resume your search for the Amulet.
-%Z await your return through the magic portal
-that brought you here."]],
+“%oC必须留在你身边。在你继续寻找护身符时使用%oi吧。%Z正等着你穿过
+带你来此的魔法传送门归去。”]],
       },
       othertime = {
-         text = [[Again you face %H.  Your intuition hints that this
-may be the final time you come here.]],
+         text = [[你又一次面对%H。你的直觉暗示，这也许是你最后一次来到这里。]],
       },
       posthanks = {
-         text = "\"Welcome back, %p.  How is your quest for the Amulet going?\"",
+         text = "“欢迎回来，%p。你寻找护身符的进展如何？”",
       },
    },
    Pri = {
       assignquest = {
-         synopsis = "[%nC invaded %H and captured %o.  Defeat %ni and retrieve %oh.]",
+         synopsis = "[%nC入侵%H，夺走了%o。打倒%ni，把%oh夺回来。]",
          output = "text",
-         text = [["Yes, %p.  You are truly ready now.  Attend to me and I shall
-tell you of what has transpired:
+         text = [[“是的，%p。你现在真的准备好了。仔细听我说，我会告诉你发生了什么事：
 
-"At one of the Great Festivals a short time ago, %n and a legion
-of undead invaded %H.  Many %gP were killed, including
-the one carrying %o.
+“不久前，在一次大祭典上，%n率领一大群不死生物入侵了%H。许多%gP遇害，
+其中包括携带%o的那一位。
 
-"As a final act of vengefulness, %n desecrated the altar here.
-Without it, we could not mount a counter-attack.  Now, there are
-barely enough %gP left to keep the undead at bay.
+“最后，%n为了报复，亵渎了这里的祭坛。没有祭坛，我们便无法发动反击。
+现在，剩下的%gP已勉强只够挡住那些不死生物。
 
-"We need you to find %i, then, from there, travel
-to %ns lair.  If you can manage to defeat %n and return
-%o here, we can then drive off the legions of
-undead that befoul the land.
+“我们需要你找到%i，然后从那里前往%ns巢穴。如果你能打倒%n并把%o带回
+这里，我们就能驱散那些污秽这片土地的不死大军。
 
-"Go with %d as your guide, %p."]],
+“让%d做你的向导吧，%p。”]],
       },
       badalign = {
-         synopsis = "[You have deviated from the path.  Return when you have purified yourself.]",
+         synopsis = "[你已偏离正道。净化自身之后再回来。]",
          output = "text",
-         text = [["This is terrible, %p.  You have deviated from the true path!
-You know that %d requires the most strident devotion of this
-order.  The %shood must stand for utmost piety.
+         text = [[“这太可怕了，%p。你已偏离了正道！你知道%d要求本会修士最坚定的虔诚。
+身为%s，必须是至高虔敬的典范。
 
-"Go from here, atone for your sins against %d.  Return only when
-you have purified yourself."]],
+“离开这里，为你对%d犯下的罪过赎罪。唯有净化自身之后，才能回来。”]],
       },
       badlevel = {
-         synopsis = "[%rA cannot withstand %n.  Come back when you are %Ra.]",
+         synopsis = "[%rA抵挡不了%n。等你成为%Ra之后再回来。]",
          output = "text",
-         text = [["Alas, %p, it is not yet to be.  A mere %r could never
-withstand the might of %n.  Go forth, again into the world, and return
-when you have attained the post of %R."]],
+         text = [[“唉，%p，时机未到。区区一个%r永远抵挡不了%n的力量。再次出发，到世
+间历练，等你达到%R的地位时再回来。”]],
       },
       discourage = {
-         "\"Submit to my will, %c, and I shall spare you.\"",
-         "\"Your puny powers are no match for me, %c.\"",
-         "\"I shall have you turned into a zombie for my pleasure!\"",
-         "\"Despair now, %r.  %d cannot help you.\"",
-         "\"I shall feast upon your soul for many days, %c.\"",
-         "\"Your death will be slow and painful.  That I promise!\"",
-         "\"You cannot defeat %n, you fool.  I shall kill you now.\"",
-         "\"Your precious %lt will be my next victim.\"",
-         "\"I feel your powers failing you, %r.  You shall die now.\"",
-         "\"With %o, nothing can stand in my way.\"",
+         "“臣服于我的意志吧，%c，我就饶你一命。”",
+         "“你那微不足道的力量不是我的对手，%c。”",
+         "“我要把你变成僵尸，供我取乐！”",
+         "“绝望吧，%r。%d救不了你。”",
+         "“我要享用你的灵魂好几天，%c。”",
+         "“你会死得缓慢而痛苦。这是我的承诺！”",
+         "“你打不倒%n的，蠢货。我现在就杀了你。”",
+         "“你珍视的%lt将是我的下一个牺牲品。”",
+         "“我感觉到你的力量正在衰退，%r。你现在就要死了。”",
+         "“有了%o，没有什么能挡我的路。”",
       },
       encourage = {
-         "\"You can prevail, if you rely on %d.\"",
-         "\"Remember that %n has great magic at his command.\"",
-         "\"Be pure, my %S.\"",
-         "\"Beware, %i is surrounded by a great graveyard.\"",
-         "\"You may be able to affect %n with magical cold.\"",
-         "\"Acquire and wear %o if you can.  It will aid you against %n.\"",
-         "\"Call upon %d when your need is greatest.  You will be answered.\"",
-         "\"The undead legions are weakest during the daylight hours.\"",
-         "\"Do not lose faith, %p.  If you do so, %n will grow stronger.\"",
-         "\"Wear %o.  It will assist you against the undead.\"",
+         "“只要依靠%d，你就能获胜。”",
+         "“记住，%n掌握着强大的魔法。”",
+         "“保持纯洁，我的%S。”",
+         "“小心，%i被一大片墓地包围着。”",
+         "“也许魔法寒气能对%n起作用。”",
+         "“如果可以，取得并戴上%o。它能助你对抗%n。”",
+         "“在你最需要的时候呼唤%d。你会得到回应。”",
+         "“不死大军在白昼时最为虚弱。”",
+         "“不要失去信心，%p。如果你失去信心，%n就会变得更强大。”",
+         "“戴上%o。它会助你对抗不死生物。”",
       },
       firsttime = {
-         synopsis = "[You are at %H; the doors are closed.  %lC needs your help!]",
+         synopsis = "[你来到了%H，大门紧闭。%lC需要你的帮助！]",
          output = "text",
-         text = [[You find yourself standing in sight of %H.  Something
-is obviously wrong here.  The doors to %H, which usually
-stand open, are closed.  Strange human shapes shamble around
-outside.
+         text = [[你发现自己站在可以望见%H的地方。这里显然出了什么事。%H平时总是敞开
+的大门，如今却紧闭着。奇异的人形在外头蹒跚徘徊。
 
-You realize that %l needs your assistance!]],
+你意识到%l需要你的协助！]],
       },
       goal_first = {
-         synopsis = "[The stench of brimstone surrounds you, the shrieks and moans are endless.]",
+         synopsis = "[硫磺的恶臭包围着你，尖叫与呻吟声不绝于耳。]",
          output = "text",
-         text = [[The stench of brimstone is all about you, and the shrieks and moans
-of tortured souls assault your psyche.
+         text = [[硫磺的恶臭弥漫在你四周，受折磨的灵魂发出的尖叫与呻吟冲击着你的心神。
 
-Ahead, there is a small clearing amidst the bubbling pits of lava...]],
+前方，在冒着泡的熔岩坑之间有一小片空地……]],
       },
       goal_next = {
-         text = "Again, you have invaded %ns domain.",
+         text = "你再次闯入了%ns领地。",
       },
       gotit = {
-         synopsis = "[You feel %d as you pick up %o; return %oh to %l.]",
+         synopsis = "[拿起%o时你感受到了%d；把%oh交还给%l。]",
          output = "text",
-         text = [[As you pick up %o, you feel the essence of
-%d fill your soul.  You know now why %n stole it from
-%H, for with it, %ca of %d could
-easily defeat his plans.
+         text = [[当你拿起%o时，你感觉到%d的精髓充满了你的灵魂。你现在明白%n为什么要
+从%H偷走它了，因为有了它，%d的%ca就能轻易挫败他的阴谋。
 
-You sense a message from %d.  Though not verbal, you
-get the impression that you must return to %l as soon
-as possible.]],
+你感应到来自%d的讯息。虽然没有言语，你却感觉到自己必须尽快回到%l身
+边。]],
       },
       guardtalk_after = {
-         "\"Greetings, %r.  It is good to see you again.\"",
-         "\"Ah, %p!  Our deepest gratitude for all of your help.\"",
-         "\"Welcome back, %s!  With %o, no undead can stand against us.\"",
-         "\"Praise be to %d, for delivering us from %n.\"",
-         "\"May %d be with you, %s.\"",
+         "“你好，%r。很高兴再次见到你。”",
+         "“啊，%p！衷心感谢你的一切帮助。”",
+         "“欢迎回来，%s！有了%o，任何不死生物都无法与我们为敌。”",
+         "“赞美%d，将我们从%n手中解救出来。”",
+         "“愿%d与你同在，%s。”",
       },
       guardtalk_before = {
-         "\"Greetings, honored %r.  It is good to see you.\"",
-         "\"Ah, %p!  Surely you can help us in our hour of need.\"",
-         "\"Greetings, %s.  %lC has great need of your help.\"",
-         "\"Alas, it seems as if even %d has deserted us.\"",
-         "\"May %d be with you, %s.\"",
+         "“你好，尊贵的%r。很高兴见到你。”",
+         "“啊，%p！你一定能在我们危难之际帮上忙。”",
+         "“你好，%s。%lC非常需要你的帮助。”",
+         "“唉，看来就连%d都抛弃我们了。”",
+         "“愿%d与你同在，%s。”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to the Astral Plane and offer it on %ds altar.]",
+         synopsis = "[把护身符带到星界，在%ds祭坛上献上它。]",
          output = "text",
-         text = [["You have prevailed, %p!  %d is surely with you.  Now,
-you must take the amulet, and sacrifice it on %ds altar on
-the Astral Plane.  I suspect that I shall never see you again in this
-life, but I hope to at %ds feet."]],
+         text = [[“你成功了，%p！%d必定与你同在。现在，你必须带着护身符，在星界的%ds
+祭坛上献上它。我想今生我再也见不到你了，但我希望能在%ds脚下与你重
+逢。”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC dies.  Moloch is aware of you and angry at %n.]",
+         synopsis = "[%nC死了。摩洛已经察觉到你，并对%n大为震怒。]",
          output = "text",
-         text = [[You feel a wrenching shift in the ether as %ns body dissolves
-into a cloud of noxious gas.
+         text = [[当%ns身躯化为一团有毒气体时，你感觉到以太中一阵剧烈的扭曲。
 
-Suddenly, a voice booms out:
+突然，一个声音轰然响起：
 
-    "Thou hast defeated the least of my minions, %r.
-    Know now that Moloch is aware of thy presence.
-    As for thee, %n, I shall deal with thy failure
-    at my leisure."
+    “汝不过击败了吾最卑微的爪牙，%r。
+    须知摩洛已察觉汝之存在。
+    至于汝，%n，汝之失败，吾将慢慢清算。”
 
-You then hear the voice of %n, screaming in terror...]],
+接着，你听见%n惊恐地尖叫……]],
       },
       leader_first = {
-         synopsis = "[You have returned and we need your help.  Are you ready?]",
+         synopsis = "[你回来了，我们需要你的帮助。你准备好了吗？]",
          output = "text",
-         text = [["Ah, %p, my %S.  You have returned to us at last.
-A great blow has befallen our order; perhaps you can help us.
-First, however, I must determine if you are prepared for this
-great challenge."]],
+         text = [[“啊，%p，我的%S。你终于回到我们身边了。本会遭受了沉重的打击，也许
+你能帮助我们。不过首先，我必须确认你是否已准备好迎接这项重大挑战。”]],
       },
       leader_last = {
-         synopsis = "[You are a heretic who has deviated from the teachings of %d.]",
+         synopsis = "[你是背离%d教诲的异端。]",
          output = "text",
-         text = [["You are a heretic, %p!  How can you, %ra, deviate so from the
-teachings of %d?  Begone from this temple.  You are no longer
-%sa to this order.  We will pray to %d for other assistance,
-as you have failed us utterly."]],
+         text = [[“你是异端，%p！身为%ra，你怎能如此背离%d的教诲？离开这座神殿。你不
+再是本会的%sa。我们会向%d祈求其他的援助，因为你彻底辜负了我们。”]],
       },
       leader_next = {
-         text = "\"Again, my %S, you stand before me.  Are you ready now to help us?\"",
+         text = "“我的%S，你又一次站在我面前。你现在准备好帮助我们了吗？”",
       },
       leader_other = {
-         text = "\"Once more, %p, you stand within the sanctum.  Are you ready now?\"",
+         text = "“%p，你再一次站在圣所之中。你现在准备好了吗？”",
       },
       locate_first = {
-         synopsis = "[You have found %i.  The trail to %n lies ahead.]",
+         synopsis = "[你找到了%i。通往%n的踪迹就在前方。]",
          output = "text",
-         text = [[You stand facing a large graveyard.  The sky above is filled with clouds
-that seem to get thicker closer to the center.  You sense the presence of
-undead in larger numbers than you have ever encountered before.
+         text = [[你面对着一大片墓地。上方的天空布满云层，越靠近中心似乎越是浓厚。你
+感觉到这里的不死生物比你以往遇过的还要多。
 
-You remember the descriptions of %i, given to you by
-%l.  It is ahead that you will find %ns trail.]],
+你想起%l向你描述过的%i。你将在前方找到%ns踪迹。]],
       },
       locate_next = {
-         text = "Again, you stand before %i.",
+         text = "你又一次站在%i前。",
       },
       nemesis_first = {
-         synopsis = "[%lC has sent you, but you are no %gC.  I shall destroy you.]",
+         synopsis = "[%lC派你前来，但你不是%gC。我要毁灭你。]",
          output = "text",
-         text = [["Ah, so %l has sent another %gC to retrieve
-%o.
+         text = [[“啊，原来%l又派了一个%gC来夺回%o。
 
-"No, I see you are no %gC.  Perhaps I shall have some fun today
-after all.  Prepare to die, %r!  You shall never regain
-%o."]],
+“不，我看你不是%gC。看来今天我终究还是能找点乐子。准备受死吧，%r！
+你永远也夺不回%o。”]],
       },
       nemesis_next = {
-         text = "\"So, %r.  Again you challenge me.\"",
+         text = "“所以，%r。你又来挑战我了。”",
       },
       nemesis_other = {
-         text = "\"Die now, %r.  %d has no power here to aid you.\"",
+         text = "“现在就去死吧，%r。%d在这里没有力量帮你。”",
       },
       nemesis_wantsit = {
-         text = "\"You shall die, %r, and I will have %o back.\"",
+         text = "“你会死的，%r，而我会拿回%o。”",
       },
       nexttime = {
-         text = "Once again, you stand before %H.",
+         text = "你再一次站在%H前。",
       },
       offeredit = {
-         synopsis = "[Congratulations, %p.  Keep %o; go and recover the Amulet.]",
+         synopsis = "[恭喜你，%p。留着%o，去夺回护身符吧。]",
          output = "text",
-         text = [["You have returned, %p.  And with %o, I see.
-Congratulations.
+         text = [[“你回来了，%p。我看你还带着%o。恭喜你。
 
-"I have been in meditation, and have received direction from
-a minion of %d.  %d commands that you retain
-%o.  With it, you must recover the Amulet
-of Yendor.
+“我一直在冥想，并从%d的一位使者那里得到了指示。%d命令你保留%o。你
+必须带着它夺回彦多护身符。
 
-"Go forth, and let %d guide your steps."]],
+“出发吧，让%d引导你的脚步。”]],
       },
       offeredit2 = {
-         synopsis = "[%oC is yours now.  Return to %Z and find the Amulet.]",
+         synopsis = "[%oC现在是你的了。回到%Z，找到护身符。]",
          output = "text",
-         text = [[%lC reiterates that %o is yours now.
+         text = [[%lC再次重申%o现在属于你了。
 
-"The time has come to resume your search for the Amulet.
-%Z await your return through the magic portal
-that brought you here."]],
+“是时候继续寻找护身符了。%Z正等着你穿过带你来此的魔法传送门归去。”]],
       },
       othertime = {
-         text = [[Again you face %H.  Your intuition hints that this may be
-the final time you come here.]],
+         text = [[你又一次面对%H。你的直觉暗示，这也许是你最后一次来到这里。]],
       },
       posthanks = {
-         text = "\"Welcome back, %p.  How is your quest for the Amulet going?\"",
+         text = "“欢迎回来，%p。你寻找护身符的进展如何？”",
       },
    },
    Ran = {
       assignquest = {
-         synopsis = "[%nC has stolen %o.  Infiltrate %i and retrieve %oh for us.]",
+         synopsis = "[%nC偷走了%o。潜入%i，替我们把%oh夺回来。]",
          output = "text",
-         text = [["You are indeed ready, %p.  I shall tell you what has transpired,
-and why we so desperately need your help:
+         text = [[“你确实准备好了，%p。我会告诉你发生了什么事，以及我们为何如此迫切
+需要你的帮助：
 
-"A short time ago, the mountain centaurs to the east invaded
-and enslaved the plains centaurs in this area.  The local
-leader is now only a figurehead, and serves %n.
+“不久前，东方的山地半人马入侵并奴役了这一带的平原半人马。当地的首
+领如今只是个傀儡，听命于%n。
 
-"During our last gathering of worship here, we were beset by hordes of
-hostile centaurs, as you witnessed.  In the first onslaught a group,
-headed by %n %niself, managed to breach the grove and steal
-%o.
+“如你所见，我们上一次在此聚会礼拜时，遭到成群充满敌意的半人马围攻。
+在第一波猛攻中，由%n率领、%ni亲自打头阵的一群半人马攻破了树林，偷
+走了%o。
 
-"Since then, we have been besieged.  We do not know how much longer
-we will be able to maintain our magical barriers.
+“从那时起，我们便一直被围困。我们不知道还能维持魔法屏障多久。
 
-"If we are to survive, you, %p, must infiltrate
-%i.  There, you will find a pathway down, to the
-underground cavern of %n.  He has always coveted
-%o, and will surely keep it.
+“如果我们要活下去，%p，你就必须潜入%i。在那里，你会找到一条通往%n
+地下洞窟的路。他一直觊觎%o，必定会把它留在身边。
 
-"Recover %o for us, %p!  Only then will %d be safe."]],
+“替我们夺回%o，%p！唯有如此，%d才会安全。”]],
       },
       badalign = {
-         synopsis = "[You are not sufficiently %a.  Come back when you have purified yourself.]",
+         synopsis = "[你还不够%a。净化自身之后再回来。]",
          output = "text",
-         text = [["You have strayed, %p!  You know that %d requires that
-we maintain a pure devotion to things %a!
+         text = [[“你迷失了，%p！你知道%d要求我们对%a之道保持纯粹的虔诚！
 
-"You must go from us.  Return when you have purified yourself."]],
+“你必须离开我们。净化自身之后再回来。”]],
       },
       badlevel = {
-         synopsis = "[You are too inexperienced.  Come back when you are %Ra.]",
+         synopsis = "[你的经验太少了。等你成为%Ra之后再回来。]",
          output = "text",
-         text = [["%p, you are yet too inexperienced to withstand the demands of that
-which we need you to do.  %RA might just be able to do this thing.
+         text = [[“%p，你的经验仍太少，承受不了我们需要你去做的事。%RA或许才办得到。
 
-"Return to us when you have learned more, my %S."]],
+“等你学到更多之后再回到我们身边吧，我的%S。”]],
       },
       discourage = {
-         "\"Your %d is nothing, %c.  You are mine now!\"",
-         "\"Run away little %c!  You can never hope to defeat %n!\"",
-         "\"My servants will rip you to shreds!\"",
-         "\"I shall display your head as a trophy.  What do you think about that wall?\"",
-         "\"I shall break your %ls grove, and destroy all the %gP!\"",
-         "\"%d has abandoned you, %c.  You are doomed.\"",
-         "\"%rA?  %lC sends a mere %r against me?  Hah!\"",
-         "\"%lC has failed, %c.  %oC will never leave here.\"",
-         "\"You really think you can defeat me, eh %c?  You are wrong!\"",
-         "\"You weaken, %c.  I shall kill you now.\"",
+         "“你的%d什么都不是，%c。你现在是我的了！”",
+         "“快逃吧，小%c！你休想打倒%n！”",
+         "“我的仆从会把你撕成碎片！”",
+         "“我要把你的头当战利品展示。你觉得那面墙如何？”",
+         "“我要摧毁你的%ls树林，杀光所有%gP！”",
+         "“%d已经抛弃你了，%c。你死定了。”",
+         "“%rA？%lC竟派区区一个%r来对付我？哈！”",
+         "“%lC失败了，%c。%oC永远不会离开这里。”",
+         "“你真以为你能打败我吗，%c？你错了！”",
+         "“你衰弱了，%c。我现在就杀了你。”",
       },
       encourage = {
-         "\"It is rumored that the Forest and Mountain Centaurs have resolved their ancient feud and now band together against us.\"",
-         "\"%nC is strong, and very smart.\"",
-         "\"Use %o, when you find it.  It will help you survive to reach us.\"",
-         "\"Remember, let %d be your guide.\"",
-         "\"Call upon %d when you face %n. The very act of doing so will infuriate him, and give you advantage.\"",
-         "\"%n and his kind have always hated us.\"",
-         "\"We cannot hold the grove much longer, %p.  Hurry!\"",
-         "\"To infiltrate %i, you must be very stealthy.\"",
-         "\"Remember that %n is a braggart.  Trust not what he says.\"",
-         "\"You can triumph, %p, if you trust in %d.\"",
+         "“据说森林半人马和山地半人马已经化解了古老的宿怨，如今联手对付我们。”",
+         "“%nC很强壮，而且非常聪明。”",
+         "“找到%o后就使用它。它能帮助你活着回到我们这里。”",
+         "“记住，让%d做你的向导。”",
+         "“面对%n时呼唤%d吧。光是这么做就会激怒他，让你占得上风。”",
+         "“%n和他的同类一向憎恨我们。”",
+         "“我们守不住树林多久了，%p。快点！”",
+         "“要潜入%i，你必须非常隐秘。”",
+         "“记住，%n是个爱吹牛的家伙。别相信他说的话。”",
+         "“只要信靠%d，你就能获胜，%p。”",
       },
       firsttime = {
-         synopsis = "[The ancient forest grove is surrounded by centaurs.]",
+         synopsis = "[古老的森林圣地被半人马包围了。]",
          output = "text",
-         text = [[You arrive in familiar surroundings.  In the distance, you %x the
-ancient forest grove, the place of worship to %d.
+         text = [[你来到熟悉的地方。你%x远处古老的森林圣地，那是礼拜%d的地方。
 
-Something is wrong, though.  Surrounding the grove are centaurs!
-And they've noticed you!]],
+但是，有些不对劲。圣地周围尽是半人马！而且它们已经发现你了！]],
       },
       goal_first = {
-         synopsis = "[You descend into a subterranean complex.  Hooves clatter in the distance.]",
+         synopsis = "[你下到一座地下建筑群。远处传来蹄声。]",
          output = "text",
-         text = [[You descend into a weird place, in which roughly cut cave-like walls
-join with smooth, finished ones, as if someone was in the midst of
-finishing off the construction of a subterranean complex.
+         text = [[你下到一个怪异的地方，粗糙凿成的洞窟墙壁与平滑完工的墙壁相接，仿佛
+有人正在建造一座地下建筑群，却还没完工。
 
-Off in the distance, you hear a sound like the clattering of many
-hooves on rock.]],
+在远处，你听见像是许多蹄子踏在岩石上的哒哒声。]],
       },
       goal_next = {
-         text = "Once again, you enter the distorted castle of %n.",
+         text = "你再一次进入%n那扭曲的城堡。",
       },
       gotit = {
-         synopsis = "[You pick up %o and feel power.  It's time to return %oh to %l.]",
+         synopsis = "[你拿起%o，感受到力量。是时候把%oh交还给%l了。]",
          output = "text",
-         text = [[As you pick up %o, it seems to glow, and a warmth
-fills you completely.  You realize that its power is what has protected
-your %sp against their enemies for so long.
+         text = [[当你拿起%o时，它似乎散发出光芒，一股暖意充满你的全身。你明白了，正
+是它的力量长久以来保护着你的%sp免受敌人侵害。
 
-You must now return it to %l without delay -- their lives depend
-on your speed.]],
+你现在必须立刻把它交还给%l——他们的性命就取决于你的速度。]],
       },
       guardtalk_after = {
-         "\"%pC!  I have not seen you in many moons.  How do you fare?\"",
-         "\"Birdsong has returned to the grove, surely this means you have defeated %n.\"",
-         "\"%lC seems to have regained some of his strength.\"",
-         "\"So, tell us how you entered %i, in case some new evil arises there.\"",
-         "\"Is that truly %o that I see you carrying?\"",
+         "“%pC！好多个月没见到你了。你过得怎么样？”",
+         "“鸟鸣声又回到了树林，这一定表示你已经打败了%n。”",
+         "“%lC似乎恢复了一些力气。”",
+         "“那么，告诉我们你是怎么进入%i的，以防那里又出现新的邪恶。”",
+         "“我看到你带着的，真的是%o吗？”",
       },
       guardtalk_before = {
-         "\"%pC!  I have not seen you in many moons.  How do you fare?\"",
-         "\"%nC continues to threaten the grove.  But we hold fast.\"",
-         "\"%lC is growing weak.  The magic required to defend the grove drains us.\"",
-         "\"Remember %i is hard to enter.  Beware the distraction of leatherwings.\"",
-         "\"We must regain %o.  Without it we will be overrun.\"",
+         "“%pC！好多个月没见到你了。你过得怎么样？”",
+         "“%nC仍在威胁树林。但我们坚守着。”",
+         "“%lC越来越虚弱了。守护树林所需的魔法正在耗尽我们的力量。”",
+         "“记住，%i很难进入。小心那些皮翼怪物让你分心。”",
+         "“我们必须夺回%o。没有它，我们就会被攻破。”",
       },
       hasamulet = {
-         synopsis = "[You have the Amulet!  Take it to the Astral Plane and offer it to %d.]",
+         synopsis = "[你拿到护身符了！把它带到星界，献给%d。]",
          output = "text",
-         text = [["You have it!  You have recovered the Amulet of Yendor!
-Now attend to me, %p, and I will tell you what must be done:
+         text = [[“你拿到了！你夺回了彦多护身符！现在仔细听我说，%p，我会告诉你接下
+来该做什么：
 
-"The Amulet has within it magic, the capability to transport you to
-the Astral Plane, where the primary circle of %d resides.
+“护身符蕴含着魔法，能将你传送到星界，%d的首要圣环就在那里。
 
-"To activate this magic, you must travel upwards as far as you can.
-When you reach the temple, sacrifice the Amulet to %d.
+“要启动这股魔法，你必须尽可能往上走。当你抵达神殿时，把护身符献给
+%d。
 
-"Thus will you fulfill your destiny."]],
+“这样你就能完成你的使命。”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC curses you as %nh dies.]",
+         synopsis = "[%nC在%nh临死前诅咒了你。]",
          output = "text",
-         text = [[%nC collapses to the ground, cursing you and %l, then says:
+         text = [[%nC倒在地上，诅咒着你和%l，然后说：
 
-    "You have defeated me, %r!  But I curse you one final time, with
-    my dying breath!  You shall die before you leave my castle!"]],
+    “你打败了我，%r！但我要用临死前的最后一口气
+    再诅咒你一次！你休想活着离开我的城堡！”]],
       },
       leader_first = {
-         synopsis = "[You have returned, %p.  We need your help.  Are you ready?]",
+         synopsis = "[你回来了，%p。我们需要你的帮助。你准备好了吗？]",
          output = "text",
-         text = [["%pC!  You have returned!  Thank %d.
+         text = [[“%pC！你回来了！感谢%d。
 
-"We have great need of you.  But first, I must see if you have the
-required abilities to take on this responsibility."]],
+“我们非常需要你。不过首先，我必须确认你是否具备承担这项责任所需的
+能力。”]],
       },
       leader_last = {
-         synopsis = "[You are not sufficiently %a.  We renounce your %shood.]",
+         synopsis = "[你还不够%a。我们断绝与你的%s之谊。]",
          output = "text",
-         text = [["%pC!  You have doomed us all.  You fairly radiate %L influences
-and weaken the power we have raised in this grove as a result!
+         text = [[“%pC！你害了我们所有人。你身上散发着%L的影响，结果削弱了我们在这片
+树林里建立起的力量！
 
-"Begone!  We renounce your %shood with us!  You are an outcast now!"]],
+“滚吧！我们断绝与你的%s之谊！你现在是个被放逐的人了！”]],
       },
       leader_next = {
-         text = "\"Once again, %p, you stand in our midst.  Are you ready now?\"",
+         text = "“%p，你又一次站在我们之中。你现在准备好了吗？”",
       },
       leader_other = {
-         text = "\"Ah, you are here again, %p.  Allow me to determine your readiness...\"",
+         text = "“啊，你又来了，%p。让我来判断你是否准备好了……”",
       },
       locate_first = {
-         synopsis = "[This is %i.  There are bats nearby.  Beware the wumpus!]",
+         synopsis = "[这里是%i。附近有蝙蝠。小心乌姆帕斯！]",
          output = "text",
-         text = [[This must be %i.
+         text = [[这里一定就是%i了。
 
-You are in a cave built of many different rooms, all interconnected
-by tunnels.  Your quest is to find and shoot the evil wumpus that
-resides elsewhere in the cave without running into any bottomless
-pits or using up your limited supply of arrows.  Good luck.
+你身处一座由许多不同房间构成的洞窟，房间之间全都由隧道相连。你的任
+务是找到并射杀潜伏在洞窟某处的邪恶乌姆帕斯，途中不能掉进任何无底坑，
+也不能用光你有限的箭矢。祝你好运。
 
-You are in room 9 of the cave.  There are tunnels to rooms
-5, 8, and 10.
-*rustle* *rustle* (must be bats nearby.)
-*sniff* (I can smell the evil wumpus nearby!)]],
+你在洞窟的第9号房间。有隧道通往第5、8和10号房间。
+*沙沙* *沙沙*（附近一定有蝙蝠。）
+*嗅嗅*（我闻到附近有邪恶的乌姆帕斯！）]],
       },
       locate_next = {
-         synopsis = "[You are in %i.  There are pits.  There are bats nearby.]",
+         synopsis = "[你在%i中。这里有坑洞。附近有蝙蝠。]",
          output = "text",
-         text = [[Once again, you descend into %i.
+         text = [[你再一次下到%i。
 
-*whoosh* (I feel a draft from some pits.)
-*rustle* *rustle* (must be bats nearby.)]],
+*呼咻*（我感觉到有坑洞吹来的气流。）
+*沙沙* *沙沙*（附近一定有蝙蝠。）]],
       },
       nemesis_first = {
-         synopsis = "[You have come to recover %o, but I shall keep %oh and you shall die.]",
+         synopsis = "[你是来夺回%o的，但我要留着%oh，而你得死。]",
          output = "text",
-         text = [["So, %c.  %lC has sent you to recover %o.
+         text = [[“所以，%c。%lC派你来夺回%o。
 
-"Well, I shall keep that bauble.  It pleases me.  You, %c, shall die."]],
+“哼，那件小玩意儿我要留着。我喜欢它。而你，%c，得死。”]],
       },
       nemesis_next = {
-         text = "\"Back again, eh?  Well, a mere %r is no threat to me!  Die, %c!\"",
+         text = "“又回来了，嗯？哼，区区一个%r对我毫无威胁！去死吧，%c！”",
       },
       nemesis_other = {
-         text = "\"You haven't learned your lesson, %c.  You can't kill me!  You shall die now.\"",
+         text = "“你还没学到教训，%c。你杀不了我的！你现在就要死了。”",
       },
       nemesis_wantsit = {
-         text = [["I shall have %o from you, %r.  Then I shall
-kill you."]],
+         text = [[“我要从你手上拿走%o，%r。然后我就杀了你。”]],
       },
       nexttime = {
-         text = "Once again, you stand before %H.",
+         text = "你再一次站在%H前。",
       },
       offeredit = {
-         synopsis = "[You have succeeded.  Take %o with you as you go to find the Amulet.]",
+         synopsis = "[你成功了。去寻找护身符时带上%o。]",
          output = "text",
-         text = [["%pC!  You have succeeded!  I feared it was not possible!
+         text = [[“%pC！你成功了！我还担心这是不可能的事！
 
-"You have returned with %o!
+“你带着%o回来了！
 
-"I fear, now, that the Centaurs will regroup and plot yet another raid.
-This will take some time, but if you can recover the Amulet of Yendor
-for %d before that happens, we will be eternally safe.
+“我担心，半人马们现在会重整旗鼓，策划另一次袭击。这需要一些时间，
+但如果你能在那之前为%d夺回彦多护身符，我们就能永保平安。
 
-"Take %o with you.  It will aid in your quest for
-the Amulet."]],
+“带上%o。它会在你寻找护身符的旅程中助你一臂之力。”]],
       },
       offeredit2 = {
-         synopsis = "[You are the keeper of %o now.  Go and find the Amulet.]",
+         synopsis = "[你现在是%o的守护者了。去找到护身符吧。]",
          output = "text",
-         text = [[%l flexes %o reverently.
+         text = [[%l虔敬地拉了拉%o。
 
-"With this wondrous bow, one need never run out of arrows.
-You are its keeper now, and the time has come to resume your
-search for the Amulet.  %Z await your return
-through the magic portal that brought you here."]],
+“有了这把神奇的弓，就永远不愁没有箭。你现在是它的守护者了，是时候
+继续寻找护身符了。%Z正等着你穿过带你来此的魔法传送门归去。”]],
       },
       othertime = {
-         text = [[You have the oddest feeling that this may be the last time you
-are to enter %H.]],
+         text = [[你有一种非常奇怪的感觉，这也许是你最后一次走进%H。]],
       },
       posthanks = {
-         text = [["Welcome, %p.  How have you fared on your quest for the Amulet
-of Yendor?"]],
+         text = [[“欢迎，%p。你寻找彦多护身符的旅程进展如何？”]],
       },
    },
    Rog = {
       assignquest = {
-         synopsis = "[Get %o from %n and bring it to %l.]",
+         synopsis = "[从%n那里拿到%o，把它带给%l。]",
          output = "text",
-         text = [["Will everyone not going to retrieve %o from that
-jerk, %n, take one step backwards.  Good choice,
-%p, because I was going to send you anyway.  My other %gp
-are too valuable to me.
+         text = [[“不打算去从%n那个混蛋手上拿回%o的人，全都往后退一步。选得好，%p，
+反正我本来就要派你去。我其他的%gp对我来说太宝贵了。
 
-"Here's the deal.  I want %o, %n
-has %o.  You are going to get %o
-and bring it back to me.  So simple an assignment even you can understand
-it."]],
+“事情是这样的。我要%o，%n手上有%o。你要去拿到%o，然后带回来给我。
+这任务简单到连你都听得懂。”]],
       },
       badalign = {
-         synopsis = "[Come back when you are really %a.]",
+         synopsis = "[等你真正%a了再回来。]",
          output = "text",
-         text = [["Maybe I should chain you to my perch here for a while.  Perhaps watching
-real %a men at work will bring some sense back to you.  I don't
-think I could stand the sight of you for that long though.  Come back
-when you can be trusted to act properly."]],
+         text = [[“也许我该把你拴在我这张宝座旁一阵子。看看真正%a的人怎么干活，说不
+定能让你恢复点理智。不过我大概也受不了一直看着你。等你能让人放心、
+懂得规矩行事时再回来。”]],
       },
       badlevel = {
-         synopsis = "[%rA is not adequately trained to handle this job.]",
+         synopsis = "[%rA还没受过足够的训练，应付不了这份差事。]",
          output = "text",
-         text = [["In the time that you've been gone you've only been able to master the
-arts of %ra?  I've trained ten times again as many %Rp
-in that time.  Maybe I should send one of them, no?  Where would that
-leave you, %p?  Oh yeah, I remember, I was going to kill you!"]],
+         text = [[“你离开了这么久，却只学会了%ra的本事？这段时间里，我已经训练出十倍
+之多的%Rp了。也许我该派他们其中一个去，对吧？那你怎么办呢，%p？噢
+对了，我想起来了，我本来就打算杀了你！”]],
       },
       discourage = {
-         "\"May I suggest a compromise.  Are you interested in gold or gems?\"",
-         "\"Please don't force me to kill you.\"",
-         "\"Grim times are upon us all.  Will you not see reason?\"",
-         "\"I knew %l, and you're no %lt, thankfully.\"",
-         "\"It is a shame that we are not meeting under more pleasant circumstances.\"",
-         "\"I was once like you are now, %p.  Believe in me -- our way is better.\"",
-         "\"Stay with me, and I will make you %os guardian.\"",
-         "\"When you return, with or without %o, %l will have you killed.\"",
-         "\"Do not be fooled; I am prepared to kill to defend %o.\"",
-         "\"I can reunite you with the Twain.  Oh, the stories you can swap.\"",
+         "“我提议各退一步如何。你对金子还是宝石有兴趣？”",
+         "“请别逼我杀了你。”",
+         "“我们所有人都面临严峻的时刻。你就不能讲点道理吗？”",
+         "“我认识%l，幸好你跟%lt一点也不像。”",
+         "“可惜我们不是在更愉快的情况下见面。”",
+         "“我曾经和现在的你一样，%p。相信我——我们的路更好。”",
+         "“留在我身边，我就让你当%os守护者。”",
+         "“等你回去，不管有没有带着%o，%l都会叫人杀了你。”",
+         "“别被骗了；为了保护%o，我不惜杀人。”",
+         "“我能让你和那对搭档重聚。噢，你们可以交换多少故事啊。”",
       },
       encourage = {
-         "\"You don't seem to understand, %o isn't here so neither should you be!\"",
-         "\"May %d curse you with lead fingers.  Get going!\"",
-         "\"We don't have all year.  GET GOING!\"",
-         "\"How would you like a scar necklace?  I'm just the jeweler to do it!\"",
-         "\"Lazy S.O.B.  Maybe I should call up someone else...\"",
-         "\"Maybe I should open your skull and see if my instructions are inside?\"",
-         "\"This is not a task you can complete in the afterlife, you know.\"",
-         "\"Inside every living person is a dead person trying to get out, and I have your key!\"",
-         "\"We're almost out of hell-hound chow, so why don't you just get moving!\"",
-         "\"You know, %o isn't going to come when you whistle.  You must get it yourself.\"",
+         "“你好像搞不懂，%o不在这里，所以你也不该在这里！”",
+         "“愿%d诅咒你长出铅做的手指。快滚！”",
+         "“我们没有一整年可以耗。快滚！”",
+         "“想要一条伤疤项链吗？我正好就是干这行的珠宝匠！”",
+         "“懒惰的混账。也许我该找别人来……”",
+         "“也许我该打开你的脑袋，看看我的指示在不在里面？”",
+         "“你知道的，这可不是你死后还能完成的任务。”",
+         "“每个活人体内都有个想出来的死人，而我手上就有你的钥匙！”",
+         "“地狱犬的饲料快没了，所以你何不赶快动身！”",
+         "“你知道吗，%o可不会你吹个口哨就自己跑来。你得亲自去拿。”",
       },
       firsttime = {
-         synopsis = "[You are in Ransmannsby, where you trained.  Find %l.]",
+         synopsis = "[你在兰斯曼斯比，你受训的地方。去找%l。]",
          output = "text",
-         text = [[Unexpectedly, you find yourself back in Ransmannsby, where you trained to
-be a thief.  Quickly you make the guild sign, hoping that you AND word
-of your arrival reach %ls den.]],
+         text = [[出乎意料地，你发现自己回到了兰斯曼斯比，你当年受训成为盗贼的地方。
+你迅速比出公会的暗号，希望你本人和你抵达的消息都能传到%ls巢穴。]],
       },
       goal_first = {
-         synopsis = "[You sense %o.]",
+         synopsis = "[你感觉到%o。]",
          output = "text",
-         text = [[You feel a great swelling up of courage, sensing the presence of
-%o.  Or is it fear?]],
+         text = [[你感觉到%o就在附近，一股强烈的勇气涌上心头。还是说，那是恐惧？]],
       },
       goal_next = {
-         text = "The hairs on the back of your neck whisper -- it's fear.",
+         text = "你颈后的汗毛低声说——是恐惧。",
       },
       gotit = {
-         synopsis = "[You pick up %o and know that %l should not have it.]",
+         synopsis = "[你拿起%o，明白不该让%l拥有它。]",
          output = "text",
-         text = [[As you pick up %o, the hairs on the back of your
-neck fall out.  At once you realize why %n was
-willing to die to keep it out of %ls hands.  Somehow
-you know that you must do likewise.]],
+         text = [[当你拿起%o时，你颈后的汗毛都掉光了。你立刻明白了%n为什么宁死也不让
+它落入%ls手中。不知为何，你知道自己也必须这么做。]],
       },
       guardtalk_after = {
-         "\"I was sure wrong about Lady Tyvefelle's house; I barely got away with my life and lost my lock pick in the process.\"",
-         "\"You're back?  Even the Twain don't come back anymore.\"",
-         "\"Can you spare an old cutpurse a zorkmid for some grog?\"",
-         "\"Fritz tried to join the other side, and now he's hell-hound chow.\"",
-         "\"Be careful what you steal, I hear the boss has perfected turning rocks into worthless pieces of glass.\"",
+         "“我真是看错泰弗费尔夫人的宅邸了；我差点没命逃出来，还把开锁工具弄丢了。”",
+         "“你回来了？就连那对搭档都不再回来了。”",
+         "“能不能施舍一个老扒手一枚佐克币买点酒？”",
+         "“弗里茨想投靠另一边，结果现在成了地狱犬的饲料。”",
+         "“偷东西时小心点，我听说老大已经练成了把石头变成不值钱玻璃的本事。”",
       },
       guardtalk_before = {
-         "\"I hear that Lady Tyvefelle's household is lightly guarded.\"",
-         "\"You're back?  Even the Twain don't come back anymore.\"",
-         "\"Can you spare an old cutpurse a zorkmid for some grog?\"",
-         "\"Fritz tried to join the other side, and now he's hell-hound chow.\"",
-         "\"Be careful what you steal, I hear the boss has perfected turning rocks into worthless pieces of glass.\"",
+         "“我听说泰弗费尔夫人家的守卫很松懈。”",
+         "“你回来了？就连那对搭档都不再回来了。”",
+         "“能不能施舍一个老扒手一枚佐克币买点酒？”",
+         "“弗里茨想投靠另一边，结果现在成了地狱犬的饲料。”",
+         "“偷东西时小心点，我听说老大已经练成了把石头变成不值钱玻璃的本事。”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to the Astral Plane and find %ds temple.]",
+         synopsis = "[把护身符带到星界，找到%ds神殿。]",
          output = "text",
-         text = [["I see that with your abilities, and my brains, we could rule this world.
+         text = [[“我看出来了，凭你的本事加上我的脑袋，我们可以统治这个世界。
 
-"All that we would need to be all-powerful is for you to take that little
-trinket you've got there up to the Astral Plane.  From there, %d will
-show you what to do with it.  Once that's done, we will be invincible!"]],
+“要变得无所不能，我们只需要你把手上那个小玩意儿带到星界。到了那里，
+%d会告诉你该怎么处置它。一旦办成了，我们就天下无敌了！”]],
       },
       killed_nemesis = {
-         synopsis = "[Before dying, %n tells you to use the %o wisely.]",
+         synopsis = "[%n死前要你明智地使用%o。]",
          output = "text",
-         text = [["I know what you are thinking, %p.  It is not too late for you
-to use %o wisely.  For the sake of your guild
-%sp, do what is right."
+         text = [[“我知道你在想什么，%p。现在明智地使用%o还不算太迟。为了你公会的%sp，
+做正确的事吧。”
 
-You sit and wait for death to come for %n, and then you
-brace yourself for your next meeting with %l!]],
+你坐下来，等待死亡带走%n，然后打起精神，准备下一次与%l会面！]],
       },
       leader_first = {
-         synopsis = "[You owe back dues to your guild.  You can pay them off if you're up to the job.]",
+         synopsis = "[你欠公会一笔会费。如果你能胜任这份差事，就能还清。]",
          output = "text",
-         text = [["Well, look who it is boys -- %p has come home.  You seem to have
-fallen behind in your dues.  I should kill you as an example to these
-other worthless cutpurses, but I have a better plan.  If you are ready
-maybe you could work off your back dues by performing a little job for
-me.  Let us just see if you are ready..."]],
+         text = [[“哟，兄弟们看看是谁来了——%p回家了。你好像拖欠了不少会费。我应该杀
+了你，给这些没用的扒手做个榜样，不过我有更好的打算。如果你准备好了，
+也许可以替我办点小差事来抵你欠的会费。就让我们看看你准备好了没……”]],
       },
       leader_last = {
-         synopsis = "[You must go.]",
+         synopsis = "[你必须离开。]",
          output = "text",
-         text = [["Well %gp, it looks like our friend has forgotten who is the boss
-around here.  Our friend seems to think that %rp have been put in
-charge.  Wrong.  DEAD WRONG!"
+         text = [[“好啦，%gp，看来我们的朋友忘了这里谁才是老大。我们的朋友似乎以为现
+在是%rp在当家。错了。大错特错，错到要命！”
 
-Your sudden shift in surroundings prevents you from hearing the end
-of %ls curse.]],
+周遭景物突然一变，让你没能听完%ls诅咒。]],
       },
       leader_next = {
-         synopsis = "[Are you stupid or are you ready?]",
+         synopsis = "[你是蠢，还是准备好了？]",
          output = "text",
-         text = [["Well, I didn't expect to see you back.  It shows that you are either stupid,
-or you are finally ready to accept my offer.  Let us hope for your sake it
-isn't stupidity that brings you back."]],
+         text = [[“嗯，我可没料到你还会回来。这说明你要不是蠢，就是终于准备好接受我
+的提议了。为了你好，希望把你带回来的不是愚蠢。”]],
       },
       leader_other = {
-         text = [["Did you perhaps mistake me for some other %lt?  You must
-think me as stupid as your behavior.  I warn you not to try my patience."]],
+         text = [[“你是不是把我错当成别的%lt了？你一定以为我跟你的行为一样蠢。我警告
+你，别考验我的耐性。”]],
       },
       locate_first = {
-         text = "Those damn little hairs tell you that you are nearer to %o.",
+         text = "那几根该死的小汗毛告诉你，你离%o更近了。",
       },
       locate_next = {
-         text = "Not wanting to face %l without having stolen %o, you continue.",
+         text = "你不想在还没偷到%o的情况下去见%l，于是继续前进。",
       },
       nemesis_first = {
-         text = "\"Ah!  You must be %ls ... er, `hero'.  A pleasure to meet you.\"",
+         text = "“啊！你一定就是%ls……呃，‘英雄’吧。很高兴见到你。”",
       },
       nemesis_next = {
-         text = "\"We meet again.  Please reconsider your actions.\"",
+         text = "“我们又见面了。请重新考虑你的所作所为。”",
       },
       nemesis_other = {
-         synopsis = "[You cannot trust %l.]",
+         synopsis = "[你不能相信%l。]",
          output = "text",
-         text = [["Surely, %p, you have learned that you cannot trust any bargains
-that %l has made.  I can show you how to continue on
-your quest without having to run into him again."]],
+         text = [[“%p，你肯定已经明白，%l做的任何交易都不可信。我可以告诉你，怎么在
+不必再碰上他的情况下继续你的任务。”]],
       },
       nemesis_wantsit = {
-         synopsis = "[%lC should not have %o.]",
+         synopsis = "[不该让%lC拥有%o。]",
          output = "text",
-         text = [["Please, think for a moment about what you are doing.  Do you truly
-believe that %d would want %l to have
-%o?"]],
+         text = [[“拜托，花点时间想想你在做什么。你真的相信%d会希望%l拥有%o吗？”]],
       },
       nexttime = {
-         text = [[Once again, you find yourself back in Ransmannsby.  Fond memories are
-replaced by fear, knowing that %l is waiting for you.]],
+         text = [[你再一次回到了兰斯曼斯比。想到%l正等着你，美好的回忆都被恐惧取代了。]],
       },
       offeredit = {
-         synopsis = "[Take %o with you and go.]",
+         synopsis = "[带着%o走吧。]",
          output = "text",
-         text = [["Well, I'll be damned.  You got it.  I am proud of you, a fine %r
-you've turned out to be.
+         text = [[“嗯，真是见鬼了。你拿到了。我以你为荣，你成了一个出色的%r。
 
-"While you were gone I got to thinking, you and %o
-together could bring me more treasure than either of you apart, so why don't
-you take it with you.  All I ask is a cut of whatever loot you come by.
-That is a better deal than I offered %n.
+“你不在的时候我想了想，你和%o在一起，能替我弄来的财宝比你们分开时
+都多，所以你何不带着它走。我只要求从你弄到的战利品里抽一份。这比我
+给%n的条件好多了。
 
-"But, you see what happened to %n when he refused.
-Don't make me find another to send after you this time."]],
+“不过，你也看到%n拒绝之后的下场了。这次别逼我再派别人去追你。”]],
       },
       offeredit2 = {
-         synopsis = "[Take %o and acquire the Amulet.]",
+         synopsis = "[带着%o去取得护身符。]",
          output = "text",
-         text = [[%lC seems tempted to swap %o for
-the mundane one you detect in his pocket, but noticing your alertness,
-evidently chickens out.
+         text = [[%lC似乎很想用你察觉到他口袋里的那把普通钥匙来调包%o，但他注意到你
+很警觉，显然打了退堂鼓。
 
-"Go filch the Amulet before someone else beats you to it.
-%Z are back the way you came, through the magic portal."]],
+“趁别人抢先一步之前，去把护身符摸走吧。%Z就在你来时的路上，穿过魔
+法传送门就是。”]],
       },
       othertime = {
-         text = [[You rub your hands through your hair, hoping that the little ones on
-the back of your neck stay down, and prepare yourself for your meeting
-with %l.]],
+         text = [[你用手指梳过头发，希望颈后那些小汗毛别竖起来，然后做好准备去和%l会
+面。]],
       },
       posthanks = {
-         synopsis = "[How about trading %o for something?]",
+         synopsis = "[用%o换点东西如何？]",
          output = "text",
-         text = [["Quite the little thief, aren't we, %p.  Can I interest you in a
-swap for %o?  Look around, anything in the keep
-is yours for the asking."]],
+         text = [[“真是个小贼啊，是吧，%p。有没有兴趣拿%o来交换？看看四周，这座要塞
+里的任何东西，你开口就是你的。”]],
       },
    },
    Sam = {
