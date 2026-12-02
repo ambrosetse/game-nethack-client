@@ -38,8 +38,10 @@ DEFAULT_CATALOGUE = os.path.join(ROOT, "i18n", "core_text")
 DEFAULT_JSON = os.path.join(ROOT, "godot", "locale", "core_text.json")
 DEFAULT_INC = os.path.join(ROOT, "native", "bridge", "core_text_table.inc")
 # Message areas first: name patterns such as "{1:d} {2:t}" are generic and
-# must not shadow a message pattern.
-CATALOGUE_FILES = ["msg_combat.txt", "msg_items.txt", "msg_other.txt", "names.txt"]
+# must not shadow a message pattern; ui_fallback.txt holds patterns generic
+# enough to shadow a name pattern, so it comes last.
+CATALOGUE_FILES = ["msg_combat.txt", "msg_items.txt", "msg_other.txt", "ui_text.txt",
+                   "names.txt", "ui_fallback.txt"]
 # {n} copies the text, {n:t} translates it, {n:d} only matches a number
 PLACEHOLDER_RE = re.compile(r"\{(\d+)(:[td])?\}")
 MAX_PLACEHOLDER = 15

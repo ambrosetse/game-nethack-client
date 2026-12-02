@@ -1,0 +1,8 @@
+# Core-text catalogue: ui_fallback  (english|zh_TW|zh_CN|ko|ja)
+#
+# Generic patterns that would shadow a more specific row in any other file,
+# so they are searched last.  Format: i18n/README.md.  After editing run
+#   python3 tools/build_core_text.py
+
+# A discovered object and its appearance, in the discoveries list
+{1:t} ({2:t})|{1}（{2}）|{1}（{2}）|{1} ({2})|{1}（{2}）

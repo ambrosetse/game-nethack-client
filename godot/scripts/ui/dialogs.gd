@@ -74,6 +74,23 @@ func _close() -> void:
 		_show_text(t[0], t[1], t[2], t[3])
 
 
+## Titles of the data files the core shows (display_file), by file name.
+const FILE_TITLES := {
+	"help": "DIALOG_FILE_HELP",
+	"hh": "DIALOG_FILE_HH",
+	"cmdhelp": "DIALOG_FILE_CMDHELP",
+	"keyhelp": "DIALOG_FILE_KEYHELP",
+	"history": "DIALOG_FILE_HISTORY",
+	"opthelp": "DIALOG_FILE_OPTHELP",
+	"optmenu": "DIALOG_FILE_OPTMENU",
+	"usagehlp": "DIALOG_FILE_USAGEHLP",
+	"wizhelp": "DIALOG_FILE_WIZHELP",
+	"porthelp": "DIALOG_FILE_PORTHELP",
+	"license": "DIALOG_FILE_LICENSE",
+	"tribute": "DIALOG_FILE_TRIBUTE",
+}
+
+
 func _label(text: String, translate := false) -> Label:
 	var l := Label.new()
 	l.text = text
@@ -365,6 +382,8 @@ func _show_text(title: String, text: String, kind: String, needs_key: bool) -> v
 	_text_needs_key = needs_key
 	if kind == "tombstone":
 		_label("DIALOG_TOMBSTONE", true).add_theme_font_size_override("font_size", 24)
+	elif kind == "file" and FILE_TITLES.has(title.get_file()):
+		_label(FILE_TITLES[title.get_file()], true)
 	elif title != "":
 		_label(title)
 	var body := RichTextLabel.new()
