@@ -21,7 +21,8 @@ const GAME_DIR := "user://nethack"
 ## A blocking request from the core (EV_REQ_*): show the matching dialog.
 signal request(ev: Dictionary)
 ## A text window to show (help, discoveries, tombstone ...).  When
-## `needs_key` is true, call `dismiss_text()` once the player closes it.
+## `needs_key` is true the core is blocked on it: call `dismiss_text()` once
+## the player closes it.
 signal text_window(title: String, text: String, kind: String, needs_key: bool)
 ## The core asked to show the message history (^P).
 signal show_history
@@ -38,10 +39,8 @@ var glyph_table := {}
 var pending_request := {}
 var finished := false
 
-## text windows shown that still wait for dismiss_text()
+## text windows the core is blocked on until dismiss_text() answers
 var _text_open := 0
-## text windows closed before the core's key request arrived
-var _text_dismiss_pending := 0
 var _outrip_winid := -1
 var _window_types := {}
 
@@ -196,13 +195,14 @@ func send_extcmd(index: int) -> void:
 		game.call("send_extcmd", index)
 
 
-## The player closed a text window that the core is waiting on.
+## The player closed a text window that the core is waiting on.  The window
+## event was itself the request (the port posts it and waits for a key; no
+## REQ_KEY follows), so answer it here.
 func dismiss_text() -> void:
-	_text_open = maxi(_text_open - 1, 0)
-	if pending_request.get("_text", false):
-		send_key(27)
-	else:
-		_text_dismiss_pending += 1
+	if _text_open == 0:
+		return
+	_text_open -= 1
+	send_key(27)
 
 
 func waiting_for_command() -> bool:
@@ -278,7 +278,7 @@ func _display_window(ev: Dictionary) -> void:
 	var needs := int(ev.get("c", 0)) == 1
 	if text.strip_edges().is_empty():
 		if needs:
-			_text_dismiss_pending += 1
+			send_key(27)
 		return
 	var kind := "tombstone" if int(ev.a) == _outrip_winid else "text"
 	_show_text("", text, kind, needs)
@@ -286,16 +286,6 @@ func _display_window(ev: Dictionary) -> void:
 
 func _on_request(ev: Dictionary) -> void:
 	pending_request = ev
-	var plain_key := int(ev.type) == NhConst.EV_REQ_KEY and int(ev.get("a", 0)) == 0
-	if plain_key and _text_dismiss_pending > 0:
-		# The text window this key waits for was already closed.
-		_text_dismiss_pending -= 1
-		send_key(27)
-		return
-	if plain_key and _text_open > 0:
-		# The key only dismisses an open text window; dismiss_text() answers.
-		ev["_text"] = true
-		return
 	request.emit(ev)
 
 
