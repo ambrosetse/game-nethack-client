@@ -7,7 +7,7 @@ extends SceneTree
 ## 1. translation coverage: every key in en.po has a non-empty entry in every
 ##    other locale, and the project lists every locale file;
 ## 2. CJK font: the bundled font draws every CJK/Hangul/Kana character used
-##    by the translations;
+##    by the translations, and the text windows' mono font falls back to it;
 ## 3. glyph -> tile coverage: when the GDExtension is loaded, every tile atlas
 ##    map every glyph of the core's glyph table to a cell inside the atlas;
 ## 4. player-name cleaning (see _check_player_name);
@@ -993,6 +993,12 @@ func _check_font(translations: Array) -> void:
 	for c in missing:
 		_fail("CJK font has no glyph for U+%04X" % c)
 	print("font: %d CJK characters checked" % checked)
+	# text windows (help, legacy, tombstone) use dialogs.gd's mono font
+	var Dialogs := load(DIALOGS) as GDScript
+	var mono: Font = Dialogs._mono() if Dialogs else null
+	for ch in ["\u5929", "\ud55c", "\u3042"]:
+		if mono == null or not mono.has_char(ch.unicode_at(0)):
+			_fail("text-window font has no glyph for U+%04X" % ch.unicode_at(0))
 
 
 func _check_glyph_coverage() -> void:

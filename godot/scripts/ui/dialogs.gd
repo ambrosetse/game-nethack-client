@@ -4,6 +4,7 @@ extends Control
 ## extended commands, and text windows (help, discoveries, tombstone).
 
 const NhConst = preload("res://scripts/core/nh_const.gd")
+const SettingsScript = preload("res://scripts/core/settings.gd")
 const MENU_ITEMFLAGS_SELECTED := 1
 
 var atlas
@@ -407,6 +408,7 @@ func _close_text() -> void:
 static func _mono() -> Font:
 	var f := SystemFont.new()
 	f.font_names = PackedStringArray(["DejaVu Sans Mono", "Consolas", "Menlo", "monospace"])
+	f.fallbacks = SettingsScript.cjk_fallbacks()
 	return f
 
 
