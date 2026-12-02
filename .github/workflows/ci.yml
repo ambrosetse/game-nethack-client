@@ -9,6 +9,13 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same pull request makes an older run's result moot, so
+# cancel it and free the runners. Runs on main are never cancelled: each one
+# publishes the download artifacts the README links to.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 env:
   GODOT_VERSION: 4.7.2
   GODOT_TAG: 4.7.2-stable
