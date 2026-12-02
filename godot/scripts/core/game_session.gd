@@ -87,6 +87,8 @@ func stage_data() -> bool:
 		if name.is_empty() or name.begins_with("#"):
 			continue
 		var bytes := FileAccess.get_file_as_bytes(DATA_SRC + "/" + name)
+		# translated copies are staged under i18n/<locale>/
+		DirAccess.make_dir_recursive_absolute((GAME_DIR + "/" + name).get_base_dir())
 		var out := FileAccess.open(GAME_DIR + "/" + name, FileAccess.WRITE)
 		if out == null:
 			push_error("cannot write %s/%s" % [GAME_DIR, name])
@@ -210,7 +212,7 @@ func waiting_for_command() -> bool:
 
 
 ## The single hook every core-produced string passes through: translated for
-## Settings.language through the core-text table (tools/core_text_table.txt);
+## Settings.language through the core-text catalogue (i18n/core_text);
 ## text not in the table comes back in English.  Text the native port already
 ## translated is not in the table's English column, so it passes unchanged.
 func core_text(text: String) -> String:

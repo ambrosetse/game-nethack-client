@@ -1,0 +1,23 @@
+# Fixture catalogue for the core-text matcher tests (native_test --core-text
+# and run_tests.gd): the worked example of composing engine-built names from
+# name rows plus patterns, as described in i18n/README.md.  Same format as
+# i18n/core_text/*.txt; rows are tried in this order.
+
+# --- messages -------------------------------------------------------------
+You see here {1:t}.|你看到這裡有{1}。|你看到这里有{1}。|여기에 {1}이(가) 있다.|ここには{1}がある。
+You hit {1:t}!|你擊中了{1}！|你击中了{1}！|{1}을(를) 쳤다!|{1}に命中した！
+{1:t} bites!|{1}咬了你！|{1}咬了你！|{1}이(가) 물었다!|{1}が噛みついた！
+You have {1:d} gold pieces.|你有 {1} 枚金幣。|你有 {1} 枚金币。|금화 {1}개를 가지고 있다.|金貨を {1} 枚持っている。
+
+# --- names ----------------------------------------------------------------
+newt|蠑螈|蝾螈|영원|イモリ
+dagger|匕首|匕首|단검|短剣
+food ration|口糧|口粮|식량|食料
+food rations|口糧|口粮|식량|食料
+{1:t} (lit)|{1}（點亮）|{1}（点亮）|{1} (불 켜짐)|{1}（灯っている）
+uncursed {1:t}|未受詛咒的{1}|未受诅咒的{1}|저주받지 않은 {1}|呪われていない{1}
++{1:d} {2:t}|+{1} {2}|+{1} {2}|+{1} {2}|+{1}の{2}
+{1:d} {2:t}|{1} 份{2}|{1} 份{2}|{2} {1}개|{2} {1} 個
+the {1:t}|{1}|{1}|{1}|{1}
+The {1:t}|{1}|{1}|{1}|{1}
+a {1:t}|一份{1}|一份{1}|{1}|{1}

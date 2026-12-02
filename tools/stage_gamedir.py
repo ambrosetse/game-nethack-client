@@ -24,6 +24,8 @@ def main(argv):
     with open(os.path.join(data_dir, "manifest.txt"), encoding="utf-8") as fh:
         names = [ln.strip() for ln in fh if ln.strip() and not ln.startswith("#")]
     for name in names:
+        # translated copies are staged under i18n/<locale>/
+        os.makedirs(os.path.dirname(os.path.join(game_dir, name)), exist_ok=True)
         shutil.copy2(os.path.join(data_dir, name), os.path.join(game_dir, name))
     for name in KEEP:
         path = os.path.join(game_dir, name)

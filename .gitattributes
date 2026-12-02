@@ -1,3 +1,5 @@
 # Committed generated tilesets: keep them byte-identical on every OS.
 *.png binary
 godot/assets/tiles/*.json text eol=lf
+# Translation catalogue, extracted list and translated data files: LF everywhere.
+i18n/** text eol=lf
