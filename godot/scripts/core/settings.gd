@@ -135,6 +135,18 @@ func _default_language() -> String:
 ## text depends on system fonts.
 func _install_fonts() -> void:
 	var base: Font = ThemeDB.fallback_font
+	var font := base.duplicate() as Font
+	font.fallbacks = cjk_fallbacks()
+	var theme: Theme = ThemeDB.get_project_theme()
+	if theme == null:
+		theme = ThemeDB.get_default_theme()
+	theme.default_font = font
+	ThemeDB.fallback_font = font
+
+
+## The CJK fallback chain for any font: the bundled Noto Sans CJK, or system
+## CJK fonts when it has not been fetched.
+static func cjk_fallbacks() -> Array[Font]:
 	var fallbacks: Array[Font] = []
 	if ResourceLoader.exists(CJK_FONT):
 		var cjk := load(CJK_FONT) as Font
@@ -148,10 +160,4 @@ func _install_fonts() -> void:
 			"Hiragino Sans", "Noto Sans CJK JP",
 		])
 		fallbacks.append(sys)
-	var font := base.duplicate() as Font
-	font.fallbacks = fallbacks
-	var theme: Theme = ThemeDB.get_project_theme()
-	if theme == null:
-		theme = ThemeDB.get_default_theme()
-	theme.default_font = font
-	ThemeDB.fallback_font = font
+	return fallbacks

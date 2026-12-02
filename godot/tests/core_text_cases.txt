@@ -85,6 +85,7 @@ real	zh_TW	You feel appropriately tubular.	You feel appropriately tubular.
 real	ja	 No  Points     Name                                                   Hp [max]	 順位 得点 名前 HP [max]
 real	zh_TW	"Hey!  Ahem.  Usage fee, 10 zorkmids."	「喂！咳咳。使用費，10 佐克幣。」
 real	zh_TW	An uncursed potion of healing for 20 zorkmids.  Pay? [yn] (n)	未受詛咒的治療藥水，20 佐克幣。要付嗎？ [yn] (n)
-real	zh_TW	A trap door in the ceiling opens and a rock falls on your head!	天花板上的活板門打開，石塊掉在你的頭上！
 real	zh_TW	You are not on an altar.	你不在祭壇上。
 real	ja	You are not over an altar.	祭壇の上空にいない。
+real	zh_TW	It is written in the Book of Amaterasu Omikami:	天照大御神之書中如此記載：
+real	ko	It is written in the Book of Amaterasu Omikami:	아마테라스 오미카미의 책에 이렇게 쓰여 있다:

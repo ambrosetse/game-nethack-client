@@ -222,6 +222,42 @@ msgstr "입력하여 필터…"
 msgid "DIALOG_TOMBSTONE"
 msgstr "고이 잠드소서"
 
+msgid "DIALOG_FILE_HELP"
+msgstr "게임과 명령어 안내"
+
+msgid "DIALOG_FILE_HH"
+msgstr "게임 명령어 목록"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "각 키의 기능"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "키 명령 도움말"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "NetHack의 역사"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "게임 옵션 설명"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "옵션 명령 사용법"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "명령줄"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "마법사 모드 명령어"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "이 버전의 도움말"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "NetHack 라이선스"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "헌사"
+
 msgid "ROLE_ARC"
 msgstr "고고학자"
 

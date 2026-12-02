@@ -40,7 +40,6 @@ transparent|透明|透明|투명|透明
 Saved by the bell!|鈴聲救了一命！|铃声救了一命！|종소리 덕에 살았다!|鐘に救われた！
 Vlad was here|弗拉德到此一遊|弗拉德到此一游|블라드 다녀감|ヴラド参上
 ad aerarium|往金庫|往金库|금고로|宝物庫へ
-Fort Ludios|盧迪奧斯要塞|卢迪奥斯要塞|루디오스 요새|ルーディオス砦
 You hear a loud whoosh!|你聽到一聲響亮的呼嘯！|你听到一声响亮的呼啸！|요란한 쉬익 소리가 들렸다!|大きなヒューッという音が聞こえた！
 You hear a whoosh!|你聽到一聲呼嘯！|你听到一声呼啸！|쉬익 소리가 들렸다!|ヒューッという音が聞こえた！
 dwarven root|矮人根|矮人根|드워프 뿌리|ドワーフの根
@@ -62,7 +61,6 @@ branch ladder down to {1:t}|通往{1}的向下分支梯子|通往{1}的向下分
 branch ladder up to {1:t}|通往{1}的向上分支梯子|通往{1}的向上分支梯子|{1}(으)로 올라가는 분기 사다리|{1}への上りの分岐梯子
 the Gnomish Mines|侏儒礦坑|侏儒矿坑|노움 광산|ノームの鉱山
 the Quest|任務|任务|퀘스트|クエスト
-Vlad's Tower|弗拉德之塔|弗拉德之塔|블라드의 탑|ヴラドの塔
 
 # --- mail.c ---
 **FR33 P0T10N 0F FULL H34L1NG**|**免費 完全治療藥水**|**免费 完全治疗药水**|**무료 완전 치유 물약**|**無料 完全回復の水薬**
@@ -195,18 +193,8 @@ pick character|挑選角色|挑选角色|캐릭터 선택|キャラクター選�
 and/or unpick any that no longer apply|並／或取消不再適用的項目|并／或取消不再适用的项目|또는 더 이상 해당되지 않는 것은 선택 해제|または当てはまらなくなったものの選択を外す
 Pick all that apply|挑選所有適用的項目|挑选所有适用的项目|해당하는 것을 모두 고르세요|当てはまるものをすべて選んでください
 Pick all that apply and/or unpick any that no longer apply|挑選所有適用的項目，並／或取消不再適用的項目|挑选所有适用的项目，并／或取消不再适用的项目|해당하는 것을 모두 고르고, 더 이상 해당되지 않는 것은 선택 해제하세요|当てはまるものをすべて選び、当てはまらなくなったものの選択を外してください
-Pick role first|請先挑選職業|请先挑选职业|먼저 직업을 고르세요|先に職業を選んでください
-Pick race first|請先挑選種族|请先挑选种族|먼저 종족을 고르세요|先に種族を選んでください
-Pick gender first|請先挑選性別|请先挑选性别|먼저 성별을 고르세요|先に性別を選んでください
-Pick alignment first|請先挑選陣營|请先挑选阵营|먼저 성향을 고르세요|先に属性を選んでください
-Pick another role first|請先挑選另一個職業|请先挑选另一个职业|먼저 다른 직업을 고르세요|先に別の職業を選んでください
-Pick another race first|請先挑選另一個種族|请先挑选另一个种族|먼저 다른 종족을 고르세요|先に別の種族を選んでください
-Pick another gender first|請先挑選另一個性別|请先挑选另一个性别|먼저 다른 성별을 고르세요|先に別の性別を選んでください
-Pick another alignment first|請先挑選另一個陣營|请先挑选另一个阵营|먼저 다른 성향을 고르세요|先に別の属性を選んでください
 Shall I pick|要我挑選|要我挑选|제가 고를까요|おまかせで選びますか
 role/race/&c filtering|職業／種族等篩選|职业／种族等筛选|직업/종족 등 필터링|職業／種族などの絞り込み
-Set role/race/&c filtering|設定職業／種族等篩選|设置职业／种族等筛选|직업/종족 등 필터 설정|職業／種族などの絞り込みを設定
-Reset role/race/&c filtering|重設職業／種族等篩選|重设职业／种族等筛选|직업/종족 등 필터 재설정|職業／種族などの絞り込みをやり直す
 
 # --- shknam.c: shop types ---
 Closed for inventory|盤點中，暫停營業|盘点中，暂停营业|재고 정리 중 휴업|棚卸しのため休業中
@@ -1107,25 +1095,7 @@ system shock|系統性休克|系统性休克|전신 쇼크|ショック症状
 unsuccessful polymorph|變形失敗|变形失败|변신 실패|変化の失敗
 
 # --- pager.c: help menu ---
-About NetHack (version information).|關於 NetHack（版本資訊）。|关于 NetHack（版本信息）。|NetHack 정보 (버전 정보).|NetHack について（バージョン情報）。
-Long description of the game and commands.|遊戲與指令的詳細說明。|游戏与命令的详细说明。|게임과 명령에 대한 자세한 설명.|ゲームとコマンドの詳しい説明。
-List of game commands.|遊戲指令列表。|游戏命令列表。|게임 명령 목록.|ゲームコマンドの一覧。
-Concise history of NetHack.|NetHack 簡史。|NetHack 简史。|NetHack의 간략한 역사.|NetHack の簡単な歴史。
-Info on a character in the game display.|畫面上某個字元的資訊。|画面上某个字符的信息。|게임 화면의 문자에 대한 정보.|ゲーム画面の文字についての情報。
-Info on what a given key does.|某個按鍵功能的資訊。|某个按键功能的信息。|특정 키의 기능에 대한 정보.|特定のキーの働きについての情報。
-List of game options.|遊戲選項列表。|游戏选项列表。|게임 옵션 목록.|ゲームオプションの一覧。
-Longer explanation of game options.|遊戲選項的詳細說明。|游戏选项的详细说明。|게임 옵션에 대한 자세한 설명.|ゲームオプションの詳しい説明。
 Using the O command to set options.|使用 O 指令設定選項。|使用 O 命令设置选项。|O 명령으로 옵션 설정하기.|O コマンドでオプションを設定する。
-Using the {1} command to set options.|使用 {1} 指令設定選項。|使用 {1} 命令设置选项。|{1} 명령으로 옵션 설정하기.|{1} コマンドでオプションを設定する。
-Full list of keyboard commands.|完整的鍵盤指令列表。|完整的键盘命令列表。|전체 키보드 명령 목록.|キーボードコマンドの全一覧。
-List of extended commands.|擴充指令列表。|扩展命令列表。|확장 명령 목록.|拡張コマンドの一覧。
-List menu control keys.|列出選單控制鍵。|列出菜单控制键。|메뉴 조작 키 목록.|メニュー操作キーの一覧。
-Description of NetHack's command line.|NetHack 命令列說明。|NetHack 命令行说明。|NetHack 명령줄 설명.|NetHack のコマンドラインの説明。
-The NetHack license.|NetHack 授權條款。|NetHack 许可协议。|NetHack 라이선스.|NetHack のライセンス。
-Support information.|支援資訊。|支持信息。|지원 정보.|サポート情報。
-List of wizard-mode commands.|巫師模式指令列表。|巫师模式命令列表。|위저드 모드 명령 목록.|ウィザードモードのコマンド一覧。
-{1}-specific help and commands.|{1} 專用的說明與指令。|{1} 专用的说明与命令。|{1} 전용 도움말과 명령.|{1} 固有のヘルプとコマンド。
-Ask about '&' or '?' to get more info.|詢問「&」或「?」以取得更多資訊。|询问“&”或“?”以获取更多信息。|'&'나 '?'에 대해 물으면 더 많은 정보를 얻을 수 있다.|'&' か '?' について尋ねると詳しい情報が得られる。
 Ask about '&' or '?' to get more info. (For ESC, type it twice.)|詢問「&」或「?」以取得更多資訊。（ESC 請按兩次。）|询问“&”或“?”以获取更多信息。（ESC 请按两次。）|'&'나 '?'에 대해 물으면 더 많은 정보를 얻을 수 있다. (ESC는 두 번 누르세요.)|'&' か '?' について尋ねると詳しい情報が得られる。（ESC は二回押してください。）
 (For ESC, type it twice.)|（ESC 請按兩次。）|（ESC 请按两次。）|(ESC는 두 번 누르세요.)|（ESC は二回押してください。）
 To contact local support, contact {1}.|如需當地支援，請聯絡 {1}。|如需当地支持，请联系 {1}。|지역 지원이 필요하면 {1}에게 문의하십시오.|現地のサポートは {1} に連絡してください。
@@ -1134,17 +1104,6 @@ see the 'Contact' form on our website or email <{1}>.|請參閱我們網站上�
 visit our website "{1}".|請造訪我們的網站「{1}」。|请访问我们的网站“{1}”。|웹사이트 "{1}"을(를) 방문하십시오.|ウェブサイト「{1}」をご覧ください。
 
 # --- pager.c: looking at things ---
-something on the map|地圖上的某樣東西|地图上的某样东西|지도 위의 무언가|地図上の何か
-something you're carrying|你攜帶的某樣東西|你携带的某样东西|당신이 가진 무언가|持っている何か
-something else (by symbol or name)|其他東西（依符號或名稱）|其他东西（依符号或名称）|그 밖의 것 (기호나 이름으로)|その他のもの（記号か名前で）
-nearby monsters|附近的怪物|附近的怪物|근처의 괴물|近くの怪物
-all monsters shown on map|地圖上顯示的所有怪物|地图上显示的所有怪物|지도에 표시된 모든 괴물|地図上に表示されたすべての怪物
-nearby objects|附近的物品|附近的物品|근처의 물건|近くの物
-all objects shown on map|地圖上顯示的所有物品|地图上显示的所有物品|지도에 표시된 모든 물건|地図上に表示されたすべての物
-nearby traps|附近的陷阱|附近的陷阱|근처의 함정|近くの罠
-all seen or remembered traps|所有看過或記得的陷阱|所有看过或记得的陷阱|보았거나 기억하는 모든 함정|見た、または覚えているすべての罠
-nearby engravings|附近的刻字|附近的刻字|근처의 새겨진 글|近くの刻まれた文字
-all seen or remembered engravings|所有看過或記得的刻字|所有看过或记得的刻字|보았거나 기억하는 모든 새겨진 글|見た、または覚えているすべての刻まれた文字
 Monsters currently shown near you:|目前顯示在你附近的怪物：|目前显示在你附近的怪物：|현재 당신 근처에 표시된 괴물:|現在あなたの近くに表示されている怪物：
 Objects currently shown near you:|目前顯示在你附近的物品：|目前显示在你附近的物品：|현재 당신 근처에 표시된 물건:|現在あなたの近くに表示されている物：
 Monsters currently shown near your position:|目前顯示在你所在位置附近的怪物：|目前显示在你所在位置附近的怪物：|현재 당신의 위치 근처에 표시된 괴물:|現在あなたの位置の近くに表示されている怪物：
@@ -1822,7 +1781,6 @@ Falling, {1:t} touches {2:t}.|{1}在跌落時碰到了{2}。|{1}在跌落时碰�
 'm' prefix necessary to deliberately walk into lava or water|需要 'm' 前綴才能故意走進熔岩或水中|需要 'm' 前缀才能故意走进熔岩或水中|용암이나 물에 일부러 들어가려면 'm' 접두가 필요|溶岩や水に故意に入るには 'm' 接頭辞が必要
 'single' for first two, then 'full']|前兩次用 'single'，之後用 'full']|前两次用 'single'，之后用 'full']|처음 두 번은 'single', 그다음은 'full']|最初の 2 回は 'single'、その後は 'full']
 ('perm_invent' is Off)|（'perm_invent' 已關閉）|（'perm_invent' 已关闭）|('perm_invent' 꺼짐)|（'perm_invent' はオフ）
-(<options> is a list of options separated by commas)|（<options> 是以逗號分隔的選項清單）|（<options> 是以逗号分隔的选项列表）|(<options>는 쉼표로 구분한 옵션 목록)|（<options> はカンマ区切りのオプション一覧）
 (chests/boxes only)|（僅限箱子）|（仅限箱子）|(상자 전용)|（箱のみ）
 (doors only)|（僅限門）|（仅限门）|(문 전용)|（扉のみ）
 (for autopickup)|（用於自動拾取）|（用于自动拾取）|(자동 줍기용)|（自動拾い用）
@@ -1858,15 +1816,11 @@ Auto, except forced off for perm_invent|自動，perm_invent 強制關閉|自动
 Auto, on if display is at least (24+2)x(80+2)|自動，螢幕至少 (24+2)x(80+2) 時開啟|自动，屏幕至少 (24+2)x(80+2) 时开启|자동, 화면이 (24+2)x(80+2) 이상이면 켜기|自動、画面が (24+2)x(80+2) 以上ならオン
 Autopickup what?|自動拾取什麼？|自动拾取什么？|무엇을 자동으로 주울까?|何を自動で拾いますか？
 Autopickup: {1}.|自動拾取：{1}。|自动拾取：{1}。|자동 줍기: {1}.|自動拾い：{1}。
-Behavior|行為|行为|동작|動作
-Boolean options (which can be negated by prefixing them with '!' or "no"):|布林選項（可在前面加上 '!' 或 "no" 來取消）：|布尔选项（可在前面加上 '!' 或 "no" 来取消）：|불리언 옵션 (앞에 '!'나 "no"를 붙이면 반대가 됨):|真偽値オプション（前に '!' か "no" を付けると否定）：
 Cancel menu without making any choice(s)|不做任何選擇並取消選單|不做任何选择并取消菜单|아무것도 선택하지 않고 메뉴 취소|何も選ばずにメニューを取り消す
 Disclosure options for {1}:|{1}的揭露選項：|{1}的揭示选项：|{1}의 공개 옵션:|{1}の表示オプション：
 Do not repeat the message|不重複顯示此訊息|不重复显示此消息|메시지를 반복하지 않음|メッセージを繰り返さない
 Exter a target string and invert all matching entries|輸入目標字串並反轉所有符合的項目|输入目标字符串并反转所有匹配的项目|대상 문자열을 입력하고 일치하는 항목을 모두 반전|対象文字列を入力し、一致する項目をすべて反転
 First page|第一頁|第一页|첫 페이지|最初のページ
-For a brief explanation of how this works, type '?' to select|如需簡短說明，請輸入 '?' 選取|如需简短说明，请输入 '?' 选取|작동 방식의 간단한 설명을 보려면 '?'를 눌러 선택하고|仕組みの簡単な説明を見るには、'?' で選択し
-General|一般|常规|일반|一般
 Go to|前往|前往|이동|移動
 Go to first page|前往第一頁|前往第一页|첫 페이지로 이동|最初のページへ
 Go to last page|前往最後一頁|前往最后一页|마지막 페이지로 이동|最後のページへ
@@ -1878,10 +1832,8 @@ If not on last page, advance one page;|若不在最後一頁，前進一頁；|�
 Invert current page's selections|反轉本頁的選擇|反转本页的选择|현재 페이지의 선택 반전|現在のページの選択を反転
 Invert selection for all items|反轉所有項目的選擇|反转所有项目的选择|모든 항목의 선택 반전|全項目の選択を反転
 Last page|最後一頁|最后一页|마지막 페이지|最後のページ
-NetHack Options Help:|NetHack 選項說明：|NetHack 选项说明：|NetHack 옵션 도움말:|NetHack オプションのヘルプ：
 Never disclose, without prompting|一律不揭露，不詢問|一律不揭示，不询问|공개하지 않음, 묻지 않음|表示しない、確認しない
 Next page|下一頁|下一页|다음 페이지|次のページ
-No, just start play|不用，直接開始遊戲|不用，直接开始游戏|아니요, 바로 시작|いいえ、すぐに始める
 Off, never show borders|關閉，永不顯示邊框|关闭，永不显示边框|끄기, 테두리 표시 안 함|オフ、枠を表示しない
 On, always show borders|開啟，一律顯示邊框|开启，一律显示边框|켜기, 항상 테두리 표시|オン、常に枠を表示
 On, except forced off for perm_invent|開啟，perm_invent 強制關閉|开启，perm_invent 强制关闭|켜기, perm_invent는 강제로 끄기|オン、perm_invent は強制オフ
@@ -1897,26 +1849,18 @@ Remove which|移除哪一個|移除哪一个|무엇을 제거할까|どれを削
 Right (perm_invent only)|右（僅限 perm_invent）|右（仅限 perm_invent）|오른쪽 (perm_invent 전용)|右（perm_invent のみ）
 Same as Return|與 Return 相同|与 Return 相同|Return과 같음|Return と同じ
 Search and invert matching items|搜尋並反轉符合的項目|搜索并反转匹配的项目|검색해서 일치하는 항목 반전|検索して一致する項目を反転
-See NetHack's "Guidebook" for details.|詳情請參閱 NetHack 的《Guidebook》。|详情请参阅 NetHack 的《Guidebook》。|자세한 내용은 NetHack의 "Guidebook"을 참고하라.|詳しくは NetHack の「Guidebook」を参照。
 Select '{1}' actions:|選擇 '{1}' 的動作：|选择 '{1}' 的动作：|'{1}' 동작 선택:|'{1}' の動作を選択：
 Select all items in entire menu|選取整個選單的所有項目|选取整个菜单的所有项目|메뉴 전체의 모든 항목 선택|メニュー全体の全項目を選択
 Select all items on current page|選取本頁的所有項目|选取本页的所有项目|현재 페이지의 모든 항목 선택|現在のページの全項目を選択
 Select pet highlight attribute|選擇寵物的醒目屬性|选择宠物的高亮属性|애완동물 강조 속성 선택|ペットの強調属性を選択
 Select {1} window placement relative to the map:|選擇{1}視窗相對於地圖的位置：|选择{1}窗口相对于地图的位置：|지도를 기준으로 {1} 창의 위치 선택:|マップに対する{1}ウィンドウの位置を選択：
-Set options as OPTIONS=<options> in {1}|在{1}中以 OPTIONS=<options> 設定選項|在{1}中以 OPTIONS=<options> 设置选项|{1}에서 OPTIONS=<options> 형식으로 옵션 설정|{1}で OPTIONS=<options> としてオプションを設定
 Set {1} to what?|要把{1}設定成什麼？|要把{1}设置成什么？|{1}을(를) 무엇으로 설정할까?|{1}を何に設定しますか？
 Show message normally|正常顯示訊息|正常显示消息|메시지를 평소대로 표시|メッセージを通常どおり表示
-Some of the options can only be set before the game is started;|有些選項只能在遊戲開始前設定；|有些选项只能在游戏开始前设置；|일부 옵션은 게임 시작 전에만 설정할 수 있다;|一部のオプションはゲーム開始前にしか設定できない；
-Some options are stored in a game's save file, and will keep saved|有些選項存在遊戲的存檔中，即使你更新了設定檔，|有些选项存在游戏的存档中，即使你更新了配置文件，|일부 옵션은 게임 저장 파일에 기록되어, 설정 파일을 바꿔도|一部のオプションはセーブファイルに保存され、設定ファイルを
-Status|狀態|状态|상태|ステータス
 Status highlighting not supported for {1} interface.|{1}介面不支援狀態醒目顯示。|{1}界面不支持状态高亮显示。|{1} 인터페이스는 상태 강조를 지원하지 않는다.|{1}インターフェースはステータス強調に対応していない。
-The "other settings" can be set with 'O', but when set within the|「其他設定」可以用 'O' 設定，但若在|“其他设置”可以用 'O' 设置，但若在|"기타 설정"은 'O'로 바꿀 수 있지만,|「その他の設定」は 'O' で設定できるが、
 Unselect all items in entire menu|取消選取整個選單的所有項目|取消选取整个菜单的所有项目|메뉴 전체의 모든 항목 선택 해제|メニュー全体の全項目の選択を解除
 Unselect all items on current page|取消選取本頁的所有項目|取消选取本页的所有项目|현재 페이지의 모든 항목 선택 해제|現在のページの全項目の選択を解除
 Use command '#optionsfull' to get the complete options list.|使用指令 '#optionsfull' 取得完整的選項清單。|使用命令 '#optionsfull' 获取完整的选项列表。|전체 옵션 목록은 '#optionsfull' 명령으로 볼 수 있다.|全オプション一覧は '#optionsfull' コマンドで表示できる。
-Yes, do a tutorial|好，進行教學|好，进行教程|예, 튜토리얼 진행|はい、チュートリアルをする
 You can't disable new feature alerts for future versions.|你無法停用未來版本的新功能提醒。|你无法停用未来版本的新功能提醒。|앞으로 나올 버전의 새 기능 알림은 끌 수 없다.|将来のバージョンの新機能通知は無効にできない。
-[To suppress this menu help, toggle off the 'cmdassist' option.]|［若不想顯示此選單說明，請關閉 'cmdassist' 選項。］|［若不想显示此菜单说明，请关闭 'cmdassist' 选项。］|[이 메뉴 도움말을 숨기려면 'cmdassist' 옵션을 끄라.]|［このメニューのヘルプを出さないには 'cmdassist' オプションをオフに。］
 [for consecutive ^P requests, use|［連續按 ^P 時，使用|［连续按 ^P 时，使用|[^P를 연달아 누를 때 사용|［^P を続けて押したときに使う
 [prompt for object class(es), then|［先詢問物品類別，然後|［先询问物品类别，然后|[물건 종류를 먼저 묻고,|［物の種類を尋ねてから、
 [show all available messages,|［顯示所有可用的訊息，|［显示所有可用的消息，|[볼 수 있는 메시지를 모두 표시,|［表示できるメッセージをすべて表示、
@@ -1930,7 +1874,6 @@ always pick from inventory for Remove and Takeoff|卸下與脫下時一律從物
 ask y/n for each item in those classes]|逐一詢問這些類別中的每件物品]|逐一询问这些类别中的每件物品]|해당 종류의 물건마다 y/n으로 묻기]|その種類の物ごとに y/n で確認する]
 autopickup exception|自動拾取例外|自动拾取例外|자동 줍기 예외|自動拾いの例外
 compass ('east' or '3s' or '2n,4w')|方位（'east' 或 '3s' 或 '2n,4w'）|方位（'east' 或 '3s' 或 '2n,4w'）|방위 ('east' 또는 '3s' 또는 '2n,4w')|方角（'east'、'3s'、'2n,4w' など）
-configuration file they use their own directives rather than OPTIONS.|設定檔中設定時，使用的是各自的指令而非 OPTIONS。|配置文件中设置时，使用的是各自的指令而非 OPTIONS。|설정 파일에서는 OPTIONS 대신 각자의 지시어를 쓴다.|設定ファイルでは OPTIONS ではなく専用の指示を使う。
 don't show object symbols in menus|選單中不顯示物品符號|菜单中不显示物品符号|메뉴에 물건 기호를 표시하지 않음|メニューに物の記号を表示しない
 exit this menu|離開此選單|退出此菜单|이 메뉴 나가기|このメニューを閉じる
 for "yes" confirmations, require "no" to reject|需要輸入 "yes" 確認時，要輸入 "no" 才能拒絕|需要输入 "yes" 确认时，要输入 "no" 才能拒绝|"yes" 확인에서 거절하려면 "no"를 입력해야 함|"yes" 確認のとき、拒否には "no" が必要
@@ -1947,9 +1890,6 @@ no filtering|不篩選|不筛选|필터링 안 함|絞り込みなし
 no permanent inventory window|沒有常駐物品視窗|没有常驻物品窗口|고정 소지품 창 없음|常時持ち物ウィンドウなし
 none (no coordinates displayed)|無（不顯示座標）|无（不显示坐标）|없음 (좌표 표시 안 함)|なし（座標を表示しない）
 oldest first and most recent last]|最舊的在前，最新的在後]|最旧的在前，最新的在后]|오래된 것부터, 최근 것은 마지막]|古い順、新しいものは最後]
-or press "O" while playing and use the menu.|或在遊戲中按 "O" 使用選單。|或在游戏中按 "O" 使用菜单。|또는 게임 중에 "O"를 눌러 메뉴를 쓰라.|またはプレイ中に "O" を押してメニューを使う。
-or use `NETHACKOPTIONS="<options>"' in your environment|或在環境變數中使用 `NETHACKOPTIONS="<options>"'|或在环境变量中使用 `NETHACKOPTIONS="<options>"'|또는 환경 변수에 `NETHACKOPTIONS="<options>"'를 쓰라|または環境変数で `NETHACKOPTIONS="<options>"' を使う
-show help|顯示說明|显示说明|도움말 보기|ヘルプを表示
 show object symbols in headers and menu entries|在標題與選單項目中顯示物品符號|在标题与菜单项目中显示物品符号|제목과 메뉴 항목에 물건 기호 표시|見出しとメニュー項目に物の記号を表示
 show object symbols in individual menu entries|在個別選單項目中顯示物品符號|在单个菜单项目中显示物品符号|각 메뉴 항목에 물건 기호 표시|各メニュー項目に物の記号を表示
 show object symbols in menu header lines|在選單標題列中顯示物品符號|在菜单标题行中显示物品符号|메뉴 제목 줄에 물건 기호 표시|メニューの見出し行に物の記号を表示
@@ -1957,15 +1897,9 @@ show objsyms in entries if no headers are shown|沒有標題時在項目中顯�
 show objsyms in header, in entries if no header|在標題中顯示物品符號，沒有標題時顯示在項目中|在标题中显示物品符号，没有标题时显示在项目中|제목에 물건 기호 표시, 제목이 없으면 항목에|見出しに物の記号を表示、見出しがなければ項目に
 status hilite rules|狀態醒目規則|状态高亮规则|상태 강조 규칙|ステータス強調ルール
 subset: items currently in use|子集：目前使用中的物品|子集：当前使用中的物品|일부: 지금 사용 중인 물건|一部：使用中の物
-the next menu choice, then press <enter> or <return>.|下一個選單項目，然後按 <enter> 或 <return>。|下一个菜单项目，然后按 <enter> 或 <return>。|다음 메뉴 항목을 고른 뒤 <enter>나 <return>을 누르라.|次のメニュー項目を選び、<enter> か <return> を押す。
-those items will not be selectable in the 'O' command's menu.|這些項目在 'O' 指令的選單中將無法選取。|这些项目在 'O' 命令的菜单中将无法选取。|그 항목들은 'O' 명령 메뉴에서 고를 수 없다.|それらの項目は 'O' コマンドのメニューで選べない。
-uration file to change them. Such changes will matter for new games.|也會保留存檔時的值。這類變更只對新遊戲有效。|也会保留存档时的值。这类变更只对新游戏有效。|저장된 값을 유지한다. 그런 변경은 새 게임에만 적용된다.|も保存時の値を保つ。その変更は新しいゲームでのみ有効。
 use another menu for items in those]|再用另一個選單選擇這些類別中的物品]|再用另一个菜单选择这些类别中的物品]|해당 종류의 물건을 다른 메뉴로 고르기]|その種類の物を別のメニューで選ぶ]
 use menu for items in those classes]|用選單選擇這些類別中的物品]|用菜单选择这些类别中的物品]|해당 종류의 물건을 메뉴로 고르기]|その種類の物をメニューで選ぶ]
 use menu of all available items]|使用列出所有可用物品的選單]|使用列出所有可用物品的菜单]|가능한 모든 물건의 메뉴 사용]|使える全物品のメニューを使う]
-values when restoring that game even if you have updated your config-|讀取那場遊戲時仍會保留存檔中的值，即使你更新了設定|读取那场游戏时仍会保留存档中的值，即使你更新了配置|그 게임을 불러올 때 저장된 값을 유지한다. 설정|そのゲームを再開すると保存時の値が使われる。設定
-view help for options menu|檢視選項選單的說明|查看选项菜单的说明|옵션 메뉴 도움말 보기|オプションメニューのヘルプを見る
-when on last page, treat like Return|在最後一頁時，視同 Return|在最后一页时，视同 Return|마지막 페이지에서는 Return처럼 동작|最後のページでは Return と同じ
 y required to enter known trap unless considered harmless|走進已知陷阱需要按 y，除非被視為無害|走进已知陷阱需要按 y，除非被视为无害|알려진 함정에 들어가려면 y 필요 (무해한 것 제외)|既知の罠に入るには y が必要（無害なものを除く）
 y required to pick filter choice 'A' for menustyle:Full|menustyle:Full 下選篩選項 'A' 需要按 y|menustyle:Full 下选筛选项 'A' 需要按 y|menustyle:Full에서 필터 'A'를 고르려면 y 필요|menustyle:Full で絞り込み 'A' を選ぶには y が必要
 y required to pray (supersedes old "prayconfirm" option)|祈禱需要按 y（取代舊的 "prayconfirm" 選項）|祈祷需要按 y（取代旧的 "prayconfirm" 选项）|기도하려면 y 필요 (예전 "prayconfirm" 옵션 대체)|祈るには y が必要（旧 "prayconfirm" オプションの代わり）
@@ -1988,7 +1922,6 @@ your configuration file|你的設定檔|你的配置文件|당신의 설정 파�
 '{1}' option toggled off.|'{1}' 選項已關閉。|'{1}' 选项已关闭。|'{1}' 옵션을 껐다.|'{1}' オプションをオフにした。
 Feature change alerts disabled for NetHack {1} features and prior.|已停用 NetHack {1} 及更早版本功能的變更提醒。|已停用 NetHack {1} 及更早版本功能的变更提醒。|NetHack {1} 및 이전 기능의 변경 알림을 껐다.|NetHack {1} 以前の機能の変更通知を無効にした。
 There is no underlying support for 'idlecheckpoint' compiled in.|編譯時未包含 'idlecheckpoint' 的底層支援。|编译时未包含 'idlecheckpoint' 的底层支持。|'idlecheckpoint'의 기반 지원이 포함되어 컴파일되지 않았다.|'idlecheckpoint' の基盤機能が組み込まれていない。
-Put "OPTIONS=!tutorial" in {1} to skip this query.|在{1}中加入 "OPTIONS=!tutorial" 即可略過此詢問。|在{1}中加入 "OPTIONS=!tutorial" 即可跳过此询问。|이 질문을 건너뛰려면 {1}에 "OPTIONS=!tutorial"을 넣으라.|この質問を省くには{1}に "OPTIONS=!tutorial" を書く。
 
 # --- topten.c: end-of-game score list ---
 You made the top ten list!|你登上了前十名排行榜！|你登上了前十名排行榜！|상위 10위 목록에 올랐다!|トップテン入りした！
@@ -1997,7 +1930,6 @@ You reached the {1:d}nd place on the top {2:d} list.|你在前 {2} 名榜上排�
 You reached the {1:d}rd place on the top {2:d} list.|你在前 {2} 名榜上排第 {1} 名。|你在前 {2} 名榜上排第 {1} 名。|상위 {2}위 목록에서 {1}위를 차지했다.|上位 {2} 位の一覧で {1} 位になった。
 You reached the {1:d}th place on the top {2:d} list.|你在前 {2} 名榜上排第 {1} 名。|你在前 {2} 名榜上排第 {1} 名。|상위 {2}위 목록에서 {1}위를 차지했다.|上位 {2} 位の一覧で {1} 位になった。
 You didn't beat your previous score of {1:d} points.|你沒有超越你之前的 {1} 分紀錄。|你没有超越你之前的 {1} 分纪录。|이전 점수 {1}점을 넘지 못했다.|前回の {1} 点を超えられなかった。
-Since you were in wizard mode, the score list will not be checked.|由於你處於巫師模式，不會檢查排行榜。|由于你处于巫师模式，不会检查排行榜。|위저드 모드였으므로 점수 목록을 확인하지 않는다.|ウィザードモードだったので、スコア一覧は確認されない。
 Since you were in discover mode, the score list will not be checked.|由於你處於探索模式，不會檢查排行榜。|由于你处于探索模式，不会检查排行榜。|탐험 모드였으므로 점수 목록을 확인하지 않는다.|探検モードだったので、スコア一覧は確認されない。
 starved to death|餓死了|饿死了|굶어 죽었다|餓死した
 was crushed to death|被壓死了|被压死了|깔려 죽었다|押しつぶされて死んだ
@@ -2064,7 +1996,6 @@ You fly off of {1:t}!|你從{1}上飛了下來！|你从{1}上飞了下来！|{1
 As you read the book, it radiates explosive energy in your {1:t}!|當你閱讀這本書時，它在你的{1}前迸發出爆炸性的能量！|当你阅读这本书时，它在你的{1}前迸发出爆炸性的能量！|책을 읽자 책이 당신의 {1} 앞에서 폭발적인 에너지를 내뿜었다!|本を読むと、あなたの{1}の前で爆発的なエネルギーを放った！
 "Sir, do not damage the floor here!"|「先生，不准破壞這裡的地板！」|“先生，不准破坏这里的地板！”|"나리, 여기 바닥을 망가뜨리지 마시오!"|「旦那、ここの床を傷つけるんじゃない！」
 "Madam, do not damage the floor here!"|「女士，不准破壞這裡的地板！」|“女士，不准破坏这里的地板！”|"마님, 여기 바닥을 망가뜨리지 마시오!"|「奥さん、ここの床を傷つけるんじゃない！」
-ceiling|天花板|天花板|천장|天井
 
 # --- round r2: lines whose " [..]" suffix the matcher strips ---
 No Points Name Hp|名次 分數 名字 HP|名次 分数 名字 HP|순위 점수 이름 HP|順位 得点 名前 HP
@@ -2170,11 +2101,11 @@ aloha|阿囉哈|阿啰哈|알로하|アロハ
 velkommen|歡迎|欢迎|환영합니다|ようこそ
 
 # --- the legend (quest.lua) --------------------------------------------------
-It is written in the Book of {1}:|{1}之書中如此記載：|{1}之书中如此记载：|{1}의 책에 이렇게 쓰여 있다:|{1}の書にこう記されている：
+It is written in the Book of {1:t}:|{1}之書中如此記載：|{1}之书中如此记载：|{1}의 책에 이렇게 쓰여 있다:|{1}の書にこう記されている：
 After the Creation, the cruel god Moloch rebelled against the authority of Marduk the Creator. Moloch stole from Marduk the most powerful of all the artifacts of the gods, the Amulet of Yendor, and he hid it in the dark cavities of Gehennom, the Under World, where he now lurks, and bides his time.|創世之後，殘暴之神摩洛反抗造物主馬爾杜克的權威。摩洛從馬爾杜克手中盜走了眾神神器中最強大的一件──彥多護身符，並將它藏在冥界葛汗諾姆的幽暗洞穴中；如今他潛伏於彼，等待時機。|创世之后，残暴之神摩洛反抗造物主马尔杜克的权威。摩洛从马尔杜克手中盗走了众神神器中最强大的一件——彦多护身符，并将它藏在冥界葛汗诺姆的幽暗洞穴中；如今他潜伏于彼，等待时机。|창조 이후, 잔혹한 신 몰록은 창조주 마르두크의 권위에 반기를 들었다. 몰록은 마르두크에게서 신들의 유물 중 가장 강력한 옌더의 부적을 훔쳐, 지하 세계 게헨놈의 어두운 동굴에 숨겼다. 그는 지금 그곳에 숨어 때를 기다리고 있다.|天地創造の後、残忍なる神モロクは創造主マルドゥクの権威に背いた。モロクはマルドゥクから神々の秘宝のうち最も強力なもの、イェンダーの魔除けを盗み、冥界ゲヘナの暗い洞穴に隠した。彼は今もそこに潜み、時を待っている。
-Your {1:t} {2} seeks to possess the Amulet, and with it to gain deserved ascendance over the other gods.|你的{1}{2}渴望得到護符，藉此獲得凌駕諸神之上、理所應得的地位。|你的{1}{2}渴望得到护符，借此获得凌驾诸神之上、理所应得的地位。|당신의 {1} {2}은(는) 부적을 손에 넣어 다른 신들 위에 마땅한 자리를 차지하고자 한다.|汝の{1}{2}は魔除けを手に入れ、それによって他の神々を凌ぐ当然の地位を得ようとしている。
-You, a newly trained {1:t}, have been heralded from birth as the instrument of {2}. You are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位初出茅廬的{1}，自出生起便被預言為{2}的使者。你注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位初出茅庐的{1}，自出生起便被预言为{2}的使者。你注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|갓 수련을 마친 {1}인 당신은 태어날 때부터 {2}의 도구로 예언되었다. 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|新たに修行を終えた{1}であるあなたは、生まれながらにして{2}の使いと告げられてきた。あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
-You, an untrained {1:t}, have been unable to adequately prepare to be the instrument of {2}. Nevertheless, you are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位未經訓練的{1}，未能充分準備成為{2}的使者。儘管如此，你仍注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位未经训练的{1}，未能充分准备成为{2}的使者。尽管如此，你仍注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|수련을 받지 못한 {1}인 당신은 {2}의 도구가 될 준비를 제대로 하지 못했다. 그럼에도 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|修行を積んでいない{1}であるあなたは、{2}の使いとなる備えが十分にできなかった。それでもなお、あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
+Your {1:t} {2:t} seeks to possess the Amulet, and with it to gain deserved ascendance over the other gods.|你的{1}{2}渴望得到護符，藉此獲得凌駕諸神之上、理所應得的地位。|你的{1}{2}渴望得到护符，借此获得凌驾诸神之上、理所应得的地位。|당신의 {1} {2}은(는) 부적을 손에 넣어 다른 신들 위에 마땅한 자리를 차지하고자 한다.|汝の{1}{2}は魔除けを手に入れ、それによって他の神々を凌ぐ当然の地位を得ようとしている。
+You, a newly trained {1:t}, have been heralded from birth as the instrument of {2:t}. You are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位初出茅廬的{1}，自出生起便被預言為{2}的使者。你注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位初出茅庐的{1}，自出生起便被预言为{2}的使者。你注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|갓 수련을 마친 {1}인 당신은 태어날 때부터 {2}의 도구로 예언되었다. 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|新たに修行を終えた{1}であるあなたは、生まれながらにして{2}の使いと告げられてきた。あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
+You, an untrained {1:t}, have been unable to adequately prepare to be the instrument of {2:t}. Nevertheless, you are destined to recover the Amulet for your deity, or die in the attempt. Your hour of destiny has come. For the sake of us all: Go bravely with {3}!|你，一位未經訓練的{1}，未能充分準備成為{2}的使者。儘管如此，你仍注定要為你的神奪回護符，否則便死於途中。命運之時已經到來。為了我們所有人：與{3}同在，勇敢前行吧！|你，一位未经训练的{1}，未能充分准备成为{2}的使者。尽管如此，你仍注定要为你的神夺回护符，否则便死于途中。命运之时已经到来。为了我们所有人：与{3}同在，勇敢前行吧！|수련을 받지 못한 {1}인 당신은 {2}의 도구가 될 준비를 제대로 하지 못했다. 그럼에도 당신은 신을 위해 부적을 되찾거나, 그 시도 중에 죽을 운명이다. 운명의 시간이 왔다. 우리 모두를 위하여: {3}와(과) 함께 용감히 나아가라!|修行を積んでいない{1}であるあなたは、{2}の使いとなる備えが十分にできなかった。それでもなお、あなたは神のために魔除けを取り戻すか、その試みの中で死ぬ運命にある。運命の時は来た。我ら皆のために：{3}と共に勇敢に進め！
 
 # --- prompts -----------------------------------------------------------------
 Really save?|確定要存檔嗎？|确定要保存吗？|정말 저장하시겠습니까?|本当にセーブしますか？

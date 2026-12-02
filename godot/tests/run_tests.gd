@@ -7,13 +7,14 @@ extends SceneTree
 ## 1. translation coverage: every key in en.po has a non-empty entry in every
 ##    other locale, and the project lists every locale file;
 ## 2. CJK font: the bundled font draws every CJK/Hangul/Kana character used
-##    by the translations;
+##    by the translations, and the text windows' mono font falls back to it;
 ## 3. glyph -> tile coverage: when the GDExtension is loaded, every tile atlas
 ##    map every glyph of the core's glyph table to a cell inside the atlas;
 ## 4. player-name cleaning (see _check_player_name);
 ## 5. save-file matching for Continue (see _check_save_names);
 ## 6. core text: the cases shared with the native test, the native and
-##    GDScript translators agreeing on every row, and lookup time at scale;
+##    GDScript translators agreeing on every row, lookup time at scale, and
+##    the miss log recording each still-English line once;
 ## 7. the game scene, with a stand-in for the native game (fake_game.gd):
 ##    dialogs stay centred (within 4px) before and after a window resize,
 ##    the map is visible with its camera current after the first map draw
@@ -103,6 +104,27 @@ func _check_core_text() -> void:
 	print("core text: %d cases" % n)
 	_check_core_text_native()
 	_check_core_text_speed()
+	_check_core_text_miss_log()
+
+
+## The miss log (NETHACK_I18N_MISSLOG) gets each untranslated line once,
+## normalised, and never a translated or non-English line.
+func _check_core_text_miss_log() -> void:
+	var path := "user://test_misslog.txt"
+	var saved_log = CoreText._miss_log
+	var saved_seen: Dictionary = CoreText._miss_seen
+	CoreText._miss_log = FileAccess.open(path, FileAccess.WRITE)
+	CoreText._miss_seen = {}
+	CoreText.translate("Zyx  untranslated line.\nThis door is locked.", "zh_TW")
+	CoreText.translate("Zyx untranslated line.", "ko")
+	CoreText.translate("한국어 only", "ko")
+	CoreText._miss_log.close()
+	CoreText._miss_log = saved_log
+	CoreText._miss_seen = saved_seen
+	var got := FileAccess.get_file_as_string(path).strip_edges().split("\n")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	if Array(got) != ["Zyx untranslated line."]:
+		_fail("miss log: got %s" % [got])
 
 
 ## Every row's English (placeholders filled in) through both translators.
@@ -971,6 +993,12 @@ func _check_font(translations: Array) -> void:
 	for c in missing:
 		_fail("CJK font has no glyph for U+%04X" % c)
 	print("font: %d CJK characters checked" % checked)
+	# text windows (help, legacy, tombstone) use dialogs.gd's mono font
+	var Dialogs := load(DIALOGS) as GDScript
+	var mono: Font = Dialogs._mono() if Dialogs else null
+	for ch in ["\u5929", "\ud55c", "\u3042"]:
+		if mono == null or not mono.has_char(ch.unicode_at(0)):
+			_fail("text-window font has no glyph for U+%04X" % ch.unicode_at(0))
 
 
 func _check_glyph_coverage() -> void:
