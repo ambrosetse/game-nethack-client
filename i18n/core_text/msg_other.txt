@@ -751,8 +751,8 @@ The slime disappears.|黏液消失了。|黏液消失了。|점액이 사라졌�
 The very idea of praying to a lawful god is repugnant to you.|光是想到要向守序之神祈禱就令你反感。|光是想到要向守序之神祈祷就令你反感。|질서의 신에게 기도한다는 생각만으로도 혐오스럽다.|秩序の神に祈るなど考えただけでおぞましい。
 The very idea of praying to a neutral god is repugnant to you.|光是想到要向中立之神祈禱就令你反感。|光是想到要向中立之神祈祷就令你反感。|중립의 신에게 기도한다는 생각만으로도 혐오스럽다.|中立の神に祈るなど考えただけでおぞましい。
 The very idea of praying to a {1} god is repugnant to you.|光是想到要向{1}之神祈禱就令你反感。|光是想到要向{1}之神祈祷就令你反感。|{1} 신에게 기도한다는 생각만으로도 혐오스럽다.|{1}の神に祈るなど考えただけでおぞましい。
-You are not standing on an altar.|你沒有站在祭壇上。|你没有站在祭坛上。|제단 위에 서 있지 않다.|祭壇の上に立っていない。
-You are not kneeling on an altar.|你沒有跪在祭壇上。|你没有跪在祭坛上。|제단 위에 무릎 꿇고 있지 않다.|祭壇の上にひざまずいていない。
+You are not on an altar.|你不在祭壇上。|你不在祭坛上。|제단 위에 있지 않다.|祭壇の上にいない。
+You are not over an altar.|你不在祭壇上方。|你不在祭坛上方。|제단 위에 떠 있지 않다.|祭壇の上空にいない。
 You are surrounded by a golden glow.|你被一道金色的光芒包圍。|你被一道金色的光芒包围。|황금빛 광채가 당신을 감쌌다.|金色の輝きがあなたを包んだ。
 You are surrounded by {1:t} glow.|你被一道{1}光芒包圍。|你被一道{1}光芒包围。|{1} 광채가 당신을 감쌌다.|{1}輝きがあなたを包んだ。
 You are surrounded by a light blue aura.|你被一圈淡藍色的光環包圍。|你被一圈淡蓝色的光环包围。|연푸른 기운이 당신을 감쌌다.|淡い青色のオーラがあなたを包んだ。
@@ -2089,6 +2089,37 @@ screen|螢幕|屏幕|화면|画面
 "That will cost you {1:d} zorkmid (Yendorian Fuel Tax)."|「這要花你 {1} 佐克幣（Yendor 燃料稅）。」|“这要花你 {1} 佐克币（Yendor 燃料税）。”|"{1}조크미드요 (옌더 연료세)."|「{1} ゾークミドいただく（イェンダー燃料税）。」
 {1:t} for {2:d} zorkmids. Pay?|{1}，{2} 佐克幣。要付嗎？|{1}，{2} 佐克币。要付吗？|{1}, {2}조크미드. 지불할까?|{1}、{2} ゾークミド。払いますか？
 {1:t} for {2:d} zorkmid. Pay?|{1}，{2} 佐克幣。要付嗎？|{1}，{2} 佐克币。要付吗？|{1}, {2}조크미드. 지불할까?|{1}、{2} ゾークミド。払いますか？
+
+# --- round r3: every value the deleted fallbacks could carry ---
+You ooze onto a level teleport trap!|你緩緩流到了一個層傳送陷阱上！|你缓缓流到了一个层传送陷阱上！|층 순간이동 함정 위로 스며들었다!|階層テレポートの罠の上ににじり寄った！
+You wiggle onto a level teleport trap!|你扭動著到了一個層傳送陷阱上！|你扭动着到了一个层传送陷阱上！|층 순간이동 함정 위로 꿈틀거리며 올라갔다!|階層テレポートの罠の上にくねくねと乗った！
+You trigger a level teleport trap!|你觸發了一個層傳送陷阱！|你触发了一个层传送陷阱！|층 순간이동 함정을 작동시켰다!|階層テレポートの罠を作動させた！
+You slither onto the teleportation trap.|你滑行到了傳送陷阱上。|你滑行到了传送陷阱上。|순간이동 함정 위로 미끄러져 갔다.|テレポートの罠の上に這い進んだ。
+You ooze onto the teleportation trap.|你緩緩流到了傳送陷阱上。|你缓缓流到了传送陷阱上。|순간이동 함정 위로 스며들었다.|テレポートの罠の上ににじり寄った。
+You wiggle onto the teleportation trap.|你扭動著到了傳送陷阱上。|你扭动着到了传送陷阱上。|순간이동 함정 위로 꿈틀거리며 올라갔다.|テレポートの罠の上にくねくねと乗った。
+You crawl onto the teleportation trap.|你爬到了傳送陷阱上。|你爬到了传送陷阱上。|순간이동 함정 위로 기어갔다.|テレポートの罠の上に這って乗った。
+You slither off of {1:t}!|你從{1}上滑了下來！|你从{1}上滑了下来！|{1}에서 미끄러져 내려왔다!|{1}から滑り落ちた！
+You ooze off of {1:t}!|你從{1}上流了下來！|你从{1}上流了下来！|{1}에서 흘러내렸다!|{1}からずり落ちた！
+You wiggle off of {1:t}!|你從{1}上扭動著掉了下來！|你从{1}上扭动着掉了下来！|{1}에서 꿈틀거리며 떨어졌다!|{1}からくねくねと落ちた！
+You crawl off of {1:t}!|你從{1}上爬了下來！|你从{1}上爬了下来！|{1}에서 기어 내려왔다!|{1}から這い降りた！
+That is a silly thing to adjust.|調整那個東西太蠢了。|调整那个东西太蠢了。|그걸 조정하다니 어리석은 짓이다.|それを調整するなんて馬鹿げている。
+That is a silly thing to call.|給那個東西取名太蠢了。|给那个东西取名太蠢了。|그걸 부르다니 어리석은 짓이다.|それに呼び名を付けるなんて馬鹿げている。
+That is a silly thing to charge.|給那個東西充能太蠢了。|给那个东西充能太蠢了。|그걸 충전하다니 어리석은 짓이다.|それを充填するなんて馬鹿げている。
+That is a silly thing to destroy.|破壞那個東西太蠢了。|破坏那个东西太蠢了。|그걸 파괴하다니 어리석은 짓이다.|それを破壊するなんて馬鹿げている。
+That is a silly thing to drop.|丟下那個東西太蠢了。|丢下那个东西太蠢了。|그걸 내려놓다니 어리석은 짓이다.|それを置くなんて馬鹿げている。
+That is a silly thing to grease.|給那個東西上油太蠢了。|给那个东西上油太蠢了。|그걸 기름칠하다니 어리석은 짓이다.|それに油を塗るなんて馬鹿げている。
+That is a silly thing to identify.|鑑定那個東西太蠢了。|鉴定那个东西太蠢了。|그걸 감정하다니 어리석은 짓이다.|それを識別するなんて馬鹿げている。
+That is a silly thing to name.|給那個東西命名太蠢了。|给那个东西命名太蠢了。|그것에 이름을 붙이다니 어리석은 짓이다.|それに名前を付けるなんて馬鹿げている。
+That is a silly thing to open.|打開那個東西太蠢了。|打开那个东西太蠢了。|그걸 열다니 어리석은 짓이다.|それを開けるなんて馬鹿げている。
+That is a silly thing to rub the royal jelly on.|把蜂王漿塗在那個東西上太蠢了。|把蜂王浆涂在那个东西上太蠢了。|거기에 로열 젤리를 바르다니 어리석은 짓이다.|それにローヤルゼリーを塗るなんて馬鹿げている。
+That is a silly thing to rub on the stone.|把那個東西在石頭上摩擦太蠢了。|把那个东西在石头上摩擦太蠢了。|그걸 돌에 문지르다니 어리석은 짓이다.|それを石にこすりつけるなんて馬鹿げている。
+That is a silly thing to rub on the stones.|把那個東西在石頭上摩擦太蠢了。|把那个东西在石头上摩擦太蠢了。|그걸 돌에 문지르다니 어리석은 짓이다.|それを石にこすりつけるなんて馬鹿げている。
+That is a silly thing to split.|分開那個東西太蠢了。|分开那个东西太蠢了。|그걸 나누다니 어리석은 짓이다.|それを分けるなんて馬鹿げている。
+That is a silly thing to stash.|藏起那個東西太蠢了。|藏起那个东西太蠢了。|그걸 넣어 두다니 어리석은 짓이다.|それをしまい込むなんて馬鹿げている。
+That is a silly thing to tip.|傾倒那個東西太蠢了。|倾倒那个东西太蠢了。|그걸 기울이다니 어리석은 짓이다.|それを傾けるなんて馬鹿げている。
+That is a silly thing to untrap with.|用那個東西解除陷阱太蠢了。|用那个东西解除陷阱太蠢了。|그걸로 함정을 해제하다니 어리석은 짓이다.|それで罠を解除するなんて馬鹿げている。
+That is a silly thing to write on.|在那個東西上寫字太蠢了。|在那个东西上写字太蠢了。|거기에 글을 쓰다니 어리석은 짓이다.|それに書き込むなんて馬鹿げている。
+That is a silly thing to write with.|用那個東西寫字太蠢了。|用那个东西写字太蠢了。|그걸로 글을 쓰다니 어리석은 짓이다.|それで書くなんて馬鹿げている。
 
 # end remaining m–z
 
