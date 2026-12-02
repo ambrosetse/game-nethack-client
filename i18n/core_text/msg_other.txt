@@ -397,6 +397,158 @@ farther away|更遠|更远|더 멀리|より遠くに
 {1:t} arrives close by!|{1}來到附近！|{1}来到附近！|{1}이(가) 가까이에 왔다!|{1}が近くにやって来た！
 {1:t} suddenly arrives!|{1}突然來了！|{1}突然来了！|{1}이(가) 갑자기 왔다!|{1}が突然やって来た！
 
+# --- vault.c: the vault guard ---
+"Hey! Who left that {1:t} in here?"|「喂！是誰把那個{1}留在這裡的？」|“喂！是谁把那个{1}留在这里的？”|"이봐! 누가 여기에 {1}을(를) 두고 간 거야?"|「おい！ 誰がこんなところに{1}を置いていった？」
+"How dare you consume that gold, scoundrel!"|「你竟敢吞掉那些金子，惡棍！」|“你竟敢吞掉那些金子，恶棍！”|"감히 그 금을 먹어 치우다니, 이 악당아!"|「よくもその金を食らったな、悪党め！」
+"How dare you destroy that gold, scoundrel!"|「你竟敢毀掉那些金子，惡棍！」|“你竟敢毁掉那些金子，恶棍！”|"감히 그 금을 없애 버리다니, 이 악당아!"|「よくもその金を壊したな、悪党め！」
+"How dare you {1} that gold, scoundrel!"|「你竟敢{1}那些金子，惡棍！」|“你竟敢{1}那些金子，恶棍！”|"감히 그 금을 {1}, 이 악당아!"|「よくもその金を{1}、悪党め！」
+"I repeat, follow me!"|「我再說一次，跟我來！」|“我再说一次，跟我来！”|"다시 말하지만, 따라오시오!"|「繰り返す、ついて来い！」
+"I repeat, drop that gold and follow me!"|「我再說一次，放下那些金子跟我來！」|“我再说一次，放下那些金子跟我来！”|"다시 말하지만, 그 금을 내려놓고 따라오시오!"|「繰り返す、その金を置いてついて来い！」
+"I repeat, drop that hidden gold and follow me!"|「我再說一次，放下你藏著的金子跟我來！」|“我再说一次，放下你藏着的金子跟我来！”|"다시 말하지만, 숨긴 금을 내려놓고 따라오시오!"|「繰り返す、隠した金を置いてついて来い！」
+"I repeat, {1}"|「我再說一次，{1}」|“我再说一次，{1}”|"다시 말하지만, {1}"|「繰り返す、{1}」
+"Drop that gold and follow me!"|「放下那些金子跟我來！」|“放下那些金子跟我来！”|"그 금을 내려놓고 따라오시오!"|「その金を置いてついて来い！」
+"Drop that hidden gold and follow me!"|「放下你藏著的金子跟我來！」|“放下你藏着的金子跟我来！”|"숨긴 금을 내려놓고 따라오시오!"|「隠した金を置いてついて来い！」
+"Follow me!"|「跟我來！」|“跟我来！”|"따라오시오!"|「ついて来い！」
+drop that gold and|放下那些金子|放下那些金子|그 금을 내려놓고|その金を置いて
+drop that hidden gold and|放下你藏著的金子|放下你藏着的金子|숨긴 금을 내려놓고|隠した金を置いて
+To Croesus: here's the gold recovered from {1} the {2:t}.|致克羅伊斯：這是從{2}{1}身上追回的金子。|致克罗伊斯：这是从{2}{1}身上追回的金子。|크로이소스님께: {2} {1}에게서 되찾은 금입니다.|クロイソス様へ：{2}の{1}から取り戻した金です。
+You are confronted by {1:t}.|你被{1}攔住了。|你被{1}拦住了。|{1}이(가) 당신을 가로막았다.|{1}に立ちはだかられた。
+Your {1:d} zorkmid goes into the Magic Memory Vault.|你的 {1} 枚佐克幣進入了魔法記憶金庫。|你的 {1} 枚佐克币进入了魔法记忆金库。|당신의 {1} 조크미드가 마법 기억 금고로 들어갔다.|あなたの {1} ゾークミドは魔法記憶金庫に収められた。
+Your {1:d} zorkmids goes into the Magic Memory Vault.|你的 {1} 枚佐克幣進入了魔法記憶金庫。|你的 {1} 枚佐克币进入了魔法记忆金库。|당신의 {1} 조크미드가 마법 기억 금고로 들어갔다.|あなたの {1} ゾークミドは魔法記憶金庫に収められた。
+Your {1:d} {2} goes into the Magic Memory Vault.|你的 {1} {2}進入了魔法記憶金庫。|你的 {1} {2}进入了魔法记忆金库。|당신의 {1} {2}이(가) 마법 기억 금고로 들어갔다.|あなたの {1} {2}は魔法記憶金庫に収められた。
+the shrill sound of a guard's whistle|守衛刺耳的哨音|守卫刺耳的哨音|경비병의 날카로운 호루라기 소리|衛兵の甲高い笛の音
+angry shouting|憤怒的叫喊|愤怒的叫喊|성난 고함 소리|怒鳴り声
+You hear angry shouting.|你聽到憤怒的叫喊聲。|你听到愤怒的叫喊声。|성난 고함 소리가 들렸다.|怒鳴り声が聞こえた。
+{1:t} doesn't recognize you.|{1}不認得你。|{1}不认得你。|{1}은(는) 당신을 알아보지 못했다.|{1}はあなたに気づかない。
+{1:t} doesn't appear to recognize you.|{1}似乎不認得你。|{1}似乎不认得你。|{1}은(는) 당신을 알아보지 못하는 것 같다.|{1}はあなたに気づいていないようだ。
+{1:t} glares at you.|{1}瞪著你。|{1}瞪着你。|{1}이(가) 당신을 노려보았다.|{1}はあなたをにらみつけた。
+{1:t} glares at your stuff.|{1}瞪著你的東西。|{1}瞪着你的东西。|{1}이(가) 당신의 소지품을 노려보았다.|{1}はあなたの持ち物をにらみつけた。
+{1:t} holds out his palm and beckons with his other hand.|{1}伸出一隻手掌，用另一隻手向你招手。|{1}伸出一只手掌，用另一只手向你招手。|{1}이(가) 한 손바닥을 내밀고 다른 손으로 손짓했다.|{1}は片方の手のひらを差し出し、もう一方の手で手招きした。
+{1:t} holds out her palm and beckons with her other hand.|{1}伸出一隻手掌，用另一隻手向你招手。|{1}伸出一只手掌，用另一只手向你招手。|{1}이(가) 한 손바닥을 내밀고 다른 손으로 손짓했다.|{1}は片方の手のひらを差し出し、もう一方の手で手招きした。
+{1:t} holds out his palm demandingly!|{1}伸出手掌討要！|{1}伸出手掌讨要！|{1}이(가) 내놓으라는 듯 손바닥을 내밀었다!|{1}は催促するように手のひらを差し出した！
+{1:t} holds out her palm demandingly!|{1}伸出手掌討要！|{1}伸出手掌讨要！|{1}이(가) 내놓으라는 듯 손바닥을 내밀었다!|{1}は催促するように手のひらを差し出した！
+{1:t} rubs his hands with enraged delight!|{1}帶著憤怒的喜悅搓著雙手！|{1}带着愤怒的喜悦搓着双手！|{1}이(가) 분노에 찬 기쁨으로 두 손을 비볐다!|{1}は怒りに満ちた喜びで両手をこすり合わせた！
+{1:t} rubs her hands with enraged delight!|{1}帶著憤怒的喜悅搓著雙手！|{1}带着愤怒的喜悦搓着双手！|{1}이(가) 분노에 찬 기쁨으로 두 손을 비볐다!|{1}は怒りに満ちた喜びで両手をこすり合わせた！
+You see a boulder shatter.|你看到一塊巨石碎裂了。|你看到一块巨石碎裂了。|바위 하나가 산산조각 나는 것이 보였다.|大岩が砕けるのが見えた。
+You see boulders shatter.|你看到巨石碎裂了。|你看到巨石碎裂了。|바위들이 산산조각 나는 것이 보였다.|大岩が砕けるのが見えた。
+You hear a boulder shatter.|你聽到一塊巨石碎裂的聲音。|你听到一块巨石碎裂的声音。|바위 하나가 산산조각 나는 소리가 들렸다.|大岩が砕ける音が聞こえた。
+You hear boulders shatter.|你聽到巨石碎裂的聲音。|你听到巨石碎裂的声音。|바위들이 산산조각 나는 소리가 들렸다.|大岩が砕ける音が聞こえた。
+{1:t} stomps.|{1}跺了跺腳。|{1}跺了跺脚。|{1}이(가) 발을 굴렀다.|{1}は地団駄を踏んだ。
+{1:t} stomps and beckons.|{1}跺了跺腳，向你招手。|{1}跺了跺脚，向你招手。|{1}이(가) 발을 구르며 손짓했다.|{1}は地団駄を踏んで手招きした。
+{1:t} picks up the gold from beneath you.|{1}從你腳下撿起了金子。|{1}从你脚下捡起了金子。|{1}이(가) 당신 발밑에서 금을 주웠다.|{1}はあなたの足元から金を拾い上げた。
+{1:t} calms down and picks up the gold.|{1}冷靜下來，撿起了金子。|{1}冷静下来，捡起了金子。|{1}이(가) 진정하고 금을 주웠다.|{1}は落ち着いて金を拾い上げた。
+{1:t} calms down and picks up the gold from beneath you.|{1}冷靜下來，從你腳下撿起了金子。|{1}冷静下来，从你脚下捡起了金子。|{1}이(가) 진정하고 당신 발밑에서 금을 주웠다.|{1}は落ち着いて、あなたの足元から金を拾い上げた。
+from beneath you|從你腳下|从你脚下|당신 발밑에서|あなたの足元から
+calms down and|冷靜下來|冷静下来|진정하고|落ち着いて
+and beckons|並招手|并招手|손짓하며|手招きして
+
+# --- priest.c: temples and priests ---
+A nearby voice|附近的一個聲音|附近的一个声音|근처의 목소리|近くの声
+A nearby voice intones:|附近的一個聲音吟誦道：|附近的一个声音吟诵道：|근처의 목소리가 읊조렸다:|近くの声が唱えた：
+A shiver runs down your spine.|一股寒意竄下你的脊背。|一股寒意窜下你的脊背。|등골이 오싹했다.|背筋に震えが走った。
+A shiver runs down your {1:t}.|一股寒意竄下你的{1}。|一股寒意窜下你的{1}。|{1}이(가) 오싹했다.|{1}に震えが走った。
+An enormous ghost appears next to you!|一個巨大的鬼魂出現在你身旁！|一个巨大的鬼魂出现在你身旁！|거대한 유령이 당신 옆에 나타났다!|巨大な幽霊があなたの隣に現れた！
+A ghost appears next to you!|一個鬼魂出現在你身旁！|一个鬼魂出现在你身旁！|유령이 당신 옆에 나타났다!|幽霊があなたの隣に現れた！
+A ghost appears next to you.|一個鬼魂出現在你身旁。|一个鬼魂出现在你身旁。|유령이 당신 옆에 나타났다.|幽霊があなたの隣に現れた。
+Be gone!|滾開！|滚开！|썩 꺼져라!|消え失せろ！
+How much will you offer (suggested: {1:d} or {2:d})?|你要奉獻多少？（建議：{1} 或 {2}）|你要奉献多少？（建议：{1} 或 {2}）|얼마를 바치겠습니까? (권장: {1} 또는 {2})|いくら寄進しますか？（目安：{1} か {2}）
+Infidel, you have entered Moloch's Sanctum!|異教徒，你已踏入摩洛的聖所！|异教徒，你已踏入摩洛的圣所！|이교도여, 너는 몰록의 성소에 들어왔도다!|不信心者め、モロクの聖域に踏み込んだな！
+Pilgrim, I would speak no longer with thee.|朝聖者，我不願再與你交談。|朝圣者，我不愿再与你交谈。|순례자여, 나는 더 이상 그대와 말하지 않으리라.|巡礼者よ、もはや汝と語ることはない。
+Pilgrim, you enter a sacred place!|朝聖者，你踏入了一處神聖之地！|朝圣者，你踏入了一处神圣之地！|순례자여, 그대는 신성한 곳에 들어섰도다!|巡礼者よ、汝は聖なる地に入った！
+Pilgrim, you enter a desecrated place!|朝聖者，你踏入了一處遭褻瀆之地！|朝圣者，你踏入了一处遭亵渎之地！|순례자여, 그대는 더럽혀진 곳에 들어섰도다!|巡礼者よ、汝は穢された地に入った！
+"Pilgrim, you enter a sacred place!"|「朝聖者，你踏入了一處神聖之地！」|“朝圣者，你踏入了一处神圣之地！”|"순례자여, 그대는 신성한 곳에 들어섰도다!"|「巡礼者よ、汝は聖なる地に入った！」
+"Pilgrim, you enter a desecrated place!"|「朝聖者，你踏入了一處遭褻瀆之地！」|“朝圣者，你踏入了一处遭亵渎之地！”|"순례자여, 그대는 더럽혀진 곳에 들어섰도다!"|「巡礼者よ、汝は穢された地に入った！」
+"Infidel, you have entered Moloch's Sanctum!"|「異教徒，你已踏入摩洛的聖所！」|“异教徒，你已踏入摩洛的圣所！”|"이교도여, 너는 몰록의 성소에 들어왔도다!"|「不信心者め、モロクの聖域に踏み込んだな！」
+"Be gone!"|「滾開！」|“滚开！”|"썩 꺼져라!"|「消え失せろ！」
+"You desecrate this place by your presence!"|「你的存在玷污了此地！」|“你的存在玷污了此地！”|"너의 존재가 이곳을 더럽히는구나!"|「汝の存在がこの地を穢している！」
+Pilgrim, you enter a {1} place!|朝聖者，你踏入了一處{1}之地！|朝圣者，你踏入了一处{1}之地！|순례자여, 그대는 {1} 곳에 들어섰도다!|巡礼者よ、汝は{1}地に入った！
+Talk? Here is what I have to say!|說話？這就是我要說的！|说话？这就是我要说的！|대화? 내가 할 말은 이거다!|話だと？ 言いたいことはこれだ！
+"Talk? Here is what I have to say!"|「說話？這就是我要說的！」|“说话？这就是我要说的！”|"대화? 내가 할 말은 이거다!"|「話だと？ 言いたいことはこれだ！」
+Thou wouldst have words, eh? I'll give thee a word or two!|你想說話，是嗎？我就給你一兩句！|你想说话，是吗？我就给你一两句！|말을 하고 싶다고? 몇 마디 해 주지!|言葉が欲しいのか？ ひとつふたつくれてやろう！
+"Thou wouldst have words, eh? I'll give thee a word or two!"|「你想說話，是嗎？我就給你一兩句！」|“你想说话，是吗？我就给你一两句！”|"말을 하고 싶다고? 몇 마디 해 주지!"|「言葉が欲しいのか？ ひとつふたつくれてやろう！」
+You desecrate this place by your presence!|你的存在玷污了此地！|你的存在玷污了此地！|너의 존재가 이곳을 더럽히는구나!|汝の存在がこの地を穢している！
+Your displaced image doesn't fool {1:t}!|你的幻影騙不了{1}！|你的幻影骗不了{1}！|당신의 환영은 {1}을(를) 속이지 못했다!|あなたの幻影は{1}を欺けなかった！
+being terrified of a ghost|被鬼魂嚇壞|被鬼魂吓坏|유령에게 겁에 질려|幽霊に怯えて
+You experience a sense of peace.|你感受到一股平靜。|你感受到一股平静。|평온함을 느꼈다.|安らぎを感じた。
+You experience an unusual sense of peace.|你感受到一股不尋常的平靜。|你感受到一股不寻常的平静。|색다른 평온함을 느꼈다.|ただならぬ安らぎを感じた。
+experience {1} sense of peace.|感受到{1}平靜。|感受到{1}平静。|{1} 평온함을 느꼈다.|{1}安らぎを感じた。
+an unusual|不尋常的|不寻常的|색다른|ただならぬ
+You have a forbidding feeling...|你有一種不祥的感覺……|你有一种不祥的感觉……|불길한 느낌이 든다...|不吉な感じがする……
+You have a strange forbidding feeling...|你有一種奇怪的不祥感覺……|你有一种奇怪的不祥感觉……|이상하게 불길한 느낌이 든다...|妙に不吉な感じがする……
+have a{1} forbidding feeling...|有一種{1}不祥的感覺……|有一种{1}不祥的感觉……|{1} 불길한 느낌이 든다...|{1}不吉な感じがする……
+{1:t} asks you for a contribution for the temple (base {2:d}).|{1}請你為神殿捐獻（基準 {2}）。|{1}请你为神殿捐献（基准 {2}）。|{1}이(가) 신전에 헌금을 청했다 (기준 {2}).|{1}は神殿への寄進を求めた（基準 {2}）。
+{1:t} breaks out of his reverie!|{1}從冥想中驚醒！|{1}从冥想中惊醒！|{1}이(가) 몽상에서 깨어났다!|{1}は瞑想から我に返った！
+{1:t} breaks out of her reverie!|{1}從冥想中驚醒！|{1}从冥想中惊醒！|{1}이(가) 몽상에서 깨어났다!|{1}は瞑想から我に返った！
+{1:t} breaks out of its reverie!|{1}從冥想中驚醒！|{1}从冥想中惊醒！|{1}이(가) 몽상에서 깨어났다!|{1}は瞑想から我に返った！
+{1:t} gives you one bit for an ale.|{1}給了你一枚銅板去買杯麥酒。|{1}给了你一枚铜板去买杯麦酒。|{1}이(가) 맥주 한잔하라며 한 푼을 주었다.|{1}はエール代に一銭くれた。
+{1:t} gives you two bits for an ale.|{1}給了你兩枚銅板去買杯麥酒。|{1}给了你两枚铜板去买杯麦酒。|{1}이(가) 맥주 한잔하라며 두 푼을 주었다.|{1}はエール代に二銭くれた。
+{1:t} voice booms: "How darest thou harm my servant!"|{1}的聲音轟然響起：「你竟敢傷害我的僕人！」|{1}的声音轰然响起：“你竟敢伤害我的仆人！”|{1}의 목소리가 울려 퍼졌다: "감히 나의 종을 해치다니!"|{1}の声が轟いた：「よくも我が僕を傷つけたな！」
+
+# --- spell.c: spellbooks and casting ---
+As you read the book, it radiates explosive energy in your face!|當你閱讀這本書時，它在你臉上釋放出爆炸性的能量！|当你阅读这本书时，它在你脸上释放出爆炸性的能量！|책을 읽자 책이 당신 얼굴에 폭발적인 에너지를 내뿜었다!|本を読んでいると、本があなたの顔面に爆発的なエネルギーを放った！
+As you read the book, it {1} in your {2:t}!|當你閱讀這本書時，它在你的{2}{1}！|当你阅读这本书时，它在你的{2}{1}！|책을 읽자 책이 당신의 {2}에 {1}!|本を読んでいると、本があなたの{2}に{1}！
+The book radiates explosive energy, but you are unharmed!|這本書釋放出爆炸性的能量，但你毫髮無傷！|这本书释放出爆炸性的能量，但你毫发无伤！|책이 폭발적인 에너지를 내뿜었지만, 당신은 무사했다!|本は爆発的なエネルギーを放ったが、あなたは無傷だった！
+The book {1}, but you are unharmed!|這本書{1}，但你毫髮無傷！|这本书{1}，但你毫发无伤！|책이 {1}, 하지만 당신은 무사했다!|本は{1}が、あなたは無傷だった！
+radiates explosive energy|釋放出爆炸性的能量|释放出爆炸性的能量|폭발적인 에너지를 내뿜었다|爆発的なエネルギーを放った
+The Book seems to be ignoring you!|這本書似乎對你視而不見！|这本书似乎对你视而不见！|책이 당신을 무시하는 것 같다!|本はあなたを無視しているようだ！
+The runes appear scrambled. You can't read them!|符文看起來亂七八糟。你讀不懂！|符文看起来乱七八糟。你读不懂！|룬 문자가 뒤죽박죽이다. 읽을 수 없다!|ルーンがごちゃごちゃだ。読めない！
+Book seems to be ignoring you|書似乎對你視而不見|书似乎对你视而不见|책이 당신을 무시하는 것 같다|本はあなたを無視しているようだ
+runes appear scrambled. You can't read them|符文看起來亂七八糟。你讀不懂|符文看起来乱七八糟。你读不懂|룬 문자가 뒤죽박죽이다. 읽을 수 없다|ルーンがごちゃごちゃだ。読めない
+Cast which spell? [{1} *?]|要施放哪個法術？［{1} *?］|要施放哪个法术？［{1} *?］|어떤 주문을 외우겠습니까? [{1} *?]|どの呪文を唱えますか？［{1} *?］
+Choose which spell to cast|選擇要施放的法術|选择要施放的法术|외울 주문을 고르세요|唱える呪文を選んでください
+Currently known spells|目前已知的法術|目前已知的法术|현재 알고 있는 주문|現在覚えている呪文
+Reordering spells; swap '{1}' with|重新排序法術；將「{1}」與|重新排序法术；将“{1}”与|주문 순서 변경; '{1}'와(과) 교환할 주문|呪文の並べ替え：'{1}' と入れ替える呪文
+The slime disappears!|黏液消失了！|黏液消失了！|점액이 사라졌다!|粘液が消えた！
+The air around you begins to shimmer with a golden haze.|你周圍的空氣開始閃耀著金色的薄霧。|你周围的空气开始闪耀着金色的薄雾。|주변 공기가 황금빛 안개로 일렁이기 시작했다.|周囲の空気が金色のもやで揺らめき始めた。
+The water around you begins to shimmer with a golden haze.|你周圍的水開始閃耀著金色的薄霧。|你周围的水开始闪耀着金色的薄雾。|주변 물이 황금빛 안개로 일렁이기 시작했다.|周囲の水が金色のもやで揺らめき始めた。
+The stone around you begins to shimmer with a golden haze.|你周圍的岩石開始閃耀著金色的薄霧。|你周围的岩石开始闪耀着金色的薄雾。|주변 바위가 황금빛 안개로 일렁이기 시작했다.|周囲の岩が金色のもやで揺らめき始めた。
+The vegetation around you begins to shimmer with a golden haze.|你周圍的植物開始閃耀著金色的薄霧。|你周围的植物开始闪耀着金色的薄雾。|주변 초목이 황금빛 안개로 일렁이기 시작했다.|周囲の草木が金色のもやで揺らめき始めた。
+The cloud around you begins to shimmer with a golden haze.|你周圍的雲開始閃耀著金色的薄霧。|你周围的云开始闪耀着金色的薄雾。|주변 구름이 황금빛 안개로 일렁이기 시작했다.|周囲の雲が金色のもやで揺らめき始めた。
+The {1} around you begins to shimmer with {2} haze.|你周圍的{1}開始閃耀著{2}薄霧。|你周围的{1}开始闪耀着{2}薄雾。|주변 {1}이(가) {2} 안개로 일렁이기 시작했다.|周囲の{1}が{2}もやで揺らめき始めた。
+The golden haze around you becomes more dense.|你周圍的金色薄霧變得更濃了。|你周围的金色薄雾变得更浓了。|주변의 황금빛 안개가 더 짙어졌다.|周囲の金色のもやが濃くなった。
+The {1} haze around you becomes more dense.|你周圍的{1}薄霧變得更濃了。|你周围的{1}薄雾变得更浓了。|주변의 {1} 안개가 더 짙어졌다.|周囲の{1}もやが濃くなった。
+This spellbook is difficult to comprehend. Continue?|這本法術書很難理解。要繼續嗎？|这本法术书很难理解。要继续吗？|이 마법서는 이해하기 어렵다. 계속하겠습니까?|この魔法書は理解するのが難しい。続けますか？
+This spellbook is very difficult to comprehend. Continue?|這本法術書非常難理解。要繼續嗎？|这本法术书非常难理解。要继续吗？|이 마법서는 이해하기 매우 어렵다. 계속하겠습니까?|この魔法書は理解するのがとても難しい。続けますか？
+This spellbook is {1}difficult to comprehend. Continue?|這本法術書{1}難理解。要繼續嗎？|这本法术书{1}难理解。要继续吗？|이 마법서는 이해하기 {1}어렵다. 계속하겠습니까?|この魔法書は理解するのが{1}難しい。続けますか？
+You are no longer ill.|你不再生病了。|你不再生病了。|더 이상 아프지 않다.|もう病気ではない。
+You are not ill.|你沒有生病。|你没有生病。|아프지 않다.|病気ではない。
+You are {1} ill.|你{1}生病。|你{1}生病。|{1} 아프다.|{1}病気だ。
+You begin to memorize the runes.|你開始記誦符文。|你开始记诵符文。|룬 문자를 외우기 시작했다.|ルーンを暗記し始めた。
+You begin to recite the runes.|你開始吟誦符文。|你开始吟诵符文。|룬 문자를 낭송하기 시작했다.|ルーンを唱え始めた。
+You begin to {1} the runes.|你開始{1}符文。|你开始{1}符文。|룬 문자를 {1} 시작했다.|ルーンを{1}始めた。
+You continue your efforts to read the novel.|你繼續努力讀這本小說。|你继续努力读这本小说。|소설을 계속 읽으려고 애썼다.|小説を読み続けようと努めた。
+You continue your efforts to memorize the spell.|你繼續努力記住這個法術。|你继续努力记住这个法术。|주문을 계속 외우려고 애썼다.|呪文を覚えようと努め続けた。
+You continue your efforts to {1}.|你繼續努力{1}。|你继续努力{1}。|계속 {1} 애썼다.|{1}努め続けた。
+read the novel|讀這本小說|读这本小说|소설을 읽다|小説を読む
+memorize the spell|記住這個法術|记住这个法术|주문을 외우다|呪文を覚える
+You don't have enough energy to cast that spell yet.|你還沒有足夠的魔力施放那個法術。|你还没有足够的魔力施放那个法术。|그 주문을 외울 마력이 아직 부족하다.|その呪文を唱える魔力がまだ足りない。
+You don't have enough energy to cast that spell anymore.|你已經沒有足夠的魔力施放那個法術了。|你已经没有足够的魔力施放那个法术了。|그 주문을 외울 마력이 이제는 부족하다.|その呪文を唱える魔力がもう足りない。
+You don't have enough energy to cast that spell{1}.|你沒有足夠的魔力施放那個法術{1}。|你没有足够的魔力施放那个法术{1}。|그 주문을 외울 마력이 부족하다{1}.|その呪文を唱える魔力が足りない{1}。
+You find yourself reading the first line over and over again.|你發現自己一遍又一遍地讀著第一行。|你发现自己一遍又一遍地读着第一行。|첫 줄만 계속 되풀이해서 읽고 있다.|気がつくと最初の行を何度も繰り返し読んでいた。
+You find yourself reading the next line over and over again.|你發現自己一遍又一遍地讀著下一行。|你发现自己一遍又一遍地读着下一行。|다음 줄만 계속 되풀이해서 읽고 있다.|気がつくと次の行を何度も繰り返し読んでいた。
+You find yourself reading the {1} line over and over again.|你發現自己一遍又一遍地讀著{1}行。|你发现自己一遍又一遍地读着{1}行。|{1} 줄만 계속 되풀이해서 읽고 있다.|気がつくと{1}行を何度も繰り返し読んでいた。
+You shock {1:t}!|你電擊了{1}！|你电击了{1}！|{1}에게 전기 충격을 주었다!|{1}に電撃を与えた！
+You shock {1:t}.|你電擊了{1}。|你电击了{1}。|{1}에게 전기 충격을 주었다.|{1}に電撃を与えた。
+Your concentration falters while carrying so much stuff.|你帶著這麼多東西，精神無法集中。|你带着这么多东西，精神无法集中。|너무 많은 짐을 지고 있어서 집중력이 흐트러졌다.|荷物が多すぎて集中が乱れた。
+Your knowledge of {1:t} is keener.|你對{1}的了解更加深刻了。|你对{1}的了解更加深刻了。|{1}에 대한 지식이 더 깊어졌다.|{1}の知識がより確かになった。
+Your knowledge of {1:t} is restored.|你對{1}的了解恢復了。|你对{1}的了解恢复了。|{1}에 대한 지식이 되살아났다.|{1}の知識がよみがえった。
+Your knowledge of {1:t} is {2}.|你對{1}的了解{2}。|你对{1}的了解{2}。|{1}에 대한 지식이 {2}.|{1}の知識が{2}。
+the "{1:t}" spell|「{1}」法術|“{1}”法术|"{1}" 주문|「{1}」の呪文
+[sort spells]|［排序法術］|［排序法术］|[주문 정렬]|［呪文を並べ替え］
+by casting letter|依施法字母|依施法字母|시전 문자순|呪文の文字順
+by level, high to low|依等級，由高到低|依等级，由高到低|레벨순, 높은 것부터|レベル順（高い順）
+by level, low to high|依等級，由低到高|依等级，由低到高|레벨순, 낮은 것부터|レベル順（低い順）
+by skill group, alphabetized within each group|依技能組別，組內依字母排序|依技能组别，组内依字母排序|기술 분류별, 분류 안에서는 알파벳순|技能系統別、系統内はアルファベット順
+by skill group, high to low level within group|依技能組別，組內依等級由高到低|依技能组别，组内依等级由高到低|기술 분류별, 분류 안에서는 높은 레벨부터|技能系統別、系統内はレベルの高い順
+by skill group, low to high level within group|依技能組別，組內依等級由低到高|依技能组别，组内依等级由低到高|기술 분류별, 분류 안에서는 낮은 레벨부터|技能系統別、系統内はレベルの低い順
+maintain current ordering|維持目前的順序|维持目前的顺序|현재 순서 유지|現在の順序を維持
+reassign casting letters to retain current order|重新分配施法字母以保留目前的順序|重新分配施法字母以保留目前的顺序|현재 순서를 유지하도록 시전 문자 재배정|現在の順序を保つよう呪文の文字を割り当て直す
+contact-poisoned spellbook|塗有接觸性毒藥的法術書|涂有接触性毒药的法术书|접촉 독이 묻은 마법서|接触毒が塗られた魔法書
+exploding rune|爆炸符文|爆炸符文|폭발하는 룬|爆発するルーン
+reading a book|讀書|读书|책을 읽다가|本を読んでいて
+zapped himself with a spell|用法術擊中了自己|用法术击中了自己|주문으로 자기 자신을 맞혔다|呪文で自分自身を撃った
+zapped herself with a spell|用法術擊中了自己|用法术击中了自己|주문으로 자기 자신을 맞혔다|呪文で自分自身を撃った
+
 # end remaining m–z
 
 # --- status line -------------------------------------------------------------
