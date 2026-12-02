@@ -6,7 +6,8 @@ real	en	Really save?	Really save?
 real	ja	Really save? [yn] (n)	本当にセーブしますか？ [yn] (n)
 real	zh_TW	Dlvl:3	地下 3 層
 real	zh_TW	Hello Agnes, welcome to NetHack! You are a neutral female human Valkyrie.	你好，Agnes，歡迎來到 NetHack！你是中立女性人類女武神。
-real	ko	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.
+real	ko	Hello Agnes, welcome to NetHack! You are a neutral female hobbit Valkyrie.	안녕하세요, Agnes님. NetHack에 오신 것을 환영합니다! 당신은 중립 여성 호빗 발키리입니다.
+real	ko	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.	Hello Agnes, welcome to NetHack! You are a neutral female grue Valkyrie.
 real	zh_CN	You hit the newt.	You hit the newt.
 real	zh_TW	The door opens.	The door opens.
 real	zh_TW	3 arrows hit you	3 arrows hit you
@@ -44,3 +45,16 @@ real	zh_TW	You hear 3 tumblers click.	你聽到 3 個鎖簧喀嚓作響。
 real	ko	There are 5 objects here.	여기에 물건이 5개 있다.
 real	ko	You don't have anything to eat.	먹을 것이 없다.
 real	ja	The tin opens like magic!	缶詰が魔法のように開いた！
+real	zh_TW	a blessed +2 long sword (weapon in hand)	祝福的+2 長劍（手持武器）
+real	ja	2 uncursed potions of see invisible	呪われていない透明視の薬2個
+real	ko	a +1 ring of protection (on left hand)	+1 보호의 반지 (왼손에 낌)
+real	zh_CN	3 cursed scrolls labeled ZELGO MER	3 个受诅咒的标着「ZELGO MER」的卷轴
+real	ja	Medusa's corpse	メデューサの死体
+real	ko	2 uncursed pairs of speed boots	저주받지 않은 속도의 장화 2개
+real	zh_TW	a cursed figurine of a gnome lord	受詛咒的地精領主的小雕像
+real	zh_TW	The newt resists the attempt.	蠑螈抵抗了這個嘗試。
+real	ja	The Orb of Fate is already called Bob.	運命の宝珠はすでにBobと呼ばれている。
+real	zh_CN	There doesn't seem to be any object there.	那里似乎没有任何物品。
+real	zh_TW	a foo	a foo
+real	ko	The foo resists the attempt.	The foo resists the attempt.
+real	zh_TW	an oil lamp (lit)	油燈（點燃中）

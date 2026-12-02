@@ -27,6 +27,8 @@ FILES = (
     "glyph_map_classic.json",
     "tiles_illustrated.png",
     "glyph_map_illustrated.json",
+    "tiles_isometric.png",
+    "glyph_map_isometric.json",
 )
 
 
