@@ -12,7 +12,8 @@ extends SceneTree
 ##    map every glyph of the core's glyph table to a cell inside the atlas;
 ## 4. player-name cleaning (see _check_player_name);
 ## 5. save-file matching for Continue (see _check_save_names);
-## 6. core-text table: translated rows and the English fallback;
+## 6. core text: the cases shared with the native test, the native and
+##    GDScript translators agreeing on every row, and lookup time at scale;
 ## 7. the game scene, with a stand-in for the native game (fake_game.gd):
 ##    dialogs stay centred (within 4px) before and after a window resize,
 ##    the map is visible with its camera current after the first map draw
@@ -32,6 +33,8 @@ const CJK_FONT := "res://assets/fonts/NotoSansCJKsc-Regular.otf"
 const TileAtlas = preload("res://scripts/game/tile_atlas.gd")
 const NhConst = preload("res://scripts/core/nh_const.gd")
 const CoreText = preload("res://scripts/core/core_text.gd")
+const CORE_TEXT_CASES := "res://tests/core_text_cases.txt"
+const CORE_TEXT_FIXTURE := "res://tests/core_text_fixture.txt"
 const FakeGame = preload("res://tests/fake_game.gd")
 # loaded at run time: dialogs.gd uses the Session autoload
 const DIALOGS := "res://scripts/ui/dialogs.gd"
@@ -62,24 +65,166 @@ func _run() -> void:
 	quit(1 if failures else 0)
 
 
-## 6. core text: table rows translate, everything else stays English.
+## 6. core text: the cases shared with native_test --core-text
+## (tests/core_text_cases.txt) on the shipped table and on the name fixture;
+## with the GDExtension loaded, the native and GDScript translators agree on
+## every row of the table; a lookup stays fast on a large synthetic table.
 func _check_core_text() -> void:
-	var cases := [
-		# [text, lang, expected]
-		["Who are you?", "zh_TW", "你是誰？"],
-		["Who are you?", "ja", "あなたは誰ですか？"],
-		["female", "ko", "여성"],
-		["Who are you?", "en", "Who are you?"],
-		["Who are you?", "fr", "Who are you?"],
-		["You hear the footsteps of a guard on patrol.", "zh_TW",
-				"You hear the footsteps of a guard on patrol."],
-		["", "ja", ""],
-	]
-	for c in cases:
-		var got := CoreText.translate(c[0], c[1])
-		if got != c[2]:
-			_fail("CoreText.translate(%s, %s) = %s, want %s" % [c[0], c[1], got, c[2]])
-	print("core text: %d cases" % cases.size())
+	var fixture := CoreText.Matcher.new(_read_catalogue(CORE_TEXT_FIXTURE))
+	var n := 0
+	for line in FileAccess.get_file_as_string(CORE_TEXT_CASES).split("\n"):
+		if line.is_empty() or line.begins_with("#"):
+			continue
+		var c := line.split("\t")
+		if c.size() != 4:
+			_fail("core_text_cases.txt: bad line %s" % line)
+			continue
+		var text := _unescape(c[2])
+		var want := _unescape(c[3])
+		var got := ""
+		if c[0] == "fixture":
+			got = fixture.translate(text, CoreText.lang_index(c[1]))
+		else:
+			got = CoreText.translate(text, c[1])
+		n += 1
+		if got != want:
+			_fail("core text [%s %s] %s\n  got  %s\n  want %s" % [c[0], c[1], text, got, want])
+	if n == 0:
+		_fail("no core-text cases read from " + CORE_TEXT_CASES)
+	print("core text: %d cases" % n)
+	_check_core_text_native()
+	_check_core_text_speed()
+
+
+## Every row's English (placeholders filled in) through both translators.
+func _check_core_text_native() -> void:
+	if not ClassDB.class_exists("NetHackGame"):
+		print("core text parity: GDExtension not loaded, skipped")
+		return
+	var game = ClassDB.instantiate("NetHackGame")
+	var data = JSON.parse_string(FileAccess.get_file_as_string(CoreText.TABLE_PATH))
+	var inputs := []
+	for row in data.get("rows", []):
+		var en: String = row[0]
+		for k in range(1, 16):
+			en = en.replace("{%d:t}" % k, "female").replace("{%d:d}" % k, "7") \
+					.replace("{%d}" % k, "Agnes")
+		inputs.append(en)
+	var differ := 0
+	for lang in CoreText.LANGS:
+		game.set_core_language(lang)
+		for text in inputs:
+			var native: String = game.core_text(text)
+			var script := CoreText.translate(text, lang)
+			if native != script:
+				differ += 1
+				if differ <= 5:
+					_fail("core text parity [%s] %s: native %s, GDScript %s"
+							% [lang, text, native, script])
+	game.set_core_language("en")
+	game.free()
+	print("core text parity: %d inputs x %d languages, %d differ"
+			% [inputs.size(), CoreText.LANGS.size(), differ])
+
+
+## 2 * ROWS_HALF synthetic rows; the indexed matcher must not scan every pattern.
+func _check_core_text_speed() -> void:
+	# well above an indexed lookup, well below trying every pattern
+	const BOUND_US := 1000.0
+	const ROWS_HALF := 5000
+	var verbs := ["hit", "miss", "bite", "kick", "zap", "read", "drop", "wield",
+			"quaff", "eat", "see", "hear", "feel", "push"]
+	var rows := []
+	for i in ROWS_HALF:
+		rows.append(_synthetic_row("Synthetic message number %d is here." % i))
+	# the names the {1:t} captures below hold: a capture must translate
+	rows.append(_synthetic_row("newt"))
+	rows.append(_synthetic_row("jackal"))
+	for i in ROWS_HALF:
+		var v: String = verbs[i % verbs.size()]
+		match _shape(i):
+			0: rows.append(_synthetic_row("You %s the {1:t} number %d with {2}." % [v, i]))
+			1: rows.append(_synthetic_row("{1} %ss you number %d!" % [v, i]))
+			2: rows.append(_synthetic_row("{1} and %s %d {2}" % [v, i]))
+			_: rows.append(_synthetic_row("The {1:t} %ss {2:d} times, %d." % [v, i]))
+	var m := CoreText.Matcher.new(rows)
+	var msgs := []
+	var want := 0
+	for k in 2000:
+		var i := (k * 7919) % ROWS_HALF
+		if k % 6 == 5:
+			msgs.append("Nothing in the table looks like message %d at all." % i)
+			continue
+		want += 1
+		if k % 6 == 4:
+			msgs.append("Synthetic message number %d is here." % i)
+			continue
+		var v: String = verbs[i % verbs.size()]
+		match _shape(i):
+			0: msgs.append("You %s the newt number %d with a dagger." % [v, i])
+			1: msgs.append("The gnome lord %ss you number %d!" % [v, i])
+			2: msgs.append("You hear a door open and %s %d far away" % [v, i])
+			_: msgs.append("The jackal %ss 3 times, %d." % [v, i])
+	var translated := 0
+	var t0 := Time.get_ticks_usec()
+	for k in msgs.size():
+		if m.translate(msgs[k], k % 4) != msgs[k]:
+			translated += 1
+	var us := float(Time.get_ticks_usec() - t0) / msgs.size()
+	print("core text speed: %d rows, %d lookups, %.1f us/lookup (bound %.0f)"
+			% [rows.size(), msgs.size(), us, BOUND_US])
+	if us > BOUND_US:
+		_fail("core text lookup %.1f us is over the bound" % us)
+	if translated != want:
+		_fail("core text speed: %d of %d synthetic messages matched" % [translated, want])
+
+
+## Pattern shape of synthetic row i: mostly a leading literal, a fifth a
+## leading capture, 1 in 100 captures at both ends (the native bench uses the
+## same mix).
+func _shape(i: int) -> int:
+	if i % 100 == 2:
+		return 2
+	if i % 5 == 1:
+		return 1
+	return 3 if i % 2 else 0
+
+
+func _synthetic_row(en: String) -> Array:
+	var tr := en.replace(":t}", "}").replace(":d}", "}")
+	return [en, "T " + tr, "S " + tr, "K " + tr, "J " + tr]
+
+
+## A catalogue file (english|zh_TW|zh_CN|ko|ja), read the way
+## tools/build_core_text.py reads it.
+func _read_catalogue(path: String) -> Array:
+	var rows := []
+	for line in FileAccess.get_file_as_string(path).split("\n"):
+		if line.strip_edges().is_empty() or line.begins_with("#"):
+			continue
+		var cols := line.split("|")
+		if cols.size() != 5:
+			_fail("%s: bad row %s" % [path, line])
+			continue
+		var row := [" ".join(cols[0].split(" ", false))]
+		for k in range(1, 5):
+			row.append(cols[k].strip_edges())
+		rows.append(row)
+	return rows
+
+
+func _unescape(s: String) -> String:
+	var out := ""
+	var i := 0
+	while i < s.length():
+		if s[i] == "\\" and i + 1 < s.length():
+			var n := s[i + 1]
+			out += "\n" if n == "n" else ("\t" if n == "t" else n)
+			i += 2
+		else:
+			out += s[i]
+			i += 1
+	return out
 
 
 ## 8. y/n questions: the buttons offered and the keys the keyboard accepts.

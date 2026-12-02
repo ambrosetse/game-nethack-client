@@ -1,0 +1,6 @@
+# Core-text catalogue: messages: combat & monsters  (english|zh_TW|zh_CN|ko|ja)
+#
+# Messages from the combat and monster sources (see the area table in
+# i18n/README.md).  One file per area: a row goes in its source's area.
+# Format, placeholders and areas: i18n/README.md.  After editing run
+#   python3 tools/build_core_text.py
