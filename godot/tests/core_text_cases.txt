@@ -73,3 +73,10 @@ real	zh_CN	There doesn't seem to be any object there.	那里似乎没有任何�
 real	zh_TW	a foo	a foo
 real	ko	The foo resists the attempt.	The foo resists the attempt.
 real	zh_TW	an oil lamp (lit)	油燈（點燃中）
+real	ja	KAABLAMM!!!  You triggered a land mine!	ドカーン！！！ 地雷を踏んだ！
+real	ko	A board beneath you squeaks a C note.	발밑의 판자가 C음(으)로 삐걱거렸다.
+real	zh_CN	You hear a loud crash as one boulder hits another!	你听到一声巨响，一块巨石撞上了另一块！
+real	zh_TW	"Aloha."	「阿囉哈。」
+real	ja	You reached the 12th place on the top 100 list.	上位 100 位の一覧で 12 位になった。
+real	zh_TW	The jackal barks.	豺狼吠叫。
+real	ko	You hear someone praising Anhur.	누군가 안후르을(를) 찬양하는 소리가 들렸다.
