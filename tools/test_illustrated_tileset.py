@@ -142,6 +142,29 @@ class IllustratedTilesetTest(unittest.TestCase):
     def test_sample(self):
         self.check(SAMPLE)
 
+    def test_class_letter_is_not_drawn(self):
+        # '1' and '2' are not NetHack monster classes, so no class will ever give
+        # them a figure of its own: with the same name and colour, their tiles
+        # can differ only if the letter itself is drawn.
+        rows = [("125", "2", str(ord("1")), "0", "S_BLOB", "acid blob"),
+                ("125", "2", str(ord("2")), "0", "S_BLOB", "acid blob"),
+                ("125", "2", str(ord("1")), "1", "S_BLOB", "tame acid blob"),
+                ("125", "2", str(ord("2")), "1", "S_BLOB", "tame acid blob")]
+        with tempfile.TemporaryDirectory() as out:
+            js, _ = self.generate(rows, out)
+            data = json.loads(js)
+            tile, cols = data["tile_size"], data["columns"]
+            w, _, px = read_png_rgba(os.path.join(out, "tiles_illustrated.png"))
+
+            def cell(g):
+                c = data["cells"][g]
+                x0, y0 = (c % cols) * tile, (c // cols) * tile
+                return b"".join(px[((y0 + y) * w + x0) * 4:((y0 + y) * w + x0 + tile) * 4]
+                                for y in range(tile))
+
+            self.assertEqual(cell(0), cell(1), "monster tile depends on its letter")
+            self.assertEqual(cell(2), cell(3), "pet tile depends on its letter")
+
     @unittest.skipUnless(os.path.exists(GLYPHS), "build/GLYPHS.tsv not dumped")
     def test_every_symbol_of_the_real_table(self):
         self.check(sample_of_real_table())
