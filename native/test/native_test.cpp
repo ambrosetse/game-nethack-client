@@ -32,6 +32,11 @@
  *       tests also run), and bounds its lookup time on a large synthetic
  *       table.
  *
+ *   nethack_native_test --tombstone
+ *       Checks that the window port's tombstone, with no language set, is
+ *       the core's genl_outrip line for line, over causes of death that
+ *       wrap at a space, mid-word and not at all.
+ *
  *   nethack_native_test --dat-i18n SCRATCHDIR
  *       Checks that data files open their translated copy for the current
  *       language (nhgodot_fopen), using SCRATCHDIR as the game directory.
@@ -778,6 +783,39 @@ static int sweep(const std::string &which, const std::string &game_dir, const st
 extern "C" {
 void nhgodot_configure(const char *game_dir, unsigned long seed);
 FILE *nhgodot_fopen(const char *name, const char *mode);
+int nhgodot_rip_check(const char *name, const char *killer, int format, long gold, char *why,
+                      size_t whysize);
+}
+
+/* killer.format values (include/hack.h) */
+enum { KILLED_BY_AN = 0, KILLED_BY = 1, NO_KILLER_PREFIX = 2 };
+
+static int tombstone() {
+    struct Case {
+        const char *name, *killer;
+        int format;
+        long gold;
+    };
+    const Case cases[] = {
+        {"wizard", "jackal", KILLED_BY_AN, 0},
+        /* "killed by an orc" fills the line and a space follows it */
+        {"wizard", "orc shaman", KILLED_BY_AN, 12},
+        {"tester", "shot herself with a death ray", NO_KILLER_PREFIX, 1529},
+        {"Agnes", "the wrath of an angry god while praying", KILLED_BY, 999999999},
+        {"Abcdefghijklmnopqrstuvwxyz", "supercalifragilisticexpialidocious", NO_KILLER_PREFIX, 7},
+        {"x", "a cockatrice corpse", KILLED_BY, 3},
+    };
+    nhb_set_core_lang(nullptr);
+    int fails = 0;
+    char why[2048];
+    for (const Case &c : cases)
+        if (nhgodot_rip_check(c.name, c.killer, c.format, c.gold, why, sizeof why)) {
+            std::printf("FAIL tombstone: %s\n", why);
+            ++fails;
+        }
+    std::printf(fails ? "tombstone FAILED (%d)\n" : "tombstone PASSED (%zu causes)\n",
+                fails ? fails : sizeof cases / sizeof cases[0]);
+    return fails ? 1 : 0;
 }
 
 static std::string read_via_port(const std::string &name) {
@@ -868,6 +906,8 @@ int main(int argc, char **argv) {
         }
         if (!std::strcmp(argv[k], "--dump-glyphs") && k + 1 < argc)
             return dump_glyphs(argv[++k]);
+        if (!std::strcmp(argv[k], "--tombstone"))
+            return tombstone();
         if (!std::strcmp(argv[k], "--dat-i18n") && k + 1 < argc)
             return dat_i18n(argv[k + 1]);
         if (!std::strcmp(argv[k], "--core-text"))
@@ -883,7 +923,7 @@ int main(int argc, char **argv) {
         return sweep(sweep_which, game_dir, lang, seed, role);
     if (game_dir.empty()) {
         std::fprintf(stderr,
-                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --dat-i18n DIR | --play GAMEDIR "
+                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --tombstone | --dat-i18n DIR | --play GAMEDIR "
                      "[--seed N] [--expect-restore] | --sweep play|death GAMEDIR --lang LANG [--seed N] [--role ROLE]\n",
                      argv[0]);
         return 2;

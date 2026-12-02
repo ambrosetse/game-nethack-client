@@ -934,20 +934,18 @@ nhg_rip_center(char lines[][BUFSZ], int line, const char *text, int len)
              art + start + cols);
 }
 
-static void
-godot_outrip(winid window, int how, time_t when)
+int nhgodot_rip_lines(int how, time_t when, char lines[][BUFSZ]);
+
+/* The tombstone's lines for a death of kind `how` at `when`, into `lines`
+ * (room for 15); returns how many.  Not static: native_test
+ * compares the English result with genl_outrip's. */
+int
+nhgodot_rip_lines(int how, time_t when, char lines[][BUFSZ])
 {
-    char lines[SIZE(nhg_rip_art)][BUFSZ], buf[BUFSZ], killer[BUFSZ];
-    char tmp[BUFSZ];
+    char buf[BUFSZ], killer[BUFSZ], tmp[BUFSZ];
     const char *p;
     long cash;
     int i, line;
-
-    nhb_begin(NHB_EV_OUTRIP);
-    nhb_int(0, window);
-    nhb_int(1, how);
-    nhb_str(svp.plname);
-    nhb_post();
 
     for (i = 0; i < NHG_RIP_LINES; i++)
         Snprintf(lines[i], BUFSZ, "%s", nhg_rip_art[i]);
@@ -992,7 +990,8 @@ godot_outrip(winid window, int how, time_t when)
             cols += c;
             len += b;
         }
-        if (p[len] && brk > 0)
+        /* a full line that ends just before a space keeps every word */
+        if (p[len] && p[len] != ' ' && brk > 0)
             len = brk;
         nhg_rip_center(lines, line, p, len);
         p += len;
@@ -1003,7 +1002,22 @@ godot_outrip(winid window, int how, time_t when)
     Snprintf(buf, sizeof buf, "%4d",
              (int) ((yyyymmdd(when) / 10000L) % 10000L));
     nhg_rip_center(lines, NHG_RIP_YEAR, buf, (int) strlen(buf));
+    return NHG_RIP_LINES;
+}
 
+static void
+godot_outrip(winid window, int how, time_t when)
+{
+    char lines[SIZE(nhg_rip_art)][BUFSZ];
+    int i;
+
+    nhb_begin(NHB_EV_OUTRIP);
+    nhb_int(0, window);
+    nhb_int(1, how);
+    nhb_str(svp.plname);
+    nhb_post();
+
+    nhgodot_rip_lines(how, when, lines);
     putstr(window, 0, "");
     for (i = 0; i < NHG_RIP_LINES; i++)
         putstr(window, 0, lines[i]);
