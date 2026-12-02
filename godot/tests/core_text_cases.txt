@@ -37,11 +37,11 @@ real	zh_CN	You kill it!	你杀死了它！
 real	zh_TW	"I'll be back."	「我會回來的。」
 real	zh_TW	You caused 50 zorkmids worth of damage!	你造成了價值 50 佐克幣的損失！
 real	ja	Kick your steed? [yn] (n)	乗騎を蹴りますか？ [yn] (n)
-real	ko	The newt bites!	영원이(가) 당신을 물었다!
+real	ko	The newt bites!	영원이 당신을 물었다!
 real	ko	The grue bites!	The grue bites!
 fixture	zh_TW	You see here a +0 dagger.	你看到這裡有一份+0 匕首。
 fixture	zh_TW	You see here 2 uncursed food rations.	你看到這裡有2 份未受詛咒的口糧。
-fixture	ko	You see here 2 uncursed food rations.	여기에 저주받지 않은 식량 2개이(가) 있다.
+fixture	ko	You see here 2 uncursed food rations.	여기에 저주받지 않은 식량 2개가 있다.
 fixture	zh_CN	The newt bites!	蝾螈咬了你！
 fixture	ja	You hit the newt!	イモリに命中した！
 fixture	ja	2 food rations	食料 2 個
@@ -53,6 +53,17 @@ fixture	ja	2 food rations (y)	食料 2 個 (y)
 fixture	ko	You have 120 gold pieces.	금화 120개를 가지고 있다.
 fixture	ko	You have many gold pieces.	You have many gold pieces.
 fixture	en	The newt bites!	The newt bites!
+fixture	ko	You hit the newt!	영원을 쳤다!
+fixture	ko	The newt bites!	영원이 물었다!
+fixture	ko	The newt turns to water.	영원은 물로 변했다.
+fixture	ko	The tree turns to the newt.	나무는 영원으로 변했다.
+fixture	ko	The tree turns to a dagger.	나무는 단검으로 변했다.
+fixture	ko	The tree and the newt fight.	나무와 영원이 싸운다.
+fixture	ko	The newt and the tree fight.	영원과 나무가 싸운다.
+fixture	ko	It is called 나무.	나무라고 불린다.
+fixture	ko	It is called 영원.	영원이라고 불린다.
+fixture	ko	It is called Agnes.	Agnes(이)라고 불린다.
+fixture	ja	The newt turns to water.	イモリは水に変わった。
 real	zh_TW	You have no money.	你沒有錢。
 real	ja	What do you want to eat? [fg or ?*]	何を食べる？ [fg or ?*]
 real	zh_CN	Your movements are slowed slightly because of your load.	你的行动因负重而稍微变慢了。
@@ -79,3 +90,13 @@ real	zh_CN	You beat a familiar deafening row!	你敲出了一阵熟悉的震耳�
 real	zh_TW	What type of scroll do you want to write?	你要寫哪一種卷軸？
 real	ko	You hear 3 tumblers click and 2 gears turn.	자물쇠 핀 3개가 딸깍하고 톱니바퀴 2개가 도는 소리가 들린다.
 real	zh_TW	The scrolls turn to dust as you pick them up.	你撿起卷軸時，它們化為塵土。
+real	zh_TW	You swap places with your kitten.	你和你的小貓交換了位置。
+real	zh_TW	In what direction do you want to dig? [yuhjklbn<>]	你要往哪個方向挖？ [yuhjklbn<>]
+real	zh_TW	You write in the dust with your fingertip.	你用指尖在塵土上寫字。
+real	zh_TW	Drop the cockatrice corpse without hand protection on?	不戴手防護就放下雞蛇屍體嗎？
+real	ko	You see Delphi, far away.	멀리 델포이가 보인다.
+real	zh_TW	You stop. Your kitten can't move out of that bear trap.	你停了下來。你的小貓無法離開那個捕熊陷阱。
+real	zh_TW	It is written in the Book of Amaterasu Omikami:	天照大御神之書中如此記載：
+real	ko	It is written in the Book of Amaterasu Omikami:	아마테라스 오미카미의 책에 이렇게 쓰여 있다:
+real	ko	You are wielding a dagger.	단검을 장비하고 있다.
+real	ko	You are wielding a long sword.	롱소드를 장비하고 있다.

@@ -222,6 +222,42 @@ msgstr "Type to filter..."
 msgid "DIALOG_TOMBSTONE"
 msgstr "Rest in peace"
 
+msgid "DIALOG_FILE_HELP"
+msgstr "Guide to the game and its commands"
+
+msgid "DIALOG_FILE_HH"
+msgstr "Game commands"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "What each key does"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "Help for key commands"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "History of NetHack"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "Game options explained"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "Using the options command"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "The command line"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "Wizard-mode commands"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "Help for this version"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "The NetHack license"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "Tribute"
+
 msgid "ROLE_ARC"
 msgstr "Archeologist"
 

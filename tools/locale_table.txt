@@ -74,6 +74,18 @@ DIALOG_ALL|All|全部|全部|전부|すべて
 DIALOG_EXTCMD|Extended command|擴充指令|扩展命令|확장 명령|拡張コマンド
 DIALOG_EXTCMD_HINT|Type to filter...|輸入以篩選…|输入以筛选…|입력하여 필터…|入力して絞り込み…
 DIALOG_TOMBSTONE|Rest in peace|安息吧|安息吧|고이 잠드소서|安らかに眠れ
+DIALOG_FILE_HELP|Guide to the game and its commands|遊戲與指令說明|游戏与命令说明|게임과 명령어 안내|ゲームとコマンドの解説
+DIALOG_FILE_HH|Game commands|遊戲指令一覽|游戏命令一览|게임 명령어 목록|ゲームコマンド一覧
+DIALOG_FILE_CMDHELP|What each key does|各按鍵的作用|各按键的作用|각 키의 기능|各キーの働き
+DIALOG_FILE_KEYHELP|Help for key commands|按鍵指令說明|按键命令说明|키 명령 도움말|キーコマンドのヘルプ
+DIALOG_FILE_HISTORY|History of NetHack|NetHack 簡史|NetHack 简史|NetHack의 역사|NetHack の歴史
+DIALOG_FILE_OPTHELP|Game options explained|遊戲選項說明|游戏选项说明|게임 옵션 설명|ゲームオプションの解説
+DIALOG_FILE_OPTMENU|Using the options command|使用選項指令|使用选项命令|옵션 명령 사용법|オプションコマンドの使い方
+DIALOG_FILE_USAGEHLP|The command line|命令列|命令行|명령줄|コマンドライン
+DIALOG_FILE_WIZHELP|Wizard-mode commands|巫師模式指令|巫师模式命令|마법사 모드 명령어|ウィザードモードのコマンド
+DIALOG_FILE_PORTHELP|Help for this version|此版本的說明|此版本的说明|이 버전의 도움말|このバージョンのヘルプ
+DIALOG_FILE_LICENSE|The NetHack license|NetHack 授權條款|NetHack 许可协议|NetHack 라이선스|NetHack ライセンス
+DIALOG_FILE_TRIBUTE|Tribute|致敬|致敬|헌사|トリビュート
 ROLE_ARC|Archeologist|考古學家|考古学家|고고학자|考古学者
 ROLE_BAR|Barbarian|野蠻人|野蛮人|야만인|バーバリアン
 ROLE_CAV|Caveman|穴居人|穴居人|원시인|洞窟人

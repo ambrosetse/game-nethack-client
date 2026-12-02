@@ -42,6 +42,13 @@ void nhgodot_exit(int status) __attribute__((noreturn));
 FILE *nhgodot_fopen(const char *name, const char *mode);
 #define fopen(name, mode) nhgodot_fopen(name, mode)
 
+/* Engraving wear on whole UTF-8 characters (nhgodot_engrave.c): SConstruct
+ * compiles engrave.c with its wipeout_text() renamed nhgodot_wipeout_bytes()
+ * and its random engravings worn in proportion to their characters
+ * (nhgodot_utf8_len), not their bytes. */
+void nhgodot_wipeout_bytes(char *engr, int cnt, unsigned seed);
+unsigned nhgodot_utf8_len(const char *s);
+
 /* MSVC's <stdlib.h> defines min()/max() for C code.  NetHack's win32api.h
  * refuses to be included after them ("should be included first"), and it is
  * the first include of several core files, so drop them here. */

@@ -222,6 +222,42 @@ msgstr "输入以筛选…"
 msgid "DIALOG_TOMBSTONE"
 msgstr "安息吧"
 
+msgid "DIALOG_FILE_HELP"
+msgstr "游戏与命令说明"
+
+msgid "DIALOG_FILE_HH"
+msgstr "游戏命令一览"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "各按键的作用"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "按键命令说明"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "NetHack 简史"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "游戏选项说明"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "使用选项命令"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "命令行"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "巫师模式命令"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "此版本的说明"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "NetHack 许可协议"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "致敬"
+
 msgid "ROLE_ARC"
 msgstr "考古学家"
 
