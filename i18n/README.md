@@ -124,6 +124,19 @@ pattern. Only `ui_fallback.txt` comes later. The order is
 `godot/tests/core_text_fixture.txt` is a small worked example, and the cases
 in `godot/tests/core_text_cases.txt` show what it produces.
 
+CI fails a pattern row that can never match because a row tried before it
+already matches its English. For example, `Contents of {1:t}` above
+`Contents of the {1:t}` takes every line the second would. Move the specific
+row above the general one.
+
+### Korean particles
+
+A Korean particle after a slot depends on the name that fills it, so ko
+rows write both forms: `{1}을(를)`, `{1}이(가)`, `{1}은(는)`, `{1}와(과)`,
+`{1}(으)로`, `{1}(이)라고`. The matcher picks one from the last syllable of
+the filled-in text: `영원을`, `나무를`, `물로`, `단검으로`. When that text does
+not end in Hangul, such as a player name in Latin letters, both forms stay.
+
 ## Translated data files
 
 The engine reads its help and text files, rumours, oracles and the
@@ -142,10 +155,12 @@ keeps UTF-8 (`native/tools/makedefs_utf8.c`). While the game language is
 - `data.base`: translate only the indented (tab) text. The lookup keys must
   stay exactly as in English, because the game matches them against English
   names. CI checks this.
-- The engine reads each line into a fixed buffer. A line of `oracles.txt`
-  can be at most 78 bytes, and a line of any other file at most 254 bytes.
-  UTF-8 Chinese, Japanese and Korean take 3 bytes per character. CI checks
-  the limits.
+- Lines have a byte limit, not counting the newline. A line of
+  `oracles.txt` can be at most 78 bytes. A line of any other file `makedefs`
+  compiles can be at most 142 bytes: `makedefs` cuts a longer line short and
+  drops the rest of the file. A line of a file that is copied can be at most
+  254 bytes. UTF-8 Chinese, Japanese and Korean take 3 bytes per character.
+  CI checks the limits.
 - Rumours and oracles follow the language the game was started in, because
   the game keeps their file offsets for the whole game. A game restored in
   a different language from the one it was saved in can show a garbled
@@ -160,8 +175,8 @@ python3 tools/check_translations.py          # validate everything; prints cover
 ```
 
 `check_translations.py` fails on a row missing a language, a placeholder that
-differs from the English, a duplicate row, stale compiled tables, or a bad
-data-file copy. It also prints, per area, how many extracted engine strings
+differs from the English, a duplicate row, a pattern row that can never
+match, stale compiled tables, or a bad data-file copy. It also prints, per area, how many extracted engine strings
 have a row. Coverage is only informational and never fails the build.
 
 ### Finding untranslated text

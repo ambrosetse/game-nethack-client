@@ -41,6 +41,10 @@
  *       Checks that data files open their translated copy for the current
  *       language (nhgodot_fopen), using SCRATCHDIR as the game directory.
  *
+ *   nethack_native_test --wipeout
+ *       Checks that wearing an engraving (wipeout_text, nhgodot_engrave.c)
+ *       rubs out whole UTF-8 characters, so translated text stays valid.
+ *
  * Exit status 0 = pass.  Uses only the bridge (no Godot).
  *
  * NetHack may be freely redistributed.  See license for details.
@@ -885,6 +889,96 @@ static int dat_i18n(const std::string &dir) {
     return fails ? 1 : 0;
 }
 
+extern "C" {
+void wipeout_text(char *engr, int cnt, unsigned seed);
+void nhgodot_wipeout_bytes(char *engr, int cnt, unsigned seed);
+unsigned nhgodot_utf8_len(const char *s);
+}
+
+/* The UTF-8 characters of s, or an empty vector when s is not valid UTF-8. */
+static std::vector<std::string> utf8_chars(const std::string &s, bool &valid) {
+    std::vector<std::string> out;
+    valid = true;
+    for (size_t i = 0; i < s.size();) {
+        unsigned char c = (unsigned char)s[i];
+        size_t n = c < 0x80 ? 1 : (c >= 0xC2 && c < 0xE0) ? 2 : (c >= 0xE0 && c < 0xF0) ? 3
+                 : (c >= 0xF0 && c <= 0xF4) ? 4 : 0;
+        for (size_t k = 1; n && k < n; ++k)
+            if (i + k >= s.size() || ((unsigned char)s[i + k] & 0xC0) != 0x80)
+                n = 0;
+        if (!n) {
+            valid = false;
+            return {};
+        }
+        out.push_back(s.substr(i, n));
+        i += n;
+    }
+    return out;
+}
+
+/* wipeout_text() on translated engravings: every result is valid UTF-8 and
+ * each of its characters is the original one or an ASCII rub-out; some
+ * characters do get worn; all-ASCII text is worn exactly as NetHack's own
+ * wipeout_text() wears it. */
+static int wipeout() {
+    const char *const texts[] = {
+        "\xe3\x82\xa8\xe3\x83\xab\xe3\x83\x99\xe3\x83\xac\xe3\x82\xb9",                 /* エルベレス */
+        "\xe9\x80\x99\xe8\xa3\xa1\xe9\x95\xb7\xe7\x9c\xa0\xe8\x91\x97\xe4\xb8\x80\xe4\xbd\x8d"
+        "\xe5\x8b\x87\xe8\x80\x85\xe3\x80\x82",                                         /* 這裡長眠著一位勇者。 */
+        "\xec\x97\xac\xea\xb8\xb0\xec\x97\x90 \xec\x9a\xa9\xec\x82\xac\xea\xb0\x80 "
+        "\xec\x9e\xa0\xeb\x93\xa4\xeb\x8b\xa4",                                         /* 여기에 용사가 잠들다 */
+        "Elbereth \xec\x97\x98\xeb\xb2\xa0\xeb\xa0\x88\xec\x8a\xa4, ok?",               /* Elbereth 엘베레스, ok? */
+    };
+    int fails = 0, worn = 0;
+    for (const char *text : texts) {
+        bool valid;
+        std::vector<std::string> want = utf8_chars(text, valid);
+        if (nhgodot_utf8_len(text) != want.size()) {
+            std::printf("FAIL wipeout: nhgodot_utf8_len(\"%s\") = %u, want %zu\n", text,
+                        nhgodot_utf8_len(text), want.size());
+            ++fails;
+        }
+        for (unsigned seed = 0; seed < 400; ++seed) {
+            /* seed 0 is the random (rn2) path; the rest are predictable */
+            int cnt = 1 + (int)(seed % (want.size() + 2));
+            char buf[256];
+            std::snprintf(buf, sizeof buf, "%s", text);
+            wipeout_text(buf, cnt, seed % 200);
+            std::vector<std::string> got = utf8_chars(buf, valid);
+            bool ok = valid && got.size() <= want.size();
+            for (size_t k = 0; ok && k < got.size(); ++k) {
+                if (got[k] == want[k])
+                    continue;
+                ++worn;
+                ok = got[k].size() == 1 && (unsigned char)got[k][0] < 0x80;
+            }
+            if (!ok) {
+                std::printf("FAIL wipeout(\"%s\", %d, %u): \"%s\"\n", text, cnt, seed % 200, buf);
+                ++fails;
+            }
+        }
+    }
+    if (!worn) {
+        std::printf("FAIL wipeout: no character was ever worn\n");
+        ++fails;
+    }
+    const char *ascii = "Elbereth, the Ancient Name.";
+    for (unsigned seed = 1; seed < 200; ++seed) {
+        char a[64], b[64];
+        std::snprintf(a, sizeof a, "%s", ascii);
+        std::snprintf(b, sizeof b, "%s", ascii);
+        wipeout_text(a, 5, seed);
+        nhgodot_wipeout_bytes(b, 5, seed);
+        if (std::strcmp(a, b) != 0) {
+            std::printf("FAIL wipeout ASCII seed %u: \"%s\", NetHack's gives \"%s\"\n", seed, a, b);
+            ++fails;
+        }
+    }
+    std::printf(fails ? "wipeout FAILED (%d)\n" : "wipeout PASSED (%d characters worn)\n",
+                fails ? fails : worn);
+    return fails ? 1 : 0;
+}
+
 int main(int argc, char **argv) {
     std::string game_dir;
     unsigned long seed = 42;
@@ -910,6 +1004,8 @@ int main(int argc, char **argv) {
             return tombstone();
         if (!std::strcmp(argv[k], "--dat-i18n") && k + 1 < argc)
             return dat_i18n(argv[k + 1]);
+        if (!std::strcmp(argv[k], "--wipeout"))
+            return wipeout();
         if (!std::strcmp(argv[k], "--core-text"))
             return core_text(k + 1 < argc ? argv[k + 1] : "godot/tests");
         if (!std::strcmp(argv[k], "--play") && k + 1 < argc)
@@ -923,7 +1019,7 @@ int main(int argc, char **argv) {
         return sweep(sweep_which, game_dir, lang, seed, role);
     if (game_dir.empty()) {
         std::fprintf(stderr,
-                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --tombstone | --dat-i18n DIR | --play GAMEDIR "
+                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --tombstone | --dat-i18n DIR | --wipeout | --play GAMEDIR "
                      "[--seed N] [--expect-restore] | --sweep play|death GAMEDIR --lang LANG [--seed N] [--role ROLE]\n",
                      argv[0]);
         return 2;
