@@ -1,0 +1,136 @@
+這是 nethack 命令列參數的簡要說明。
+內容以 UNIX（包括 linux 與 macOS 等衍生系統）為主，
+在其他平台上可能不完全正確。
+
+開始遊戲時，如果所選的角色名稱有存檔，就會還原
+該存檔，否則會用該名稱開始新遊戲。
+
+nethack
+  不帶參數；使用執行時設定檔中 OPTIONS=name:character-name
+  項目的角色名稱，若沒有則使用玩家的使用者名稱。
+
+nethack -u character-name [-X or -D]
+  '-u character-name' 指定這局遊戲角色要用的名稱；
+       -u 必須是小寫；它與 character-name 之間的空格
+       可以省略；
+  '-X' 以不計分的探索模式（又稱發現模式）遊玩；
+       -X 必須是大寫；角色一開始就有一根願望魔杖，
+       角色死亡時玩家可以選擇被救活並繼續遊戲；
+  '-D' 以除錯模式（又稱巫師模式）執行；-D 必須是大寫；
+       若玩家未獲允許，nethack 會改用 -X；若玩家
+       獲得允許，角色名稱會改為 "wizard"。
+
+  角色名稱可以加上後綴，指定職業、種族、性別與陣營
+  中的任意幾項或全部，例如 -u Conan-Bar-Hum-Mal-Neu 或 -u Tim-Wiz。
+  各個部分至少要三個字母，也可以更長；
+  不分大小寫。另見下面的 -p 與 -r。
+
+nethack -p Ppp -r Rrr [-@]
+  '-p Ppp' 指定職業；因為 -r 已被使用，所以用代表
+       "profession" 的 p；'Ppp' 是職業名稱的三個或更多字母，
+       例如 Val 代表 Valkyrie（女武神）；與 -p 本身不同，Ppp 不分大小寫
+  '-r Rrr' 指定種族：Hum[an]、Elf、Orc、Dwa[rf]、Gno[me]；
+  '-@' 強制非互動式開始；命令列或執行時設定檔中
+       未指定的職業、種族、性別與陣營，
+       都會隨機選擇而不再詢問；
+       @ 符號可能需要在前面加反斜線來跳脫。
+
+  舊的職業寫法也仍然可用：-A 或 -Arc[heologist]、
+  -B 或 -Bar[barian]、-C 或 -Cav[eman] 或 -Cavew[oman]、-H 或 -Hea[ler]、
+  -K 或 -Kni[ght]、-M 或 -Mon[k]、-P 或 -Pri[est] 或 -Prieste[ss]、
+  -Ran[ger]、-R 或 -Rog[ue]、-S 或 -Sam[urai]、-T 或 -Tou[rist]、
+  -V 或 -Val[kyrie]、-W 或 -Wiz[ard]。單一字母形式必須是
+  大寫，三個或更多字母的形式則不分大小寫。遊俠
+  職業沒有單一字母的選項。
+
+nethack -DEC[graphics]
+nethack -IBM[graphics]
+  選擇 DEC 或 IBM 符號集，在文字地圖上使用畫線字元；
+  視介面而定可能被忽略，視顯示能力而定可能無效
+  甚至亂碼；-DECgraphics 與 -IBMgraphics 互斥；
+  不分大小寫，但至少要三個字母。
+
+nethack -wIii
+nethack --windowtype:Iii
+  其中 'Iii' 代表介面名稱：tty、curses、X11 或
+  Qt；只有在程式建置時支援多種介面時才有用
+  （遊戲的 '#version' 指令會顯示這一點）；會覆寫
+  執行時設定檔中的 OPTIONS=windowtype:Iii 以及建置時的
+  預設值；'-w' 或 '--windowtype' 必須是小寫，介面
+  名稱本身不分大小寫；'--windowtype Iii' 與
+  '-w Iii' 的寫法也可以。
+
+  在 Windows 上，nethack.exe 依從原始碼建置時的設定，
+  支援 tty、curses 或兩者；nethackW.exe
+  支援 mswin（也稱為 Win GUI），並可選擇支援 curses。
+  在 MS-DOS 上，程式支援 tty、curses 或兩者。
+
+nethack -n
+  即使 nethack 目錄中有 'news' 檔案也不顯示。
+
+nethack --nethackrc:RC-file
+  使用 RC-file 取代預設的執行時設定檔（通常是
+  '~/.nethackrc'）；除非檔案在 nethack 的目錄中，
+  否則檔名應包含完整路徑；
+nethack --no-nethackrc
+  不使用任何執行時設定檔；等同於
+  --nethackrc:/dev/null，其行為如同一個空檔案。
+
+nethack -dDir
+nethack --directory:Dir
+  可用位置 Dir 覆寫建置時 NETHACKDIR 的值；
+  若使用此參數，應放在其他命令列參數之前。
+
+以上各種選項可以合併在同一個命令列中；
+分開列出只是為了方便閱讀。
+
+*******
+
+其他會執行某個動作後就結束、而不開始遊戲的選項：
+
+nethack -s
+nethack --scores
+  顯示預設角色的分數；可選的額外參數：
+nethack -s -v
+  若高分檔（record）中有任何舊版本的分數，顯示其中
+  所有版本的分數；預設只顯示目前版本 nethack
+  的分數；使用 '-v' 時，應緊接在 -s 或 --scores 之後，
+  放在任何名稱或 -p、-r 之前；
+nethack -s character-name [character-name2 [character-name3 [...]]]
+  顯示一個或多個特定角色名稱的分數（若 nethack 的
+  sysconf 檔中指定了 PERS_IS_UID=1，可能無效）；
+  角色名稱前可以加 '-u'，但不是必要的；
+  特殊角色名稱 "all" 用來顯示所有符合
+  其他條件的分數；
+nethack -s -p Ppp -r Rrr
+  顯示特定職業或種族的分數；可以使用多次；
+  若同時使用 '-p' 與 '-r'，會顯示符合任一條件的分數，
+  而不是同時符合兩者的分數；
+nethack -dDir -s
+nethack --directory:Dir -s
+  同上；若指定了替代目錄，應放在最前面。
+
+nethack --version or --version:copy or --version:dump or --version:show
+  '--version' 顯示程式的版本號碼，以及從原始碼建置的
+  日期與時間，然後結束；
+  '--version:copy' 顯示版本號碼，同時複製到系統
+  剪貼簿（在 macOS 與 Windows 上應該有效；在其他系統上
+  可能無效），以便之後貼到電子郵件或網頁聯絡表單中，
+  然後結束；
+  '--version:dump' 顯示幾個內部數值，然後結束；
+  '--version:show' 同 '--version'。
+
+nethack --showpaths
+  列出各種檔案與目錄預期的位置，然後結束；
+  包括執行時設定檔的名稱與位置，
+  這會因平台而異。
+
+nethack --usage
+nethack --help
+  顯示這段文字；'nethack -?' 與 'nethack ?' 也可以，但問號
+  可能需要加引號，以免被 shell 攔截。
+
+*******
+
+遊戲中可在 '?' 指令的選單中看到這段文字，
+也可以在 shell 提示字元下用 'nethack --usage | more' 檢視。

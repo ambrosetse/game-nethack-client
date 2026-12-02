@@ -1,0 +1,390 @@
+NetHack 5.0 リリースの歴史ファイル
+
+見よ、定命の者よ、NetHack の起源を……
+
+Jay Fenlason が、Kenny Woodland、Mike Thome、Jon Payne の助けを借りて、
+最初の Hack を書きました。
+
+Andries Brouwer は Stichting Mathematisch Centrum（現 Centrum Wiskunde &
+Informatica）在籍中に Hack を大幅に書き直し、まったく別のゲームに
+作り変えました。彼は UNIX(tm) システムで使えるよう、Hack のソースコードを
+Usenet のニュースグループ net.sources（後に comp.sources と改名）に投稿し、
+1984 年 12 月にバージョン 1.0、続いて 1.0.1、1.0.2、そして 1985 年 7 月に
+最後の 1.0.3 を公開しました。このゲームについて語り合うため、Usenet の
+ニュースグループ net.games.hack（後に rec.games.hack と改名され、最終的に
+rec.games.roguelike.nethack に置き換えられた）が作られました。
+
+Don G. Kneller は Hack 1.0.3 を Microsoft(tm) C と MS-DOS(tm) に移植して
+PC HACK 1.01e を作り、バージョン 1.03g で DEC Rainbow のグラフィック対応を
+加え、その後も少なくとも 4 つのバージョン（3.0、3.2、3.51、3.6。これらは
+昔の Hack のバージョン番号で、今日の NetHack のものではないことに注意）を
+作りました。
+
+R. Black は PC HACK 3.51 を Lattice(tm) C と Atari 520/1040ST に移植し、
+ST Hack 1.03 を作りました。
+
+Mike Stephenson はこれらのさまざまなバージョンを再びひとつにまとめ、
+追加された機能の多くを取り入れて、1987 年に NetHack バージョン 1.4 を
+作りました。その後、彼は大勢の人々をまとめて NetHack 1.4 の改良と
+デバッグを行い、NetHack バージョン 2.2 と 2.3 を公開しました。Hack と
+同じく、これらもソースコードを Usenet に投稿して公開され、ニュースグループ
+から期限切れで消えた後も、ftp や uucp でアクセスできるさまざまな
+アーカイブに残っていました。
+
+その後、Mike はゲームの大がかりな書き直しをまとめ、Ken Arromdee、
+Jean-Christophe Collet、Steve Creps、Eric Hendrickson、Izchak Miller、
+Eric S. Raymond、John Rupley、Mike Threepoint、Janet Walz から成るチームを
+率いて、NetHack 3.0c を作りました。
+
+NetHack 3.0 は、Eric R. Smith が Atari に、Timo Hakulinen が OS/2 に、
+David Gentzel が VMS に移植しました。この 3 人と Kevin Darcy は後に
+NetHack の主開発チームに加わり、3.0 の後続の改訂版を作りました。
+
+Olaf Seibert は NetHack 2.3 と 3.0 を Amiga に移植しました。Norm Meluch、
+Stephen Spackman、Pierre Martineau は PC 版 NetHack 3.0 のオーバーレイの
+コードを設計しました。Johnny Lee は NetHack 3.0 を Macintosh に移植しました。
+彼らは他の多くのダンジョン探検者とともに、3.0 の後の改訂版でも PC、
+Macintosh、Amiga の移植版の改良を続けました。
+
+バージョン 3.0 は比較的短い間隔で 10 回の「パッチレベル」改訂版を出しました。
+当時のバージョンは、基本のリリースが 3.0、その後は 3.0.0 や 3.0.1～3.0.10
+ではなく、"3.0a"～"3.0j"、"3.0 patchlevel 1"～"3.0 patchlevel 10"、または
+"3.0pl1"～"3.0pl10" などさまざまに呼ばれていました。3 つの数字による
+番号付けは 3.1.0 から使われ始めました。
+
+Mike Stephenson が率い、Izchak Miller と Janet Walz がまとめた NetHack 開発
+チーム（このときには Ken Arromdee、David Cohrs、Jean-Christophe Collet、
+Kevin Darcy、Matt Day、Timo Hakulinen、Steve Linhart、Dean Luick、
+Pat Rankin、Eric Raymond、Eric Smith も加わっていた）は、3.0 を根本から
+改訂しました。彼らはゲームの設計を組み直し、コードの主要な部分を
+書き直しました。複数のダンジョン、新しい表示、キャラクターごとの特別な
+クエスト、新しい終盤、その他多くの新機能を加えて、NetHack 3.1 を
+作りました。バージョン 3.1.0 は 1993 年 1 月に公開されました。
+
+Ken Lorber、Gregg Wonderly、Greg Olson は、Richard Addison、
+Mike Passaretti、Olaf Seibert の助けを借りて、Amiga 版 NetHack 3.1 を
+開発しました。
+
+Norm Meluch と Kevin Smolkowski は、Carl Schelin、Stephen Spackman、
+Steve VanDevender、Paul Winner の助けを借りて、NetHack 3.1 を PC に
+移植しました。
+
+Jon W{tte と Hao-yang Wang は、Ross Brown、Mike Engber、David Hairston、
+Michael Hamel、Jonathan Handler、Johnny Lee、Tim Lennan、Rob Menke、
+Andy Swanson の助けを借りて Macintosh 版 NetHack 3.1 を開発し、MPW に
+移植しました。Bart House は彼らの成果をもとに Think C 版を加えました。
+
+Timo Hakulinen は NetHack 3.1 を OS/2 に移植しました。Eric Smith は
+NetHack 3.1 を Atari に移植しました。Pat Rankin は Joshua Delahunty の
+助けを借りて VMS 版 NetHack 3.1 を担当しました。Michael Allison は
+NetHack 3.1 を Windows NT に移植しました。
+
+Dean Luick は David Cohrs の助けを借りて X11 版 NetHack 3.1 を開発しました。
+地図はグラフィックではなく文字で描かれましたが、文字や句読点の代わりに
+小さな絵を表示する、任意で使える X11 用の独自フォント nh10.bdf が
+付いていて、これがタイルの前身です。これらの絵は個々の怪物や品物の種類までは
+分かれておらず、怪物や品物の分類を置き換えるだけでした（つまりすべての
+"a" の昆虫に 1 つ、すべての "[" の鎧にもう 1 つ、という具合で、甲虫と
+アリ、マントとブーツにそれぞれ別の絵があるわけではありませんでした）。
+
+Warwick Allison は Atari 向けにグラフィックで表示する NetHack を書きました。
+そこでは小さな絵は「アイコン」と呼ばれ、分類だけでなく特定の怪物や品物の
+種類ごとに異なっていました。彼はそれを NetHack 開発チームに提供し、
+チームはそれを「タイル」と名付け直しました。この独自の用語はその後、
+他の多くのゲームでも使われるようになりました。その後 NetHack のタイル
+対応は他のプラットフォームにも実装されました（最初は MS-DOS、やがて
+Windows、Qt、X11 にも）。
+
+Michael Allison、Ken Arromdee、David Cohrs、Jessie Collet、Steve Creps、
+Kevin Darcy、Timo Hakulinen、Steve Linhart、Dean Luick、Pat Rankin、
+Eric Smith、Mike Stephenson、Janet Walz、Paul Winner から成る 3.2 の
+NetHack 開発チームは、1996 年 4 月にバージョン 3.2.0 を公開しました。
+
+バージョン 3.2 は開発チーム結成 10 周年にあたりました。ゲームへの献身の
+証として、そのリリースの作業を始めた時点で、最初の NetHack 開発チームの
+13 人全員がまだチームに残っていました。3.1.3 と 3.2.0 のリリースの間に、
+NetHack 開発チームの創設メンバーの一人である Izchak Miller 博士が
+がんと診断され、亡くなりました。開発チームと移植チームは、そのリリースを
+彼に捧げました。
+
+バージョン 3.2 はそれまでのバージョンより安定していることがわかりました。
+多くのバグが修正され、抜け道がふさがれ、より良いプレイのためにゲームの
+機能が調整されました。
+
+NetHack 3.1 と 3.2 の時代に、何人かの熱心なファンがゲームに独自の改造を加え、
+これらの「派生版」を公開しました：
+
+Tom Proudfoot と Yuval Oren は NetHack++ を作りましたが、C のソースコードを
+C++ に変換したものだと誤解する人がいたため、すぐに NetHack-- と改名
+しました。Stephen White は独自に NetHack Plus を書きました。Tom Proudfoot は
+後に NetHack Plus と自分の NetHack-- を統合して SLASH を作りました。
+Larry Stewart-Zerba と Warwick Allison は Wizard Patch で呪文のシステムを
+改良しました。Warwick Allison は NetHack を Qt インターフェースにも
+移植しました。
+
+Warren Cheung は SLASH と Wizard Patch を組み合わせて Slash'EM を作り、
+Kevin Hugo の助けを借りてさらに機能を加えました。Kevin は後に NetHack 開発
+チームに加わり、これらのアイデアの最良の部分を NetHack 3.3 に取り入れました。
+
+3.2 の最後の更新はバグ修正リリースの 3.2.3 で、2000 年を目前にした
+1999 年 12 月に 3.3.0 と同時に公開されました。より新しいバージョンが
+あったため、3.2.3 はソースコードのパッチとしてのみ公開され、通常なら
+すぐ遊べる配布物が用意されるシステム向けにも、それは作られませんでした。
+
+（古いバージョンを復活させようと考えている人へ：3.2.3 より前のすべての
+バージョンには 2000 年問題があります。ハイスコアファイルとログファイルの
+日付は 2 桁の年で書かれていて、1999 年の年 99 の次は 2000 年の年 100 でした。
+これは問題なく書き出されましたが、意図せずファイルの形式に余分な列を
+作ってしまい、スコアの項目を正しく読み戻せなくなりました。そのため新しい
+ハイスコアの挿入や、現在のゲームでランダムな幽霊や像の名前に使う古い
+キャラクター名の取得がうまくいかなくなりました。）
+
+Michael Allison、Ken Arromdee、David Cohrs、Jessie Collet、Steve Creps、
+Kevin Darcy、Timo Hakulinen、Kevin Hugo、Steve Linhart、Ken Lorber、
+Dean Luick、Pat Rankin、Eric Smith、Mike Stephenson、Janet Walz、
+Paul Winner から成る 3.3 の NetHack 開発チームは、1999 年 12 月に 3.3.0 を、
+2000 年 8 月に 3.3.1 を公開しました。
+
+バージョン 3.3 には初めてのことが多くありました。種族と職業を分けた
+最初のバージョンでした。エルフという職業はなくなってエルフの種族となり、
+ドワーフ、ノーム、オークの種族が、おなじみの人間の種族とともに初めて
+ゲームに登場しました。モンクとレンジャーの職業が、考古学者、バーバリアン、
+洞窟人、ヒーラー、騎士、僧侶、盗賊、侍、観光客、ワルキューレ、そしてもちろん
+魔法使いの仲間入りをしました。乗騎に乗れるようになった最初のバージョン
+でもあり、見つかったすべてのバグを載せた公開のウェブサイトがある最初の
+バージョンでもありました。増え続けるバグの一覧にもかかわらず、3.3 は
+1 年半以上も使われるほど安定していました。
+
+3.4 の NetHack 開発チームは、当初 Michael Allison、Ken Arromdee、
+David Cohrs、Jessie Collet、Kevin Hugo、Ken Lorber、Dean Luick、
+Pat Rankin、Mike Stephenson、Janet Walz、Paul Winner から成り、
+Warwick Allison が 2002 年 3 月の NetHack 3.4.0 公開の直前に加わりました。
+
+バージョン 3.3 と同じく、さまざまな人がゲーム全体に貢献し、NetHack が
+動くさまざまなプラットフォームの移植版を支えました：
+
+Pat Rankin は VMS 版の 3.4 を保守しました。
+
+Michael Allison は MS-DOS 版の NetHack 3.4 を保守しました。
+Paul Winner と Yitzhak Sapir は励ましを送りました。
+
+Dean Luick、Mark Modrall、Kevin Hugo は 3.4 の Macintosh 移植版を
+保守し、改良しました。
+
+Michael Allison、David Cohrs、Alex Kompel、Dion Nicolaas、Yitzhak Sapir は
+Microsoft Windows 版の 3.4 を保守し、改良しました。Alex Kompel は Windows
+移植版に新しいグラフィカルインターフェースを提供し、3.4.1 の Windows CE
+移植版も提供しました。
+
+Ron Van Iwaarden は、これまでのいくつものリリースで OS/2 版 NetHack の
+唯一の保守担当者でした。残念ながら、Ron の最後の OS/2 マシンは 2006 年の
+初めに動かなくなりました。長年にわたり OS/2 で NetHack を生かし続けて
+くれた Ron に、心から感謝します。
+
+Janne Salmijarvi が 3.3.1 のために Amiga 移植版を復活させた後、彼と
+Teemu Suikki が 3.4 の Amiga 移植版を保守し、改良しました。
+
+Christian "Marvin" Bressler は 3.3.1 のために Atari 移植版を復活させた後、
+Atari 版の 3.4 を保守しました。
+
+2003 年 12 月の NetHack 3.4.3 の公開は、長いリリースの空白の始まりでした。
+3.4.3 は驚くほど安定したバージョンで、10 年以上にわたってコミュニティを
+楽しませ続けました。NetHack 開発チームは 3.4.3 の時代にも、舞台裏で
+ゆっくりと静かにゲームの作業を続けていました。ちょうど同じ時期に、
+NetHack コミュニティの中でいくつもの新しい派生版が生まれました。中でも
+Derek S. Ray の sporkhack、Patric Mueller の unnethack、最初は Daniel Thaler、
+後に Alex Smith による nitrohack とその後継、そして Tung Nguyen の Dynahack が
+有名です。そのうちいくつかは今日もなおコミュニティで開発、保守され、
+楽しまれています。
+
+2014 年 9 月、開発中のコードの途中のスナップショットが、第三者によって
+公開されました。そのコードは作業途中で、適切なリリースとしてのデバッグを
+経ていなかったため、そのスナップショットにあったバージョン番号は廃止し、
+公式の NetHack のリリースには決して使わないことになりました。NetHack 開発
+チームの公式サイト nethack.org には、3.4.4、3.5、3.5.0 という公式リリースの
+バージョンは今後もないという告知が掲載されました。
+
+2015 年 1 月、NetHack 3.6 のリリースの準備が始まりました。
+
+最終的に 3.6.0 として公開されることになる版の開発を始めたとき、NetHack
+開発チームは Warwick Allison、Michael Allison、Ken Arromdee、David Cohrs、
+Jessie Collet、Ken Lorber、Dean Luick、Pat Rankin、Mike Stephenson、
+Janet Walz、Paul Winner から成っていました。2015 年の初め、3.6.0 の公開に
+先立って、新メンバーの Sean Hunt、Pasi Kallinen、Derek S. Ray が NetHack
+開発チームに加わりました。
+
+3.6.0 の開発が終わりに近づいた頃、ゲームにある多くのユーモラスで楽しい
+機能の大きな着想源の一人である作家 Terry Pratchett が亡くなりました。
+NetHack 3.6.0 では彼への追悼を取り入れました。
+
+3.6.0 は 2015 年 12 月に公開され、3.4.3 の公開以来の開発チームの成果と、
+愛されてきたコミュニティのパッチのいくつかを統合しました。多くのバグが
+修正され、コードの一部が再構成されました。
+
+NetHack 開発チーム、そして Steve VanDevender と Kevin Smolkowski が、
+NetHack 3.6 がさまざまな UNIX で引き続き動くようにし、X11 インター
+フェースを保守しました。
+
+Ken Lorber、Haoyang Wang、Pat Rankin、Dean Luick は MacOS 版
+NetHack 3.6 の移植版を保守しました。
+
+Michael Allison、David Cohrs、Bart House、Pasi Kallinen、Alex Kompel、
+Dion Nicolaas、Derek S. Ray、Yitzhak Sapir は Microsoft Windows 版
+NetHack 3.6 の移植版を保守しました。
+
+Pat Rankin は NetHack 3.6 で VMS 移植版を動かし続けようとしましたが、
+限られたアクセスに阻まれました。Kevin Smolkowski は最新の OpenVMS
+（執筆時点で V8.4）向けに、Alpha と Integrity（Itanium、IA64 とも呼ぶ）で
+それを更新してテストしましたが、VAX では行っていません。
+
+Ray Chason は 3.6 のために MS-DOS 移植版を復活させ、必要な更新を
+コミュニティ全体に提供しました。
+
+2018 年 4 月下旬、3.6.0 に対する数百のバグ修正といくつかの新機能を
+まとめて、NetHack 3.6.1 として公開しました。
+3.6.1 公開時の NetHack 開発チームは、Warwick Allison、Michael Allison、
+Ken Arromdee、David Cohrs、Jessie Collet、Pasi Kallinen、Ken Lorber、
+Dean Luick、Patric Mueller、Pat Rankin、Derek S. Ray、Alex Smith、
+Mike Stephenson、Janet Walz、Paul Winner から成っていました。
+
+2019 年 5 月初め、さらに 320 のバグ修正といくつかの改良、そして採用した
+curses ウィンドウポートを、3.6.2 として公開しました。
+
+何十年にもわたって移植チームの一員としてゲームに貢献してきた Bart House が、
+2019 年 5 月下旬に NetHack 開発チームに加わりました。
+
+NetHack 3.6.3 は 2019 年 12 月 5 日に公開され、NetHack 3.6.2 に対する
+190 以上のバグ修正を含んでいました。
+
+NetHack 3.6.4 は 2019 年 12 月 18 日に公開され、セキュリティ修正 1 件と
+いくつかのバグ修正を含んでいました。
+
+NetHack 3.6.5 は 2020 年 1 月 27 日に公開され、いくつかのセキュリティ修正と
+少数のバグ修正を含んでいました。
+
+NetHack 3.6.6 は 2020 年 3 月 8 日に公開され、セキュリティ修正 1 件と
+いくつかのバグ修正を含んでいました。
+
+NetHack 3.6.7 は 2023 年 2 月 16 日に公開され、セキュリティ修正 1 件と
+いくつかのバグ修正を含んでいました。
+
+NetHack 3.6 に続く主要リリースの開発作業は、NetHack 3.6.0 の公開と
+ほぼ同じ 2015 年に始まりました。その開発作業は 2015 年から 2023 年まで
+NetHack 3.6 の各リリースと並行して進められ、2026 年 4 月末まで続きました。
+初めて、開発が進行と同時に GitHub と SourceForge で公開されました。
+次のリリースのバージョン番号はまだ決まっていませんでしたが、
+NetHack-3.7 work-in-progress（WIP、作業中）という名で行われました。
+
+開発を公開したことで良いことがたくさんあり、いくつかの課題もありました。
+人々は変更や新機能をほとんどすぐに見て批評することができ、実際によく
+そうしました。GitHub のプルリクエストの仕組みのおかげで、人々は開発に
+直接貢献しやすくなりました。貢献によってゲームの本当にたくさんのバグが
+解決されました。すべての貢献者に感謝します。
+
+2026 年の初め、ゲームの開発が正式リリースを考えられるほど安定してきたので、
+開発チームはゲームの変更の性質と数を見直しました。主要リリースにふさわしい
+深さと広さがあることは明らかで、バージョン 5.0 に決まりました。これは 3.x に
+続く新しい主要リリースで、4.0 として公開していたら既存の派生版との間に
+生じたかもしれない曖昧さや混乱を避けるものです。
+
+NetHack 5.0.0 は 2026 年 5 月 2 日に公開されました。
+
+NetHack 5.0.0 のソースコードは、C99 規格に準拠するよう修正され、近代化
+されました。5.0.0 のリリースには、3100 を超える修正、変更、機能の更新が
+含まれています。
+
+NetHack 5.0 は、これまでのバージョンの lex と yacc による階とダンジョンの
+コンパイラを、Lua インタープリターを使う新しい方式に置き換えた最初の
+バージョンです。NetHack 5.0.0 ではクエストの文章にも Lua を使っています。
+開発チーム全員が、これを実現した Pasi Kallinen の仕事に感謝しています。
+
+NetHack 5.0 の公開時点で、現役と過去のメンバーを合わせた中核の開発チームには、
+Warwick Allison、Michael Allison、Ken Arromdee、David Cohrs、Jessie Collet、
+Bart House、Kevin Hugo、Pasi Kallinen、Ken Lorber、Dean Luick、Pat Rankin、
+Derek S. Ray、Alex Smith、Patric Mueller、Mike Stephenson、Janet Walz、
+Paul Winner がいました。
+
+Ken Lorber、Pat Rankin、Patrick Mueller、Michael Allison は、NetHack 5.0 が
+macOS で動くよう手助けしました。
+
+Ingo Paschke は、どうにかして現代のプラットフォームのクロスコンパイラを使い、
+Amiga 版の NetHack 5.0 の移植版を復活させました。彼の尽力のおかげで
+その成果は共有され、他の人も Amiga 版の NetHack 5.0 を簡単に作れるように
+なりました。
+
+Ray Chason は、curses インターフェースの移植を含め、NetHack 5.0 の MS-DOS
+移植版の保守作業の大部分を担いました。Michael Allison は、NetHack 5.0 の
+中核の変更が msdos 移植版でも動き続けるようにし、移植版を生かし続けました。
+MS-DOS 移植版をクロスコンパイルしたことで、それが可能になり、ほとんど
+苦労もありませんでした。
+
+NetHack 5.0 の開発が 11 年以上前に始まって以来、NetHack 5.0 の Windows
+移植版に貢献した人には、Michael Allison、David Cohrs、Bart House、
+Pasi Kallinen、Alex Kompel、Dion Nicolaas、Derek S. Ray、Yitzhak Sapir が
+います。
+
+開発チームは悲しみとともに、過去のいくつもの NetHack のリリースで OS/2 版
+NetHack の唯一の保守担当者だった故 Ron Van Iwaarden の貢献を偲びます。
+Ron がいなくなって寂しく思います。
+
+NetHack の公式サイトは Ken Lorber が管理しており、アドレスは
+https://www.nethack.org/ です。
+
+NetHack コミュニティを代表して、nethack.alt.org で公開の NetHack サーバーを
+提供してくださっている M. Drew Streib と Pasi Kallinen に改めて深く感謝
+します。hardfought.org を提供してくださっている Keith Simpson と
+Andy Thomson に感謝します。Junethack、The November NetHack Tournament、
+そしてかつての devnull.net（今はないが、忘れられてはいない）のような毎年の
+NetHack の大会に時間と労力を注ぐ、名もなきすべてのダンジョン探検者に
+感謝します。
+
+                           - - - - - - - - - -
+
+ときどき、ネットの世界のどこかにいる堕落した輩が、ゲームを助ける特に
+興味深い改造を送ってきます。NetHack 開発チームは、こうした悪党のうち
+最もひどい者たちの名前を、このダンジョン探検者の一覧に書き留めることが
+あります：
+
+    Adam Aronow               Irina Rempt-Drijfhout     Mike Gallop
+    Alex Kompel               Izchak Miller             Mike Passaretti
+    Alex Smith                J. Ali Harlow             Mike Stephenson
+    Andreas Dorn              Janet Walz                Mikko Juola
+    Andy Church               Janne Salmijarvi          Nathan Eady
+    Andy Swanson              Jean-Christophe Collet    Norm Meluch
+    Andy Thomson              Jeff Bailey               Olaf Seibert
+    Ari Huttunen              Jochen Erwied             Pasi Kallinen
+    Bart House                John Kallen               Pat Rankin
+    Benson I. Margulies       John Rupley               Patric Mueller
+    Bill Dyer                 John S. Bien              Paul Winner
+    Boudewijn Waijers         Johnny Lee                Pierre Martineau
+    Bruce Cox                 Jon W{tte                 Ralf Brown
+    Bruce Holloway            Jonathan Handler          Ray Chason
+    Bruce Mewborne            Joshua Delahunty          Richard Addison
+    Cameron Root              Karl Garrison             Richard Beigel
+    Carl Schelin              Keizo Yamamoto            Richard P. Hughey
+    Chris Russo               Keith Simpson             Rob Menke
+    David Cohrs               Ken Arnold                Robin Bandy
+    David Damerell            Ken Arromdee              Robin Johnson
+    David Gentzel             Ken Lorber                Roderick Schertler
+    David Hairston            Ken Washikita             Roland McGrath
+    Dean Luick                Kestrel Gregorich-Trevor  Ron Van Iwaarden
+    Del Lamb                  Kevin Darcy               Ronnen Miller
+    Derek S. Ray              Kevin Hugo                Ross Brown
+    Deron Meranda             Kevin Sitze               Sascha Wostmann
+    Dion Nicolaas             Kevin Smolkowski          Scott Bigham
+    Dylan O'Donnell           Kevin Sweet               Scott R. Turner
+    Eric Backus               Lars Huttar               Sean Hunt
+    Eric Hendrickson          Leon Arnott               Stephen Spackman
+    Eric R. Smith             M. Drew Streib            Stefan Thielscher
+    Eric S. Raymond           Malcolm Ryan              Stephen White
+    Erik Andersen             Mark Gooderum             Steve Creps
+    Fredrik Ljungdahl         Mark Modrall              Steve Linhart
+    Frederick Roeber          Marvin Bressler           Steve VanDevender
+    G. Branden Robinson       Matthew Day               Teemu Suikki
+    Gil Neiger                Merlyn LeRoy              Tim Lennan
+    Greg Laskin               Michael Allison           Timo Hakulinen
+    Greg Olson                Michael Feir              Tom Almy
+    Gregg Wonderly            Michael Hamel             Tom West
+    Hao-yang Wang             Michael Meyer             Warren Cheung
+    Helge Hafting             Michael Sokolov           Warwick Allison
+    Ingo Paschke              Mike Engber               Yitzhak Sapir

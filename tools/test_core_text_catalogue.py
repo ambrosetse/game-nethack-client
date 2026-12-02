@@ -42,7 +42,7 @@ class Catalogue(unittest.TestCase):
         self.assertIn("cmdassist: {1:t}", english)
         # the base rows the frontend relies on (status line, roles,
         # prompts, floor messages) are present
-        for e in ("Dlvl:{1}", "valkyrie", "Really save?", "You see here {1}."):
+        for e in ("Dlvl:{1}", "valkyrie", "Really save?", "You see here {1:t}."):
             self.assertIn(e, english)
 
     def test_files_read_in_area_order(self):
