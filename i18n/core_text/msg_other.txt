@@ -3681,3 +3681,7 @@ You would have seen invisible when not blind.|若沒有失明，你本能看見�
 You would have seen invisible if not blind.|若沒有失明，你本能看見隱形的東西。|若没有失明，你本能看见隐形的东西。|눈이 멀지 않았다면 투명한 것을 볼 수 있었을 것이다.|目が見えていれば見えないものが見えただろう。
 You see invisible.|你能看見隱形的東西。|你能看见隐形的东西。|투명한 것을 볼 수 있다.|見えないものが見える。
 You saw invisible.|你曾能看見隱形的東西。|你曾能看见隐形的东西。|투명한 것을 볼 수 있었다.|見えないものが見えていた。
+
+# --- files.c: reading a novel ---------------------------------------------
+[{1}, by Terry Pratchett]|[{1}，泰瑞·普萊契 著]|[{1}，特里·普拉切特 著]|[{1}, 테리 프래쳇 지음]|[{1}、テリー・プラチェット 著]
+an incomprehensible foreign translation|難以理解的外文譯本|难以理解的外文译本|이해할 수 없는 외국어 번역본|理解できない外国語の翻訳
