@@ -96,6 +96,15 @@ class Matcher extends RefCounted:
 	## nesting of {n:t} captures through patterns
 	const MAX_DEPTH := 4
 	const MAX_CAPTURES := 16
+	## Korean particles written in both forms: as written, the form after a
+	## final consonant, the form after a vowel
+	const PARTICLES := [
+		["을(를)", "을", "를"], ["를(을)", "을", "를"],
+		["이(가)", "이", "가"], ["가(이)", "이", "가"],
+		["은(는)", "은", "는"], ["는(은)", "은", "는"],
+		["과(와)", "과", "와"], ["와(과)", "과", "와"],
+		["(으)", "으", ""], ["(이)", "이", ""],
+	]
 
 	var _rows: Array = []
 	## english -> row index
@@ -385,10 +394,13 @@ class Matcher extends RefCounted:
 				if seg.cap:
 					kinds[seg.num] = seg.kind
 			var result := ""
+			var filled := ""
 			var ok := true
+			var after_slot := false
 			for seg in Matcher.parse(_row_text(p.row, li)):
 				if not seg.cap:
-					result += seg.text
+					result += ko_particle(filled, seg.text) if li == KO and after_slot else seg.text
+					after_slot = false
 					continue
 				if seg.num >= MAX_CAPTURES:
 					continue
@@ -400,10 +412,30 @@ class Matcher extends RefCounted:
 					else:
 						ok = false
 				result += v
+				filled = v
+				after_slot = true
 			if not ok:
 				continue
 			return result
 		return null
+
+	## `text`, the literal after a slot, with a leading two-form Korean
+	## particle resolved for `value`, what filled the slot; unchanged when
+	## `value` does not end in a Hangul syllable.
+	static func ko_particle(value: String, text: String) -> String:
+		if value.is_empty():
+			return text
+		var cp := value.unicode_at(value.length() - 1)
+		if cp < 0xAC00 or cp > 0xD7A3:
+			return text
+		var final_consonant := (cp - 0xAC00) % 28  # 0 none, 8 ㄹ
+		for p in PARTICLES:
+			if not text.begins_with(p[0]):
+				continue
+			# (으)로: a final ㄹ takes the vowel form
+			var with_final: bool = final_consonant != 0 and not (final_consonant == 8 and p[1] == "으")
+			return (p[1] if with_final else p[2]) + text.substr(p[0].length())
+		return text
 
 	## Split a trailing " [abc]" and/or " (y)" choice suffix: [body, suffix].
 	static func _split_suffix(s: String) -> Array:
