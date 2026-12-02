@@ -290,6 +290,9 @@ Venoms|毒液|毒液|독액|毒液
 [Mercury has chosen you to recover the Amulet of Yendor for Him.]|[墨丘利選中了你，要你為祂奪回彥多護身符。]|[墨丘利选中了你，要你为祂夺回彦多护身符。]|[메르쿠리우스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[メルクリウスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
 [Venus has chosen you to recover the Amulet of Yendor for Her.]|[維納斯選中了你，要你為她奪回彥多護身符。]|[维纳斯选中了你，要你为她夺回彦多护身符。]|[비너스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ヴィーナスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
 [Mars has chosen you to recover the Amulet of Yendor for Him.]|[瑪爾斯選中了你，要你為祂奪回彥多護身符。]|[玛尔斯选中了你，要你为祂夺回彦多护身符。]|[마르스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[マルスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Amaterasu Omikami has chosen you to recover the Amulet of Yendor for Her.]|[天照大御神選中了你，要你為她奪回彥多護身符。]|[天照大御神选中了你，要你为她夺回彦多护身符。]|[아마테라스 오미카미께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[天照大御神はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Raijin has chosen you to recover the Amulet of Yendor for Him.]|[雷神選中了你，要你為祂奪回彥多護身符。]|[雷神选中了你，要你为祂夺回彦多护身符。]|[라이진께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[雷神はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Susanowo has chosen you to recover the Amulet of Yendor for Him.]|[須佐之男選中了你，要你為祂奪回彥多護身符。]|[须佐之男选中了你，要你为祂夺回彦多护身符。]|[스사노오께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[須佐之男はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
 [Blind Io has chosen you to recover the Amulet of Yendor for Him.]|[盲眼伊奧選中了你，要你為祂奪回彥多護身符。]|[盲眼伊奥选中了你，要你为祂夺回彦多护身符。]|[눈먼 이오께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[盲目のイオはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
 [The Lady has chosen you to recover the Amulet of Yendor for Her.]|[女士選中了你，要你為她奪回彥多護身符。]|[女士选中了你，要你为她夺回彦多护身符。]|[숙녀께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[淑女はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
 [Offler has chosen you to recover the Amulet of Yendor for Him.]|[奧夫勒選中了你，要你為祂奪回彥多護身符。]|[奥夫勒选中了你，要你为祂夺回彦多护身符。]|[오플러께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[オフラーはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
@@ -742,3 +745,99 @@ For a brief explanation of how this works, type '?' to select|若要簡短了解
 the next menu choice, then press <enter> or <return>.|下一個選單項目，然後按 <enter> 或 <return>。|下一个菜单项，然后按 <enter> 或 <return>。|다음 메뉴 항목을 고른 뒤 <enter>나 <return>을 누르세요.|次のメニュー項目を選び、<enter> か <return> を押してください。
 [To suppress this menu help, toggle off the 'cmdassist' option.]|[若不想顯示這段選單說明，請關閉 'cmdassist' 選項。]|[若不想显示这段菜单说明，请关闭 'cmdassist' 选项。]|[이 메뉴 도움말을 숨기려면 'cmdassist' 옵션을 끄세요.]|[このメニューのヘルプを出さないようにするには、'cmdassist' オプションをオフにしてください。]
 {1} pick up things at the current location|{1} 撿起目前位置的東西|{1} 捡起当前位置的东西|{1} 현재 위치의 물건 줍기|{1} 今いる場所の物を拾う
+
+# --- the tombstone: its epitaph and the cause of death (topten.c's
+# formatkiller prefixes, and the killers that name the hero) ---------------
+REST IN PEACE|安息吧|安息吧|고이 잠드소서|安らかに眠れ
+killed by {1:t}|被{1}殺死|被{1}杀死|{1}에게 죽음|{1}に殺された
+choked on {1:t}|被{1}噎死|被{1}噎死|{1}에 목이 막혀 죽음|{1}を喉に詰まらせた
+poisoned by {1:t}|被{1}毒死|被{1}毒死|{1}에 중독되어 죽음|{1}で毒死した
+died of {1:t}|死於{1}|死于{1}|{1}(으)로 죽음|{1}で死んだ
+drowned in {1:t}|淹死在{1}中|淹死在{1}中|{1}에 빠져 죽음|{1}で溺死した
+burned by {1:t}|被{1}燒死|被{1}烧死|{1}에 타 죽음|{1}に焼き殺された
+dissolved in {1:t}|溶解在{1}中|溶解在{1}中|{1}에 녹아 죽음|{1}に溶かされた
+crushed to death by {1:t}|被{1}壓死|被{1}压死|{1}에 깔려 죽음|{1}に押し潰された
+petrified by {1:t}|被{1}石化|被{1}石化|{1}에 의해 석화됨|{1}に石化された
+turned to slime by {1:t}|被{1}變成黏液|被{1}变成黏液|{1}에 의해 슬라임이 됨|{1}にスライムにされた
+starvation|飢餓|饥饿|굶주림|飢え
+quit|放棄|放弃|포기|中断
+shot himself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+shot herself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+shot itself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+zapped himself with {1:t}|用{1}擊中了自己|用{1}击中了自己|{1}(으)로 자신을 쏨|{1}で自分を撃った
+zapped herself with {1:t}|用{1}擊中了自己|用{1}击中了自己|{1}(으)로 자신을 쏨|{1}で自分を撃った
+zapped itself with {1:t}|用{1}擊中了自己|用{1}击中了自己|{1}(으)로 자신을 쏨|{1}で自分を撃った
+blasted himself with {1:t}|用{1}轟擊了自己|用{1}轰击了自己|{1}(으)로 자신을 날려 버림|{1}で自分を吹き飛ばした
+blasted herself with {1:t}|用{1}轟擊了自己|用{1}轰击了自己|{1}(으)로 자신을 날려 버림|{1}で自分を吹き飛ばした
+blasted itself with {1:t}|用{1}轟擊了自己|用{1}轰击了自己|{1}(으)로 자신을 날려 버림|{1}で自分を吹き飛ばした
+
+# --- ^X and disclosure lines that depend on the role (insight.c: "You
+# are/have/can <attribute><source>.", where the source says why) ----------
+Set|賽特|赛特|세트|セト
+You are {1:t} innately.|你天生{1}。|你天生{1}。|당신은 선천적으로 {1} 상태다.|あなたは生まれつき{1}だ。
+You were {1:t} innately.|你天生{1}。|你天生{1}。|당신은 선천적으로 {1} 상태였다.|あなたは生まれつき{1}だった。
+You have {1:t} innately.|你天生擁有{1}。|你天生拥有{1}。|당신은 선천적으로 {1}을(를) 가지고 있다.|あなたは生まれつき{1}を持っている。
+You had {1:t} innately.|你天生擁有{1}。|你天生拥有{1}。|당신은 선천적으로 {1}을(를) 가지고 있었다.|あなたは生まれつき{1}を持っていた。
+You are {1:t} intrinsically.|你本身{1}。|你本身{1}。|당신은 본래 {1} 상태다.|あなたは体質的に{1}だ。
+You were {1:t} intrinsically.|你本身{1}。|你本身{1}。|당신은 본래 {1} 상태였다.|あなたは体質的に{1}だった。
+You have {1:t} intrinsically.|你本身擁有{1}。|你本身拥有{1}。|당신은 본래 {1}을(를) 가지고 있다.|あなたは体質的に{1}を持っている。
+You had {1:t} intrinsically.|你本身擁有{1}。|你本身拥有{1}。|당신은 본래 {1}을(를) 가지고 있었다.|あなたは体質的に{1}を持っていた。
+You can {1:t} intrinsically.|你本身就能{1}。|你本身就能{1}。|당신은 본래 {1} 수 있다.|あなたは体質的に{1}ことができる。
+You could {1:t} intrinsically.|你本身就能{1}。|你本身就能{1}。|당신은 본래 {1} 수 있었다.|あなたは体質的に{1}ことができた。
+You are {1:t} because of {2:t}.|你因為{2}而{1}。|你因为{2}而{1}。|당신은 {2} 덕분에 {1} 상태다.|あなたは{2}のおかげで{1}だ。
+You were {1:t} because of {2:t}.|你因為{2}而{1}。|你因为{2}而{1}。|당신은 {2} 덕분에 {1} 상태였다.|あなたは{2}のおかげで{1}だった。
+You have {1:t} because of {2:t}.|你因為{2}而擁有{1}。|你因为{2}而拥有{1}。|당신은 {2} 덕분에 {1}을(를) 가지고 있다.|あなたは{2}のおかげで{1}を持っている。
+You had {1:t} because of {2:t}.|你因為{2}而擁有{1}。|你因为{2}而拥有{1}。|당신은 {2} 덕분에 {1}을(를) 가지고 있었다.|あなたは{2}のおかげで{1}を持っていた。
+poison resistant|具有毒素抗性|具有毒素抗性|독 저항|毒耐性
+sleep resistant|具有睡眠抗性|具有睡眠抗性|수면 저항|睡眠耐性
+fire resistant|具有火焰抗性|具有火焰抗性|화염 저항|火炎耐性
+shock resistant|具有電擊抗性|具有电击抗性|전기 저항|電撃耐性
+acid resistant|具有酸抗性|具有酸抗性|산 저항|酸耐性
+disintegration-resistant|具有解離抗性|具有解离抗性|분해 저항|分解耐性
+petrification resistant|具有石化抗性|具有石化抗性|석화 저항|石化耐性
+fast|動作迅速|动作迅速|빠른|俊敏
+very fast|動作非常迅速|动作非常迅速|매우 빠른|非常に俊敏
+stealthy|行動隱密|行动隐密|은밀한|隠密
+displaced|身影錯位|身影错位|위치가 어긋나 보이는|幻影をまとった状態
+magic-protected|受到魔法保護|受到魔法保护|마법의 보호를 받는|魔法に守られた状態
+infravision|紅外線視覺|红外线视觉|적외선 시야|赤外線視覚
+automatic searching|自動搜索|自动搜索|자동 탐색|自動探索
+jump|跳躍|跳跃|점프할|跳躍する
+You can see invisible innately.|你天生能看見隱形之物。|你天生能看见隐形之物。|당신은 선천적으로 투명한 것을 볼 수 있다.|あなたは生まれつき透明なものが見える。
+You saw invisible innately.|你天生能看見隱形之物。|你天生能看见隐形之物。|당신은 선천적으로 투명한 것을 볼 수 있었다.|あなたは生まれつき透明なものが見えた。
+You are warded.|你受到守護。|你受到守护。|당신은 수호받고 있다.|あなたは守護されている。
+You were warded.|你受到守護。|你受到守护。|당신은 수호받고 있었다.|あなたは守護されていた。
+You are guarded.|你受到防護。|你受到防护。|당신은 보호받고 있다.|あなたは防護されている。
+You were guarded.|你受到防護。|你受到防护。|당신은 보호받고 있었다.|あなたは防護されていた。
+Your spell casting is enhanced by wearing a robe.|穿著長袍強化了你的施法。|穿着长袍强化了你的施法。|로브를 입어 주문 시전이 강화된다.|ローブを着ているので呪文の詠唱が強化されている。
+Your spell casting was enhanced by wearing a robe.|穿著長袍強化了你的施法。|穿着长袍强化了你的施法。|로브를 입어 주문 시전이 강화되었다.|ローブを着ていたので呪文の詠唱が強化されていた。
+You were bare handed.|你空著手。|你空着手。|맨손이었다.|素手だった。
+You are unskilled in {1:t}.|你的{1}技能為未熟練。|你的{1}技能为未熟练。|{1}에 미숙하다.|{1}は未熟だ。
+You were unskilled in {1:t}.|你的{1}技能為未熟練。|你的{1}技能为未熟练。|{1}에 미숙했다.|{1}は未熟だった。
+You are lucky ({1}).|你很幸運（{1}）。|你很幸运（{1}）。|당신은 운이 좋다 ({1}).|あなたは幸運だ（{1}）。
+You were lucky ({1}).|你很幸運（{1}）。|你很幸运（{1}）。|당신은 운이 좋았다 ({1}).|あなたは幸運だった（{1}）。
+You are unlucky ({1}).|你很倒楣（{1}）。|你很倒霉（{1}）。|당신은 운이 나쁘다 ({1}).|あなたは不運だ（{1}）。
+You were unlucky ({1}).|你很倒楣（{1}）。|你很倒霉（{1}）。|당신은 운이 나빴다 ({1}).|あなたは不運だった（{1}）。
+Your wallet contained {1:d} {2:t}.|你的錢包裡有 {1} {2}。|你的钱包里有 {1} {2}。|지갑에 {1} {2}이(가) 들어 있었다.|財布には {1} {2}入っていた。
+You are {1:t} aligned.|你{1}忠於自己的陣營。|你{1}忠于自己的阵营。|당신은 {1} 성향을 따른다.|あなたは{1}属性に従っている。
+You were {1:t} aligned.|你{1}忠於自己的陣營。|你{1}忠于自己的阵营。|당신은 {1} 성향을 따랐다.|あなたは{1}属性に従っていた。
+piously|虔誠地|虔诚地|경건하게|敬虔に
+devoutly|篤信地|笃信地|독실하게|篤く
+fervently|熱忱地|热忱地|열렬히|熱心に
+stridently|強烈地|强烈地|강경하게|強硬に
+haltingly|遲疑地|迟疑地|머뭇거리며|ためらいがちに
+
+# --- Hawaiian shirt motifs (read.c), used by ui_fallback.txt's motif row ---
+flamingo|紅鶴|红鹤|플라밍고|フラミンゴ
+parrot|鸚鵡|鹦鹉|앵무새|オウム
+toucan|巨嘴鳥|巨嘴鸟|큰부리새|オオハシ
+bird of paradise|天堂鳥|天堂鸟|극락조|極楽鳥
+sea turtle|海龜|海龟|바다거북|ウミガメ
+tropical fish|熱帶魚|热带鱼|열대어|熱帯魚
+plumeria|雞蛋花|鸡蛋花|플루메리아|プルメリア
+orchid|蘭花|兰花|난초|蘭
+hibiscus flower|扶桑花|扶桑花|히비스커스 꽃|ハイビスカスの花
+palm tree|棕櫚樹|棕榈树|야자수|ヤシの木
+hula dancer|草裙舞者|草裙舞者|훌라 댄서|フラダンサー
+sailboat|帆船|帆船|돛단배|帆船
+ukulele|烏克麗麗|尤克里里|우쿨렐레|ウクレレ

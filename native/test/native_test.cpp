@@ -14,12 +14,14 @@
  *       previous save instead of starting a new character.
  *
  *   nethack_native_test --sweep play|death GAMEDIR --lang LANG [--seed N]
+ *                       [--role ROLE]
  *       Plays a fixed tour of the game in LANG for tools/collect_i18n_
  *       misses.py: "play" covers character selection, the tutorial query,
  *       the intro, the status lines, '?' and every item of its menu, 'O',
  *       '#', 'i', ':', ';', moves, pickups and saving; "death" covers the
  *       quit prompt and a death in wizard mode (DYWYPI, disclosure,
- *       tombstone).  Text the frontend translates itself (status fields,
+ *       tombstone), as a neutral female human Valkyrie or, with --role,
+ *       as ROLE with the rest left random.  Text the frontend translates itself (status fields,
  *       inventory names, data files) goes through nhb_core_text() here too,
  *       so with NETHACK_I18N_MISSLOG set every untranslated line is logged.
  *       Exit status 0 when the tour ran to its end.
@@ -605,7 +607,7 @@ static std::string sweep_answer(std::vector<std::string> &queue, char kind) {
 }
 
 static int sweep(const std::string &which, const std::string &game_dir, const std::string &lang,
-                 unsigned long seed) {
+                 unsigned long seed, const std::string &role) {
     nhb::Config cfg;
     cfg.game_dir = game_dir;
     if (cfg.game_dir.back() != '/' && cfg.game_dir.back() != '\\')
@@ -614,10 +616,10 @@ static int sweep(const std::string &which, const std::string &game_dir, const st
     bool death = which == "death";
     if (death) {
         cfg.name = "wizard";
-        cfg.role = "Valkyrie";
-        cfg.race = "human";
-        cfg.gender = "female";
-        cfg.align = "neutral";
+        cfg.role = role.empty() ? "Valkyrie" : role;
+        cfg.race = role.empty() ? "human" : "random";
+        cfg.gender = role.empty() ? "female" : "random";
+        cfg.align = role.empty() ? "neutral" : "random";
         cfg.extra_options = "playmode:debug,!autopickup,pettype:none,time,showexp";
     } else {
         /* no role: the core asks, as when the player leaves it to the game */
@@ -665,6 +667,8 @@ static int sweep(const std::string &which, const std::string &game_dir, const st
                 break;
             case NHB_EV_DISPLAY_FILE:
             case NHB_EV_DISPLAY_WINDOW:
+                if (std::getenv("SWEEP_TRACE"))
+                    std::fprintf(stderr, "%s\n", ev.s.c_str());
                 tr(ev.s);
                 if (ev.i[2])
                     nhb::send_key(27);
@@ -698,11 +702,11 @@ static int sweep(const std::string &which, const std::string &game_dir, const st
                 std::string a = sweep_answer(queue, 'y');
                 int key = 27;
                 if (!a.empty() && a[0] == '@') {
+                    /* the last match: an item just wished for has the newest
+                     * letter, after any of the same kind the role started with */
                     for (const nhb::MenuItem &it : inventory)
-                        if (it.text.find(a.substr(1)) != std::string::npos) {
+                        if (it.text.find(a.substr(1)) != std::string::npos)
                             key = it.ch;
-                            break;
-                        }
                 } else if (!a.empty()) {
                     key = (unsigned char) a[0];
                 } else if (death && scripted && pos >= script.size()) {
@@ -847,7 +851,7 @@ int main(int argc, char **argv) {
     std::string game_dir;
     unsigned long seed = 42;
     bool expect_restore = false;
-    std::string sweep_which, lang;
+    std::string sweep_which, lang, role;
     for (int k = 1; k < argc; ++k) {
         if (!std::strcmp(argv[k], "--sweep") && k + 2 < argc) {
             sweep_which = argv[++k];
@@ -856,6 +860,10 @@ int main(int argc, char **argv) {
         }
         if (!std::strcmp(argv[k], "--lang") && k + 1 < argc) {
             lang = argv[++k];
+            continue;
+        }
+        if (!std::strcmp(argv[k], "--role") && k + 1 < argc) {
+            role = argv[++k];
             continue;
         }
         if (!std::strcmp(argv[k], "--dump-glyphs") && k + 1 < argc)
@@ -872,11 +880,11 @@ int main(int argc, char **argv) {
             expect_restore = true;
     }
     if (!sweep_which.empty())
-        return sweep(sweep_which, game_dir, lang, seed);
+        return sweep(sweep_which, game_dir, lang, seed, role);
     if (game_dir.empty()) {
         std::fprintf(stderr,
                      "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --dat-i18n DIR | --play GAMEDIR "
-                     "[--seed N] [--expect-restore] | --sweep play|death GAMEDIR --lang LANG [--seed N]\n",
+                     "[--seed N] [--expect-restore] | --sweep play|death GAMEDIR --lang LANG [--seed N] [--role ROLE]\n",
                      argv[0]);
         return 2;
     }
