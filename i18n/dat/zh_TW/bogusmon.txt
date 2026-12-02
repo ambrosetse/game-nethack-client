@@ -435,7 +435,7 @@ COBOL
 勒拿九頭蛇
 -伊吉布
 =格盧克斯·弗洛克
-+半獸人布洛克
++獸人布洛克
 
 # Wil Wheaton, John Scalzi
 獨角獸飛馬小貓
@@ -487,8 +487,8 @@ ghoti 魚
 # soundex and typos of monsters
 幸災樂禍眼
 沖水魔像
-殉道半獸人
-迫擊砲半獸人
+殉道獸人
+迫擊砲獸人
 酸液部落格
 急性團
 詠嘆調元素
