@@ -9,10 +9,12 @@ cell index == glyph index), written as
     OUT_DIR/tiles_illustrated.png
     OUT_DIR/glyph_map_illustrated.json
 
-Creatures and items are painted icons - shaded, outlined shapes with a gloss
-highlight - set in a dark rounded frame with a bevel and a coloured radial
-glow behind them.  Terrain is full-bleed and textured (stone blocks,
-flagstones, water, lava ...).  Every pixel is computed here from geometric
+Creatures and items are painted figures - shaded, outlined shapes with a
+gloss highlight - standing on the dungeon floor with a shadow under them, and
+no letter anywhere in the cell.  Monster classes have their own body plans
+(canine, feline, equine, rodent, lizard, bird, insect ...) and humanoids are
+dressed by class and role (hats, hair, beards, weapons, shields, robes).
+Terrain is full-bleed and textured (stone blocks, flagstones, water, lava ...).  Every pixel is computed here from geometric
 shapes, gradients and a hash-based noise: no image is read, so the result is
 original work (CC0, see godot/assets/LICENSES.md), and the same GLYPHS.tsv
 always gives the same bytes.
@@ -25,7 +27,7 @@ import zlib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_tileset import (  # noqa: E402
-    BODY, CMAP, DETECTED, EXPLODE, FONT, INVISIBLE, MONSTER, NOTHING, OBJECT,
+    BODY, CMAP, DETECTED, EXPLODE, INVISIBLE, MONSTER, NOTHING, OBJECT,
     PALETTE, PET, RIDDEN, STATUE, SWALLOW, TILE, UNEXPLORED, WALL_THEME,
     WARNING, ZAP, atlas_size, cell_origin, read_glyphs, write_map,
 )
@@ -288,28 +290,6 @@ def glow(cv, cx, cy, radius, color, strength=1.0, core=0.0):
     cv.paint(fn, (cx - radius, cy - radius, cx + radius, cy + radius), ss=1)
 
 
-def text(cv, x, y, ch, color, shadow=True):
-    """The make_tileset 5x7 font at 1px, with a dark outline."""
-    rows = FONT.get(ord(ch)) if isinstance(ch, str) else FONT.get(ch)
-    if rows is None:
-        rows = FONT[ord("?")]
-    on = set()
-    for ry, bits in enumerate(rows):
-        for rx in range(5):
-            if bits & (0x10 >> rx):
-                on.add((rx, ry))
-    if shadow:
-        for rx, ry in on:
-            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (1, 1)):
-                px, py = x + rx + dx, y + ry + dy
-                if (rx + dx, ry + dy) not in on and 0 <= px < TILE and 0 <= py < TILE:
-                    cv.over(py * TILE + px, OUTLINE[0], OUTLINE[1], OUTLINE[2], 0.9)
-    for rx, ry in on:
-        px, py = x + rx, y + ry
-        if 0 <= px < TILE and 0 <= py < TILE:
-            cv.over(py * TILE + px, color[0], color[1], color[2], 1.0)
-
-
 def eyes(cv, x0, x1, y, r=1.3, iris=(20, 10, 10)):
     for x in (x0, x1):
         ball(cv, x, y, r, r, (250, 245, 230), outline=0.5, gloss=False)
@@ -317,38 +297,6 @@ def eyes(cv, x0, x1, y, r=1.3, iris=(20, 10, 10)):
 
 
 # --- frames and backgrounds -------------------------------------------------
-
-_frames = {}
-
-
-def frame(glow_color, bevel=None):
-    """The dark rounded cell with a bevel and a radial glow behind the icon."""
-    key = (tuple(int(v) for v in glow_color), bevel)
-    if key in _frames:
-        return _frames[key]
-    cv = Canvas()
-    base = (12, 12, 18)
-
-    def fn(x, y):
-        s = rrect_sdf(x, y, 16, 16, 15.5, 15.5, 5)
-        if s > 0:
-            return None
-        if s > -1.3:
-            if bevel is not None:
-                return bevel + (1.0,)
-            return ((86, 86, 104) if x + y < 32 else (4, 4, 8)) + (1.0,)
-        if s > -2.2:
-            return (6, 6, 10, 0.95)
-        d = math.hypot(x - 16, y - 15) / 14.5
-        g = max(0.0, 1.0 - d) ** 1.5 * 0.8
-        c = (base[0] + glow_color[0] * g, base[1] + glow_color[1] * g,
-             base[2] + glow_color[2] * g)
-        return c + (0.93,)
-
-    cv.paint(fn, ss=2)
-    _frames[key] = cv
-    return cv
-
 
 def theme_of(name):
     for t in THEMES:
@@ -416,84 +364,565 @@ def floor(theme="", dark=False):
 
 # --- creatures -------------------------------------------------------------
 
-def humanoid(cv, col, s=1.0, bulky=False):
+HAIR = (78, 50, 28)
+BOOT = (62, 44, 32)
+LEATHER = (100, 62, 32)
+STEEL = (178, 185, 198)
+BONE = (225, 218, 196)
+GREENSKIN = (120, 150, 80)
+
+
+def dome(cv, cx, cy, r, color, cut, outline=0.8):
+    """The part of a disc above y = cut: a cap, helmet or hairline."""
+    def fn(x, y):
+        d = math.hypot(x - cx, y - cy)
+        if d > r or y > cut:
+            return None
+        if outline and (r - d < outline or cut - y < outline):
+            return OUTLINE
+        return mul(color, 1.2 - 0.5 * (y - cy + r) / max(1.0, 2 * r))
+
+    cv.paint(fn, (cx - r - 1, cy - r - 1, cx + r + 1, cut + 1))
+
+
+def hood(cv, cx, cy, r, color):
+    """A hood round the head, the face left open."""
+    big = r + 1.5
+
+    def fn(x, y):
+        d = math.hypot(x - cx, y - cy)
+        if d > big:
+            return None
+        u = (x - cx) / (r * 0.8)
+        v = (y - cy - 0.9) / (r * 0.86)
+        f = u * u + v * v
+        if f < 1.0:
+            return None
+        if big - d < 0.8 or f < 1.28:
+            return OUTLINE
+        return mul(color, 1.15 - 0.45 * (y - cy + big) / (2 * big))
+
+    cv.paint(fn, (cx - big - 1, cy - big - 1, cx + big + 1, cy + big + 1))
+
+
+def hat(cv, kind, hx, hy, hr, c):
+    if kind == "pointy":
+        poly(cv, [(hx - hr * 1.25, hy - hr * 0.35), (hx + hr * 1.25, hy - hr * 0.35),
+                  (hx + hr * 0.5, hy - hr * 1.6), (hx + hr * 0.9, hy - hr * 2.5)], c,
+             outline=0.7)
+        stroke(cv, hx - hr * 1.4, hy - hr * 0.35, hx + hr * 1.4, hy - hr * 0.35,
+               1.6, mul(c, 0.8), outline=0.5)
+    elif kind == "helm":
+        dome(cv, hx, hy, hr + 0.7, c, hy - hr * 0.15)
+        stroke(cv, hx, hy - hr * 0.2, hx, hy + hr * 0.35, 1.1, mul(c, 0.8), outline=0.4)
+    elif kind == "horned":
+        dome(cv, hx, hy, hr + 0.7, c, hy - hr * 0.15)
+        for side in (-1, 1):
+            poly(cv, [(hx + side * hr * 0.8, hy - hr * 0.55),
+                      (hx + side * hr * 1.9, hy - hr * 1.0),
+                      (hx + side * hr * 1.7, hy - hr * 2.0),
+                      (hx + side * hr * 1.25, hy - hr * 0.95)], (240, 232, 210),
+                 outline=0.5)
+    elif kind == "hood":
+        hood(cv, hx, hy, hr, c)
+    elif kind == "fedora":
+        ball(cv, hx, hy - hr * 0.45, hr * 1.65, hr * 0.32, mul(c, 0.85), outline=0.6,
+             gloss=False)
+        rrect(cv, hx - hr * 0.8, hy - hr * 1.5, hx + hr * 0.8, hy - hr * 0.4, 1.5, c,
+              outline=0.6)
+        stroke(cv, hx - hr * 0.8, hy - hr * 0.62, hx + hr * 0.8, hy - hr * 0.62, 0.9,
+               (60, 35, 20), outline=0)
+    elif kind == "crown":
+        poly(cv, [(hx - hr * 0.9, hy - hr * 0.5), (hx - hr * 0.95, hy - hr * 1.5),
+                  (hx - hr * 0.45, hy - hr * 1.0), (hx, hy - hr * 1.7),
+                  (hx + hr * 0.45, hy - hr * 1.0), (hx + hr * 0.95, hy - hr * 1.5),
+                  (hx + hr * 0.9, hy - hr * 0.5)], GOLD, outline=0.6)
+        ball(cv, hx, hy - hr * 0.8, 0.9, 0.9, (220, 40, 60), outline=0, gloss=False)
+    elif kind == "cap":
+        dome(cv, hx, hy, hr + 0.5, c, hy - hr * 0.3)
+        stroke(cv, hx - hr * 0.2, hy - hr * 0.35, hx + hr * 1.5, hy - hr * 0.25, 1.4,
+               mul(c, 0.75), outline=0.5)
+    elif kind == "police":
+        rrect(cv, hx - hr * 1.0, hy - hr * 1.55, hx + hr * 1.0, hy - hr * 0.45, 1.2, c,
+              outline=0.6)
+        stroke(cv, hx - hr * 1.15, hy - hr * 0.45, hx + hr * 1.15, hy - hr * 0.45, 1.4,
+               mul(c, 0.7), outline=0.5)
+        ball(cv, hx, hy - hr * 1.0, 0.9, 0.9, GOLD, outline=0, gloss=False)
+    elif kind == "topknot":
+        ball(cv, hx, hy - hr * 1.15, 1.6, 1.4, c, outline=0.6, gloss=False)
+    elif kind == "tophat":
+        rrect(cv, hx - hr * 0.8, hy - hr * 1.9, hx + hr * 0.8, hy - hr * 0.45, 1.0, c,
+              outline=0.6)
+        stroke(cv, hx - hr * 1.3, hy - hr * 0.45, hx + hr * 1.3, hy - hr * 0.45, 1.4,
+               mul(c, 0.8), outline=0.5)
+        rrect(cv, hx - 1.2, hy - hr * 0.95, hx + 1.2, hy - hr * 0.6, 0.3, GOLD, outline=0.4)
+    elif kind == "halo":
+        ring(cv, hx, hy - hr * 1.45, 2.2, 3.6, GOLD)
+
+
+def held(cv, kind, x, y, k, col=None):
+    """A weapon or tool gripped by the hand at (x, y), drawn before the hand."""
+    if kind == "sword":
+        stroke(cv, x + 0.3, y - 1, x + 2.4 * k, y - 14 * k, 2.2 * k, STEEL, outline=0.6)
+        stroke(cv, x - 2.3 * k, y - 1.6 * k, x + 2.6 * k, y - 0.8 * k, 1.5 * k, GOLD,
+               outline=0.5)
+    elif kind == "dagger":
+        stroke(cv, x + 0.3, y - 1, x + 1.5 * k, y - 8 * k, 1.8 * k, STEEL, outline=0.5)
+        stroke(cv, x - 1.6 * k, y - 1.4 * k, x + 2 * k, y - 0.9 * k, 1.2 * k, GOLD,
+               outline=0.4)
+    elif kind == "staff":
+        stroke(cv, x + 0.6 * k, y + 7 * k, x - 0.4 * k, y - 15 * k, 1.8 * k, WOOD,
+               outline=0.5)
+        c = col or (150, 200, 255)
+        glow(cv, x - 0.4 * k, y - 16 * k, 4 * k, c, 0.9, core=0.6)
+        ball(cv, x - 0.4 * k, y - 16 * k, 1.6 * k, 1.6 * k, c, outline=0.5)
+    elif kind == "axe":
+        stroke(cv, x, y + 6 * k, x + 0.8 * k, y - 12 * k, 1.9 * k, WOOD, outline=0.5)
+        poly(cv, [(x + 0.6 * k, y - 11.5 * k), (x + 5.5 * k, y - 14 * k),
+                  (x + 6.2 * k, y - 6.5 * k), (x + 0.8 * k, y - 8 * k)], STEEL, outline=0.6)
+    elif kind == "spear":
+        stroke(cv, x, y + 7 * k, x, y - 15.5 * k, 1.5 * k, WOOD, outline=0.5)
+        poly(cv, [(x - 1.7 * k, y - 15 * k), (x, y - 20.5 * k), (x + 1.7 * k, y - 15 * k)],
+             STEEL, outline=0.5)
+    elif kind == "club":
+        stroke(cv, x, y + 1, x + 3 * k, y - 9 * k, 2.4 * k, WOOD, outline=0.6)
+        ball(cv, x + 3.4 * k, y - 10 * k, 2.6 * k, 3 * k, mul(WOOD, 1.1), outline=0.7,
+             gloss=False)
+    elif kind == "mace":
+        stroke(cv, x, y + 2, x + 2 * k, y - 9 * k, 1.6 * k, WOOD, outline=0.5)
+        for a in range(0, 360, 60):
+            r = math.radians(a)
+            ball(cv, x + 2.2 * k + 3.4 * k * math.cos(r), y - 10.5 * k + 3.4 * k * math.sin(r),
+                 0.9 * k, 0.9 * k, STEEL, outline=0.4, gloss=False)
+        ball(cv, x + 2.2 * k, y - 10.5 * k, 2.8 * k, 2.8 * k, STEEL, outline=0.6)
+    elif kind == "pick":
+        stroke(cv, x, y + 5 * k, x + 1 * k, y - 11 * k, 1.8 * k, WOOD, outline=0.5)
+        poly(cv, [(x - 4.5 * k, y - 9 * k), (x + 1 * k, y - 12.5 * k),
+                  (x + 6.5 * k, y - 10 * k), (x + 1 * k, y - 10.5 * k)], STEEL, outline=0.5)
+    elif kind == "bow":
+        for i in range(6):
+            a0 = -1.0 + i * 0.34
+            a1 = a0 + 0.36
+            stroke(cv, x - 4 * k + 8 * k * math.cos(a0), y - 6 * k + 8 * k * math.sin(a0),
+                   x - 4 * k + 8 * k * math.cos(a1), y - 6 * k + 8 * k * math.sin(a1),
+                   1.8 * k, WOOD, outline=0.5)
+        stroke(cv, x - 4 * k + 8 * k * math.cos(-1.0), y - 6 * k + 8 * k * math.sin(-1.0),
+               x - 4 * k + 8 * k * math.cos(1.04), y - 6 * k + 8 * k * math.sin(1.04),
+               0.6, (235, 235, 225), outline=0)
+    elif kind == "camera":
+        rrect(cv, x - 2.5 * k, y - 3.5 * k, x + 3 * k, y + 0.5 * k, 0.8, (50, 50, 60),
+              outline=0.6)
+        ball(cv, x + 0.3 * k, y - 1.5 * k, 1.3 * k, 1.3 * k, (140, 170, 220), outline=0.4)
+    elif kind == "trident":
+        stroke(cv, x, y + 7 * k, x, y - 13 * k, 1.5 * k, WOOD, outline=0.5)
+        stroke(cv, x - 2.5 * k, y - 13 * k, x + 2.5 * k, y - 13 * k, 1.2 * k, STEEL,
+               outline=0.4)
+        for dx in (-2.5, 0, 2.5):
+            stroke(cv, x + dx * k, y - 13 * k, x + dx * k, y - 18 * k, 1.1 * k, STEEL,
+                   outline=0.4)
+    elif kind == "bag":
+        ball(cv, x + 1 * k, y + 1.5 * k, 3 * k, 3.2 * k, (190, 160, 110), outline=0.6)
+
+
+def humanoid(cv, cloth, s=1.0, bulky=False, skin=None, **o):
+    """A front-facing figure.  `o` dresses it: hat/hatc, hair, longhair, beard,
+    ears, tusks, horns, fangs, weapon/wcol, shield, robe, cape, wings, tail,
+    reach, arms, legs, boots, belt, neck, claws, iris, mouth."""
     def P(x, y):
         return 16 + (x - 16) * s, 29 + (y - 29) * s
 
     w = 1.3 if bulky else 1.0
-    legc = mul(col, 0.6)
-    for lx0, lx1 in ((13.5, 12.5), (18.5, 19.5)):
-        a, b = P(lx0, 22), P(lx1, 28)
-        stroke(cv, a[0], a[1], b[0], b[1], 3.6 * s * w, legc)
-    for ax0, ax1 in ((10.5, 7.5), (21.5, 24.5)):
-        a, b = P(ax0, 14), P(ax1, 21)
-        stroke(cv, a[0], a[1], b[0], b[1], 3.2 * s * w, mul(col, 0.85))
-    pts = [P(16 - 5.5 * w, 12.5), P(16 + 5.5 * w, 12.5), P(16 + 6.5 * w, 24),
-           P(16 - 6.5 * w, 24)]
-    poly(cv, pts, col)
-    hx, hy = P(16, 8.5)
-    hr = 4.6 * s
-    ball(cv, hx, hy, hr, hr, mix(col, SKIN, 0.55))
-    eyes(cv, hx - 1.8 * s, hx + 1.8 * s, hy + 0.3, 0.9 * s + 0.3)
+    skin = skin or SKIN
+    legc = o.get("legs") or mul(cloth, 0.62)
+    armc = o.get("arms") or mul(cloth, 0.85)
+    hx, hy = P(16, 8.4)
+    hr = 4.4 * s * (1.12 if bulky else 1.0)
+
+    if o.get("wings"):
+        wings(cv, o["wings"], P(16, 15.5)[1], 13.5 * s ** 0.5)
+    if o.get("cape"):
+        poly(cv, [P(16 - 4.8 * w, 12.5), P(16 + 4.8 * w, 12.5), P(16 + 8.3 * w, 28.2),
+                  P(16 - 8.3 * w, 28.2)], o["cape"])
+    if o.get("tail"):
+        a, b, c = P(19, 24), P(25, 26.5), P(27.5, 21)
+        tc = o["tail"]
+        stroke(cv, a[0], a[1], b[0], b[1], 1.7 * s, tc, outline=0.5)
+        stroke(cv, b[0], b[1], c[0], c[1], 1.5 * s, tc, outline=0.5)
+        poly(cv, [(c[0] - 1.6 * s, c[1] + 0.6 * s), (c[0] + 0.6 * s, c[1] - 2.5 * s),
+                  (c[0] + 1.8 * s, c[1] + 0.8 * s)], tc, outline=0.5)
+    if o.get("longhair"):
+        hc = o.get("hair") or HAIR
+        poly(cv, [(hx - hr * 1.05, hy - hr * 0.2), (hx + hr * 1.05, hy - hr * 0.2),
+                  (hx + hr * 1.25, hy + hr * 2.0), (hx - hr * 1.25, hy + hr * 2.0)], hc,
+             outline=0.7)
+
+    # legs, or a robe down to the feet
+    if o.get("robe"):
+        rc = o.get("robec") or cloth
+        for x in (14.2, 17.8):
+            a = P(x, 27.5)
+            ball(cv, a[0], a[1] + 0.6 * s, 1.9 * s, 1.3 * s, o.get("boots") or BOOT,
+                 outline=0.6, gloss=False)
+        poly(cv, [P(16 - 4.8 * w, 17), P(16 + 4.8 * w, 17), P(16 + 7.4 * w, 28),
+                  P(16 - 7.4 * w, 28)], rc)
+        stroke(cv, P(16, 20)[0], P(16, 20)[1], P(16, 27.5)[0], P(16, 27.5)[1], 0.8,
+               mul(rc, 0.7), outline=0)
+    else:
+        for x0, x1 in ((13.6, 13.0), (18.4, 19.0)):
+            a, b = P(16 + (x0 - 16) * w, 21), P(16 + (x1 - 16) * w, 27)
+            stroke(cv, a[0], a[1], b[0], b[1], 3.6 * s * w, legc)
+        boots = o.get("boots", BOOT)
+        if boots:
+            for x in (13.0, 19.0):
+                bx = 16 + (x - 16) * w
+                a, b = P(bx - 2.1 * w, 25.2), P(bx + 2.1 * w, 29)
+                rrect(cv, a[0], a[1], b[0], b[1], 1.0 * s, boots, outline=0.8)
+
+    # torso
+    poly(cv, [P(16 - 5.3 * w, 12.6), P(16 + 5.3 * w, 12.6), P(16 + 4.8 * w, 22.4),
+              P(16 - 4.8 * w, 22.4)], cloth)
+    if o.get("neck", True):
+        poly(cv, [P(14.2, 12.7), P(17.8, 12.7), P(16, 15.4)], skin, outline=0.5)
+    if o.get("belt", True):
+        a, b = P(16 - 4.9 * w, 19.6), P(16 + 4.9 * w, 19.6)
+        stroke(cv, a[0], a[1], b[0], b[1], 1.8 * s, LEATHER, outline=0.5)
+        c = P(16, 19.6)
+        rrect(cv, c[0] - 1.1 * s, c[1] - 1.1 * s, c[0] + 1.1 * s, c[1] + 1.1 * s, 0.4,
+              GOLD, outline=0.4)
+
+    # arms and hands
+    if o.get("reach"):
+        hands = (P(16 - 9.2 * w, 13), P(16 + 9.2 * w, 13))
+    elif o.get("longarms"):
+        hands = (P(16 - 8.2 * w, 24), P(16 + 8.2 * w, 24))
+    else:
+        hands = (P(16 - 7.6 * w, 21), P(16 + 7.6 * w, 21))
+    for side, hp in ((-1, hands[0]), (1, hands[1])):
+        sh = P(16 + side * 5.0 * w, 14.2)
+        stroke(cv, sh[0], sh[1], hp[0], hp[1], 3.2 * s * w, armc)
+    if o.get("weapon"):
+        held(cv, o["weapon"], hands[1][0], hands[1][1], s, o.get("wcol"))
+    for hp in hands:
+        ball(cv, hp[0], hp[1], 1.8 * s * w ** 0.5, 1.8 * s * w ** 0.5,
+             o.get("hands") or skin, outline=0.6, gloss=False)
+        if o.get("claws"):
+            for dx in (-1.2, 0, 1.2):
+                stroke(cv, hp[0] + dx * s, hp[1] + 1.2 * s, hp[0] + dx * 1.3 * s,
+                       hp[1] + 2.8 * s, 0.8, (240, 235, 220), outline=0)
+    if o.get("shield"):
+        x, y = hands[0]
+        ball(cv, x + 0.4 * s, y - 2.5 * s, 3.6 * s, 4.6 * s, o["shield"])
+        ball(cv, x + 0.4 * s, y - 2.5 * s, 1.2 * s, 1.2 * s, GOLD, outline=0.4)
+
+    # head
+    ears = o.get("ears")
+    if ears:
+        big = 1.0 if ears == "pointy" else 1.6
+        for side in (-1, 1):
+            poly(cv, [(hx + side * hr * 0.75, hy - hr * 0.35),
+                      (hx + side * hr * (1.1 + 0.6 * big), hy - hr * (0.5 + 0.45 * big)),
+                      (hx + side * hr * 0.8, hy + hr * 0.45)], skin, outline=0.6)
+    ball(cv, hx, hy, hr, hr, skin)
+    eyes(cv, hx - 1.75 * s, hx + 1.75 * s, hy + 0.1, 0.85 * s + 0.35,
+         o.get("iris", (20, 10, 10)))
+    if o.get("mouth", True):
+        stroke(cv, hx - 1.1 * s, hy + hr * 0.55, hx + 1.1 * s, hy + hr * 0.55, 0.7,
+               (80, 30, 30), outline=0)
+    if o.get("tusks"):
+        for side in (-1, 1):
+            poly(cv, [(hx + side * 1.6 * s, hy + hr * 0.62), (hx + side * 1.9 * s,
+                      hy + hr * 0.1), (hx + side * 0.9 * s, hy + hr * 0.6)],
+                 (245, 240, 220), outline=0.3)
+    if o.get("fangs"):
+        for side in (-1, 1):
+            poly(cv, [(hx + side * 0.5 * s, hy + hr * 0.5), (hx + side * 0.9 * s,
+                      hy + hr * 0.9), (hx + side * 1.2 * s, hy + hr * 0.5)], WHITE,
+                 outline=0)
+    if o.get("beard"):
+        bc = o["beard"]
+        poly(cv, [(hx - hr * 0.95, hy + hr * 0.15), (hx - hr * 0.5, hy + hr * 0.75),
+                  (hx + hr * 0.5, hy + hr * 0.75), (hx + hr * 0.95, hy + hr * 0.15),
+                  (hx + hr * 0.6, hy + hr * 1.5), (hx, hy + hr * 2.1),
+                  (hx - hr * 0.6, hy + hr * 1.5)], bc, outline=0.6)
+    if o.get("hair"):
+        dome(cv, hx, hy, hr + 0.45, o["hair"], hy - hr * 0.3)
+    if o.get("horns"):
+        mouth_horns(cv, (hx, hy, hr), o["horns"])
+    if o.get("hat"):
+        hat(cv, o["hat"], hx, hy, hr, o.get("hatc") or mul(cloth, 0.9))
     return (hx, hy, hr), P(16, 18)
 
 
-def quadruped(cv, col, big=False):
-    k = 1.2 if big else 1.0
-    legc = mul(col, 0.65)
-    for x in (10, 13, 19, 22):
-        stroke(cv, x, 19, x - 0.5, 27, 3.2, legc)
-    stroke(cv, 7.5, 17, 4, 12, 2.4, mul(col, 0.8))
-    ball(cv, 16, 18, 9 * k, 5.5 * k, col)
-    hx, hy, hr = 24.5, 12.5, 4.6
-    poly(cv, [(22, 9.5), (23.5, 5), (25, 9)], mul(col, 0.8), outline=0.7)
-    ball(cv, hx, hy, hr, 4.0, col)
-    ball(cv, hx + 3.2, hy + 1.6, 1.8, 1.4, mul(col, 0.7), gloss=False)
-    eyes(cv, hx - 0.8, hx + 1.8, hy - 0.8, 1.0)
-    return (hx, hy, hr), (16, 18)
+def legs4(cv, xs, top, bottom, w, c):
+    for i, x in enumerate(xs):
+        far = i in (1, 3)
+        stroke(cv, x, top, x - 0.4, bottom, w, mul(c, 0.72 if far else 0.9))
+        ball(cv, x - 0.3, bottom, w * 0.6, w * 0.45, mul(c, 0.55), outline=0.5, gloss=False)
 
 
-def insect(cv, col, spider=False):
+def canine(cv, col, n):
+    legs4(cv, (10.5, 12.5, 19.5, 21.5), 19, 27.5, 2.8, col)
+    stroke(cv, 8, 17, 4.5, 12, 3.0, col)
+    stroke(cv, 4.5, 12, 3.5, 9.5, 2.2, mix(col, WHITE, 0.2))
+    ball(cv, 15.5, 18.5, 8, 4.6, col)
+    stroke(cv, 21, 16, 23.5, 12.5, 4.4, col)
+    hx, hy = 24.2, 11.6
+    for ex in (21.8, 24.2):
+        poly(cv, [(ex, 9.6), (ex + 0.8, 4.6), (ex + 2.6, 8.8)], mul(col, 0.85), outline=0.6)
+    ball(cv, hx, hy, 3.8, 3.4, col)
+    ball(cv, 28, 13, 2.8, 1.7, mix(col, WHITE, 0.15), gloss=False)
+    ball(cv, 30.2, 12.5, 1.0, 0.9, OUTLINE, outline=0, gloss=False)
+    eyes(cv, 25.2, 25.2, 10.6, 0.95, iris=(150, 30, 20) if "hell" in n or "were" in n
+         else (20, 10, 10))
+    return (hx, hy, 3.8), (15.5, 18.5)
+
+
+def feline(cv, col, n):
+    big = has(n, "tiger", "jaguar", "panther", "lynx", "displacer", "large cat")
+    legs4(cv, (10.5, 12.5, 19.5, 21.5), 20, 27.5, 2.6, col)
+    for a, b in (((8, 19), (4.5, 16)), ((4.5, 16), (4, 11)), ((4, 11), (6, 8.5))):
+        stroke(cv, a[0], a[1], b[0], b[1], 2.0, col)
+    ball(cv, 15.5, 19.5, 7.8, 4.3, col)
+    if "tiger" in n:
+        for x in (12, 15, 18):
+            stroke(cv, x, 16, x - 1, 21, 1.0, OUTLINE, outline=0)
+    hx, hy = 23.5, 13
+    for ex in (20.6, 24.4):
+        poly(cv, [(ex, 10.5), (ex + 0.8 if ex < 22 else ex + 2.2, 6.2),
+                  (ex + 2.6, 9.5)], mul(col, 0.85), outline=0.6)
+    ball(cv, hx, hy, 4.2 if big else 3.9, 3.6, col)
+    ball(cv, 25.3, 14.6, 1.6, 1.1, mix(col, WHITE, 0.3), outline=0, gloss=False)
+    ball(cv, 25.6, 13.9, 0.7, 0.6, (220, 120, 130), outline=0, gloss=False)
+    for dy in (-0.6, 0.6):
+        stroke(cv, 26.5, 14.6 + dy, 30.5, 14.0 + dy * 2.5, 0.5, (235, 235, 230), outline=0)
+    eyes(cv, 22, 25, 12.4, 0.95, iris=(40, 120, 40))
+    return (hx, hy, 3.9), (15.5, 19.5)
+
+
+def equine(cv, col, n):
+    mane = mix(col, (60, 40, 25), 0.55) if lum(col) > 120 else mul(col, 0.55)
+    stroke(cv, 5.5, 15, 3.5, 24, 2.6, mane)
+    legs4(cv, (9.5, 11.5, 19, 21), 18, 28, 2.4, col)
+    ball(cv, 14.5, 17, 8.4, 4.8, col)
+    stroke(cv, 20, 15, 23.5, 8, 5.0, col)
+    stroke(cv, 19.5, 13.5, 22.2, 6.6, 1.8, mane, outline=0.4)
+    stroke(cv, 23.5, 6.5, 28.5, 10, 4.6, col)
+    poly(cv, [(22.5, 5), (23, 1.8), (24.6, 4.6)], mul(col, 0.85), outline=0.6)
+    ball(cv, 29.2, 10.6, 0.8, 0.6, OUTLINE, outline=0, gloss=False)
+    eyes(cv, 24.6, 24.6, 6.8, 0.9)
+    if "unicorn" in n or "ki-rin" in n:
+        poly(cv, [(24.8, 4.4), (27.8, -0.2), (26.2, 5.0)], (250, 235, 160), outline=0.5)
+    return (24.5, 7, 3), (14.5, 17)
+
+
+def rodent(cv, col, n):
+    tail = (230, 160, 160)
+    for a, b in (((8.5, 23), (4, 25)), ((4, 25), (2, 21.5))):
+        stroke(cv, a[0], a[1], b[0], b[1], 1.0, tail, outline=0.4)
+    for x in (10.5, 18.5):
+        stroke(cv, x, 24, x - 0.5, 27.5, 1.8, mul(col, 0.7))
+    ball(cv, 14.5, 22, 7, 4.6, col)
+    ball(cv, 21.5, 21, 3.8, 3.2, col)
+    poly(cv, [(23, 19), (28, 22), (23.5, 23.6)], col, outline=0.7)
+    ball(cv, 28, 21.9, 0.8, 0.7, (230, 130, 140), outline=0, gloss=False)
+    ball(cv, 20.5, 17.6, 1.9, 1.9, mix(col, (230, 160, 160), 0.4), outline=0.6, gloss=False)
+    eyes(cv, 23, 23, 20.2, 0.85, iris=(200, 20, 20) if "rabid" in n or "were" in n
+         else (20, 10, 10))
+    if has(n, "mole", "woodchuck"):
+        poly(cv, [(18, 25), (19, 23), (20, 25)], WHITE, outline=0)
+    return (21.5, 21, 3.4), (14.5, 22)
+
+
+def large_beast(cv, col, n):
+    trunk = has(n, "mumak", "mastodon")
+    legs4(cv, (9, 11.5, 18.5, 21), 19, 28, 4.0, col)
+    stroke(cv, 4.5, 16, 3.5, 22, 1.4, mul(col, 0.7))
+    ball(cv, 14.5, 17, 10, 6.5, col)
+    hx, hy = 23.5, 13.5
+    if trunk:
+        ball(cv, 21, 13, 3.6, 4.6, mul(col, 0.85), gloss=False)
+        stroke(cv, 26, 15, 27.5, 21, 2.6, col)
+        stroke(cv, 27.5, 21, 26.5, 25, 2.0, col)
+    ball(cv, hx, hy, 4.6, 4.2, col)
+    if trunk:
+        for dx in (0, 1.5):
+            stroke(cv, 25 + dx, 16.5, 29 + dx, 18.5, 1.4, (245, 240, 220), outline=0.4)
+    elif has(n, "titanothere", "baluchitherium"):
+        poly(cv, [(26, 11), (29.5, 7), (28, 12.5)], BONE, outline=0.5)
+    else:
+        for side in (-1, 1):
+            poly(cv, [(hx + side * 2, hy - 3), (hx + side * 4.5, hy - 6.5),
+                      (hx + side * 3.2, hy - 2.2)], BONE, outline=0.5)
+    eyes(cv, 22.5, 25.5, 12.5, 1.0)
+    return (hx, hy, 4.6), (14.5, 17)
+
+
+def lizard(cv, col, n):
+    long = has(n, "crocodile", "alligator")
+    for a, b in (((9, 22), (4, 24)), ((4, 24), (1, 22))):
+        stroke(cv, a[0], a[1], b[0], b[1], 2.6, col)
+    for x0, x1 in ((11, 9), (13, 14), (18, 16), (20, 21.5)):
+        stroke(cv, x0, 22.5, x1, 27, 1.8, mul(col, 0.75))
+    ball(cv, 15, 22, 6.8, 3.2, col)
+    for x in (12, 15, 18):
+        ball(cv, x, 21, 0.9, 0.7, mul(col, 0.65), outline=0, gloss=False)
+    if long:
+        stroke(cv, 22, 21, 30.5, 22, 3.0, col)
+        for x in (24, 26.5, 29):
+            poly(cv, [(x, 22.4), (x + 0.6, 24), (x + 1.2, 22.4)], WHITE, outline=0)
+    ball(cv, 23, 20.5, 3.4, 2.6, col)
+    eyes(cv, 23.5, 23.5, 19.4, 0.9, iris=(160, 120, 0))
+    return (23, 20.5, 3.4), (15, 22)
+
+
+def bird(cv, col, n):
+    if has(n, "cockatrice", "chickatrice", "pyrolisk"):
+        small = "chick" in n
+        k = 0.8 if small else 1.0
+        for x in (14, 17):
+            stroke(cv, x, 22, x, 27.5, 1.0, (230, 180, 40), outline=0.4)
+        poly(cv, [(10, 18), (4, 10), (6, 16), (3, 15), (9, 21)], mul(col, 0.8), outline=0.6)
+        ball(cv, 15.5, 19, 6.8 * k, 5.4 * k, col)
+        ball(cv, 14.5, 19.5, 3.8 * k, 2.6 * k, mul(col, 0.8), gloss=False)
+        stroke(cv, 19, 16, 21, 12, 3.2 * k, col)
+        hx, hy = 21.5, 11
+        ball(cv, hx, hy, 3.3 * k, 3.1 * k, col)
+        poly(cv, [(hx - 1.5, hy - 2.6 * k), (hx - 0.6, hy - 4.6 * k), (hx + 0.4, hy - 3.2 * k),
+                  (hx + 1.4, hy - 4.8 * k), (hx + 1.8, hy - 2.4 * k)], (220, 40, 40), outline=0.5)
+        poly(cv, [(hx + 2.6, hy - 0.8), (hx + 5.6, hy + 0.4), (hx + 2.6, hy + 1.4)],
+             (240, 190, 40), outline=0.5)
+        ball(cv, hx + 2, hy + 2.6, 0.9, 1.3, (220, 40, 40), outline=0.3, gloss=False)
+        eyes(cv, hx + 0.6, hx + 0.6, hy - 0.6, 0.9)
+        return (hx, hy, 3.2), (15.5, 19)
+    # bats and other flyers: spread wings
+    batlike = "bat" in n
+    wc = mul(col, 0.8)
+    if batlike:
+        for side in (-1, 1):
+            poly(cv, [(16 + side * 2, 13), (16 + side * 14, 9), (16 + side * 13, 15),
+                      (16 + side * 10.5, 13.5), (16 + side * 9, 18), (16 + side * 6.5, 16),
+                      (16 + side * 4.5, 19)], wc)
+            stroke(cv, 16 + side * 2, 13.5, 16 + side * 14, 9.2, 0.8, mul(col, 0.55), outline=0)
+    else:
+        wings(cv, col, 15)
+    ball(cv, 16, 17, 4.0, 5.6, col)
+    hx, hy = 16, 10.8
+    if batlike:
+        for side in (-1, 1):
+            poly(cv, [(hx + side * 1.2, hy - 2.4), (hx + side * 2.6, hy - 5.6),
+                      (hx + side * 3.4, hy - 1.4)], col, outline=0.6)
+    ball(cv, hx, hy, 3.6, 3.3, col)
+    if batlike:
+        for side in (-1, 1):
+            poly(cv, [(hx + side * 0.4, hy + 1.6), (hx + side * 0.9, hy + 3.2),
+                      (hx + side * 1.4, hy + 1.6)], WHITE, outline=0)
+        eyes(cv, 14.6, 17.4, 10, 0.9, iris=(200, 20, 20))
+    else:
+        poly(cv, [(15, 11.5), (17, 11.5), (16, 15)], (230, 170, 40), outline=0.5)
+        eyes(cv, 14.4, 17.6, 9.8, 0.9)
+    return (hx, hy, 3.6), (16, 17)
+
+
+def insect(cv, col, n, spider=False):
     legc = mul(col, 0.55)
-    if spider:
+    if spider or "centipede" in n or "scorpion" in n:
+        if "scorpion" in n:
+            for a, b in (((10, 20), (5, 16)), ((5, 16), (6, 9)), ((6, 9), (10, 8))):
+                stroke(cv, a[0], a[1], b[0], b[1], 2.2, col)
+            poly(cv, [(10, 7), (13, 8.5), (10.5, 10)], (230, 220, 200), outline=0.4)
+            for side in (-1, 1):
+                stroke(cv, 22, 19 + side * 2, 27, 16 + side * 5, 1.8, col)
+                ball(cv, 27.5, 16 + side * 5, 2.0, 1.4, col, outline=0.5, gloss=False)
         for i, dy in enumerate((-4, -1.5, 1.5, 4)):
             for side in (-1, 1):
                 ex = 16 + side * (11 - abs(dy) * 0.3)
                 stroke(cv, 16, 19 + dy * 0.5, 16 + side * 7, 15 + dy, 1.8, legc)
                 stroke(cv, 16 + side * 7, 15 + dy, ex, 22 + dy * 1.2, 1.6, legc)
         ball(cv, 16, 21, 7, 6, col)
+        ball(cv, 14, 19, 2.2, 1.6, mul(col, 1.3), outline=0, gloss=False)
         ball(cv, 16, 13, 4, 3.5, mul(col, 0.9))
-        eyes(cv, 14.6, 17.4, 12.5, 0.9, iris=(200, 20, 20))
+        for dx in (-2.2, -0.8, 0.8, 2.2):
+            ball(cv, 16 + dx, 12.2 + abs(dx) * 0.2, 0.7, 0.7, (230, 30, 30), outline=0.3,
+                 gloss=False)
         return (16, 13, 4), (16, 21)
     for x in (12, 16, 20):
         stroke(cv, x, 19, x - 3, 26, 1.6, legc)
         stroke(cv, x, 19, x + 2, 26, 1.6, legc)
+    if has(n, "bee", "wasp", "yellow jacket"):
+        for side in (-1, 1):
+            ball(cv, 15 + side * 3, 11, 3.0, 4.4, (225, 235, 255), outline=0.6, alpha=0.75)
     ball(cv, 8.5, 19, 4.5, 4, col)
+    if has(n, "bee"):
+        for x in (7, 10):
+            stroke(cv, x, 15.6, x, 22.4, 1.2, OUTLINE, outline=0)
     ball(cv, 15.5, 18.5, 3.5, 3, col)
     ball(cv, 22.5, 16.5, 4, 3.8, col)
     stroke(cv, 24, 13.5, 27, 7, 1.2, legc, outline=0)
     stroke(cv, 22, 13.5, 21, 7, 1.2, legc, outline=0)
+    ball(cv, 27, 7, 0.9, 0.9, legc, outline=0, gloss=False)
+    ball(cv, 21, 7, 0.9, 0.9, legc, outline=0, gloss=False)
+    for side in (-1, 1):
+        stroke(cv, 25.5, 18.5, 27.5, 19.5 + side * 1.2, 0.9, mul(col, 0.5), outline=0)
     eyes(cv, 22, 25, 16, 0.9)
     return (22.5, 16.5, 4), (15.5, 18.5)
 
 
-def blob(cv, col, alpha=1.0):
+def grid_bug(cv, col):
+    for x0, y0, x1, y1 in ((10, 16, 22, 16), (16, 10, 16, 22)):
+        stroke(cv, x0, y0, x1, y1, 1.0, mul(col, 0.6), outline=0)
+    for x, y in ((10, 16), (22, 16), (16, 10), (16, 22)):
+        ball(cv, x, y, 1.2, 1.2, mul(col, 0.6), outline=0.4, gloss=False)
+    ball(cv, 16, 16, 5.5, 4.5, col)
+    eyes(cv, 14.2, 17.8, 14.8, 1.0, iris=(220, 30, 30))
+    return (16, 15, 4.5), (16, 16)
+
+
+def blob(cv, col, alpha=1.0, n=""):
     ball(cv, 16, 20, 10.5, 8, col, alpha=alpha)
     ball(cv, 12, 23, 3, 2, mul(col, 1.15), outline=0, gloss=False, alpha=alpha * 0.6)
-    eyes(cv, 13, 19, 17, 1.5)
+    for x, y, r in ((20, 23, 1.2), (22.5, 19, 0.9), (10, 18, 0.8)):
+        ball(cv, x, y, r, r, mix(col, WHITE, 0.4), outline=0.3, gloss=False, alpha=alpha)
+    eyes(cv, 13, 19, 17, 1.6)
+    stroke(cv, 14, 22, 18, 22, 0.8, mul(col, 0.4), outline=0, alpha=alpha)
+    if "cube" in n:
+        rrect(cv, 6, 8, 26, 29, 2, col, alpha=0.45)
     return (16, 15, 6), (16, 20)
 
 
-def fungus(cv, col):
+def fungus(cv, col, n):
+    if "lichen" in n:
+        for x, y, r in ((10, 23, 5), (19, 24, 6), (15, 18, 5.5), (22, 18, 4)):
+            ball(cv, x, y, r, r * 0.75, col)
+        for x, y in ((11, 21), (18, 22), (15, 16)):
+            ball(cv, x, y, 1.2, 1.0, mul(col, 1.3), outline=0, gloss=False)
+        return (15, 18, 5), (16, 21)
     rrect(cv, 13, 15, 19, 27, 2, (220, 210, 190))
     ball(cv, 16, 14, 11, 7, col)
     for x, y in ((11, 12), (17, 10), (21, 14)):
         ball(cv, x, y, 1.6, 1.3, (245, 240, 225), outline=0, gloss=False)
+    if "shrieker" in n or "violet" in n:
+        eyes(cv, 14, 18, 21, 1.0)
+        ball(cv, 16, 24, 1.5, 1.2, (60, 20, 20), outline=0.4, gloss=False)
     return (16, 11, 7), (16, 18)
 
 
-def floating_eye(cv, col):
+def floating_eye(cv, col, n):
+    if has(n, "sphere", "spore"):
+        if "spore" in n:
+            ball(cv, 16, 16, 10, 10, (150, 150, 150))
+            for a in range(0, 360, 45):
+                r = math.radians(a)
+                ball(cv, 16 + 9 * math.cos(r), 16 + 9 * math.sin(r), 1.4, 1.4,
+                     (110, 110, 110), outline=0.4, gloss=False)
+        else:
+            glow(cv, 16, 16, 14, col, 0.8, core=0.4)
+            ball(cv, 16, 16, 9, 9, mix(col, WHITE, 0.25))
+        eyes(cv, 13, 19, 15, 1.4)
+        return (16, 12, 6), (16, 16)
     ball(cv, 16, 16, 11, 11, (245, 245, 240))
+    for a in (0.3, 2.1, 3.9, 5.2):
+        stroke(cv, 16 + 7 * math.cos(a), 16 + 7 * math.sin(a), 16 + 10 * math.cos(a + 0.2),
+               16 + 10 * math.sin(a + 0.2), 0.6, (220, 90, 90), outline=0)
     ball(cv, 16.5, 16.5, 6, 6, col, gloss=False)
     ball(cv, 16.5, 16.5, 2.6, 2.6, (10, 10, 14), outline=0, gloss=False)
     ball(cv, 13.5, 13.5, 1.6, 1.6, WHITE, outline=0, gloss=False)
@@ -513,46 +942,81 @@ def vortex(cv, col):
     return (16, 10, 5), (16, 16)
 
 
-def serpent(cv, col, human=False):
+def serpent(cv, col, human=False, n=""):
     pts = [(5 + t * 3.1, 21 + 3.5 * math.sin(t * 1.05)) for t in range(7)]
+    stroke(cv, 2.5, 19, pts[0][0], pts[0][1], 1.8, col)
     for i, (x, y) in enumerate(pts):
         r = 2.6 + i * 0.2
         ball(cv, x, y, r, r, col if i % 2 else mul(col, 0.85), gloss=False)
+        ball(cv, x, y + r * 0.5, r * 0.6, r * 0.35, mix(col, (240, 230, 180), 0.5),
+             outline=0, gloss=False)
     hx, hy = 25, 12.5
     stroke(cv, pts[-1][0], pts[-1][1], hx, hy + 2, 4.5, col)
     if human:
         ball(cv, hx, hy, 4.4, 4.4, mix(col, SKIN, 0.6))
+        dome(cv, hx, hy, 4.8, mul(col, 0.6), hy - 1.4)
         eyes(cv, hx - 1.7, hx + 1.7, hy, 1.0)
         return (hx, hy, 4.4), (16, 21)
+    if "cobra" in n:
+        ball(cv, hx - 0.5, hy + 1.5, 4.5, 5, mul(col, 0.85), gloss=False)
     ball(cv, hx, hy, 4.4, 3.4, col)
-    stroke(cv, hx + 3.5, hy + 1.5, hx + 6.5, hy + 2.5, 1.0, (220, 30, 40), outline=0)
+    stroke(cv, hx + 3.5, hy + 1.5, hx + 6, hy + 2.5, 0.9, (220, 30, 40), outline=0)
+    stroke(cv, hx + 6, hy + 2.5, hx + 6.8, hy + 1.6, 0.7, (220, 30, 40), outline=0)
+    stroke(cv, hx + 6, hy + 2.5, hx + 6.8, hy + 3.4, 0.7, (220, 30, 40), outline=0)
     eyes(cv, hx - 1.2, hx + 1.6, hy - 0.8, 0.9, iris=(180, 120, 0))
     return (hx, hy, 4.4), (16, 21)
 
 
+def worm(cv, col, n):
+    for i in range(6):
+        x = 6 + i * 3.6
+        y = 22 - math.sin(i * 0.8) * 3
+        ball(cv, x, y, 3.4, 3.4, col if i % 2 else mul(col, 0.85), gloss=False)
+    hx, hy = 26, 16
+    ball(cv, hx, hy, 4.6, 4.6, col)
+    ball(cv, hx + 1.2, hy + 1, 2.6, 2.6, (60, 15, 20), outline=0.5, gloss=False)
+    for a in range(0, 360, 60):
+        r = math.radians(a)
+        poly(cv, [(hx + 1.2 + 2.5 * math.cos(r - 0.3), hy + 1 + 2.5 * math.sin(r - 0.3)),
+                  (hx + 1.2 + 1.2 * math.cos(r), hy + 1 + 1.2 * math.sin(r)),
+                  (hx + 1.2 + 2.5 * math.cos(r + 0.3), hy + 1 + 2.5 * math.sin(r + 0.3))],
+             WHITE, outline=0)
+    return (hx, hy, 4.6), (16, 21)
+
+
 def wings(cv, col, cy=15, span=13, alpha=0.95):
     wc = mul(col, 0.8)
-    poly(cv, [(15, cy), (16 - span, cy - 7), (16 - span + 2, cy + 2),
-              (16 - span + 5, cy + 0.5), (13, cy + 5)], wc, alpha=alpha)
-    poly(cv, [(17, cy), (16 + span, cy - 7), (16 + span - 2, cy + 2),
-              (16 + span - 5, cy + 0.5), (19, cy + 5)], wc, alpha=alpha)
+    for side in (-1, 1):
+        pts = [(16 + side * 1, cy), (16 + side * span, cy - 7),
+               (16 + side * (span - 2), cy + 2), (16 + side * (span - 5), cy + 0.5),
+               (16 + side * 3, cy + 5)]
+        poly(cv, pts, wc, alpha=alpha)
+        for k in (0.45, 0.7):
+            stroke(cv, 16 + side * 2, cy + 1, 16 + side * span * k + side * 1,
+                   cy - 7 * k + 1.5, 0.6, mul(col, 0.55), outline=0, alpha=alpha)
 
 
-def flyer(cv, col):
-    wings(cv, col, 15)
-    ball(cv, 16, 18, 4.2, 6.5, col)
-    ball(cv, 16, 10.5, 3.8, 3.6, col)
-    poly(cv, [(15, 12), (17, 12), (16, 15)], (230, 170, 40), outline=0.5)
-    eyes(cv, 14.4, 17.6, 10, 0.9)
-    return (16, 10.5, 3.8), (16, 18)
-
-
-def dragon(cv, col):
+def dragon(cv, col, n):
     wings(cv, col, 12, 15)
-    q = quadruped(cv, col, big=True)
-    poly(cv, [(12, 12.5), (14, 9.5), (16, 12.5), (18, 9.5), (20, 12.5)],
-         mul(col, 0.7), outline=0.6)
-    return q
+    legs4(cv, (10, 12.5, 19.5, 22), 19, 27.5, 3.4, col)
+    stroke(cv, 7.5, 18, 3, 22, 3.4, col)
+    poly(cv, [(3.5, 20), (0.5, 24.5), (4.5, 24)], mul(col, 0.7), outline=0.5)
+    ball(cv, 16, 18.5, 8.6, 5.4, col)
+    ball(cv, 16, 21, 5.5, 2.5, mix(col, (240, 220, 160), 0.45), outline=0, gloss=False)
+    for x in (10, 13, 16, 19):
+        poly(cv, [(x - 1.2, 13.6), (x, 11.2), (x + 1.2, 13.6)], mul(col, 0.7), outline=0.4)
+    stroke(cv, 22, 16, 24.5, 11.5, 4.2, col)
+    hx, hy = 25.5, 10
+    for side in (-1, 1):
+        poly(cv, [(hx - 1 + side, 7.5), (hx - 2.5 + side * 1.5, 3.5), (hx + side, 7)],
+             BONE, outline=0.5)
+    ball(cv, hx, hy, 3.8, 3.2, col)
+    stroke(cv, hx + 2, hy + 0.8, hx + 5.5, hy + 1.4, 3.0, col)
+    ball(cv, hx + 5.4, hy + 0.6, 0.6, 0.5, OUTLINE, outline=0, gloss=False)
+    eyes(cv, hx, hx, hy - 1, 1.0, iris=(220, 160, 0))
+    if "baby" not in n:
+        glow(cv, 30, 11.5, 3.5, (255, 200, 80), 0.6)
+    return (hx, hy, 3.8), (16, 18.5)
 
 
 def ghost(cv, col, dark=False):
@@ -563,21 +1027,29 @@ def ghost(cv, col, dark=False):
     if dark:
         for x in (13, 19):
             glow(cv, x, 13, 2.6, (255, 60, 60), 1.0, core=0.4)
+        for side in (-1, 1):
+            stroke(cv, 16 + side * 6, 15, 16 + side * 10, 21, 2.4, c, alpha=0.82)
+            ball(cv, 16 + side * 10.4, 21.6, 1.4, 1.4, (200, 200, 210), outline=0.4,
+                 gloss=False)
     else:
         for x in (13, 19):
             ball(cv, x, 13, 1.6, 2.2, (20, 20, 30), outline=0, gloss=False)
+        ball(cv, 16, 18, 1.4, 1.8, (20, 20, 30), outline=0, gloss=False)
     return (16, 9, 5), (16, 17)
 
 
-def golem(cv, col):
+def golem(cv, col, n):
     legc = mul(col, 0.7)
     rrect(cv, 10, 21, 15, 28, 1.5, legc)
     rrect(cv, 17, 21, 22, 28, 1.5, legc)
     rrect(cv, 5, 12, 10, 22, 1.5, mul(col, 0.85))
     rrect(cv, 22, 12, 27, 22, 1.5, mul(col, 0.85))
     rrect(cv, 9, 11, 23, 23, 2, col)
+    for (x0, y0, x1, y1) in ((11, 14, 14, 17), (18, 18, 21, 15), (12, 20, 20, 20)):
+        stroke(cv, x0, y0, x1, y1, 0.8, mul(col, 0.55), outline=0)
     rrect(cv, 11.5, 3, 20.5, 11, 2, col)
     eyes(cv, 14, 18, 7, 1.0, iris=(220, 120, 0))
+    stroke(cv, 14.5, 9.4, 17.5, 9.4, 0.7, mul(col, 0.4), outline=0)
     return (16, 7, 4.5), (16, 17)
 
 
@@ -593,26 +1065,89 @@ def light(cv, col):
 
 
 def piercer(cv, col):
-    poly(cv, [(16, 27), (9, 7), (23, 7)], col)
-    eyes(cv, 14, 18, 12, 1.1)
+    poly(cv, [(16, 28), (9, 7), (23, 7)], col)
+    for y in (12, 17, 22):
+        stroke(cv, 16 - (28 - y) * 0.3, y, 16 + (28 - y) * 0.3, y, 0.7, mul(col, 0.6),
+               outline=0)
+    eyes(cv, 14, 18, 10, 1.1)
     return (16, 9, 5), (16, 15)
 
 
 def chest(cv, col):
     rrect(cv, 6, 14, 26, 27, 2, col)
     rrect(cv, 6, 8, 26, 15, 3, mul(col, 1.1))
+    for x in (9, 23):
+        stroke(cv, x, 9, x, 26, 1.4, (90, 90, 100), outline=0.4)
     rrect(cv, 14.5, 12.5, 17.5, 17.5, 1, GOLD, outline=0.6)
     return (16, 11, 5), (16, 18)
 
 
-def fish(cv, col):
+def mimic(cv, col):
+    h = chest(cv, col)
+    for x in range(8, 25, 3):
+        poly(cv, [(x, 15), (x + 1.5, 18), (x + 3, 15)], WHITE, outline=0.3)
+    eyes(cv, 11, 21, 11, 1.4, iris=(200, 30, 30))
+    return h
+
+
+def fish(cv, col, n):
+    if "jellyfish" in n:
+        ball(cv, 16, 12, 9, 7, col, alpha=0.8)
+        for x in (10, 13, 16, 19, 22):
+            stroke(cv, x, 16, x + math.sin(x) * 1.5, 27, 1.0, mix(col, WHITE, 0.3),
+                   outline=0, alpha=0.8)
+        return (16, 10, 5), (16, 14)
     poly(cv, [(4, 12), (9, 18), (4, 24)], mul(col, 0.8))
     ball(cv, 17, 18, 10, 6.5, col)
     poly(cv, [(14, 12), (19, 6), (21, 13)], mul(col, 0.8), outline=0.7)
     for x in (15, 18):
         stroke(cv, x, 15, x - 1, 21, 0.8, mul(col, 0.6), outline=0)
     eyes(cv, 22, 22, 16.5, 1.3)
+    for x in (23, 25):
+        poly(cv, [(x, 20), (x + 0.8, 21.8), (x + 1.6, 20)], WHITE, outline=0)
     return (22, 16, 4), (17, 18)
+
+
+def centaur(cv, cloth, n):
+    body = (150, 105, 60)
+    stroke(cv, 5, 17, 3.5, 25, 2.4, mul(body, 0.55))
+    legs4(cv, (7.5, 9.5, 17, 19), 20, 28, 2.4, body)
+    ball(cv, 13, 19, 8, 4.4, body)
+    sub = Canvas()
+    h = humanoid(sub, cloth, 0.72, belt=False, weapon="bow" if "forest" in n else "spear",
+                 hair=HAIR, boots=None)
+    cv.layer(sub, 4, -6)
+    head = h[0]
+    return (head[0] + 4, head[1] - 6, head[2]), (13, 19)
+
+
+def skeleton(cv, col):
+    b = BONE
+    for x0, x1 in ((14, 13), (18, 19)):
+        stroke(cv, x0, 21, x1, 28, 1.6, b, outline=0.5)
+    for side in (-1, 1):
+        stroke(cv, 16 + side * 4.5, 13.5, 16 + side * 7, 21, 1.5, b, outline=0.5)
+    stroke(cv, 16, 13, 16, 21, 1.6, b, outline=0.5)
+    for y in (14.5, 16.5, 18.5):
+        stroke(cv, 12, y, 20, y, 1.2, b, outline=0.4)
+    ball(cv, 16, 21.5, 3.6, 1.8, b, outline=0.6, gloss=False)
+    ball(cv, 16, 8.5, 4.4, 4.6, b)
+    for x in (14.2, 17.8):
+        ball(cv, x, 8.6, 1.2, 1.4, (20, 15, 15), outline=0, gloss=False)
+    for x in (14.6, 15.8, 17.0):
+        stroke(cv, x, 11.6, x, 12.6, 0.6, (60, 50, 40), outline=0)
+    return (16, 8.5, 4.4), (16, 17)
+
+
+def two_headed(cv, cloth, skin):
+    sub = Canvas()
+    humanoid(sub, cloth, 1.08, True, skin, weapon="club", boots=None, tusks=True)
+    cv.layer(sub)
+    for hx in (12, 20):
+        ball(cv, hx, 8, 3.8, 3.8, skin)
+        eyes(cv, hx - 1.4, hx + 1.4, 8, 0.8)
+        stroke(cv, hx - 1, 10, hx + 1, 10, 0.7, (80, 30, 30), outline=0)
+    return (16, 8, 4), (16, 18)
 
 
 def mouth_horns(cv, head, col):
@@ -623,58 +1158,251 @@ def mouth_horns(cv, head, col):
                   (hx + side * hr * 0.95, hy - hr * 0.3)], col, outline=0.6)
 
 
-HUMANOIDS = {
-    "@": (1.0, False), "K": (0.95, False), "G": (0.75, False),
-    "h": (0.8, False), "k": (0.78, False), "o": (0.9, False),
-    "O": (1.1, True), "T": (1.1, True), "H": (1.15, True), "V": (1.0, False),
-    "Z": (0.95, False), "M": (0.95, False), "L": (1.0, False),
-    "n": (0.9, False), "l": (0.7, False), "Q": (0.9, False),
-    "Y": (1.0, True), "U": (1.1, True), "z": (1.0, True), "&": (1.05, False),
-    "A": (1.0, False), "C": (1.1, True), "i": (0.65, False), "g": (0.7, False),
-}
+# (name fragment, clothing colour, gear) for the player roles and the named
+# humans; the first fragment found in the lower-cased monster name wins.
+PEOPLE = (
+    ("archeologist", (150, 115, 65), dict(hat="fedora", hatc=(120, 85, 45), weapon="pick")),
+    ("barbarian", (120, 78, 40), dict(hair=(150, 90, 40), arms=SKIN, weapon="axe",
+                                      neck=False)),
+    ("cave", (140, 100, 60), dict(hair=HAIR, longhair=True, weapon="club", boots=None,
+                                  neck=False, beard=HAIR)),
+    ("healer", (238, 238, 232), dict(robe=True, hair=HAIR, weapon="staff",
+                                     wcol=(80, 210, 90), belt=False)),
+    ("knight", STEEL, dict(hat="helm", hatc=STEEL, weapon="sword", shield=(60, 90, 200),
+                           arms=mul(STEEL, 0.85))),
+    ("monk", (230, 150, 40), dict(robe=True, belt=True)),
+    ("high priest", (235, 230, 215), dict(robe=True, weapon="mace", hat="crown")),
+    ("priest", (85, 85, 105), dict(robe=True, weapon="mace", hair=HAIR)),
+    ("ranger", (70, 115, 55), dict(hat="hood", hatc=(60, 95, 45), weapon="bow")),
+    ("rogue", (75, 66, 80), dict(hat="hood", hatc=(58, 50, 64), weapon="dagger")),
+    ("samurai", (195, 45, 45), dict(hair=(30, 25, 25), hat="topknot", hatc=(30, 25, 25),
+                                    weapon="sword")),
+    ("tourist", (240, 115, 175), dict(hat="cap", hatc=(235, 215, 140), weapon="camera")),
+    ("valkyrie", (120, 135, 175), dict(hair=(235, 205, 110), longhair=True, hat="horned",
+                                       hatc=STEEL, weapon="sword", shield=(160, 160, 172))),
+    ("wizard of yendor", (90, 30, 120), dict(robe=True, hat="pointy", hatc=(90, 30, 120),
+                                             weapon="staff", wcol=(240, 80, 80),
+                                             beard=(225, 225, 230), cape=(30, 20, 40))),
+    ("wizard", (70, 60, 175), dict(robe=True, hat="pointy", hatc=(70, 60, 175),
+                                   weapon="staff", beard=(225, 225, 230))),
+    ("shopkeeper", (175, 135, 70), dict(hair=HAIR, beard=HAIR, weapon="bag")),
+    ("watch", (60, 80, 150), dict(hat="helm", hatc=STEEL, weapon="spear")),
+    ("guard", (60, 80, 150), dict(hat="helm", hatc=STEEL, weapon="spear", shield=STEEL)),
+    ("soldier", (90, 110, 60), dict(hat="helm", hatc=(110, 120, 80), weapon="spear")),
+    ("sergeant", (90, 110, 60), dict(hat="helm", hatc=(110, 120, 80), weapon="sword")),
+    ("lieutenant", (90, 110, 60), dict(hat="cap", hatc=(90, 110, 60), weapon="sword")),
+    ("captain", (90, 110, 60), dict(hat="cap", hatc=(90, 110, 60), weapon="sword",
+                                    cape=(150, 30, 30))),
+    ("nurse", (240, 240, 240), dict(hat="cap", hatc=WHITE, hair=HAIR, longhair=True)),
+    ("oracle", (80, 110, 220), dict(robe=True, hat="hood", hatc=(70, 95, 200))),
+    ("medusa", (60, 140, 70), dict(hair=(70, 170, 70), longhair=True, iris=(220, 200, 0))),
+    ("croesus", (190, 50, 60), dict(robe=True, hat="crown", beard=(210, 210, 210))),
+    ("elvenking", (60, 120, 70), dict(ears="pointy", hair=(230, 220, 160), longhair=True,
+                                      hat="crown", weapon="sword", cape=(40, 80, 50))),
+    ("elf", (70, 130, 70), dict(ears="pointy", hair=(230, 220, 160), longhair=True,
+                                weapon="bow")),
+)
+
+
+def dressed(letter, col, n):
+    """(cloth, scale, bulky, skin, gear) for a humanoid monster class."""
+    if letter == "@":
+        for frag, cloth, gear in PEOPLE:
+            if frag in n:
+                return cloth, 1.0, False, None, gear
+        gear = dict(hair=HAIR)
+        if "were" in n:
+            gear.update(hair=(110, 80, 50), claws=True)
+        return col, 1.0, False, None, gear
+    if letter == "G":
+        hatc = col
+        gear = dict(hat="crown" if "king" in n else "pointy", hatc=hatc,
+                    beard=(235, 235, 230), weapon="staff" if "wizard" in n else None)
+        return (125, 95, 60), 0.76, False, None, gear
+    if letter == "h":
+        if "dwarf" in n:
+            gear = dict(hat="crown" if "king" in n else "helm", hatc=STEEL,
+                        beard=(170, 80, 40), weapon="pick" if n == "dwarf" else "axe")
+            return col, 0.82, True, None, gear
+        if "hobbit" in n:
+            return col, 0.72, False, None, dict(hair=(110, 70, 35), boots=None, weapon="dagger")
+        if "flayer" in n:
+            return col, 1.0, False, mix(col, (200, 150, 220), 0.5), dict(
+                robe=True, beard=mix(col, (200, 150, 220), 0.3), mouth=False,
+                iris=(240, 240, 255))
+        if "bugbear" in n:
+            return col, 0.95, True, mix(col, (160, 110, 60), 0.5), dict(
+                ears="big", weapon="club", boots=None, tusks=True)
+        return col, 0.8, False, None, dict(hair=HAIR)
+    if letter == "k":
+        skin = mix(col, (190, 110, 80), 0.5)
+        return (110, 80, 50), 0.75, False, skin, dict(
+            ears="big", weapon="staff" if "shaman" in n else "spear",
+            hat="crown" if "lord" in n else None, iris=(220, 180, 0), boots=None)
+    if letter == "o":
+        skin = GREENSKIN if lum(col) > 60 else (100, 120, 70)
+        weapon = "staff" if "shaman" in n else ("sword", "club", "axe")[name_hash(n) % 3]
+        hat = "helm" if has(n, "mordor", "uruk", "captain") else None
+        return col, 0.9, False, skin, dict(tusks=True, ears="pointy", weapon=weapon,
+                                           hat=hat, hatc=(90, 90, 100), iris=(200, 30, 20))
+    if letter == "O":
+        skin = mix(col, SKIN, 0.4)
+        return (110, 80, 50), 1.08, True, skin, dict(
+            tusks=True, weapon="club", boots=None, hat="crown" if "king" in n else None,
+            hair=(60, 40, 25))
+    if letter == "T":
+        return mul(col, 0.8), 1.08, True, col, dict(
+            arms=col, legs=mul(col, 0.85), longarms=True, claws=True, tusks=True,
+            hair=(40, 40, 35), boots=None, belt=False, neck=False, iris=(220, 200, 0))
+    if letter == "H":
+        if "minotaur" in n:
+            return (120, 80, 45), 1.1, True, (130, 85, 50), dict(
+                horns=BONE, weapon="axe", boots=None, iris=(200, 30, 20))
+        return col, 1.12, True, None, dict(beard=(110, 80, 50), hair=(110, 80, 50),
+                                           weapon="club", boots=None)
+    if letter == "Z":
+        skin = (150, 175, 120)
+        if "ghoul" in n:
+            skin = (150, 150, 130)
+        return mix(col, (100, 90, 80), 0.6), 0.95, False, skin, dict(
+            reach=True, iris=(200, 30, 20), hair=(50, 50, 40), belt=False)
+    if letter == "M":
+        c = (215, 205, 175)
+        return c, 0.95, False, c, dict(belt=False, neck=False, mouth=False,
+                                       iris=(240, 200, 60), boots=c)
+    if letter == "V":
+        return (40, 30, 45), 1.0, False, (232, 225, 232), dict(
+            cape=(150, 20, 30), fangs=True, hair=(25, 20, 25), iris=(220, 30, 30),
+            hat="crown" if "vlad" in n else None)
+    if letter == "L":
+        return col, 1.0, False, BONE, dict(robe=True, mouth=False, iris=(255, 60, 60),
+                                            hat="crown" if "lich" != n else None,
+                                            weapon="staff", wcol=(160, 255, 160))
+    if letter == "n":
+        return col, 0.9, False, None, dict(hair=mix(col, (230, 200, 120), 0.4),
+                                           longhair=True, boots=None, belt=False)
+    if letter == "l":
+        return (40, 150, 60), 0.7, False, None, dict(hat="tophat", hatc=(40, 140, 60),
+                                                     beard=(220, 110, 40))
+    if letter == "K":
+        return (40, 60, 160), 0.95, False, None, dict(hat="police", hatc=(40, 50, 130),
+                                                      weapon="club")
+    if letter == "Q":
+        return (240, 240, 240), 0.9, False, None, dict(robe=True, hair=HAIR,
+                                                       iris=(40, 90, 200))
+    if letter == "&":
+        if has(n, "death", "famine", "pestilence"):
+            return (40, 35, 45), 1.0, False, BONE, dict(robe=True, hat="hood",
+                                                       hatc=(30, 25, 35), mouth=False,
+                                                       iris=(255, 60, 60), weapon="staff")
+        if "mail daemon" in n:
+            return (60, 80, 160), 1.0, False, col, dict(hat="cap", hatc=(60, 80, 160),
+                                                         weapon="bag", horns=BONE)
+        winged = has(n, "vrock", "balrog", "erinys", "pit fiend", "nalfeshnee", "hezrou",
+                     "demogorgon", "baalzebub", "asmodeus")
+        return mul(col, 0.7), 1.05, has(n, "balrog", "hezrou", "nalfeshnee"), col, dict(
+            horns=BONE, tail=mul(col, 0.8), claws=True, boots=None, belt=False,
+            wings=mul(col, 0.8) if winged else None, iris=(255, 200, 0))
+    if letter == "i":
+        gear = dict(horns=BONE, tail=mul(col, 0.8), boots=None, belt=False, claws=True)
+        if has(n, "homunculus", "quasit", "imp"):
+            gear["wings"] = mul(col, 0.8)
+        if "tengu" in n:
+            gear = dict(boots=None, belt=False, iris=(255, 200, 0))
+        return mul(col, 0.8), 0.68, False, col, gear
+    if letter == "A":
+        return (240, 240, 250), 1.0, False, None, dict(
+            robe=True, wings=(240, 240, 255), hat="halo", hair=(240, 210, 120),
+            weapon="sword")
+    if letter == "Y":
+        fur = col
+        gear = dict(arms=fur, legs=fur, longarms=True, boots=None, belt=False, neck=False,
+                    hair=mul(fur, 0.75), claws="owlbear" in n or "yeti" in n)
+        return fur, 0.95, True, mix(fur, SKIN, 0.35), gear
+    if letter == "U":
+        return col, 1.05, True, mul(col, 1.1), dict(
+            tusks=True, claws=True, boots=None, belt=False, neck=False, iris=(255, 220, 0))
+    if letter == "z":
+        return col, 1.05, True, col, dict(claws=True, tusks=True, boots=None, belt=False)
+    if letter == "g":
+        if "gargoyle" in n:
+            return (130, 130, 140), 0.95, True, (150, 150, 160), dict(
+                horns=BONE, claws=True, wings=(120, 120, 130) if "winged" in n else None,
+                boots=None, belt=False, iris=(220, 30, 30))
+        return col, 0.7, False, col, dict(ears="big", wings=mul(col, 0.8), boots=None,
+                                          belt=False, iris=(220, 30, 30), claws=True)
+    if letter == "C":
+        return col, 1.0, False, None, dict()
+    return col, 1.0, False, None, dict()
+
+
+HUMANOID = set("@GhkoOTHZMVLnlKQ&iAYUzgC")
 
 
 def creature(cv, letter, col, name):
     """Paint the monster for class `letter`; returns (head, body) anchors."""
     n = name.lower()
-    if letter == "A":
-        wings(cv, (240, 240, 255), 13, 14)
-        h = humanoid(cv, col)
-        ring(cv, h[0][0], h[0][1] - 6, 2.5, 4, GOLD)
+    if letter == "Z" and "skeleton" in n:
+        return skeleton(cv, col)
+    if letter == "H" and "ettin" in n:
+        return two_headed(cv, col, mix(col, SKIN, 0.5))
+    if letter == "C":
+        return centaur(cv, col, n)
+    if letter == "A" and "couatl" in n:
+        wings(cv, (240, 240, 255), 12, 13)
+        return serpent(cv, col, n=n)
+    if letter == "A" and "ki-rin" in n:
+        return equine(cv, col, n)
+    if letter == "Y" and "owlbear" in n:
+        h = humanoid(cv, *dressed(letter, col, n)[:4], **dressed(letter, col, n)[4])
+        hx, hy, hr = h[0]
+        poly(cv, [(hx - 1.2, hy + 0.8), (hx + 1.2, hy + 0.8), (hx, hy + 3)], (230, 190, 60),
+             outline=0.5)
         return h
-    if letter in ("&", "i"):
-        if letter == "i" or "bat" in n:
-            wings(cv, col, 14, 12)
-        h = humanoid(cv, col, *HUMANOIDS[letter])
-        mouth_horns(cv, h[0], (230, 220, 200))
-        return h
-    if letter == "g":
-        wings(cv, mul(col, 0.8), 14, 11)
-        return humanoid(cv, col, *HUMANOIDS[letter])
-    if letter in HUMANOIDS:
-        return humanoid(cv, col, *HUMANOIDS[letter])
-    if letter in ("d", "f", "q", "r", "u", "R", "c" if "chickatrice" in n else "_"):
-        return quadruped(cv, col, big=letter in ("q", "u"))
-    if letter == "c":
-        return flyer(cv, col)
+    if letter in HUMANOID:
+        cloth, s, bulky, skin, gear = dressed(letter, col, n)
+        return humanoid(cv, cloth, s, bulky, skin, **gear)
+    if letter == "d":
+        return canine(cv, col, n)
+    if letter == "f":
+        return feline(cv, col, n)
+    if letter == "u":
+        return equine(cv, col, n)
+    if letter == "r":
+        return rodent(cv, col, n)
+    if letter == "q":
+        return large_beast(cv, col, n)
+    if letter == ":":
+        return lizard(cv, col, n)
+    if letter in ("c", "B"):
+        return bird(cv, col, n)
     if letter in ("D", "J"):
-        return dragon(cv, col)
-    if letter in ("B",):
-        return flyer(cv, col)
-    if letter in ("a", "x"):
-        return insect(cv, col)
+        return dragon(cv, col, n)
+    if letter == "x":
+        return grid_bug(cv, col) if "grid" in n else insect(cv, col, n)
+    if letter == "a":
+        return insect(cv, col, n)
     if letter == "s":
-        return insect(cv, col, spider=True)
-    if letter in ("S", "w", "~"):
-        return serpent(cv, col)
+        return insect(cv, col, n, spider=True)
+    if letter == "R":
+        h = large_beast(cv, col, "rust")
+        stroke(cv, 25, 10, 29, 3, 0.9, mul(col, 0.6), outline=0)
+        stroke(cv, 23, 10, 22, 3, 0.9, mul(col, 0.6), outline=0)
+        return h
+    if letter == "S":
+        return serpent(cv, col, n=n)
+    if letter == "w":
+        return worm(cv, col, n)
+    if letter == "~":
+        return serpent(cv, col, n=n)
     if letter == "N":
         return serpent(cv, col, human=True)
     if letter == ";":
-        return fish(cv, col)
+        return fish(cv, col, n)
     if letter == "F":
-        return fungus(cv, col)
+        return fungus(cv, col, n)
     if letter == "e":
-        return floating_eye(cv, col)
+        return floating_eye(cv, col, n)
     if letter == "v":
         return vortex(cv, col)
     if letter == "y":
@@ -682,46 +1410,29 @@ def creature(cv, letter, col, name):
     if letter == "p":
         return piercer(cv, col)
     if letter == "'":
-        return golem(cv, col)
+        return golem(cv, col, n)
     if letter in (" ", "W"):
         return ghost(cv, col, dark=letter == "W")
     if letter in ("m", "]"):
-        return chest(cv, mix(col, WOOD, 0.5))
+        return mimic(cv, mix(col, WOOD, 0.5))
     if letter == "j":
-        return blob(cv, col, alpha=0.75)
-    return blob(cv, col)
+        return blob(cv, col, alpha=0.75, n=n)
+    return blob(cv, col, n=n)
 
 
 _sprites = {}
 
 
 def monster_sprite(letter, color, name):
-    """Cached creature sprite (transparent background, no badge)."""
-    acc = name_hash(name) % 5
-    key = (letter, color, acc)
+    """Cached creature sprite (transparent background)."""
+    key = (letter, color, name)
     if key in _sprites:
         return _sprites[key]
     cv = Canvas()
     col = visible(PALETTE[color % 16])
-    head, body = creature(cv, letter, col, name)
-    hx, hy, hr = head
-    if acc == 1 and letter not in ("e", "v", "y", "F"):
-        mouth_horns(cv, head, mix(col, (240, 230, 210), 0.6))
-    elif acc == 2:
-        for k, (dx, dy) in enumerate(((-3, -1), (2, 1.5), (-0.5, 3))):
-            ball(cv, body[0] + dx, body[1] + dy, 1.3, 1.1, mul(col, 0.6),
-                 outline=0, gloss=False)
-    elif acc == 3 and letter not in ("e", "v", "y", "F"):
-        poly(cv, [(hx - hr * 0.8, hy - hr * 0.5), (hx, hy - hr * 1.7),
-                  (hx + hr * 0.8, hy - hr * 0.5)], mix(col, (220, 40, 40), 0.6),
-             outline=0.6)
+    creature(cv, letter, col, name)
     _sprites[key] = cv
     return cv
-
-
-def badge(cv, letter, col):
-    rrect(cv, 23.5, 22.5, 30.5, 31, 2, (16, 16, 24), outline=0.7)
-    text(cv, 25, 23, letter, mix(visible(col), WHITE, 0.25), shadow=False)
 
 
 def heart(cv):
@@ -740,6 +1451,35 @@ def saddle(cv):
 def pile_marker(cv):
     for k in range(3):
         rrect(cv, 24, 2.5 + k * 2.6, 30, 4.8 + k * 2.6, 1, (235, 225, 200), outline=0.5)
+
+
+def shadow(cv, cx=16, cy=28.5, rx=10, ry=2.6):
+    """A soft dark ellipse on the ground under a figure."""
+    def fn(x, y):
+        u, v = (x - cx) / rx, (y - cy) / ry
+        d = u * u + v * v
+        if d >= 1.0:
+            return None
+        return (0, 0, 0, 0.45 * (1.0 - d))
+
+    cv.paint(fn, (cx - rx, cy - ry, cx + rx, cy + ry), ss=2)
+
+
+def detected_rim(cv):
+    """A cyan glow round the cell edge: the monster is sensed, not seen."""
+    def fn(x, y):
+        e = min(x, y, TILE - x, TILE - y)
+        if e > 3.5:
+            return None
+        return (80, 230, 255, 0.95 * (1.0 - e / 3.5) ** 1.3)
+
+    cv.paint(fn, ss=1)
+
+
+def ground(theme=""):
+    """The floor every creature and item stands on."""
+    cv = floor(theme).copy()
+    return cv
 
 
 # --- objects ---------------------------------------------------------------
@@ -1327,8 +2067,14 @@ def effect(cv, s, col):
         pass
     else:
         glow(cv, 16, 16, 12, c, 0.6)
-        ch = int(ord("?"))
-        text(cv, 14, 12, ch, mix(c, WHITE, 0.3))
+        sparkle(cv, 16, 16, 7, mix(c, WHITE, 0.4))
+
+
+def sparkle(cv, cx, cy, r, c):
+    """A four-pointed star."""
+    poly(cv, [(cx, cy - r), (cx + r * 0.25, cy - r * 0.25), (cx + r, cy),
+              (cx + r * 0.25, cy + r * 0.25), (cx, cy + r), (cx - r * 0.25, cy + r * 0.25),
+              (cx - r, cy), (cx - r * 0.25, cy - r * 0.25)], c, outline=0.6)
 
 
 def explosion(row):
@@ -1370,9 +2116,12 @@ def swallow(row):
 def warning(row):
     col = visible(PALETTE[int(row["color"]) % 16])
     cv = Canvas()
-    glow(cv, 16, 16, 15, col, 0.9, core=0.3)
-    ball(cv, 16, 16, 7, 7, mul(col, 0.8))
-    text(cv, 14, 13, int(row["ttychar"]) & 0xFF, WHITE)
+    level = int(row["symname"][-1]) if row["symname"][-1:].isdigit() else 0
+    glow(cv, 16, 14, 9 + level, col, 0.9, core=0.3)
+    ball(cv, 16, 14, 4 + level * 0.6, 4 + level * 0.6, mul(col, 0.9))
+    for k in range(level + 1):
+        x = 16 + (k - level / 2.0) * 4.2
+        ball(cv, x, 27, 1.5, 1.5, mix(col, WHITE, 0.3), outline=0.5, gloss=False)
     return cv
 
 
@@ -1390,7 +2139,8 @@ def invisible():
 
     cv.paint(fn)
     glow(cv, 16, 16, 10, (160, 170, 210), 0.35)
-    text(cv, 14, 12, "?", (230, 235, 255))
+    for x in (12.5, 19.5):
+        ball(cv, x, 15, 1.6, 2.2, (230, 235, 255), outline=0.5, gloss=False, alpha=0.85)
     return cv
 
 
@@ -1427,17 +2177,17 @@ class Painter:
         if cat in (MONSTER, PET, DETECTED, RIDDEN):
             base = dead_name(name, {PET: "tame ", DETECTED: "detected ",
                                     RIDDEN: "ridden "}.get(cat, ""), "")
-            key = ("mon", cat, monster_letter(row), color, name_hash(base) % 5)
+            key = ("mon", cat, monster_letter(row), color, base)
             return self._cached(key, lambda: self._monster(row, cat, base))
         if cat == BODY:
             base = dead_name(name, "", " corpse")
             letter, mcol = self.monsters.get(base, ("?", color))
-            key = ("body", letter, color, name_hash(base) % 5, pile)
+            key = ("body", letter, color, base, pile)
             return self._cached(key, lambda: self._body(letter, color, base, pile))
         if cat == STATUE:
             base = dead_name(name, "statue of ", "")
             letter, mcol = self.monsters.get(base, ("?", 7))
-            key = ("statue", letter, name_hash(base) % 5, pile)
+            key = ("statue", letter, base, pile)
             return self._cached(key, lambda: self._statue(letter, mcol, base, pile))
         if cat == OBJECT:
             ch = chr(int(row["ttychar"]) & 0xFF)
@@ -1471,18 +2221,19 @@ class Painter:
         letter = monster_letter(row)
         color = int(row["color"])
         col = visible(PALETTE[color % 16])
-        bevel = (80, 230, 255) if cat == DETECTED else None
-        cv = frame(mix(col, (60, 60, 80), 0.35), bevel).copy()
+        cv = ground()
+        shadow(cv)
         cv.layer(monster_sprite(letter, color, base))
         if cat == RIDDEN:
             saddle(cv)
         if cat == PET:
             heart(cv)
-        badge(cv, letter, col)
+        if cat == DETECTED:
+            detected_rim(cv)
         return cv
 
     def _body(self, letter, color, base, pile):
-        cv = frame((110, 30, 30)).copy()
+        cv = ground()
         ball(cv, 16, 25, 12, 3.5, (120, 15, 20), outline=0, gloss=False, alpha=0.85)
         sprite = monster_sprite(letter, color, base).rotated()
         cv.layer(sprite.mapped(lambda c: mix(mul(c, 0.7), (110, 90, 80), 0.35)), 0, 3)
@@ -1491,7 +2242,8 @@ class Painter:
         return cv
 
     def _statue(self, letter, mcol, base, pile):
-        cv = frame((110, 110, 125)).copy()
+        cv = ground()
+        shadow(cv, cy=29)
         stone = (170, 170, 178)
         sprite = monster_sprite(letter, mcol, base).mapped(
             lambda c: mul(stone, 0.35 + 0.8 * lum(c) / 255.0))
@@ -1503,8 +2255,9 @@ class Painter:
 
     def _object(self, ch, color, name, pile):
         col = PALETTE[color % 16]
-        glow_c = OBJ_GLOW.get(ch, (100, 100, 120))
-        cv = frame(glow_c).copy()
+        cv = ground()
+        glow(cv, 16, 17, 14, OBJ_GLOW.get(ch, (100, 100, 120)), 0.35)
+        shadow(cv, cy=27, rx=9, ry=2.4)
         object_icon(cv, ch, col, name.lower())
         if pile:
             pile_marker(cv)
