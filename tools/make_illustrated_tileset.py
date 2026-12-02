@@ -40,6 +40,7 @@ SILVER = (200, 205, 215)
 WOOD = (125, 80, 40)
 SKIN = (225, 180, 140)
 THEMES = ("mines", "gehennom", "knox", "sokoban")
+FEET = (16, 29)   # where a figure stands in its 32px cell
 
 
 # --- small maths helpers ---------------------------------------------------
@@ -533,7 +534,7 @@ def humanoid(cv, cloth, s=1.0, bulky=False, skin=None, **o):
     ears, tusks, horns, fangs, weapon/wcol, shield, robe, cape, wings, tail,
     reach, arms, legs, boots, belt, neck, claws, iris, mouth."""
     def P(x, y):
-        return 16 + (x - 16) * s, 29 + (y - 29) * s
+        return FEET[0] + (x - FEET[0]) * s, FEET[1] + (y - FEET[1]) * s
 
     w = 1.3 if bulky else 1.0
     skin = skin or SKIN

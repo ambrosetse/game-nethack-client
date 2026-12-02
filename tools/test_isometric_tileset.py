@@ -123,6 +123,19 @@ class IsometricTilesetTest(unittest.TestCase):
     def test_sample_is_deterministic_and_covered(self):
         self.check_rows(SAMPLE)
 
+    def test_each_distinct_tile_is_packed_once(self):
+        # rows that draw the same tile share a cell, and no two cells match
+        rows = [CREATURES[0], CREATURES[0], ROOM, CREATURES[3], ROOM]
+        gmap, _, raw = self.load(rows)
+        cells = gmap["cells"]
+        self.assertEqual(cells[0], cells[1])
+        self.assertEqual(cells[2], cells[4])
+        self.assertEqual(sorted(set(cells)), list(range(max(cells) + 1)),
+                         "cells are packed densely from 0")
+        firsts = {c: g for g, c in reversed(list(enumerate(cells)))}
+        self.assertEqual(len({raw(g) for g in firsts.values()}), len(firsts),
+                         "a tile is stored twice")
+
     def test_map_records_the_geometry(self):
         gmap, _, _ = self.load([ROOM])
         self.assertEqual(gmap["tileset"], "isometric")

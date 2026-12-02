@@ -3,8 +3,8 @@
 
     make_isometric_tileset.py GLYPHS.tsv OUT_DIR
 
-Same input as make_tileset.py (cell index == glyph index, COLUMNS per row),
-written as
+Same input as make_tileset.py, written as an atlas of COLUMNS cells per row
+holding each distinct tile once (the glyph map's cells[glyph] says which) in
 
     OUT_DIR/tiles_isometric.png
     OUT_DIR/glyph_map_isometric.json
@@ -57,9 +57,9 @@ UNIT = math.hypot(FOOT_W / 2, FOOT_H / 2)    # on-screen length of one map step
 
 # Affine transforms (a, b, c, d, tx, ty): device = (a x + b y + tx, c x + d y + ty).
 IDENT = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
-# A 32px illustrated figure, feet at (16, 29), standing on ANCHOR.
+# An illustrated figure standing on ANCHOR.
 STAND = (ISO_SCALE, 0.0, 0.0, ISO_SCALE,
-         ANCHOR[0] - 16 * ISO_SCALE, ANCHOR[1] - 29 * ISO_SCALE)
+         ANCHOR[0] - il.FEET[0] * ISO_SCALE, ANCHOR[1] - il.FEET[1] * ISO_SCALE)
 # A 32px flat tile laid on the diamond: (0, 0) at the back corner, (32, 32) at
 # the front one.
 FLAT = (FOOT_W / 64.0, -FOOT_W / 64.0, FOOT_H / 64.0, FOOT_H / 64.0,
@@ -1061,20 +1061,29 @@ def cell_origin(index):
 
 
 def build(rows):
-    w, h = atlas_size(len(rows))
-    img = Image(w, h)
+    """(atlas, cells): each distinct tile is packed once, in order of first
+    use, and cells[glyph] names the one that glyph shows; most glyphs share
+    (a pet with its monster, objects of one class and colour ...)."""
     painter = Painter(rows)
-    stride = CELL * 4
+    tiles, index, cells = [], {}, [0] * len(rows)
     for r in rows:
-        x, y = cell_origin(int(r["glyph"]))
         data = painter.cell(r)
+        if data not in index:
+            index[data] = len(tiles)
+            tiles.append(data)
+        cells[int(r["glyph"])] = index[data]
+    w, h = atlas_size(len(tiles))
+    img = Image(w, h)
+    stride = CELL * 4
+    for i, data in enumerate(tiles):
+        x, y = cell_origin(i)
         for ty in range(CELL):
             o = ((y + ty) * w + x) * 4
             img.data[o:o + stride] = data[ty * stride:(ty + 1) * stride]
-    return img
+    return img, cells
 
 
-def write_map(path, rows):
+def write_map(path, rows, cells):
     """The glyph map: tile_atlas.gd's fields plus where the diamond sits."""
     data = {
         "tileset": "isometric",
@@ -1090,7 +1099,7 @@ def write_map(path, rows):
         "wall_height": WALL_H,
         "draw_order": "x+y",
         "floor_in_sprites": True,
-        "cells": list(range(len(rows))),
+        "cells": cells,
         "names": [r["name"] for r in rows],
     }
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
@@ -1103,11 +1112,11 @@ def main(argv):
         return 2
     rows = read_glyphs(argv[1])
     os.makedirs(argv[2], exist_ok=True)
-    img = build(rows)
+    img, cells = build(rows)
     write_png(os.path.join(argv[2], "tiles_isometric.png"), img)
-    write_map(os.path.join(argv[2], "glyph_map_isometric.json"), rows)
-    print("wrote %d isometric tiles (%dx%d) to %s" % (len(rows), img.width, img.height,
-                                                      argv[2]))
+    write_map(os.path.join(argv[2], "glyph_map_isometric.json"), rows, cells)
+    print("wrote %d glyphs as %d isometric tiles (%dx%d) to %s"
+          % (len(rows), max(cells) + 1, img.width, img.height, argv[2]))
     return 0
 
 
