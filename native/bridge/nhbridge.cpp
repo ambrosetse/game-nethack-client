@@ -157,8 +157,8 @@ bool start(const Config &cfg) {
     append_opt(opts, "race", cfg.race);
     append_opt(opts, "gender", cfg.gender);
     append_opt(opts, "alignment", cfg.align);
-    /* the frontend always shows the inventory panel, and the core only
-     * keeps it current (update_inventory at game start) with perm_invent;
+    /* the core sends the inventory at game start (update_inventory) only
+     * with perm_invent, and the frontend's inventory panel needs it then;
      * the caller's options come after, so "!perm_invent" there still wins */
     if (!opts.empty())
         opts += ",";

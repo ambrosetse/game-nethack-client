@@ -117,8 +117,10 @@ So names are translated in two parts:
   `You see here {1:t}.`, `{1:t} bites!`. Mark only the slots that hold a
   name: a `{n}` slot is copied as it is.
 
-`names.txt` is searched last, so a general name pattern such as
-`{1:d} {2:t}` never wins over a message pattern.
+`names.txt` is searched after the message and interface files, so a
+general name pattern such as `{1:d} {2:t}` never wins over a message
+pattern. Only `ui_fallback.txt` comes later. The order is
+`CATALOGUE_FILES` in `tools/build_core_text.py`.
 `godot/tests/core_text_fixture.txt` is a small worked example, and the cases
 in `godot/tests/core_text_cases.txt` show what it produces.
 
@@ -169,8 +171,8 @@ python3 tools/collect_i18n_misses.py         # needs `scons tests=yes`
 ```
 
 plays a fixed tour of the game (character selection, help, options, command
-lists, inventory, look, moves, ^X, a death and its disclosure) in each of the
-four languages and lists, per language, every line that came back still
+lists, inventory, look, moves, ^X, a death and its disclosure, and the death
+again for every role) in each of the four languages and lists, per language, every line that came back still
 English, in `build/i18n-misses/<lang>.txt`. Lines that stay English on
 purpose (people's names, paths, option names, command syntax, licences) are
 regular expressions in `i18n/miss_exempt.txt` and go to
