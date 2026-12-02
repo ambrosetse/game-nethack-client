@@ -100,3 +100,9 @@ real	zh_TW	It is written in the Book of Amaterasu Omikami:	天照大御神之書
 real	ko	It is written in the Book of Amaterasu Omikami:	아마테라스 오미카미의 책에 이렇게 쓰여 있다:
 real	ko	You are wielding a dagger.	단검을 장비하고 있다.
 real	ko	You are wielding a long sword.	롱소드를 장비하고 있다.
+real	zh_TW	Your hands tingle even more.	你的雙手更加刺痛了。
+real	ja	What do you want to ready? [abc or ?*]	何を準備する？ [abc or ?*]
+real	zh_CN	What do you want to dip the long sword into? [abc or ?*]	你要把长剑浸到什么里？ [abc or ?*]
+real	ko	What kinds of thing do you want to pick up? [$a%B or ?*]	어떤 종류의 물건을 집겠습니까? [$a%B or ?*]
+real	zh_TW	This newt corpse tastes terrible!	這個蠑螈的屍體難吃極了！
+real	ko	This jackal corpse is stringy.	이 자칼의 시체는 질기고 힘줄이 많다.

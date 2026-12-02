@@ -138,6 +138,11 @@ class Shadows:
         return re.compile("".join(out), re.S), kinds
 
     def lookup(self, s):
+        import build_core_text
+
+        if s in self.exact:
+            return True
+        s = build_core_text.normalise(s)
         if re.fullmatch(r"Zt\d+", s):
             return True
         if s in self.exact:
@@ -152,7 +157,10 @@ class Shadows:
     def translates(self, cap, depth):
         if self.lookup(cap):
             return True
-        if depth <= self.MAX_DEPTH and any(self.matches(rx, kinds, cap, depth)
+        import build_core_text
+
+        whole = build_core_text.normalise(cap)
+        if depth <= self.MAX_DEPTH and any(self.matches(rx, kinds, whole, depth)
                                            for _, _, rx, kinds in self.patterns):
             return True
         words = cap.split()

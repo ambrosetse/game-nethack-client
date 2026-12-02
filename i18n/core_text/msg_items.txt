@@ -97,6 +97,8 @@ What do you want to take off?|你要脫下什麼？|你要脱下什么？|무엇
 You don't have anything to take off.|你沒有可以脫下的東西。|你没有可以脱下的东西。|벗을 것이 없다.|脱ぐ物がない。
 You don't have anything else to take off.|你沒有其他可以脫下的東西了。|你没有其他可以脱下的东西了。|더 벗을 것이 없다.|他に脱ぐ物がない。
 You have nothing to take off.|你沒有東西可以脫下。|你没有东西可以脱下。|벗을 것이 없다.|脱ぐ物がない。
+What do you want to ready?|你要準備什麼？|你要准备什么？|무엇을 준비하겠습니까?|何を準備する？
+What do you want to fire?|你要發射什麼？|你要发射什么？|무엇을 발사하겠습니까?|何を発射する？
 What do you want to throw?|你要投擲什麼？|你要投掷什么？|무엇을 던지겠습니까?|何を投げる？
 You don't have anything to throw.|你沒有可以投擲的東西。|你没有可以投掷的东西。|던질 것이 없다.|投げる物がない。
 You don't have anything else to throw.|你沒有其他可以投擲的東西了。|你没有其他可以投掷的东西了。|더 던질 것이 없다.|他に投げる物がない。
@@ -495,6 +497,18 @@ This tripe ration is surprisingly good!|這份牛肚口糧意外地好吃！|这
 This {1:t} has no label.|這個{1}沒有標籤。|这个{1}没有标签。|이 {1}에는 라벨이 없다.|この{1}にはラベルがない。
 This {1:t} has no oil.|這個{1}沒有油。|这个{1}没有油。|이 {1}에는 기름이 없다.|この{1}には油がない。
 This {1:t} is already leashed.|這隻{1}已經拴上牽繩了。|这只{1}已经拴上牵绳了。|이 {1}은(는) 이미 목줄에 매여 있다.|この{1}はすでに引き綱でつながれている。
+This {1:t} tastes terrible!|這個{1}難吃極了！|这个{1}难吃极了！|이 {1}은(는) 끔찍한 맛이다!|この{1}はひどい味だ！
+This {1:t} tastes okay.|這個{1}味道還可以。|这个{1}味道还可以。|이 {1}은(는) 먹을 만하다.|この{1}はまあまあの味だ。
+This {1:t} is stringy.|這個{1}好多筋。|这个{1}好多筋。|이 {1}은(는) 질기고 힘줄이 많다.|この{1}は筋っぽい。
+This {1:t} is gamey.|這個{1}有股野味。|这个{1}有股野味。|이 {1}은(는) 누린내가 난다.|この{1}は獣臭い。
+This {1:t} is fatty.|這個{1}好油膩。|这个{1}好油腻。|이 {1}은(는) 기름지다.|この{1}は脂っこい。
+This {1:t} is tough.|這個{1}好硬。|这个{1}好硬。|이 {1}은(는) 질기다.|この{1}は硬い。
+The {1:t} tastes terrible!|{1}難吃極了！|{1}难吃极了！|{1}은(는) 끔찍한 맛이다!|{1}はひどい味だ！
+The {1:t} tastes okay.|{1}味道還可以。|{1}味道还可以。|{1}은(는) 먹을 만하다.|{1}はまあまあの味だ。
+The {1:t} is stringy.|{1}好多筋。|{1}好多筋。|{1}은(는) 질기고 힘줄이 많다.|{1}は筋っぽい。
+The {1:t} is gamey.|{1}有股野味。|{1}有股野味。|{1}은(는) 누린내가 난다.|{1}は獣臭い。
+The {1:t} is fatty.|{1}好油膩。|{1}好油腻。|{1}은(는) 기름지다.|{1}は脂っこい。
+The {1:t} is tough.|{1}好硬。|{1}好硬。|{1}은(는) 질기다.|{1}は硬い。
 This {1:t} is terrible!|這個{1}真難吃！|这个{1}真难吃！|이 {1}은(는) 끔찍한 맛이다!|この{1}はひどい味だ！
 This {1:t} is grody!|這個{1}真噁！|这个{1}真恶！|이 {1}은(는) 역겹다!|この{1}はキモい！
 This {1:t} is delicious!|這個{1}真好吃！|这个{1}真好吃！|이 {1}은(는) 맛있다!|この{1}はおいしい！
@@ -1492,7 +1506,7 @@ Eliminated {1:d} monsters.|消滅了 {1} 隻怪物。|消灭了 {1} 只怪物。
 You are carrying too much stuff to pick up {1:t} {2:t}.|你帶太多東西了，撿不起{1}{2}。|你带太多东西了，捡不起{1}{2}。|짐이 너무 많아서 {2}을(를) {1} 주울 수 없다.|荷物が多すぎて{2}を{1}拾えない。
 You are carrying too much stuff to pick up {1:t}.|你帶太多東西了，撿不起{1}。|你带太多东西了，捡不起{1}。|짐이 너무 많아 {1}을(를) 주울 수 없다.|荷物が多すぎて{1}を拾えない。
 
-# --- S14: reading scrolls, shirts and aprons (read.c) ----------------------
+# --- reading scrolls, shirts and aprons (read.c) ----------------------
 # Shirt, apron and candy-wrapper slogans are shown as "\"%s\"%s"; the two
 # quote rows let the slogan rows below translate inside them.
 "{1:t}."|「{1}。」|“{1}。”|"{1}."|「{1}。」
@@ -1696,11 +1710,11 @@ Your {1:t} begin to tingle.|你的{1}開始刺痛。|你的{1}开始刺痛。|{1
 Your {1:t} begin to glow purple.|你的{1}開始發出紫光。|你的{1}开始发出紫光。|{1}이(가) 보랏빛으로 빛나기 시작했다.|{1}が紫色に光り始めた。
 Your {1:t} begin to glow red.|你的{1}開始發出紅光。|你的{1}开始发出红光。|{1}이(가) 붉게 빛나기 시작했다.|{1}が赤く光り始めた。
 Your {1:t} begin to glow {2:t}.|你的{1}開始發出{2}的光。|你的{1}开始发出{2}的光。|{1}이(가) {2} 빛을 내기 시작했다.|{1}が{2}光を放ち始めた。
-Your {1:t} tingle{2:t}.|你的{1}刺痛{2}。|你的{1}刺痛{2}。|{1}이(가) 따끔거린다{2}.|{1}がチクチクする{2}。
 Your {1:t} tingle even more.|你的{1}更加刺痛了。|你的{1}更加刺痛了。|{1}이(가) 더욱 따끔거린다.|{1}がさらにチクチクする。
 Your {1:t} tingle even more sharply.|你的{1}更加劇烈地刺痛。|你的{1}更加剧烈地刺痛。|{1}이(가) 더욱 날카롭게 따끔거린다.|{1}がさらに鋭くチクチクする。
 Your {1:t} tingle {2:t} sharply.|你的{1}{2}劇烈地刺痛。|你的{1}{2}剧烈地刺痛。|{1}이(가) {2} 날카롭게 따끔거린다.|{1}が{2}鋭くチクチクする。
 Your {1:t} tingle very sharply.|你的{1}非常劇烈地刺痛。|你的{1}非常剧烈地刺痛。|{1}이(가) 매우 날카롭게 따끔거린다.|{1}がとても鋭くチクチクする。
+Your {1:t} tingle{2:t}.|你的{1}刺痛{2}。|你的{1}刺痛{2}。|{1}이(가) 따끔거린다{2}.|{1}がチクチクする{2}。
 Your {1:t} glow an even more brilliant red.|你的{1}發出更加耀眼的紅光。|你的{1}发出更加耀眼的红光。|{1}이(가) 더욱 눈부신 붉은빛으로 빛난다.|{1}がさらにまばゆい赤い光を放つ。
 Your {1:t} glow {2:t} brilliant {3:t}.|你的{1}發出{2}耀眼的{3}光芒。|你的{1}发出{2}耀眼的{3}光芒。|{1}이(가) {2} 눈부신 {3}으로 빛난다.|{1}が{2}まばゆい{3}光を放つ。
 Your {1:t} glow a brilliant red.|你的{1}發出耀眼的紅光。|你的{1}发出耀眼的红光。|{1}이(가) 눈부신 붉은빛으로 빛난다.|{1}がまばゆい赤い光を放つ。
@@ -1761,7 +1775,7 @@ junk mail addressed to the finder of the Eye of Larn|寄給拉恩之眼發現者
 maniacal laughter|瘋狂的笑聲|疯狂的笑声|광기 어린 웃음소리|狂気じみた笑い声
 sad wailing|悲傷的哭號|悲伤的哭号|슬픈 울부짖음|悲しげな泣き声
 
-# --- S14: applying tools (apply.c) -----------------------------------------
+# --- applying tools (apply.c) -----------------------------------------
 # camera, towel, blindfold, stethoscope
 You take a picture of {1:t} {2:t}.|你拍下了{1}{2}的照片。|你拍下了{1}{2}的照片。|{1} {2}의 사진을 찍었다.|{1}{2}の写真を撮った。
 Yecch! Your {1:t} {2:t} gunk on it!|噁！你的{1}{2}黏糊糊的東西！|恶！你的{1}{2}黏糊糊的东西！|우웩! {1}에 끈적이는 것이 {2}!|うえっ！{1}にべとべとが{2}！
@@ -2083,7 +2097,7 @@ You attach {1:d} candle to {2:t}.|你在{2}上插了{1}根蠟燭。|你在{2}上
 You attach {1:d} candles to {2:t}.|你在{2}上插了{1}根蠟燭。|你在{2}上插了{1}根蜡烛。|{2}에 양초 {1}개를 꽂았다.|{2}に蝋燭を{1}本取り付けた。
 an object on the {1:t}|{1}上的一個物體|{1}上的一个物体|{1} 위의 물체|{1}の上の物体
 
-# --- S14: eating (eat.c) ---------------------------------------------------
+# --- eating (eat.c) ---------------------------------------------------
 eat|吃|吃|먹기|食べる
 open|打開|打开|열기|開ける
 sacrifice|獻祭|献祭|제물로 바치기|生贄に捧げる
@@ -2185,9 +2199,6 @@ Oh wow, like, superior, man|哇喔，那個，超讚的，老兄|哇哦，那个
 Tokay|托凱葡萄酒|托凯葡萄酒|토카이|トカイ
 !#?&* elf kibble!|!#?&* 精靈狗糧！|!#?&* 精灵狗粮！|!#?&* 엘프 사료!|!#?&* エルフの餌！
 an orange|一個橘子|一个橘子|오렌지|オレンジ
-Ifatty|I好油膩|I好油腻|I기름지다|Iあぶらっこい
-Igamey|I有野味|I有野味|I누린내 난다|I獣臭い
-Istringy|I好多筋|I好多筋|I질기다|I筋っぽい
 Itough|I好硬|I好硬|I딱딱하다|I硬い
 # eating warnings ("The corpse smells like it could be tainted!  Eat it anyway?")
 {1:t} like {2:t} could be tainted!|{1}起來{2}好像腐壞了！|{1}起来{2}好像腐坏了！|{1} {2} 상한 것 같다!|{1}、{2}腐っているかもしれない！
@@ -2260,7 +2271,7 @@ can get telepathy|可以獲得心靈感應|可以获得心灵感应|텔레파시
 can get teleport|可以獲得傳送能力|可以获得传送能力|순간이동 능력을 얻을 수 있다|テレポート能力を得られる
 can get teleport control|可以獲得傳送控制|可以获得传送控制|순간이동 제어를 얻을 수 있다|テレポート制御を得られる
 
-# --- S14: potions and dipping (potion.c) -----------------------------------
+# --- potions and dipping (potion.c) -----------------------------------
 drink|喝|喝|마시기|飲む
 dip|浸泡|浸泡|담그기|浸す
 You feel less {1:t} now.|你現在覺得沒那麼{1}了。|你现在觉得没那么{1}了。|이제 덜 {1}.|もうそれほど{1}ない。
@@ -2358,7 +2369,9 @@ sleeping off a magical draught|睡著以消化魔法藥劑|睡着以消化魔法
 thrown potion|被投擲的藥水|被投掷的药水|던져진 물약|投げられた薬
 from {1:t} heat|因{1}高溫|因{1}高温|{1} 열기 때문에|{1}熱で
 # dipping
-What do you want to dip into? [abdeghjkmnpqstvwyzBCEFHIKLNOQRTUWXZ#-# or ?*]|你要浸泡到什麼裡？[abdeghjkmnpqstvwyzBCEFHIKLNOQRTUWXZ#-# 或 ?*]|你要浸泡到什么里？[abdeghjkmnpqstvwyzBCEFHIKLNOQRTUWXZ#-# 或 ?*]|무엇에 담그겠습니까? [abdeghjkmnpqstvwyzBCEFHIKLNOQRTUWXZ#-# 또는 ?*]|何に浸す？ [abdeghjkmnpqstvwyzBCEFHIKLNOQRTUWXZ#-# または ?*]
+What do you want to dip {1:t} into?|你要把{1}浸到什麼裡？|你要把{1}浸到什么里？|{1}을(를) 무엇에 담그겠습니까?|{1}を何に浸す？
+What do you want to dip into one of {1:t}?|你要把什麼浸到其中一瓶{1}裡？|你要把什么浸到其中一瓶{1}里？|{1} 중 하나에 무엇을 담그겠습니까?|{1}のひとつに何を浸す？
+What do you want to dip into {1:t}?|你要把什麼浸到{1}裡？|你要把什么浸到{1}里？|{1}에 무엇을 담그겠습니까?|{1}に何を浸す？
 dip {1:t} into|把{1}浸泡到|把{1}浸泡到|{1}을(를) 담글 곳:|{1}を浸す先：
 Dip {1:t} into the fountain?|要把{1}浸到噴泉裡嗎？|要把{1}浸到喷泉里吗？|{1}을(를) 분수에 담그겠습니까?|{1}を泉に浸しますか？
 Dip {1:t} into the sink?|要把{1}浸到水槽裡嗎？|要把{1}浸到水槽里吗？|{1}을(를) 싱크대에 담그겠습니까?|{1}を流し台に浸しますか？
@@ -2439,7 +2452,7 @@ vase|花瓶|花瓶|꽃병|花瓶
 vial|小瓶|小瓶|바이알|ガラス瓶
 wineskin|酒囊|酒囊|가죽 술부대|ワイン袋
 
-# --- S14: object handling (mkobj.c) ----------------------------------------
+# --- object handling (mkobj.c) ----------------------------------------
 # shopkeeper charges for altering an unpaid object (costly_alteration)
 "You {1:t} that {2:t}, you pay for it!"|「你{1}了那個{2}，你就得賠！」|“你{1}了那个{2}，你就得赔！”|"그 {2}을(를) {1}했으니 값을 치르시오!"|「その{2}を{1}したな、弁償してもらうぞ！」
 "You {1:t} those {2:t}, you pay for them!"|「你{1}了那些{2}，你就得賠！」|“你{1}了那些{2}，你就得赔！”|"그 {2}을(를) {1}했으니 값을 치르시오!"|「その{2}を{1}したな、弁償してもらうぞ！」
@@ -2507,14 +2520,14 @@ left ring|左手戒指|左手戒指|왼손 반지|左手の指輪
 right ring|右手戒指|右手戒指|오른손 반지|右手の指輪
 chained ball|拴著的鐵球|拴着的铁球|사슬에 묶인 쇠공|鎖付きの鉄球
 
-# --- S14: wands, spells and wishing (zap.c) --------------------------------
+# --- wands, spells and wishing (zap.c) --------------------------------
 zap|揮動|挥动|휘두르기|振る
 {1:t} looks{2:t} better.|{1}看起來{2}好了。|{1}看起来{2}好了。|{1}의 상태가 {2} 좋아 보인다.|{1}は{2}良くなったようだ。
 You are released {1:t}.|你被{1}釋放了。|你被{1}释放了。|{1} 풀려났다.|{1}解放された。
 from {1:t} grasp|從{1}的掌握中|从{1}的掌握中|{1} 손아귀에서|{1}の手から
 by your {1:t}|被你的{1}|被你的{1}|당신의 {1}에 의해|あなたの{1}によって
-{1:t} is not carrying anything{2:t}.|{1}身上沒帶任何東西{2}。|{1}身上没带任何东西{2}。|{1}은(는) 아무것도 갖고 있지 않다{2}.|{1}は何も持っていない{2}。
 {1:t} is not carrying anything besides you.|{1}身上除了你之外沒帶任何東西。|{1}身上除了你之外没带任何东西。|{1}은(는) 당신 말고는 아무것도 갖고 있지 않다.|{1}はあなた以外何も持っていない。
+{1:t} is not carrying anything{2:t}.|{1}身上沒帶任何東西{2}。|{1}身上没带任何东西{2}。|{1}은(는) 아무것도 갖고 있지 않다{2}.|{1}は何も持っていない{2}。
 besides you|除了你之外|除了你之外|당신 말고는|あなた以外
 comes alive|活了過來|活了过来|살아났다|生き返った
 {1:t} suddenly comes alive!|{1}突然活了過來！|{1}突然活了过来！|{1}이(가) 갑자기 살아났다!|{1}が突然生き返った！
@@ -2624,7 +2637,7 @@ five|五|五|다섯|五
 You feel {1:t} headed.|你覺得頭{1}。|你觉得头{1}。|머리가 {1}.|頭が{1}。
 You feel light headed.|你覺得頭暈。|你觉得头晕。|머리가 어지럽다.|頭がくらくらする。
 
-# --- S14: inventory (invent.c) ---------------------------------------------
+# --- inventory (invent.c) ---------------------------------------------
 adjust|調整|调整|조정|調整
 split|分開|分开|나누기|分ける
 You feel|你感覺到|你感觉到|느낌이 든다|感じる
@@ -2662,7 +2675,11 @@ open drawbridge portcullis|打開的吊橋閘門|打开的吊桥闸门|열린 �
 a {1:t} cloud|一團{1}雲|一团{1}云|{1} 구름|{1}雲
 {1:t}altar to {2:t} ({3:t})|{1}{2}的祭壇（{3}）|{1}{2}的祭坛（{3}）|{1}{2}의 제단 ({3})|{1}{2}の祭壇（{3}）
 # choosing objects (getobj)
-What kinds of thing do you want to {1:t}? [{2}]|你要{1}哪類東西？[{2}]|你要{1}哪类东西？[{2}]|어떤 종류의 물건을 {1}? [{2}]|どの種類の物を{1}？ [{2}]
+What kinds of thing do you want to pick up?|你要撿起哪類東西？|你要捡起哪类东西？|어떤 종류의 물건을 집겠습니까?|どの種類の物を拾う？
+What kinds of thing do you want to drop?|你要丟下哪類東西？|你要丢下哪类东西？|어떤 종류의 물건을 버리겠습니까?|どの種類の物を置く？
+What kinds of thing do you want to put in?|你要放入哪類東西？|你要放入哪类东西？|어떤 종류의 물건을 넣겠습니까?|どの種類の物を入れる？
+What kinds of thing do you want to take out?|你要取出哪類東西？|你要取出哪类东西？|어떤 종류의 물건을 꺼내겠습니까?|どの種類の物を取り出す？
+What kinds of thing do you want to {1:t}?|你要{1}哪類東西？|你要{1}哪类东西？|어떤 종류의 물건을 {1}?|どの種類の物を{1}？
 [{1} or ?*]|[{1} 或 ?*]|[{1} 或 ?*]|[{1} 또는 ?*]|[{1} または ?*]
 You don't have anything {1:t}to {2:t}.|你沒有{1}可以{2}的東西。|你没有{1}可以{2}的东西。|{1}{2} 것이 없다.|{1}{2}物がない。
 You have nothing to {1:t}.|你沒有東西可以{1}。|你没有东西可以{1}。|{1} 것이 없다.|{1}物がない。
@@ -2728,7 +2745,7 @@ any or all of them|其中任何一個或全部|其中任何一个或全部|그�
 reroll another character|重新擲骰另一個角色|重新掷骰另一个角色|다른 캐릭터 다시 굴리기|別のキャラクターを振り直す
 start the game with this character|用這個角色開始遊戲|用这个角色开始游戏|이 캐릭터로 게임 시작|このキャラクターでゲームを始める
 
-# --- S14: picking up, looting and containers (pickup.c) --------------------
+# --- picking up, looting and containers (pickup.c) --------------------
 stash|收納|收纳|넣기|しまう
 tip|倒出|倒出|쏟기|ひっくり返す
 Pick up|撿起|捡起|줍기|拾う
@@ -2863,7 +2880,7 @@ tipping a container|倒出容器|倒出容器|용기 쏟기|容器をひっく�
 both reversed;|兩者都顛倒了；|两者都颠倒了；|둘 다 뒤집혔다;|両方とも逆になった；
 a container|一個容器|一个容器|용기|容器
 
-# --- S14: wearing and removing (do_wear.c) ---------------------------------
+# --- wearing and removing (do_wear.c) ---------------------------------
 wear|穿戴|穿戴|착용|着る
 put on|戴上|戴上|끼기|はめる
 take off|脫下|脱下|벗기|脱ぐ
@@ -2958,7 +2975,7 @@ Your {1:t} turn to dust and fall to the floor!|你的{1}化為塵土，掉到地
 Your {1:t} turns to dust and falls to the ground!|你的{1}化為塵土，掉到地上！|你的{1}化为尘土，掉到地上！|{1}이(가) 먼지가 되어 땅으로 떨어졌다!|{1}は塵になって地面に落ちた！
 Your {1:t} turn to dust and fall to the ground!|你的{1}化為塵土，掉到地上！|你的{1}化为尘土，掉到地上！|{1}이(가) 먼지가 되어 땅으로 떨어졌다!|{1}は塵になって地面に落ちた！
 
-# --- S14: artifacts (artifact.c) -------------------------------------------
+# --- artifacts (artifact.c) -------------------------------------------
 invoke|發動|发动|발동|発動
 charge|充能|充能|충전|充填
 You are blasted by {1:t} power!|你被{1}力量轟擊了！|你被{1}力量轰击了！|{1} 힘에 강타당했다!|{1}力に打ちのめされた！
@@ -3040,7 +3057,7 @@ like fire|像火一樣|像火一样|불처럼|火のように
 {1:t} stops {2:t}.|{1}停止{2}。|{1}停止{2}。|{1}이(가) {2}을(를) 멈췄다.|{1}は{2}のをやめた。
 {1:t} stops glowing.|{1}停止發光了。|{1}停止发光了。|{1}이(가) 빛나기를 멈췄다.|{1}は光るのをやめた。
 {1:t} stops quivering.|{1}停止顫動了。|{1}停止颤动了。|{1}이(가) 떨림을 멈췄다.|{1}は震えるのをやめた。
-quiver|顫動|颤动|떨린다|震える
+quiver|箭袋|箭袋|화살통|矢筒
 flicker|閃爍|闪烁|깜박인다|ちらつく
 gleam|閃耀|闪耀|번득인다|きらめく
 glimmer|微光閃爍|微光闪烁|희미하게 빛난다|ほのかに光る
@@ -3057,7 +3074,7 @@ in a shop|在商店裡|在商店里|가게 안에|店の中に
 on the floor|在地板上|在地板上|바닥에|床に
 hero knows;|英雄知道；|英雄知道；|영웅이 알고 있다;|英雄は知っている；
 vaporizes part of|汽化了一部分|汽化了一部分|일부를 증발시켰다:|の一部を蒸発させた
-# --- S14: wielding (wield.c) ----------------------------------------------
+# --- wielding (wield.c) ----------------------------------------------
 wield|揮舞|挥舞|장비|装備する
 You cannot wield a two-handed sword while wearing a shield.|你戴著盾牌時無法揮舞雙手劍。|你戴着盾牌时无法挥舞双手剑。|방패를 착용한 채로는 양손검을 들 수 없다.|盾を装備したまま両手剣は使えない。
 You cannot wield a two-handed axe while wearing a shield.|你戴著盾牌時無法揮舞雙手斧。|你戴着盾牌时无法挥舞双手斧。|방패를 착용한 채로는 양손 도끼를 들 수 없다.|盾を装備したまま両手斧は使えない。
@@ -3135,7 +3152,7 @@ That is your secondary weapon. Ready {1:t} instead?|那是你的副手武器。�
 {1:t} {2:d} {3:t}. Ready {4:d} of them?|{1} {2} {3}。要準備其中 {4} 個嗎？|{1} {2} {3}。要准备其中 {4} 个吗？|{1} {3} {2}개. 그중 {4}개를 준비하겠습니까?|{1}{3}を {2} 個。そのうち {4} 個を構えますか？
 wielding {1:t} bare-handed|赤手握著{1}|赤手握着{1}|{1}을(를) 맨손으로 쥠|{1}を素手で握って
 
-# --- S14: musical instruments (music.c) ------------------------------------
+# --- musical instruments (music.c) ------------------------------------
 {1:t} freezes, then sways with the music, and now seems quieter.|{1}僵住了，然後隨著音樂搖擺，現在似乎安靜多了。|{1}僵住了，然后随着音乐摇摆，现在似乎安静多了。|{1}이(가) 굳더니 음악에 맞춰 몸을 흔들고, 이제 얌전해진 것 같다.|{1}は固まり、音楽に合わせて揺れ、今はおとなしくなったようだ。
 {1:t} freezes, then sways with the music{2:t}.|{1}僵住了，然後隨著音樂搖擺{2}。|{1}僵住了，然后随着音乐摇摆{2}。|{1}이(가) 굳더니 음악에 맞춰 몸을 흔든다{2}.|{1}は固まり、それから音楽に合わせて揺れた{2}。
 {1:t} freezes, then sways with the music.|{1}僵住了，然後隨著音樂搖擺。|{1}僵住了，然后随着音乐摇摆。|{1}이(가) 굳더니 음악에 맞춰 몸을 흔든다.|{1}は固まり、それから音楽に合わせて揺れた。
@@ -3145,8 +3162,8 @@ You hear the rattle of battle gear being readied.|你聽到戰鬥裝備整備時
 KADOOM! The boulder falls into a chasm{1:t}!|轟隆！巨石掉進了裂縫{1}！|轰隆！巨石掉进了裂缝{1}！|쿠쿵! 바위가 틈으로 떨어졌다{1}!|ドドーン！岩が裂け目に落ちた{1}！
 The fountain falls{1:t}.|噴泉塌了{1}。|喷泉塌了{1}。|분수가 무너졌다{1}.|泉が崩れた{1}。
 The kitchen sink falls{1:t}.|流理台塌了{1}。|洗碗池塌了{1}。|싱크대가 무너졌다{1}.|流し台が崩れた{1}。
-The {1:t} altar falls{2:t}.|{1}祭壇塌了{2}。|{1}祭坛塌了{2}。|{1} 제단이 무너졌다{2}.|{1}祭壇が崩れた{2}。
 The {1:t} altar falls into a chasm.|{1}祭壇塌進了裂縫。|{1}祭坛塌进了裂缝。|{1} 제단이 틈으로 무너졌다.|{1}祭壇が裂け目に崩れ落ちた。
+The {1:t} altar falls{2:t}.|{1}祭壇塌了{2}。|{1}祭坛塌了{2}。|{1} 제단이 무너졌다{2}.|{1}祭壇が崩れた{2}。
 The headstone topples{1:t}.|墓碑倒了{1}。|墓碑倒了{1}。|묘비가 넘어졌다{1}.|墓石が倒れた{1}。
 The throne falls{1:t}.|王座塌了{1}。|王座塌了{1}。|왕좌가 무너졌다{1}.|玉座が崩れた{1}。
 into a chasm|掉進了裂縫|掉进了裂缝|틈으로|裂け目に
@@ -3196,7 +3213,7 @@ slow two|慢二拍|慢二拍|슬로우 투|スロー・ツー
 stepper|踏步節奏|踏步节奏|스테퍼|ステッパー
 train|火車節奏|火车节奏|트레인|トレイン
 triple stroke roll|三擊滾奏|三击滚奏|트리플 스트로크 롤|トリプルストロークロール
-# --- S14: monster armour and shine (worn.c) --------------------------------
+# --- monster armour and shine (worn.c) --------------------------------
 {1:t} is suddenly moving {2:t}faster.|{1}突然移動得{2}更快了。|{1}突然移动得{2}更快了。|{1}이(가) 갑자기 {2}더 빨리 움직인다.|{1}は突然{2}速く動き出した。
 {1:t} seems to be moving {2:t}slower.|{1}似乎移動得{2}更慢了。|{1}似乎移动得{2}更慢了。|{1}이(가) {2}더 느리게 움직이는 것 같다.|{1}は{2}遅く動いているようだ。
 {1:t} seems to be moving much slower.|{1}似乎移動得慢多了。|{1}似乎移动得慢多了。|{1}이(가) 훨씬 더 느리게 움직이는 것 같다.|{1}はずっと遅く動いているようだ。
@@ -3231,7 +3248,7 @@ removes {1:t} and|取下{1}並且|取下{1}并且|{1}을(를) 벗고|{1}を外�
 and without|而且沒有|而且没有|그리고 없이|そして～なしで
 while wearing shield|戴著盾牌時|戴着盾牌时|방패를 착용한 채로|盾を装備したまま
 without two weapon attacks|沒有雙武器攻擊|没有双武器攻击|쌍수 공격 없이|二刀流攻撃なしで
-# --- S14: magic markers (write.c) ------------------------------------------
+# --- magic markers (write.c) ------------------------------------------
 write on|寫在|写在|쓸 곳|書く対象
 What type of {1:t} do you want to write?|你要寫哪一種{1}？|你要写哪一种{1}？|어떤 종류의 {1}을(를) 쓰겠습니까?|どの種類の{1}を書く？
 What type of scroll do you want to write?|你要寫哪一種卷軸？|你要写哪一种卷轴？|어떤 종류의 두루마리를 쓰겠습니까?|どの種類の巻物を書く？
@@ -3255,13 +3272,13 @@ Oops! {1:t} out of your grasp!|糟糕！{1}從你手中！|糟糕！{1}从你手
 Oops! The {1:t} slips out of your grasp!|糟糕！{1}從你手中滑落了！|糟糕！{1}从你手中滑落了！|이런! {1}이(가) 손에서 미끄러져 빠졌다!|おっと！{1}が手から滑り落ちた！
 Oops! The {1:t} slip out of your grasp!|糟糕！{1}從你手中滑落了！|糟糕！{1}从你手中滑落了！|이런! {1}이(가) 손에서 미끄러져 빠졌다!|おっと！{1}が手から滑り落ちた！
 {1:t} was here!|{1}到此一遊！|{1}到此一游！|{1} 다녀감!|{1}参上！
-# --- S14: discoveries (o_init.c) -------------------------------------------
+# --- discoveries (o_init.c) -------------------------------------------
 haven't discovered any {1:t} yet.|還沒發現任何{1}。|还没发现任何{1}。|아직 {1}을(를) 하나도 발견하지 못했다.|まだ{1}を一つも発見していない。
 You haven't discovered any {1:t} yet.|你還沒發現任何{1}。|你还没发现任何{1}。|아직 {1}을(를) 하나도 발견하지 못했다.|まだ{1}を一つも発見していない。
 [{1}] called|[{1}] 稱為|[{1}] 称为|[{1}] 이름:|[{1}] 呼び名：
 Discovered {1:t} in {2:t}|在{2}中發現了{1}|在{2}中发现了{1}|{2}에서 {1}을(를) 발견|{2}で{1}を発見
 'sortloot' order|「sortloot」順序|“sortloot”顺序|'sortloot' 순서|「sortloot」順
-# --- S14: leftovers (eat.c, decl.c, botl.c, do.c, pickup.c, trap.c) -------
+# --- leftovers (eat.c, decl.c, botl.c, do.c, pickup.c, trap.c) -------
 Satiated|飽足|饱足|배부름|満腹
 Hungry|飢餓|饥饿|배고픔|空腹
 Weak|虛弱|虚弱|허약|衰弱
