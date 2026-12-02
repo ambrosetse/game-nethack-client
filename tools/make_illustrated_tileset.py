@@ -101,6 +101,10 @@ class Canvas:
         else:
             self.px = [[fill[0], fill[1], fill[2], 1.0] for _ in range(TILE * TILE)]
 
+    def blank(self):
+        """An empty canvas of the same kind, for a part drawn then layered."""
+        return Canvas()
+
     def copy(self):
         c = Canvas.__new__(Canvas)
         c.px = [p[:] for p in self.px]
@@ -1108,7 +1112,7 @@ def centaur(cv, cloth, n):
     stroke(cv, 5, 17, 3.5, 25, 2.4, mul(body, 0.55))
     legs4(cv, (7.5, 9.5, 17, 19), 20, 28, 2.4, body)
     ball(cv, 13, 19, 8, 4.4, body)
-    sub = Canvas()
+    sub = cv.blank()
     h = humanoid(sub, cloth, 0.72, belt=False, weapon="bow" if "forest" in n else "spear",
                  hair=HAIR, boots=None)
     cv.layer(sub, 4, -6)
@@ -1135,7 +1139,7 @@ def skeleton(cv, col):
 
 
 def two_headed(cv, cloth, skin):
-    sub = Canvas()
+    sub = cv.blank()
     humanoid(sub, cloth, 1.08, True, skin, weapon="club", boots=None, tusks=True)
     cv.layer(sub)
     for hx in (12, 20):

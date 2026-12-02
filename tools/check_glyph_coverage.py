@@ -4,8 +4,9 @@
     check_glyph_coverage.py GLYPHS.tsv TILES_DIR
 
 For each tileset found in TILES_DIR (tiles.png + glyph_map.json, and
-tiles_classic.png + glyph_map_classic.json and tiles_illustrated.png +
-glyph_map_illustrated.json when present) check that
+tiles_classic.png + glyph_map_classic.json, tiles_illustrated.png +
+glyph_map_illustrated.json and tiles_isometric.png + glyph_map_isometric.json
+when present) check that
 
   * the map lists exactly as many glyphs as the core reports,
   * every glyph's cell lies inside the atlas,
@@ -65,7 +66,8 @@ def main(argv):
     rows = mt.read_glyphs(argv[1])
     sets = [("tiles.png", "glyph_map.json")]
     for png, gmap in (("tiles_classic.png", "glyph_map_classic.json"),
-                      ("tiles_illustrated.png", "glyph_map_illustrated.json")):
+                      ("tiles_illustrated.png", "glyph_map_illustrated.json"),
+                      ("tiles_isometric.png", "glyph_map_isometric.json")):
         if os.path.exists(os.path.join(argv[2], gmap)):
             sets.append((png, gmap))
     failed = False

@@ -68,6 +68,7 @@ jobs:
           build/${{ matrix.platform }}/nethack_native_test --dump-glyphs build/GLYPHS.tsv
           python tools/make_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/make_illustrated_tileset.py build/GLYPHS.tsv build/tiles-regen
+          python tools/make_isometric_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/convert_share_tiles.py build/GLYPHS.tsv thirdparty/NetHack/win/share build/tiles-regen
           cp build/GLYPHS.tsv build/tiles-regen/
 
