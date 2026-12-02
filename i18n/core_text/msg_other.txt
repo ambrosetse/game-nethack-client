@@ -877,6 +877,268 @@ a doodad|一個小玩意|一个小玩意|자그마한 물건|ちょっとした�
 cloud dissipates|雲霧消散了|云雾消散了|구름이 흩어졌다|雲が消えた
 blood coagulates|血液凝固了|血液凝固了|피가 굳었다|血が固まった
 
+# --- polyself.c: body parts of other forms, for {n:t} slots ---
+abdomen|腹部|腹部|복부|腹部
+anal fin|臀鰭|臀鳍|뒷지느러미|しりびれ
+anal fins|臀鰭|臀鳍|뒷지느러미|しりびれ
+anterior segment|前體節|前体节|앞마디|前体節
+anterior segments|前體節|前体节|앞마디|前体節
+appendage|附肢|附肢|부속지|付属肢
+appendages|附肢|附肢|부속지|付属肢
+bill|鳥喙|鸟喙|부리|くちばし
+book lung|書肺|书肺|책허파|書肺
+book lungs|書肺|书肺|책허파|書肺
+cap area|菌傘|菌伞|갓 부분|かさの部分
+caudal fin|尾鰭|尾鳍|꼬리지느러미|尾びれ
+center|中心|中心|중심|中心
+central core|中心核|中心核|중심핵|中心核
+cephalothorax|頭胸部|头胸部|머리가슴|頭胸部
+cerebral area|腦部區域|脑部区域|뇌 부분|脳の部分
+cilia|纖毛|纤毛|섬모|繊毛
+claw|爪|爪|발톱|爪
+claws|爪|爪|발톱|爪
+claw tip|爪尖|爪尖|발톱 끝|爪の先
+claw tips|爪尖|爪尖|발톱 끝|爪の先
+clitellum|環帶|环带|환대|環帯
+currents|氣流|气流|흐름|流れ
+dark spot|暗斑|暗斑|검은 점|暗い斑点
+dark spots|暗斑|暗斑|검은 점|暗い斑点
+digestive tract|消化道|消化道|소화관|消化管
+dorsal fin|背鰭|背鳍|등지느러미|背びれ
+edge|邊緣|边缘|가장자리|縁
+equator|赤道|赤道|적도|赤道
+fin|鰭|鳍|지느러미|ひれ
+fins|鰭|鳍|지느러미|ひれ
+forked tongue|分岔的舌頭|分岔的舌头|갈라진 혀|二股の舌
+front|前端|前端|앞부분|前面
+gill|鰓|鳃|아가미|えら
+gills|鰓|鳃|아가미|えら
+grasp|抓握|抓握|붙잡는 부분|つかむ部分
+hemolymph|血淋巴|血淋巴|혈림프|血リンパ
+hoof tip|蹄尖|蹄尖|발굽 끝|蹄の先
+hoof tips|蹄尖|蹄尖|발굽 끝|蹄の先
+hypha|菌絲|菌丝|균사|菌糸
+hyphae|菌絲|菌丝|균사|菌糸
+hyphas|菌絲|菌丝|균사|菌糸
+interior|內部|内部|내부|内部
+juices|汁液|汁液|체액|体液
+labrum|上唇|上唇|윗입술|上唇
+large scale|大鱗片|大鳞片|큰 비늘|大きな鱗
+large scales|大鱗片|大鳞片|큰 비늘|大きな鱗
+large scale tip|大鱗片尖端|大鳞片尖端|큰 비늘 끝|大きな鱗の先
+large scale tips|大鱗片尖端|大鳞片尖端|큰 비늘 끝|大きな鱗の先
+leading edge|前緣|前缘|앞 가장자리|前縁
+length|身長|身长|몸길이|胴
+life force|生命力|生命力|생명력|生命力
+light sensitive cell|感光細胞|感光细胞|감광 세포|感光細胞
+light sensitive cells|感光細胞|感光细胞|감광 세포|感光細胞
+lower appendage|下附肢|下附肢|아래 부속지|下部付属肢
+lower appendages|下附肢|下附肢|아래 부속지|下部付属肢
+lower current|下層氣流|下层气流|아래 흐름|下層の流れ
+lower currents|下層氣流|下层气流|아래 흐름|下層の流れ
+lower pseudopod|下偽足|下伪足|아래 위족|下部の仮足
+lower pseudopods|下偽足|下伪足|아래 위족|下部の仮足
+lower tentacle|下觸手|下触手|아래 촉수|下部の触手
+lower tentacles|下觸手|下触手|아래 촉수|下部の触手
+lower tentacle tip|下觸手尖端|下触手尖端|아래 촉수 끝|下部の触手の先
+lower tentacle tips|下觸手尖端|下触手尖端|아래 촉수 끝|下部の触手の先
+middle|中段|中段|가운데|真ん中
+minor current|小氣流|小气流|작은 흐름|小さな流れ
+minor currents|小氣流|小气流|작은 흐름|小さな流れ
+mycelium|菌絲體|菌丝体|균사체|菌糸体
+nostril|鼻孔|鼻孔|콧구멍|鼻孔
+olfactory nerve|嗅覺神經|嗅觉神经|후각 신경|嗅神経
+optic nerve|視神經|视神经|시신경|視神経
+optic nerves|視神經|视神经|시신경|視神経
+pectoral fin|胸鰭|胸鳍|가슴지느러미|胸びれ
+pectoral fins|胸鰭|胸鳍|가슴지느러미|胸びれ
+pedipalp|觸肢|触肢|더듬이다리|触肢
+pedipalps|觸肢|触肢|더듬이다리|触肢
+peduncle|尾柄|尾柄|꼬리자루|尾柄
+pelvic axillary|腹鰭腋|腹鳍腋|배지느러미 겨드랑이|腹びれの付け根
+pelvic fin|腹鰭|腹鳍|배지느러미|腹びれ
+pelvic fins|腹鰭|腹鳍|배지느러미|腹びれ
+posterior|後端|后端|뒷부분|後部
+posterior segment|後體節|后体节|뒷마디|後体節
+posterior segments|後體節|后体节|뒷마디|後体節
+posterior setae|後剛毛|后刚毛|뒤쪽 강모|後部の剛毛
+premaxillary|前上頜|前上颌|앞위턱|前上顎
+prostomium|口前葉|口前叶|구전엽|口前葉
+pseudopod extension|偽足延伸|伪足延伸|위족 끝자락|仮足の先端部
+pseudopod extensions|偽足延伸|伪足延伸|위족 끝자락|仮足の先端部
+pseudopod extremity|偽足末端|伪足末端|위족 말단|仮足の末端
+pseudopod extremities|偽足末端|伪足末端|위족 말단|仮足の末端
+pseudopod root|偽足根部|伪足根部|위족 뿌리|仮足の根元
+pseudopods|偽足|伪足|위족|仮足
+rear claw tip|後爪尖|后爪尖|뒷발톱 끝|後ろ爪の先
+rear claw tips|後爪尖|后爪尖|뒷발톱 끝|後ろ爪の先
+rear hoof tip|後蹄尖|后蹄尖|뒷발굽 끝|後ろ蹄の先
+rear hoof tips|後蹄尖|后蹄尖|뒷발굽 끝|後ろ蹄の先
+rear paw|後掌|后掌|뒷발|後ろ足
+rear paws|後掌|后掌|뒷발|後ろ足
+rear region|後部|后部|뒷부분|後部
+rear regions|後部|后部|뒷부분|後部
+rear scale|後鱗片|后鳞片|뒤 비늘|後ろの鱗
+rear scales|後鱗片|后鳞片|뒤 비늘|後ろの鱗
+region|區域|区域|영역|領域
+regions|區域|区域|영역|領域
+retina|視網膜|视网膜|망막|網膜
+rhizome|根莖|根茎|뿌리줄기|根茎
+rhizomes|根莖|根茎|뿌리줄기|根茎
+rhizome tip|根莖尖端|根茎尖端|뿌리줄기 끝|根茎の先
+rhizome tips|根莖尖端|根茎尖端|뿌리줄기 끝|根茎の先
+ripples|波紋|波纹|물결|波紋
+root|根|根|뿌리|根
+roots|根|根|뿌리|根
+scale gap|鱗片間隙|鳞片间隙|비늘 틈|鱗の隙間
+scales|鱗片|鳞片|비늘|鱗
+segment|體節|体节|마디|体節
+segments|體節|体节|마디|体節
+sensor|感應器|感应器|감지기|感覚器
+setae|剛毛|刚毛|강모|剛毛
+skin|皮膚|皮肤|피부|皮膚
+stalk|菌柄|菌柄|자루|柄
+strand|菌索|菌索|가닥|菌糸束
+strands|菌索|菌索|가닥|菌糸束
+surface|表面|表面|표면|表面
+swirl|渦旋|涡旋|소용돌이|渦
+swirls|渦旋|涡旋|소용돌이|渦
+tarsus|跗節|跗节|발목마디|跗節
+tarsi|跗節|跗节|발목마디|跗節
+tentacle tip|觸手尖端|触手尖端|촉수 끝|触手の先
+tentacle tips|觸手尖端|触手尖端|촉수 끝|触手の先
+vestigial limb|退化的肢體|退化的肢体|흔적 기관|退化した肢
+vestigial limbs|退化的肢體|退化的肢体|흔적 기관|退化した肢
+visual area|視覺區|视觉区|시각 부분|視覚部
+wing tip|翼尖|翼尖|날개 끝|翼の先
+wing tips|翼尖|翼尖|날개 끝|翼の先
+mystery part|神秘部位|神秘部位|정체불명의 부위|謎の部位
+
+# --- polyself.c: polymorph messages ---
+Become {1:t}?|要變成{1}嗎？|要变成{1}吗？|{1}(으)로 변하겠습니까?|{1}になりますか？
+Gazing at the awake {1:t} is not a very good idea.|凝視醒著的{1}可不是什麼好主意。|凝视醒着的{1}可不是什么好主意。|깨어 있는 {1}을(를) 응시하는 건 그다지 좋은 생각이 아니다.|起きている{1}を見つめるのはあまり良い考えではない。
+Hiding under {1:t} corpse is a fatal mistake...|躲在{1}屍體底下是個致命的錯誤……|躲在{1}尸体底下是个致命的错误……|{1} 시체 밑에 숨은 것은 치명적인 실수였다...|{1}の死体の下に隠れたのは致命的な過ちだった……
+Hiding under {1:t} corpses is a fatal mistake...|躲在{1}屍體底下是個致命的錯誤……|躲在{1}尸体底下是个致命的错误……|{1} 시체들 밑에 숨은 것은 치명적인 실수였다...|{1}の死体の下に隠れたのは致命的な過ちだった……
+Hiding under {1:t} is a fatal mistake...|躲在{1}底下是個致命的錯誤……|躲在{1}底下是个致命的错误……|{1} 밑에 숨은 것은 치명적인 실수였다...|{1}の下に隠れたのは致命的な過ちだった……
+hiding under {1:t} corpse|躲在{1}屍體底下|躲在{1}尸体底下|{1} 시체 밑에 숨어 있다가|{1}の死体の下に隠れていて
+hiding under {1:t} corpses|躲在{1}屍體底下|躲在{1}尸体底下|{1} 시체들 밑에 숨어 있다가|{1}の死体の下に隠れていて
+hiding under {1:t}|躲在{1}底下|躲在{1}底下|{1} 밑에 숨어 있다가|{1}の下に隠れていて
+No longer petrify-resistant, you touch {1:t}.|不再具有石化抗性的你碰到了{1}。|不再具有石化抗性的你碰到了{1}。|더 이상 석화 저항이 없는 당신은 {1}을(를) 만졌다.|もはや石化耐性のないあなたは{1}に触れた。
+Really confuse {1:t}?|真的要讓{1}陷入混亂嗎？|真的要让{1}陷入混乱吗？|정말 {1}을(를) 혼란시키겠습니까?|本当に{1}を混乱させますか？
+The web is swept away!|蛛網被掃除了！|蛛网被扫除了！|거미줄이 쓸려 나갔다!|蜘蛛の巣は払いのけられた！
+The web ignites and is swept away!|蛛網著火並被掃除了！|蛛网着火并被扫除了！|거미줄이 불붙더니 쓸려 나갔다!|蜘蛛の巣は燃え上がって払いのけられた！
+The web fries and is swept away!|蛛網被烤焦並被掃除了！|蛛网被烤焦并被扫除了！|거미줄이 타들어 가더니 쓸려 나갔다!|蜘蛛の巣は焦げて払いのけられた！
+The web freezes, shatters and is swept away!|蛛網結凍、碎裂並被掃除了！|蛛网结冻、碎裂并被扫除了！|거미줄이 얼어붙고 산산조각 나더니 쓸려 나갔다!|蜘蛛の巣は凍りつき、砕けて払いのけられた！
+The web {1}is swept away!|蛛網{1}被掃除了！|蛛网{1}被扫除了！|거미줄이 {1}쓸려 나갔다!|蜘蛛の巣は{1}払いのけられた！
+Use the command #monster to use your breath weapon.|使用 #monster 指令來使用你的吐息武器。|使用 #monster 命令来使用你的吐息武器。|#monster 명령으로 브레스 무기를 사용하세요.|#monster コマンドでブレス攻撃が使える。
+Use the command #monster to spit venom.|使用 #monster 指令來吐出毒液。|使用 #monster 命令来吐出毒液。|#monster 명령으로 독을 뱉으세요.|#monster コマンドで毒を吐ける。
+Use the command #monster to remove an iron ball.|使用 #monster 指令來移除鐵球。|使用 #monster 命令来移除铁球。|#monster 명령으로 쇠공을 떼어 내세요.|#monster コマンドで鉄球を外せる。
+Use the command #monster to gaze at monsters.|使用 #monster 指令來凝視怪物。|使用 #monster 命令来凝视怪物。|#monster 명령으로 괴물을 응시하세요.|#monster コマンドで怪物をにらめる。
+Use the command #monster to hide or to spin a web.|使用 #monster 指令來躲藏或結網。|使用 #monster 命令来躲藏或结网。|#monster 명령으로 숨거나 거미줄을 치세요.|#monster コマンドで隠れたり巣を張ったりできる。
+Use the command #monster to hide.|使用 #monster 指令來躲藏。|使用 #monster 命令来躲藏。|#monster 명령으로 숨으세요.|#monster コマンドで隠れられる。
+Use the command #monster to spin a web.|使用 #monster 指令來結網。|使用 #monster 命令来结网。|#monster 명령으로 거미줄을 치세요.|#monster コマンドで巣を張れる。
+Use the command #monster to summon help.|使用 #monster 指令來召喚援助。|使用 #monster 命令来召唤援助。|#monster 명령으로 도움을 부르세요.|#monster コマンドで助けを呼べる。
+Use the command #monster to multiply in a fountain.|使用 #monster 指令在噴泉中繁殖。|使用 #monster 命令在喷泉中繁殖。|#monster 명령으로 분수에서 번식하세요.|#monster コマンドで泉の中で増殖できる。
+Use the command #monster to use your horn.|使用 #monster 指令來使用你的角。|使用 #monster 命令来使用你的角。|#monster 명령으로 뿔을 사용하세요.|#monster コマンドで角が使える。
+Use the command #monster to emit a mental blast.|使用 #monster 指令來發出精神衝擊。|使用 #monster 命令来发出精神冲击。|#monster 명령으로 정신 파동을 방출하세요.|#monster コマンドで精神波を放てる。
+Use the command #monster to shriek.|使用 #monster 指令來尖叫。|使用 #monster 命令来尖叫。|#monster 명령으로 비명을 지르세요.|#monster コマンドで金切り声を上げられる。
+Use the command #monster to change shape.|使用 #monster 指令來變換形體。|使用 #monster 命令来变换形体。|#monster 명령으로 모습을 바꾸세요.|#monster コマンドで姿を変えられる。
+Use the command #sit to lay an egg.|使用 #sit 指令來下蛋。|使用 #sit 命令来下蛋。|#sit 명령으로 알을 낳으세요.|#sit コマンドで卵を産める。
+Use the command #sit to spawn in the water.|使用 #sit 指令在水中產卵。|使用 #sit 命令在水中产卵。|#sit 명령으로 물속에 알을 낳으세요.|#sit コマンドで水中に産卵できる。
+Use the command #{1} to {2}.|使用 #{1} 指令來{2}。|使用 #{1} 命令来{2}。|#{1} 명령으로 {2}.|#{1} コマンドで{2}。
+use your breath weapon|使用你的吐息武器|使用你的吐息武器|브레스 무기를 사용하다|ブレス攻撃を使う
+spit venom|吐出毒液|吐出毒液|독을 뱉다|毒を吐く
+remove an iron ball|移除鐵球|移除铁球|쇠공을 떼어 내다|鉄球を外す
+gaze at monsters|凝視怪物|凝视怪物|괴물을 응시하다|怪物をにらむ
+hide or to spin a web|躲藏或結網|躲藏或结网|숨거나 거미줄을 치다|隠れるか巣を張る
+spin a web|結網|结网|거미줄을 치다|巣を張る
+summon help|召喚援助|召唤援助|도움을 부르다|助けを呼ぶ
+multiply in a fountain|在噴泉中繁殖|在喷泉中繁殖|분수에서 번식하다|泉の中で増殖する
+use your horn|使用你的角|使用你的角|뿔을 사용하다|角を使う
+emit a mental blast|發出精神衝擊|发出精神冲击|정신 파동을 방출하다|精神波を放つ
+lay an egg|下蛋|下蛋|알을 낳다|卵を産む
+spawn in the water|在水中產卵|在水中产卵|물속에 알을 낳다|水中に産卵する
+You can't hide while you're trapped.|被困住時無法躲藏。|被困住时无法躲藏。|갇혀 있는 동안에는 숨을 수 없다.|罠にかかっている間は隠れられない。
+You can't hide while you're swallowed.|被吞下時無法躲藏。|被吞下时无法躲藏。|삼켜진 동안에는 숨을 수 없다.|飲み込まれている間は隠れられない。
+You can't hide while you're engulfed.|被吞沒時無法躲藏。|被吞没时无法躲藏。|휩싸여 있는 동안에는 숨을 수 없다.|包み込まれている間は隠れられない。
+You can't hide while you're being held.|被抓住時無法躲藏。|被抓住时无法躲藏。|붙잡혀 있는 동안에는 숨을 수 없다.|つかまれている間は隠れられない。
+You can't hide while you're holding someone.|抓著別人時無法躲藏。|抓着别人时无法躲藏。|누군가를 붙잡고 있는 동안에는 숨을 수 없다.|誰かをつかんでいる間は隠れられない。
+You can't hide while you're holding that creature.|抓著那隻生物時無法躲藏。|抓着那只生物时无法躲藏。|그 생물을 붙잡고 있는 동안에는 숨을 수 없다.|その生き物をつかんでいる間は隠れられない。
+You can't hide while you're {1}.|{1}時無法躲藏。|{1}时无法躲藏。|{1} 동안에는 숨을 수 없다.|{1}間は隠れられない。
+holding someone|抓著別人|抓着别人|누군가를 붙잡고 있는|誰かをつかんでいる
+holding that creature|抓著那隻生物|抓着那只生物|그 생물을 붙잡고 있는|その生き物をつかんでいる
+You drop your gloves!|你的手套掉了！|你的手套掉了！|장갑을 떨어뜨렸다!|手袋を落とした！
+You drop your gloves and weapon!|你的手套和武器掉了！|你的手套和武器掉了！|장갑과 무기를 떨어뜨렸다!|手袋と武器を落とした！
+You drop your gloves{1}!|你的手套{1}掉了！|你的手套{1}掉了！|장갑{1}을 떨어뜨렸다!|手袋{1}を落とした！
+You feel like a new man!|你覺得自己煥然一新！|你觉得自己焕然一新！|새사람이 된 기분이다!|生まれ変わった気分だ！
+You feel like a new woman!|你覺得自己煥然一新！|你觉得自己焕然一新！|새사람이 된 기분이다!|生まれ変わった気分だ！
+You feel like a new {1:t}!|你覺得自己像個全新的{1}！|你觉得自己像个全新的{1}！|새로운 {1}이(가) 된 기분이다!|新しい{1}になった気分だ！
+You feel rather {1:t}-ish.|你覺得自己有點像{1}。|你觉得自己有点像{1}。|어쩐지 {1} 같은 기분이다.|なんだか{1}っぽい気分だ。
+You turn into {1:t}!|你變成了{1}！|你变成了{1}！|{1}(으)로 변했다!|{1}になった！
+You feel like {1:t}!|你覺得自己像{1}！|你觉得自己像{1}！|{1}이(가) 된 기분이다!|{1}になった気分だ！
+turn into|變成|变成|변하다|なる
+feel like|覺得像|觉得像|기분이 들다|気分だ
+You find you must drop your weapon!|你發現你必須放下你的武器！|你发现你必须放下你的武器！|무기를 떨어뜨려야만 한다는 것을 알았다!|武器を落とさざるを得ないとわかった！
+You find you must drop your weapons!|你發現你必須放下你的武器！|你发现你必须放下你的武器！|무기들을 떨어뜨려야만 한다는 것을 알았다!|武器を落とさざるを得ないとわかった！
+You find you must drop the corpse!|你發現你必須放下那具屍體！|你发现你必须放下那具尸体！|시체를 떨어뜨려야만 한다는 것을 알았다!|死体を落とさざるを得ないとわかった！
+You find you must drop the corpses!|你發現你必須放下那些屍體！|你发现你必须放下那些尸体！|시체들을 떨어뜨려야만 한다는 것을 알았다!|死体を落とさざるを得ないとわかった！
+You find you must release your weapon!|你發現你必須鬆開你的武器！|你发现你必须松开你的武器！|무기를 놓아야만 한다는 것을 알았다!|武器を手放さざるを得ないとわかった！
+You find you must release your weapons!|你發現你必須鬆開你的武器！|你发现你必须松开你的武器！|무기들을 놓아야만 한다는 것을 알았다!|武器を手放さざるを得ないとわかった！
+You lock in on {1:t} telepathy.|你鎖定了{1}的心靈感應。|你锁定了{1}的心灵感应。|{1} 텔레파시를 포착했다.|{1}のテレパシーを捉えた。
+You lock in on {1:t} latent telepathy.|你鎖定了{1}潛在的心靈感應。|你锁定了{1}潜在的心灵感应。|{1} 잠재된 텔레파시를 포착했다.|{1}の潜在的なテレパシーを捉えた。
+You lock in on {1:t} mind.|你鎖定了{1}的心智。|你锁定了{1}的心智。|{1} 정신을 포착했다.|{1}の精神を捉えた。
+You must be on solid ground to spin a web.|你必須站在堅實的地面上才能結網。|你必须站在坚实的地面上才能结网。|거미줄을 치려면 단단한 땅 위에 있어야 한다.|巣を張るには固い地面の上にいなければならない。
+You must be on the ground to spin a web.|你必須站在地面上才能結網。|你必须站在地面上才能结网。|거미줄을 치려면 땅 위에 있어야 한다.|巣を張るには地面の上にいなければならない。
+You must be on {1} ground to spin a web.|你必須站在{1}地面上才能結網。|你必须站在{1}地面上才能结网。|거미줄을 치려면 {1} 땅 위에 있어야 한다.|巣を張るには{1}地面の上にいなければならない。
+You no longer seem to be petrifying.|你似乎不再石化了。|你似乎不再石化了。|더 이상 석화되고 있지 않은 것 같다.|もう石化していないようだ。
+You return to human form!|你恢復成人類的模樣！|你恢复成人类的模样！|인간의 모습으로 돌아왔다!|人間の姿に戻った！
+You return to elven form!|你恢復成精靈的模樣！|你恢复成精灵的模样！|엘프의 모습으로 돌아왔다!|エルフの姿に戻った！
+You return to dwarven form!|你恢復成矮人的模樣！|你恢复成矮人的模样！|드워프의 모습으로 돌아왔다!|ドワーフの姿に戻った！
+You return to gnomish form!|你恢復成侏儒的模樣！|你恢复成侏儒的模样！|노움의 모습으로 돌아왔다!|ノームの姿に戻った！
+You return to orcish form!|你恢復成獸人的模樣！|你恢复成兽人的模样！|오크의 모습으로 돌아왔다!|オークの姿に戻った！
+You return to {1} form!|你恢復成{1}的模樣！|你恢复成{1}的模样！|{1} 모습으로 돌아왔다!|{1}の姿に戻った！
+You stiffen momentarily under {1:t} gaze.|在{1}的凝視下，你一時僵住了。|在{1}的凝视下，你一时僵住了。|{1} 시선에 잠시 몸이 굳었다.|{1}の視線を受け、一瞬体がこわばった。
+You turn to stone!|你變成了石頭！|你变成了石头！|돌로 변했다!|石になった！
+Your boots slide off your feet!|你的靴子從腳上滑落了！|你的靴子从脚上滑落了！|장화가 발에서 미끄러져 벗겨졌다!|ブーツが足から滑り落ちた！
+Your boots are pushed off your feet!|你的靴子被從腳上擠掉了！|你的靴子被从脚上挤掉了！|장화가 발에서 밀려 벗겨졌다!|ブーツが足から押し出された！
+Your boots {1} off your feet!|你的靴子從腳上{1}！|你的靴子从脚上{1}！|장화가 발에서 {1}!|ブーツが足から{1}！
+Your {1:t} reverts to scales as you merge with them.|你的{1}在你與之融合時變回了鱗片。|你的{1}在你与之融合时变回了鳞片。|당신이 비늘과 하나가 되면서 {1}이(가) 비늘로 되돌아갔다.|あなたが鱗と一体化すると、{1}は鱗に戻った。
+Your horn pierces through {1:t}.|你的角刺穿了{1}。|你的角刺穿了{1}。|당신의 뿔이 {1}을(를) 뚫고 나왔다.|あなたの角が{1}を突き破った。
+Your horns pierce through {1:t}.|你的角刺穿了{1}。|你的角刺穿了{1}。|당신의 뿔들이 {1}을(를) 뚫고 나왔다.|あなたの角が{1}を突き破った。
+Your {1:t} begins constricting your neck!|你的{1}開始勒緊你的脖子！|你的{1}开始勒紧你的脖子！|{1}이(가) 목을 조이기 시작했다!|{1}があなたの首を締めつけ始めた！
+Your {1:t} still constricts your neck!|你的{1}仍然勒著你的脖子！|你的{1}仍然勒着你的脖子！|{1}이(가) 여전히 목을 조이고 있다!|{1}はまだあなたの首を締めつけている！
+Your {1:t} begins constricting your {2:t}!|你的{1}開始勒緊你的{2}！|你的{1}开始勒紧你的{2}！|{1}이(가) {2}을(를) 조이기 시작했다!|{1}があなたの{2}を締めつけ始めた！
+Your {1:t} still constricts your {2:t}!|你的{1}仍然勒著你的{2}！|你的{1}仍然勒着你的{2}！|{1}이(가) 여전히 {2}을(를) 조이고 있다!|{1}はまだあなたの{2}を締めつけている！
+begins constricting|開始勒緊|开始勒紧|조이기 시작했다|締めつけ始めた
+still constricts|仍然勒著|仍然勒着|여전히 조이고 있다|まだ締めつけている
+addled|昏亂|昏乱|어지러운|ぼんやりした
+clawed|有爪的|有爪的|발톱 달린|爪のある
+finned|有鰭的|有鳍的|지느러미 달린|ひれのある
+grasped|抓握的|抓握的|쥐는|つかむ
+handed|手的|手的|손을 쓰는|利き手の
+hooved|有蹄的|有蹄的|발굽 달린|蹄のある
+light headed|頭暈|头晕|머리가 어지러운|頭がくらくらする
+over stretched|過度伸展|过度伸展|지나치게 늘어난|伸びすぎた
+palped|有觸肢的|有触肢的|더듬이다리 달린|触肢のある
+played out|筋疲力盡|筋疲力尽|기진맥진한|疲れ果てた
+rotational|旋轉的|旋转的|회전하는|回転する
+scale gapped|鱗片間的|鳞片间的|비늘 틈의|鱗の隙間の
+segmented|分節的|分节的|마디진|体節のある
+sporulated|產孢的|产孢的|포자를 맺은|胞子をつけた
+spun out|暈頭轉向|晕头转向|정신이 어지러운|目が回った
+stranded|有菌索的|有菌索的|가닥 달린|菌糸束のある
+swirled|旋繞的|旋绕的|소용돌이치는|渦を巻いた
+tentacled|有觸手的|有触手的|촉수 달린|触手のある
+viscous|黏稠|黏稠|끈적이는|粘り気のある
+winged|有翅的|有翅的|날개 달린|翼のある
+deliberately meeting Medusa's gaze|故意與美杜莎對視|故意与美杜莎对视|일부러 메두사의 시선과 마주쳐|わざとメデューサと目を合わせて
+frozen by a monster's gaze|被怪物的凝視定住|被怪物的凝视定住|괴물의 시선에 얼어붙어|怪物の視線で凍りついて
+killed while stuck in creature form|困在生物形態時被殺|困在生物形态时被杀|생물의 모습에 갇힌 채 죽었다|生き物の姿のまま殺された
+reverting to unhealthy human form|恢復成不健康的人類形態|恢复成不健康的人类形态|건강하지 않은 인간의 모습으로 돌아가다가|不健康な人間の姿に戻って
+reverting to unhealthy {1} form|恢復成不健康的{1}形態|恢复成不健康的{1}形态|건강하지 않은 {1} 모습으로 돌아가다가|不健康な{1}の姿に戻って
+system shock|系統性休克|系统性休克|전신 쇼크|ショック症状
+unsuccessful polymorph|變形失敗|变形失败|변신 실패|変化の失敗
+
 # end remaining m–z
 
 # --- status line -------------------------------------------------------------
