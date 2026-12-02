@@ -159,7 +159,7 @@ def check(root=DAT_I18N, nh_dat=NH_DAT):
                 continue
             lines = text.splitlines(True)
             for n, ln in enumerate(lines, 1):
-                if len(ln.rstrip("\n").encode("utf-8")) > limit:
+                if len(ln.rstrip("\r\n").encode("utf-8")) > limit:
                     problems.append("%s:%d: line is over %d bytes" % (rel, n, limit))
             if name == "data.base" and os.path.exists(english):
                 with open(english, encoding="latin-1") as f:

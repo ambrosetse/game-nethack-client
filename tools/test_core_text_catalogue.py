@@ -282,7 +282,7 @@ class Dat(unittest.TestCase):
 
     def put(self, loc, name, text):
         os.makedirs(os.path.join(self.tr, loc), exist_ok=True)
-        with open(os.path.join(self.tr, loc, name), "w", encoding="utf-8") as f:
+        with open(os.path.join(self.tr, loc, name), "w", encoding="utf-8", newline="") as f:
             f.write(text)
 
     def test_complete_set_passes(self):
@@ -321,6 +321,16 @@ class Dat(unittest.TestCase):
                 "oracles.txt:2: line is over 78 bytes",
                 "rumors.tru:2: line is over 142 bytes",
             ])
+
+    def test_line_limits_ignore_crlf(self):
+        # a Windows checkout ends lines with CRLF; makedefs strips both bytes
+        for loc in i18n_dat.LOCALES:
+            self.put(loc, "oracles.txt", "a" * 78 + "\r\n" + "a" * 79 + "\r\n")
+        problems = [p.replace(os.sep, "/") for p in i18n_dat.check(self.tr, self.nh)]
+        for loc in i18n_dat.LOCALES:
+            mine = [p.split("/%s/" % loc)[1] for p in problems
+                    if "/%s/" % loc in p and "line is over" in p]
+            self.assertEqual(mine, ["oracles.txt:2: line is over 78 bytes"])
 
     def test_stage_copies(self):
         self.put("ja", "help", "ヘルプ\n")
