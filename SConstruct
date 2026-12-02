@@ -218,8 +218,10 @@ if env["tests"]:
     test_main = test_env.Object(
         "%s/test/native_test" % obj_dir, "native/test/native_test.cpp"
     )
+    # rip_check.c reaches the core's globals, so it is C built like the core
+    test_rip = test_env.Object("%s/test/rip_check" % obj_dir, "native/test/rip_check.c")
     test_prog = test_env.Program(
-        "build/%s/nethack_native_test" % platform, [test_main] + core_objs
+        "build/%s/nethack_native_test" % platform, [test_main, test_rip] + core_objs
     )
     Default(test_prog)
 

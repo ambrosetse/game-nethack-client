@@ -84,3 +84,5 @@ real	zh_CN	There doesn't seem to be any object there.	那里似乎没有任何�
 real	zh_TW	a foo	a foo
 real	ko	The foo resists the attempt.	The foo resists the attempt.
 real	zh_TW	an oil lamp (lit)	油燈（點燃中）
+real	zh_TW	It is written in the Book of Amaterasu Omikami:	天照大御神之書中如此記載：
+real	ko	It is written in the Book of Amaterasu Omikami:	아마테라스 오미카미의 책에 이렇게 쓰여 있다:

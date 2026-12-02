@@ -63,6 +63,9 @@ jobs:
       - name: Native test - core-text translation (shared cases, 10,000-row timing bound)
         run: build/${{ matrix.platform }}/nethack_native_test --core-text godot/tests
 
+      - name: Native test - the port's English tombstone matches the core's
+        run: build/${{ matrix.platform }}/nethack_native_test --tombstone
+
       - name: Native test - translated data files open for the language
         run: build/${{ matrix.platform }}/nethack_native_test --dat-i18n build/dat-i18n-test
 
