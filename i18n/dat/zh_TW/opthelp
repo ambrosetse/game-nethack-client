@@ -37,7 +37,7 @@ implicit_uncursed  盡可能在物品欄中省略「未受詛咒」            [
 legacy         印出開場訊息                                    [True]
 lit_corridor   視線內的暗走廊以照亮的樣子顯示                 [False]
 lootabc        搜刮時使用 a/b/c 而非 o/i/b                    [False]
-mail           啟用郵件精靈                                    [True]
+mail           啟用郵件惡魔                                    [True]
 mention_decor  走過樓梯、祭壇、噴泉等時，即使沒被物品         [False]
                遮住也給予提示
 mention_walls  撞到牆時給予提示                               [False]
@@ -239,7 +239,7 @@ paranoid_confirmation  以空格分隔的清單，      [paranoid_confirm:pray s
               attack  -- 確認攻擊友善怪物時要 yes 而非 y
               wand-break  -- 確認折斷魔杖時要 yes 而非 y
               eating  -- 確認是否繼續吃時要 yes 而非 y
-              Were-change -- 角色有變身控制時，確認因獸化症
+              Were-change -- 角色有變形控制時，確認因獸化症
                       而改變形態時要 yes 而非 y；
               pray    -- 確認嘗試祈禱時要 y；預設開啟
               trap    -- 走進已知陷阱時要 y，除非它無害；

@@ -37,7 +37,7 @@ implicit_uncursed  できれば持ち物で「呪われていない」を省く 
 legacy         導入のメッセージを表示する                         [True]
 lit_corridor   見えている暗い通路を明るく表示する                [False]
 lootabc        あさるとき o/i/b の代わりに a/b/c を使う          [False]
-mail           メールデーモンを有効にする                         [True]
+mail           郵便デーモンを有効にする                           [True]
 mention_decor  品物に隠れていなくても、階段、祭壇、泉などを      [False]
                通ったときに知らせる
 mention_walls  壁にぶつかったときに知らせる                      [False]
@@ -239,7 +239,7 @@ paranoid_confirmation  空白で区切った並びで、  [paranoid_confirm:pray
               attack  -- 友好的な怪物への攻撃を y でなく yes で確認
               wand-break  -- 杖を折るのを y でなく yes で確認
               eating  -- 食べ続けるかを y でなく yes で確認
-              Were-change -- 主人公が変身制御を持つとき、獣化病で
+              Were-change -- 主人公が変化コントロールを持つとき、獣化病で
                       姿が変わるのを y でなく yes で確認。
               pray    -- 祈ろうとするとき y で確認。既定で有効
               trap    -- 無害でない既知の罠に入るとき y で確認。

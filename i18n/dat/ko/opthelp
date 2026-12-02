@@ -37,7 +37,7 @@ implicit_uncursed  가능하면 소지품에서 "저주받지 않은"을 생략 
 legacy         도입 메시지를 출력                                 [True]
 lit_corridor   시야 안의 어두운 복도를 밝게 표시                [False]
 lootabc        뒤질 때 o/i/b 대신 a/b/c를 사용                  [False]
-mail           메일 데몬을 켬                                     [True]
+mail           우편 악마를 켬                                     [True]
 mention_decor  물건에 가려지지 않았어도 계단, 제단, 분수 등을    [False]
                지나갈 때 알려 줌
 mention_walls  벽에 부딪히면 알려 줌                            [False]
