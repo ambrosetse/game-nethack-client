@@ -264,7 +264,9 @@ class Dat(unittest.TestCase):
         staged = i18n_dat.stage(makedefs[0], nh_dat, out, self.root, self.tr)
         self.assertEqual(staged, ["i18n/ko/rumors"])
         with open(os.path.join(out, "i18n", "ko", "rumors"), "rb") as f:
-            lines = [xcrypt(ln).rstrip(b"_") for ln in f.read().split(b"\n")]
+            # makedefs writes in text mode: CRLF on Windows, which the game
+            # also reads in text mode
+            lines = [xcrypt(ln.rstrip(b"\r")).rstrip(b"_").rstrip(b"\r") for ln in f.read().split(b"\n")]
         # the UTF-8 text survives makedefs (the stock one turns it into '#')
         self.assertIn("번역된 소문입니다.".encode("utf-8"), lines)
 
