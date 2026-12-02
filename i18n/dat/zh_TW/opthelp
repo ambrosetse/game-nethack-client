@@ -1,0 +1,389 @@
+不受特定編譯旗標控制的布林選項（[] 內為預設值）：
+（要知道你的版本有哪些選項，可以用 'O' 指令
+查看目前的選項設定。）
+
+acoustics      你的角色是否聽得到聲音                          [True]
+armorstatus    顯示額外的狀態欄位，概述所穿的護甲             [False]
+autodescribe   描述游標下的地形                               [False]
+autodig        拿著挖掘工具移動時自動挖掘                     [False]
+autoopen       走向門時嘗試開門                                [True]
+autopickup     自動撿起你走過的物品                            [True]
+autoquiver     箭袋空了還要射擊時，從物品欄中選擇              [False]
+               適合的武器放進箭袋
+BIOS           允許使用 IBM ROM BIOS 呼叫                     [False]
+blind          你的角色永久失明                               [False]
+bones          允許載入遺骨檔                                  [True]
+clicklook      按滑鼠右鍵查看地圖                             [False]
+cmdassist      方向與其他指令出錯時提供說明                    [True]
+color          畫面上的物品使用不同的顏色            [True for micros]
+confirm        攻擊馴服或友善的怪物前先詢問                    [True]
+dark_room      以不同顏色顯示視線外的地板                      [True]
+dropped_nopick 自動撿拾不撿你丟下的物品                        [True]
+eight_bit_tty  把 8 位元字元直接送到終端機                    [False]
+extmenu        tty、curses：用選單輸入 #（延伸指令）          [False]
+               X11：選單含所有指令 (T) 或傳統的部分指令 (F)
+female         已棄用；請用複合選項 gender:female             [False]
+fixinv         盡量讓同一物品保持相同的字母                    [True]
+force_invmenu  要求選擇物品欄物品的指令會顯示選單             [False]
+goldX          依祝福／詛咒狀態篩選物品時，                   [False]
+               把金子歸類為 X（未知）還是 U（未受詛咒）
+help           使用 / 指令時印出所有可用的資訊                 [True]
+herecmd_menu   用滑鼠點選自己或身旁時，
+               顯示一些可能指令的選單                         [False]
+hilite_pet     以醒目方式顯示寵物                             [False]
+hilite_pile    以醒目方式顯示物品堆                           [False]
+ignintr        忽略中斷訊號，包括 break                       [False]
+implicit_uncursed  盡可能在物品欄中省略「未受詛咒」            [True]
+legacy         印出開場訊息                                    [True]
+lit_corridor   視線內的暗走廊以照亮的樣子顯示                 [False]
+lootabc        搜刮時使用 a/b/c 而非 o/i/b                    [False]
+mail           啟用郵件惡魔                                    [True]
+mention_decor  走過樓梯、祭壇、噴泉等時，即使沒被物品         [False]
+               遮住也給予提示
+mention_walls  撞到牆時給予提示                               [False]
+menu_overlay   選單覆蓋在畫面上並靠右對齊                      [True]
+menucolors     啟用 MENUCOLOR 模式比對，醒目顯示              [False]
+               物品欄等物品選單中的行；即使沒有顏色或關閉了顏色，
+               也可能用粗體、反白等方式醒目顯示
+nudist         角色開始時沒有護甲                             [False]
+null           允許把 null 字元送到你的終端機                  [True]
+               如果移動中的物品看起來像是瞬間穿越房間，
+               試著關閉此選項（強迫 NetHack 使用自己的延遲程式碼）
+pauper         角色開始時身無分文                             [False]
+perm_invent    把物品欄保持在一個常駐視窗中                   [False]
+pickup_stolen  被偷的物品不受 pickup_types 限制                [True]
+pickup_thrown  投擲出去的物品不受 pickup_types 限制            [True]
+price_quotes   顯示記住的未鑑定物品報價                       [False]
+pushweapon     裝備新武器時，把原本裝備的武器                 [False]
+               放到副武器欄
+quick_farsight 隨機觸發千里眼時，通常略過                     [False]
+               瀏覽地圖的機會
+rawio          允許使用原始 I/O                               [False]
+reroll         允許重新擲出開始時的物品                       [False]
+rest_on_space  把空白鍵當作休息字元                           [False]
+safe_pet       防止你（明知地）攻擊自己的寵物                  [True]
+safe_wait      緊鄰敵對怪物時，要等待或搜尋                    [True]
+               必須先輸入 'm' 前綴再按 '.' 或 's'
+sanity_check   進行資料完整性檢查                             [False]
+showexp        顯示你累積的經驗值                             [False]
+showrace       以種族而非職業顯示你自己                       [False]
+showvers       在狀態列上顯示版本號碼                         [False]
+silent         不使用終端機的鈴聲                              [True]
+sortpack       在物品欄中把同類物品歸在一起                    [True]
+sparkle        魔法攻擊被抵抗時顯示閃爍效果                    [True]
+               （例如對抗火怪物使用火焰攻擊）
+standout       訊息的 --More-- 使用強調模式                   [False]
+status_updates 更新狀態列                                      [True]
+terrainstatus  顯示額外的狀態欄位，描述目前位置               [False]
+time           顯示已經過的遊戲時間（以回合計）               [False]
+tips           遊戲中顯示一些有用的提示                        [True]
+tombstone      死亡時印出墓碑                                  [True]
+toptenwin      在視窗而非標準輸出中印出排行榜                 [False]
+travel         若支援，啟用以滑鼠點擊移動；                    [True]
+               可以關閉，以免在地圖上點擊滑鼠時
+               讓角色試圖移動；不影響用 '_' 移動
+use_darkgray   黑色圖形用粗體黑色而非藍色顯示。                [True]
+use_inverse    以醒目方式顯示偵測到的怪物                     [False]
+verbose        遊戲中印出更多說明                              [True]
+weaponstatus   顯示額外的狀態欄位，列出裝備的武器             [False]
+whatis_menu    選擇地圖位置時顯示選單                         [False]
+whatis_moveskip 選擇地圖位置時跳過相同的圖形                  [False]
+
+
+還有其他由編譯旗標控制的布林選項。
+
+編譯時設定了 INSURANCE 時的布林選項：
+checkpoint     每次換樓層後儲存遊戲狀態，以便程式               [True]
+               當機後可能還原
+
+編譯時設定了 NEWS 時的布林選項：
+news           啟動時印出遊戲管理員的公告                      [True]
+
+編譯時設定了 SCORE_ON_BOTL 時的布林選項：
+showscore      顯示你大約累積的分數                           [False]
+
+編譯時設定了 TIMED_DELAY 時的布林選項（僅 tty 或 curses）：
+timed_delay    在 unix 與 VMS 上，為了顯示效果而暫停時，        [True]
+               使用計時器而非送出額外的畫面輸出。
+               在沒有 termcap 函式庫的 MSDOS 上，
+               決定是否為視覺效果暫停。
+
+編譯時設定了 ALTMETA 時的布林選項：
+altmeta        在 unix 與 VMS 上，nethack 從玩家鍵盤取得指令時，
+               把兩字元序列 "ESC c" 當作 M-c                  [False]
+               （Meta+c，設定第 8 位元）。
+
+編譯時設定了 TILES_IN_GLYPHMAP 時的布林選項（MSDOS）：
+preload_tiles  控制是否在遊戲開始時把圖塊預先載入             [True]
+               記憶體。這樣能提升圖塊圖形的效能，
+               但會使用更多記憶體。
+
+編譯時設定了 TTY_TILES_ESCCODES 時的布林選項（僅 tty）：
+vt_tiledata    在輸出中插入額外的資料跳脫碼標記               [False]
+
+編譯時設定了 TTY_SOUND_ESCCODES 時的布林選項（僅 tty）：
+vt_sounddata   在輸出中插入聲音資料跳脫碼標記                 [False]
+
+視程式建置時支援哪些介面而定，可能可用的布林選項。
+如果程式支援多種介面，其中一些選項可能顯示為可設定，
+但如果你使用的介面不是它們所針對的介面，
+設定了也不會有任何作用：
+ascii_map      以文字顯示地圖，強制關閉 tiles_map；Qt、X11
+guicolor       curses
+hitpointbar    curses、tty、啟用 statushilites 時的 Windows GUI；
+               未啟用 statushilites 的 Qt；（透過 X 應用程式預設值）
+               停用 'fancy_status' 且啟用 statushilities 時的 X11
+popup_dialog   curses、Qt、Windows GUI
+selectsaved    tty（Qt 與 Windows GUI 一律如此）
+splash_screen  curses、Qt、Windows GUI
+tiled_map      以圖塊顯示地圖，強制關閉 ascii_map；Qt、X11
+
+在除錯模式（又稱巫師模式）中可用的布林選項：
+menu_tab_sep   選單格式——請勿更動
+monpolycontrol 由玩家選擇變形怪物的新形態
+montelecontrol 由玩家選擇被傳送怪物的目的地
+travel_debug   在地圖上顯示移動路徑搜尋演算法的狀態
+wizweight      在物品欄顯示中加入物品重量
+
+任何布林選項只要列在要設定的選項中，就會設為 True；
+在名稱前加上 '!' 或 'no' 則會取消（設為 False）。
+也可以使用複合選項的語法：'optname:true' 與
+'optname:false'。
+
+ - - - - -
+
+複合選項的寫法是 option_name:option_value。
+
+可在遊戲中設定的複合選項有：
+
+autounlock    嘗試打開鎖著的門或搜刮鎖著的容器時，      [Apply-Key]
+              指定要採取的動作：可以是
+              None，或 Untrap + Apply-Key + Kick + Force 中的一或多項；
+              若包含 Untrap，會先處理它；
+              對「檢查陷阱？」回答「否」時才會採取其他動作；
+              回答「是」時，即使真的有陷阱也不一定找得到，
+              而且無論是否找到，都會用掉
+              這一步剩下的時間；
+              Kick 只對門有用，Force 只對容器有用；
+              兩者只有在省略或略過 Untrap，並且省略 Apply-Key、
+              或你沒帶開鎖工具、或你拒絕使用時才會嘗試
+boulder       覆寫預設的巨石符號                                        [`]
+crash_email   填寫當機報告時使用的電子郵件地址                           []
+crash_name    填寫當機報告時使用的名稱                                   []
+crash_urlmax  產生當機報告時可用的最長網址長度                           []
+disclose      遊戲結束時你想看到的                      [ni na nv ng nc no]
+              資訊種類
+              （以空格分隔的兩字元值清單；
+              前綴：'+' 一律顯示，'-' 一律不顯示，
+              'n' 詢問且預設為「否」，'y' 詢問且預設為「是」，
+              'a' 詢問排序方式（只用於後綴 'v'）；
+              後綴：'i' 物品欄，'a' 屬性，'v' 已擊敗的
+              怪物，'g' 已滅絕與已絕種的怪物，'c' 行為準則
+              與成就，'o' 地城總覽）
+fruit         你喜歡吃的水果的名稱                             [slime mold]
+              （基本上是 NetHack 不時會用到的一個小玩笑）。
+hilite_status 指定醒目顯示某個狀態欄位的規則                             []
+              （可以設定多個）
+menustyle     選擇多件物品時的使用者介面：                           [Full]
+              Traditional -- 詢問想要的類別，然後
+                             針對這些類別逐項詢問；
+              Combination -- 詢問想要的類別，然後
+                             用選單選擇物品；
+              Full        -- 用選單選類別，再用物品選單；
+              Partial     -- 略過類別篩選，使用含所有物品的選單；
+              只有第一個字母（'T'、'C'、'F'、'P'）有作用
+              （使用 Traditional 時，許多動作可用虛擬類別 'm'
+              要求以選單選擇物品：一次性的 Combination。）
+menu_objsyms  是否在選單中加入物品類別符號：                            [4]
+              0 - none    -- 不在選單中加入物品符號；
+              1 - headers -- 在選單標題行後加上物品類別符號；
+              2 - entries -- 在每個選單項目行顯示物品圖形
+                             （ASCII 介面中與類別符號相同）；
+              3 - both    -- 1 與 2 合併；
+              4 - conditional  -- 同 2，但只在沒有標題時；
+              5 - one-or-other -- 1 與 4 合併；
+              0 與 1 應適用於任何介面；2 到 5
+              由 tty 與 curses 支援
+msg_window    tty 介面中 ^P 回顧訊息的行為：                            [s]
+              single      -- 一次一則訊息
+              full        -- 用整個視窗顯示所有存下的頂行訊息
+              reverse     -- 同 full，但最新的訊息排在最前面
+              combination -- 連續 ^P 時，前兩次顯示
+                             單則訊息，第三次顯示全部
+msg_window    curses 介面中 ^P 回顧訊息的行為：                         [r]
+              reverse     -- 整個視窗，最新的排在最前面
+              full        -- 整個視窗，最舊的訊息排在最前面，
+                             一開始停在最後一頁，
+                             讓最新的訊息出現在畫面中
+number_pad    用字母還是數字控制移動：                                  [0]
+               0 -- 傳統的 hjkl + yubn 移動（預設）；
+               1 -- 用數字控制移動，配合數字鍵盤使用；
+               2 -- 同 1，但 '5' 作為 'g' 而非 'G' 前綴；
+               3 -- 電話鍵盤的數字配置（1,2,3 在上，7,8,9 在下）；
+               4 -- 電話鍵盤 (3) 加上 '5' 的偏好 (2)；
+              -1 -- "qwertz"；字母移動，但 'z' 與 'y' 互換。
+              把 number_pad 設為正值會影響所有
+              數字鍵的處理方式，不只數字鍵盤上的鍵。
+packorder     各類物品預設符號的清單，                     [")[%?+!=/(*`0_]
+              在開啟 'sortpack' 選項時，決定你的物品欄
+              （以及其他一些東西）的顯示順序
+              （如果只指定部分種類的物品，其他種類會按
+              預設順序接在最後面。）
+paranoid_confirmation  以空格分隔的清單，      [paranoid_confirm:pray swim]
+              列出需要另一種確認方式的情況
+              Confirm -- 要求回答 "yes" 時，也要求回答 "no" 才能拒絕；
+                      祈禱、陷阱、Autoall 也要求 yes 而非 y
+              quit    -- 確認離開或進入探索模式時要 yes 而非 y
+              die     -- 確認死亡時要 yes 而非 y（探索或除錯模式）
+              bones   -- 在除錯模式中確認儲存遺骨資料時要 yes 而非 y
+              attack  -- 確認攻擊友善怪物時要 yes 而非 y
+              wand-break  -- 確認折斷魔杖時要 yes 而非 y
+              eating  -- 確認是否繼續吃時要 yes 而非 y
+              Were-change -- 角色有變形控制時，確認因獸化症
+                      而改變形態時要 yes 而非 y；
+              pray    -- 確認嘗試祈禱時要 y；預設開啟
+              trap    -- 走進已知陷阱時要 y，除非它無害；
+              swim    -- 角色看過水或岩漿且沒有受損時，
+                      要走進去必須加 m 前綴；預設開啟；
+              AutoAll -- 使用 menustyle:Full 且在物品類別篩選選單中
+                      選了 'A' 時，要 y 確認；
+              Remove  -- 使用 'R' 與 'T' 時，即使只穿戴一件可取下或
+                      脫下的物品，也一律從物品欄中選擇
+perminv_mode  如果介面支援常駐物品欄視窗，                              [a]
+              且 perm_invent 選項為真，此選項控制
+              要顯示什麼：
+              none/off -- 如同 perm_invent 為假
+              all/on   -- 顯示金子以外的物品欄（預設）
+              full     -- 顯示包括金子的物品欄
+              in-use   -- 只顯示穿戴與裝備中的物品
+              （tty 介面可選的 perm_invent 支援還有
+              幾個 all 與 full 的變化選項）
+pickup_burden 撿起物品會使負重超過這個等級時                            [S]
+              （Unencumbered、Burdened、streSsed、straiNed、overTaxed
+              或 overLoaded），會詢問你是否要繼續。
+pickup_types  開啟自動撿拾時，要自動撿起的各類物品的                     []
+              預設符號清單；空清單表示「全部」
+pile_limit    走過地上的物品時的提示，                                  [5]
+              達到此數量時改顯示「這裡有一些物品」，
+              而不逐一列出。（0 表示「一律列出物品」。）
+runmode       控制多步移動（各種奔跑模式或移動指令）時               [run]
+              地圖視窗的更新頻率：
+              teleport -- 移動停止後才更新地圖；
+              run      -- 定期更新地圖（每七步一次）；
+              walk     -- 每走一步就更新地圖；
+              crawl    -- 同 walk，但每走一步後稍作停頓。
+              （這只影響畫面顯示，不影響實際移動。）
+scores        遊戲結束時你想看到的                    [!own/3 top/2 around]
+              分數清單部分。你可以組合
+              最高分、最高分附近的分數，以及你自己
+              所有的分數。
+sortdiscoveries 檢視已發現物品清單時的偏好順序                          [o]
+              o -- 在各類別中依發現順序
+              s -- sortloot 的 "loot" 順序
+              c -- 在各類別中依字母順序
+              a -- 跨所有類別依字母順序
+sortloot      檢視一組物品時的偏好順序                                  [n]
+              none -- 不排序
+              loot -- 排序地上與容器中的物品堆
+              full -- 'loot' 再加上物品欄中的物品
+sortvanquished 檢視已擊敗怪物清單時的偏好順序                           [t]
+              t -- 傳統，依怪物等級排序
+              d -- 依怪物難度評等排序
+              a -- 依字母順序，先列獨特怪物，再列其他
+              c -- 依類別排序，各類別中由低等級到高等級
+              n -- 依數量排序，由多到少
+              z -- 依數量排序，由少到多
+statushilites 是否顯示狀態醒目效果（非零時），以及                      [0]
+              暫時醒目效果要顯示多少回合（用於
+              'up'、'down' 與 'changed' 的 hilite_status 規則）
+statuslines   使用展開（3）還是精簡（2）的狀態列                        [2]
+              （用於 tty 與 curses；2 是傳統，建議用 3；
+              也用於 Qt，其中 3 是傳統，建議用 2）
+suppress_alert 停用各種關於遊戲玩法或使用者介面變更、                    []
+              與版本相關的警告，例如 'Q' 指令告知
+              現在改用 #quit 離開遊戲的通知
+              （例如，用 suppress_alert:3.3.1 停止該通知，以及
+              該版本或更早版本加入的其他通知）
+versinfo      選擇 showvers 為真時要顯示哪些資訊                   [1 or 4]
+              （預設值取決於程式的開發狀態）
+whatis_coord  控制 '/' 與 ';' 指令啟用 autodescribe 時，                [n]
+              是否包含地圖座標。
+              值為下列之一的第一個字母
+              compass      -- （相對於你；'east' 或 '3s' 或 '2n,4w'）
+              full compass -- （'east' 或 '3south' 或 '2north,4west'）
+              map          -- <x,y>        （地圖第 x=0 欄不使用）
+              screen       -- [row,column] （row 有偏移以配合 tty 的用法）
+              none         -- 不顯示座標。
+whatis_filter 控制選擇地圖位置（例如移動指令）時，                      [n]
+              如何篩選可選的地圖座標。
+              值為下列之一
+              n - 不篩選
+              v - 只限視線內的位置
+              a - 只限同一區域的位置（房間、走廊等）
+
+只能在啟動時設定的複合選項有：
+
+align      你開始時的陣營（lawful、neutral、chaotic             [random]
+           或 random）。許多職業只能選其中幾種。
+           可以只指定第一個字母。
+catname    開始時的寵物若是小貓，牠的名字                            [none]
+dogname    開始時的寵物若是小狗，牠的名字                            [none]
+           有幾個帶著狗開始的職業，狗的名字是
+           預先設定的（例如武士的 "Hachi"），但若你
+           指定了 dogname，該名字就會被取代。
+gender     你開始時的性別（male、female 或 random）。           [random]
+           可以只指定第一個字母。雖然你仍可用舊的
+           "male" 與 "female" 布林選項表示性別，
+           但 "gender" 選項優先。
+horsename  開始時的寵物若是小馬，牠的名字                            [none]
+menu_*     為選單指令指定單一字元的快速鍵。
+           下面列出所有指令及其預設按鍵，
+           以及實作它們的視窗介面：
+           （t 是 tty，c 是 curses，w 是 Windows GUI，x 是 X11，q 是 Qt）
+           menu_first_page    跳到選單的第一頁                     [^](tcwxq)
+           menu_last_page     跳到選單的最後一頁                   [|](tcwxq)
+           menu_next_page     前往選單的下一頁                     [>](tcwxq)
+           menu_previous_page 回到選單的上一頁                     [<](tcwxq)
+           menu_shift_left    向左平移畫面（僅 perm_invent）       [{](cx)
+           menu_shift_right   向右平移畫面（僅 perm_invent）       [}](cx)
+           menu_select_all    選取選單中的所有項目                 [.](tcwxq)
+           menu_select_page   選取選單本頁的所有項目               [,](tcwq)
+           menu_deselect_all  取消選取選單中的所有項目             [-](tcwxq)
+           menu_deselect_page 取消選取選單本頁的所有項目           [\](tcwq)
+           menu_invert_all    反轉選單中所有項目的選取             [@](tcwxq)
+           menu_invert_page   反轉選單本頁所有項目的選取           [~](tcwq)
+           menu_search        詢問要找的文字，並反轉               [:](tcwxq)
+                              符合項目的選取
+msghistory 要儲存的頂行訊息數量                                        [20]
+name       你的角色的名字                [在多使用者系統上預設為使用者名稱，
+           在單使用者系統上，或使用者名稱被歸為 "games" 之類的
+           通用名稱時，會詢問「你是誰？」]
+           MS Windows 雖然支援使用者名稱，仍被視為單使用者系統。
+           如果在命令列上指定了角色名稱（通常是
+           'nethack -u myname'，視系統種類與存取方式而定），
+           該名稱會取代選項中的 'name'。
+pettype    你偏好的寵物種類（cat、dog、horse、random            [random]
+           或 none），前提是你的職業允許不只一種（或你
+           想避免帶著寵物開始）。大多數職業允許狗或貓，
+           但不允許馬。對於強制特定種類的職業，
+           除非指定 'none'，否則 pettype 會被忽略。
+playmode   一般遊戲、不計分的探索模式或除錯模式                 [normal]
+race       你開始時的種族（例如 race:Human、race:Elf）。        [random]
+           大多數職業只能選其中幾種種族。
+role       你開始時的職業（例如 role:Barbarian、role:Valk）。   [random]
+           雖然你可以只指定開頭的字母，但它只會
+           選擇第一個符合的職業；因此建議
+           盡可能完整拼出職業名稱。你也仍可
+           把職業附加在 "name" 選項後面（例如 name:Vic-V），
+           但 "role" 選項優先。
+windowtype 要使用的視窗系統                    [取決於作業系統與
+           編譯時的設定]    若有不只一種可選。
+           有些程式只支援一種視窗類型；
+           這種情況下，你不需要指定任何東西。
+           程式支援的視窗類型清單，可以在程式執行時
+           用 #version 指令查看，或在程式外查看建置時
+           產生的名為 'options' 的文字檔。
+
+一些選項清單的範例：
+!autopickup,!tombstone,name:Gandalf,scores:own/3 top/2 around
+female,nonews,dogname:Rover,rest_on_space,!verbose,menustyle:traditional

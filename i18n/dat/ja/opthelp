@@ -1,0 +1,389 @@
+特定のコンパイルフラグに左右されない真偽値オプション（[] 内は既定値）：
+（お使いのバージョンにどんなオプションがあるかは、'O' コマンドで
+現在のオプション設定を見ればわかります。）
+
+acoustics      キャラクターが音を聞けるかどうか                   [True]
+armorstatus    着ている鎧をまとめた状態欄を追加で表示する        [False]
+autodescribe   カーソルの下の地形を説明する                      [False]
+autodig        掘る道具を構えて移動すると掘る                    [False]
+autoopen       扉に向かって歩くと開けようとする                   [True]
+autopickup     通ったマスの品物を自動で拾う                       [True]
+autoquiver     空の矢筒で撃とうとしたら、持ち物から              [False]
+               適当な武器を選んで矢筒に入れる
+BIOS           IBM ROM BIOS の呼び出しを許可する                 [False]
+blind          キャラクターがずっと盲目である                    [False]
+bones          骨ファイルの読み込みを許可する                     [True]
+clicklook      マウスの右ボタンのクリックで地図を見る            [False]
+cmdassist      方向などのコマンドの誤りにヘルプを出す             [True]
+color          画面の品物を色分けして表示する           [True for micros]
+confirm        飼いならした怪物や友好的な怪物を攻撃する前に確認   [True]
+dark_room      見えていない床を別の色で表示する                   [True]
+dropped_nopick 置いた品物は自動拾いの対象外にする                 [True]
+eight_bit_tty  8 ビット文字をそのまま端末に送る                  [False]
+extmenu        tty、curses：#（拡張コマンド）にメニューを使う    [False]
+               X11：メニューに全コマンド (T) か従来の一部 (F)
+female         非推奨。複合オプション gender:female を使う       [False]
+fixinv         同じ品物には同じ文字を保つようにする               [True]
+force_invmenu  持ち物を尋ねるコマンドでメニューを表示する        [False]
+goldX          祝福／呪いの状態で品物を絞り込むとき、金貨を      [False]
+               X（不明）と U（呪われていない）のどちらに分類するか
+help           / コマンドを使うと得られる情報をすべて表示する     [True]
+herecmd_menu   自分や自分の隣をマウスでクリックすると、
+               使えそうなコマンドのメニューを表示する            [False]
+hilite_pet     ペットを強調表示する                              [False]
+hilite_pile    品物の山を強調表示する                            [False]
+ignintr        break を含む割り込みシグナルを無視する            [False]
+implicit_uncursed  できれば持ち物で「呪われていない」を省く       [True]
+legacy         導入のメッセージを表示する                         [True]
+lit_corridor   見えている暗い通路を明るく表示する                [False]
+lootabc        あさるとき o/i/b の代わりに a/b/c を使う          [False]
+mail           郵便デーモンを有効にする                           [True]
+mention_decor  品物に隠れていなくても、階段、祭壇、泉などを      [False]
+               通ったときに知らせる
+mention_walls  壁にぶつかったときに知らせる                      [False]
+menu_overlay   メニューを画面に重ねて右寄せで表示する             [True]
+menucolors     MENUCOLOR のパターン照合を有効にして、持ち物などの [False]
+               品物メニューの行を強調する。色がない、または色を切って
+               いても、太字や反転などで強調することがある
+nudist         キャラクターが鎧なしで始める                      [False]
+null           端末に null 文字を送ることを許可する               [True]
+               動く品物が部屋の中を瞬間移動するように見えるなら、この
+               オプションを切ってみる（NetHack 独自の遅延処理を使わせる）
+pauper         キャラクターが何も持たずに始める                  [False]
+perm_invent    持ち物を常時表示のウィンドウに出す                [False]
+pickup_stolen  盗まれた品物は pickup_types に関係なく拾う         [True]
+pickup_thrown  投げた品物は pickup_types に関係なく拾う           [True]
+price_quotes   未識別の品物の、覚えている値段を表示する          [False]
+pushweapon     新しい武器を構えるとき、それまでの武器を          [False]
+               予備の武器の枠に移す
+quick_farsight ランダムに千里眼が起きたとき、たいていは          [False]
+               地図を見て回る機会を飛ばす
+rawio          raw I/O の使用を許可する                          [False]
+reroll         開始時の持ち物の振り直しを許可する                [False]
+rest_on_space  スペースバーを休む文字として扱う                  [False]
+safe_pet       （わかっていて）ペットを攻撃しないようにする       [True]
+safe_wait      敵対的な怪物と隣接しているとき、待つか探すには     [True]
+               '.' か 's' の前に 'm' を付ける必要がある
+sanity_check   データの整合性チェックを行う                      [False]
+showexp        累積の経験値を表示する                            [False]
+showrace       職業ではなく種族で自分を表示する                  [False]
+showvers       状態行にバージョン番号を表示する                  [False]
+silent         端末のベル音を使わない                             [True]
+sortpack       持ち物で似た種類の品物をまとめる                   [True]
+sparkle        魔法の攻撃が抵抗されたときにきらめく効果を表示     [True]
+               （例：炎に耐性のある怪物への炎の攻撃）
+standout       メッセージの --More-- に強調モードを使う          [False]
+status_updates 状態行を更新する                                   [True]
+terrainstatus  現在地を説明する状態欄を追加で表示する            [False]
+time           経過したゲーム時間を手数で表示する                [False]
+tips           ゲーム中に役立つヒントを表示する                   [True]
+tombstone      死んだときに墓石を表示する                         [True]
+toptenwin      ランキングを標準出力ではなくウィンドウに表示する  [False]
+travel         対応していればマウスのクリックでの移動を有効にする。[True]
+               地図をクリックしたときに主人公が動かないよう
+               切ることもできる。'_' による移動には影響しない
+use_darkgray   黒いグリフに青ではなく太字の黒を使う。             [True]
+use_inverse    探知した怪物を強調表示する                        [False]
+verbose        ゲーム中にもっと多くの説明を表示する               [True]
+weaponstatus   構えている武器を並べた状態欄を追加で表示する      [False]
+whatis_menu    地図上の場所を選ぶときにメニューを表示する        [False]
+whatis_moveskip 地図上の場所を選ぶときに同じグリフを飛ばす       [False]
+
+
+さらに、コンパイルフラグで制御される真偽値オプションがあります。
+
+コンパイル時に INSURANCE を設定した場合の真偽値オプション：
+checkpoint     階を移るたびにゲームの状態を保存し、                 [True]
+               プログラムが落ちた後に復旧できるようにする
+
+コンパイル時に NEWS を設定した場合の真偽値オプション：
+news           起動時にゲーム管理者からのお知らせを表示する         [True]
+
+コンパイル時に SCORE_ON_BOTL を設定した場合の真偽値オプション：
+showscore      おおよその累積スコアを表示する                    [False]
+
+コンパイル時に TIMED_DELAY を設定した場合の真偽値オプション（tty か curses のみ）：
+timed_delay    unix と VMS で、表示効果のために一時停止するとき、   [True]
+               余分な画面出力を送る代わりにタイマーを使う。
+               termcap ライブラリのない MSDOS では、
+               視覚効果のために一時停止するかどうか。
+
+コンパイル時に ALTMETA を設定した場合の真偽値オプション：
+altmeta        unix と VMS で、nethack がプレイヤーのキーボードから
+               コマンドを受け取るとき、2 文字のシーケンス "ESC c" を
+               M-c（Meta+c、第 8 ビットを立てたもの）として扱う  [False]
+
+コンパイル時に TILES_IN_GLYPHMAP を設定した場合の真偽値オプション（MSDOS）：
+preload_tiles  ゲーム開始時にタイルを RAM に読み込んでおくか。      [True]
+               そうするとタイル画像の性能が上がるが、
+               メモリを多く使う。
+
+コンパイル時に TTY_TILES_ESCCODES を設定した場合の真偽値オプション（tty のみ）：
+vt_tiledata    出力に追加データのエスケープコードの目印を入れる  [False]
+
+コンパイル時に TTY_SOUND_ESCCODES を設定した場合の真偽値オプション（tty のみ）：
+vt_sounddata   出力に音声データのエスケープコードの目印を入れる  [False]
+
+プログラムがどのインターフェースに対応してビルドされたかによって使える
+真偽値オプション。複数に対応している場合、設定できるように見えても、
+そのオプションが対象とするのと別のインターフェースを使っていれば
+何の効果もないものがあります：
+ascii_map      地図を文字で表示し、tiles_map を切る。Qt、X11
+guicolor       curses
+hitpointbar    curses、tty、statushilites を有効にした Windows GUI。
+               statushilites なしの Qt。（X アプリケーションの既定値で）
+               'fancy_status' を無効にし statushilities を有効にした X11
+popup_dialog   curses、Qt、Windows GUI
+selectsaved    tty（Qt と Windows GUI は常にこうする）
+splash_screen  curses、Qt、Windows GUI
+tiled_map      地図をタイルで表示し、ascii_map を切る。Qt、X11
+
+デバッグモード（ウィザードモードとも呼ぶ）で使える真偽値オプション：
+menu_tab_sep   メニューの書式――触らないこと
+monpolycontrol 姿を変える怪物の新しい姿をプレイヤーが選ぶ
+montelecontrol テレポートする怪物の行き先をプレイヤーが選ぶ
+travel_debug   移動の経路探索アルゴリズムの状態を地図に表示する
+wizweight      持ち物の表示に品物の重さを含める
+
+真偽値オプションは、設定するオプションの中に入れれば True になり、
+名前の前に '!' か 'no' を付ければ否定（False）になります。
+複合オプションの書き方 'optname:true' と 'optname:false' も
+使えます。
+
+ - - - - -
+
+複合オプションは option_name:option_value の形で書きます。
+
+ゲーム中に設定できる複合オプション：
+
+autounlock    鍵のかかった扉を開けるか、鍵のかかった容器を   [Apply-Key]
+              あさろうとしたときの動作を指定する。None か、
+              Untrap + Apply-Key + Kick + Force のうち 1 つ以上。
+              Untrap を含めると、それを最初に行う。
+              「罠を調べますか？」に「いいえ」と答えると他の動作を行う。
+              「はい」なら、罠があっても見つかるとは限らず、
+              見つかってもそうでなくても、その手番の残りを
+              使ってしまう。
+              Kick は扉にだけ、Force は容器にだけ役に立つ。
+              どちらも、Untrap を省くか飛ばし、かつ Apply-Key を省くか
+              開錠の道具を持っていないか使うのを断ったときだけ試みる
+boulder       岩の既定の記号を上書きする                                [`]
+crash_email   クラッシュ報告を書くときに使うメールアドレス               []
+crash_name    クラッシュ報告を書くときに使う名前                         []
+crash_urlmax  クラッシュ報告用に作れる URL の最大の長さ                  []
+disclose      ゲームの終わりに見たい                    [ni na nv ng nc no]
+              情報の種類
+              （空白で区切った 2 文字の値の並び。
+              接頭辞：'+' 常に開示、'-' 開示しない、
+              'n' 既定「いいえ」で尋ねる、'y' 既定「はい」で尋ねる、
+              'a' 並べ順を選ぶよう尋ねる（接尾辞 'v' のみ）。
+              接尾辞：'i' 持ち物、'a' 能力値、'v' 倒した
+              怪物、'g' 虐殺した、または絶滅した怪物、'c' 行動規範と
+              実績、'o' ダンジョンの概要）
+fruit         好きな果物の名前                                 [slime mold]
+              （要するに NetHack がときどき使う遊び心）。
+hilite_status 状態欄を強調する規則を指定する                             []
+              （複数指定できる）
+menustyle     複数の品物を選ぶときのユーザーインターフェース：       [Full]
+              Traditional -- 関心のある分類を尋ね、
+                             その分類の品物を一つずつ尋ねる。
+              Combination -- 関心のある分類を尋ね、
+                             品物はメニューで選ぶ。
+              Full        -- 分類のメニューの後に品物のメニュー。
+              Partial     -- 分類の絞り込みを飛ばし、全品物のメニュー。
+              最初の文字（'T'、'C'、'F'、'P'）だけが意味を持つ
+              （Traditional では、多くの動作で疑似分類 'm' を使って
+              品物選択のメニューを求められる：一回限りの Combination。）
+menu_objsyms  メニューに品物の分類記号を含めるか：                      [4]
+              0 - none    -- メニューに品物の記号を加えない。
+              1 - headers -- メニューの見出し行に分類記号を付け足す。
+              2 - entries -- メニューの各項目行に品物のグリフを表示
+                             （ASCII インターフェースでは分類記号と同じ）。
+              3 - both    -- 1 と 2 を合わせたもの。
+              4 - conditional  -- 2 と同じだが見出しがないときだけ。
+              5 - one-or-other -- 1 と 4 を合わせたもの。
+              0 と 1 はどのインターフェースでも使え、2 から 5 は
+              tty と curses が対応している
+msg_window    tty インターフェースでの ^P によるメッセージ再表示：      [s]
+              single      -- 一度に一つのメッセージ
+              full        -- 保存された最上行のメッセージ全部をウィンドウに
+              reverse     -- full と同じだが新しいものが先
+              combination -- 連続した ^P の最初の 2 回は
+                             一つずつ、3 回目で全部
+msg_window    curses インターフェースでの ^P によるメッセージ再表示：   [r]
+              reverse     -- ウィンドウ全体、新しいものが先
+              full        -- ウィンドウ全体、古いものが先。
+                             最初は最後のページに位置し、
+                             新しいメッセージが見えるようにする
+number_pad    移動を英字で行うか数字で行うか：                          [0]
+               0 -- 従来の hjkl + yubn による移動（既定）。
+               1 -- 数字で移動する。テンキーで使う。
+               2 -- 1 と同じだが '5' が 'G' ではなく 'g' の前置キー。
+               3 -- 電話のキー配列（1,2,3 が上、7,8,9 が下）。
+               4 -- 電話のキー配列 (3) に '5' の好み (2) を合わせたもの。
+              -1 -- "qwertz"。英字で移動するが 'z' と 'y' を入れ替える。
+              number_pad を（正の値に）設定すると、テンキーだけでなく
+              すべての数字キーの扱いが変わります。
+packorder     品物の種類の既定の記号の並びで、             [")[%?+!=/(*`0_]
+              'sortpack' オプションが有効なとき、持ち物（と他の
+              いくつかのもの）が表示される順番を決める
+              （一部の種類だけを指定すると、残りは既定の順番で
+              末尾に付け足されます。）
+paranoid_confirmation  空白で区切った並びで、  [paranoid_confirm:pray swim]
+              別の確認方法を望む場面
+              Confirm -- "yes" を求める場面では、断るにも "no" を求める。
+                      祈り、罠、Autoall でも y ではなく yes を求める
+              quit    -- やめるときや探検モードに入るとき y でなく yes で確認
+              die     -- 死ぬとき y でなく yes で確認（探検かデバッグモード）
+              bones   -- デバッグモードで骨データの保存を y でなく yes で確認
+              attack  -- 友好的な怪物への攻撃を y でなく yes で確認
+              wand-break  -- 杖を折るのを y でなく yes で確認
+              eating  -- 食べ続けるかを y でなく yes で確認
+              Were-change -- 主人公が変化コントロールを持つとき、獣化病で
+                      姿が変わるのを y でなく yes で確認。
+              pray    -- 祈ろうとするとき y で確認。既定で有効
+              trap    -- 無害でない既知の罠に入るとき y で確認。
+              swim    -- 主人公が見たことがあり異常がないとき、水や溶岩に
+                      入るには m 前置キーが必要。既定で有効。
+              AutoAll -- menustyle:Full で品物の分類絞り込みメニューの
+                      'A' を選んだら y で確認。
+              Remove  -- 外す、脱ぐ品物を一つしか身に着けていなくても、
+                      'R' と 'T' では常に持ち物から選ぶ
+perminv_mode  インターフェースが常時表示の持ち物ウィンドウに対応し、    [a]
+              perm_invent オプションが真のとき、何を
+              表示するか：
+              none/off -- perm_invent が偽のように振る舞う
+              all/on   -- 金貨以外の持ち物を表示（既定）
+              full     -- 金貨を含む持ち物を表示
+              in-use   -- 身に着けているものと構えているものだけ表示
+              （tty インターフェースの任意の perm_invent 対応には、
+              all と full を変えた選択肢がさらにいくつかある）
+pickup_burden 品物を拾ってこの負荷段階を超えるとき                      [S]
+              （Unencumbered、Burdened、streSsed、straiNed、overTaxed、
+              overLoaded）、続けるかどうか尋ねられます。
+pickup_types  自動拾いが有効なとき自動で拾う品物の種類の                 []
+              既定の記号の並び。空の並びは「すべて」の意味
+pile_limit    床の品物の上を通るときの知らせで、                        [5]
+              品物を並べずに「ここにはいくつか品物がある」と
+              表示する境目。（0 は「常に品物を並べる」。）
+runmode       複数歩の移動（各種の走行モードや移動コマンド）の際に   [run]
+              地図ウィンドウをどのくらいの頻度で更新するか：
+              teleport -- 移動が止まるまで地図を更新しない。
+              run      -- 定期的に更新する（7 歩ごと）。
+              walk     -- 一歩ごとに更新する。
+              crawl    -- walk と同じだが一歩ごとに少し間をおく。
+              （画面表示にだけ影響し、実際の移動には影響しない。）
+scores        ゲームの終わりに見たい                  [!own/3 top/2 around]
+              スコア一覧の部分。上位のスコア、上位の
+              スコアの周辺、自分のすべてのスコアを
+              組み合わせて選びます。
+sortdiscoveries 発見済みの品物の一覧を見るときの好みの順番              [o]
+              o -- 分類ごとに発見した順
+              s -- sortloot の "loot" の順
+              c -- 分類ごとにアルファベット順
+              a -- 全分類を通してアルファベット順
+sortloot      品物の集まりを調べるときの好みの順番                      [n]
+              none -- 並べ替えない
+              loot -- 床と容器の中の品物の山を並べ替える
+              full -- 'loot' に加えて持ち物の品物も
+sortvanquished 倒した怪物の一覧を見るときの好みの順番                   [t]
+              t -- 従来どおり、怪物のレベル順
+              d -- 怪物の難易度評価の順
+              a -- アルファベット順。固有の怪物が先、その他が後
+              c -- 分類順。分類ごとにレベルの低いものから
+              n -- 数の多い順
+              z -- 数の少ない順
+statushilites 状態の強調を表示するか（0 でなければ）、そして            [0]
+              一時的な強調を何ターン表示するか（'up'、'down'、
+              'changed' の hilite_status 規則用）
+statuslines   拡張（3）と簡略（2）のどちらの状態表示を使うか            [2]
+              （tty と curses 用。2 が従来、3 を推奨。
+              Qt にも使われ、そちらは 3 が従来、2 を推奨）
+suppress_alert ゲームの遊び方やユーザーインターフェースの変更に関する   []
+              バージョン固有の警告を無効にする。たとえば 'Q' コマンドで
+              やめるには今は #quit を使うという知らせ
+              （例：suppress_alert:3.3.1 とすると、その知らせと、
+              そのバージョン以前に追加された他の知らせが出なくなる）
+versinfo      showvers が真のときに表示する情報を選ぶ              [1 or 4]
+              （既定値はプログラムの開発状況による）
+whatis_coord  '/' と ';' コマンドで autodescribe が有効なとき、         [n]
+              地図の座標を含めるかを制御する。
+              値は次のいずれかの最初の文字
+              compass      -- （自分から見て。'east' か '3s' か '2n,4w'）
+              full compass -- （'east' か '3south' か '2north,4west'）
+              map          -- <x,y>        （地図の x=0 の列は使われない）
+              screen       -- [row,column] （row は tty の用法に合わせてずらす）
+              none         -- 座標を表示しない。
+whatis_filter 移動コマンドなどで地図上の場所を選ぶとき、                [n]
+              選べる座標をどう絞り込むかを制御する。
+              値は次のいずれか
+              n - 絞り込まない
+              v - 見えている場所だけ
+              a - 同じ区域（部屋、通路など）の場所だけ
+
+起動時にしか設定できない複合オプション：
+
+align      開始時の属性（lawful、neutral、chaotic、              [random]
+           または random）。多くの職業では選べるものが限られます。
+           最初の文字だけでもかまいません。
+catname    開始時のペットが子猫の場合の名前                          [none]
+dogname    開始時のペットが子犬の場合の名前                          [none]
+           犬と一緒に始まるいくつかの職業では、犬の名前が
+           あらかじめ決まっています（たとえば侍の "Hachi"）が、
+           dogname を指定するとその名前は置き換えられます。
+gender     開始時の性別（male、female、または random）。         [random]
+           最初の文字だけでもかまいません。古い "male" と "female"
+           の真偽値オプションでも性別を表せますが、
+           "gender" オプションが優先されます。
+horsename  開始時のペットが子馬の場合の名前                          [none]
+menu_*     メニューのコマンドに 1 文字のショートカットを指定する。
+           以下はすべてのコマンドと既定のキー、
+           そしてそれを実装しているウィンドウポートの一覧です：
+           （t は tty、c は curses、w は Windows GUI、x は X11、q は Qt）
+           menu_first_page    メニューの最初のページへ             [^](tcwxq)
+           menu_last_page     メニューの最後のページへ             [|](tcwxq)
+           menu_next_page     メニューの次のページへ               [>](tcwxq)
+           menu_previous_page メニューの前のページへ               [<](tcwxq)
+           menu_shift_left    表示を左へ動かす（perm_invent のみ） [{](cx)
+           menu_shift_right   表示を右へ動かす（perm_invent のみ） [}](cx)
+           menu_select_all    メニューの全項目を選択               [.](tcwxq)
+           menu_select_page   このページの全項目を選択             [,](tcwq)
+           menu_deselect_all  メニューの全項目の選択を解除         [-](tcwxq)
+           menu_deselect_page このページの全項目の選択を解除       [\](tcwq)
+           menu_invert_all    メニューの全項目の選択を反転         [@](tcwxq)
+           menu_invert_page   このページの全項目の選択を反転       [~](tcwq)
+           menu_search        探す文字列を尋ね、一致する項目の     [:](tcwxq)
+                              選択を反転
+msghistory 保存する最上行のメッセージの数                              [20]
+name       キャラクターの名前  [マルチユーザーのシステムではユーザー名が
+           既定。シングルユーザーのシステムや、ユーザー名が "games" の
+           ような汎用のものと判断された場合は「あなたは誰？」と尋ねる]
+           MS Windows はユーザー名に対応していますが、シングルユーザーと
+           して扱われます。コマンドラインでキャラクター名を指定すると
+           （システムの種類や使い方によるが、たいていは
+           'nethack -u myname'）、オプションの 'name' より優先されます。
+pettype    好みのペットの種類（cat、dog、horse、random、        [random]
+           または none）。職業が複数の種類を許す場合（または
+           ペットなしで始めたい場合）。たいていの職業は犬か猫を
+           許しますが、馬は許しません。特定の種類を強制する職業では、
+           'none' を指定しない限り pettype は無視されます。
+playmode   通常のプレイ、スコアなしの探検モード、デバッグモード [normal]
+race       開始時の種族（例：race:Human、race:Elf）。           [random]
+           たいていの職業では選べる種族が限られます。
+role       開始時の職業（例：role:Barbarian、role:Valk）。      [random]
+           先頭の文字だけでも指定できますが、最初に一致した職業しか
+           選ばれないので、職業名はできるだけ長く書くことを
+           お勧めします。"name" オプションの後に職業を付けて
+           （例：name:Vic-V）表すこともできますが、
+           "role" オプションが優先されます。
+windowtype 使うウィンドウシステム                [OS とコンパイル時の
+           設定による]    選択肢が複数ある場合。
+           ウィンドウの種類に一つしか対応していないプログラムもあり、
+           その場合は何も指定する必要はありません。
+           プログラムが対応しているウィンドウの種類の一覧は、
+           実行中に #version コマンドで見るか、プログラムの外で、
+           ビルド時に作られる 'options' というテキストファイルで見られます。
+
+オプションの並びの例：
+!autopickup,!tombstone,name:Gandalf,scores:own/3 top/2 around
+female,nonews,dogname:Rover,rest_on_space,!verbose,menustyle:traditional

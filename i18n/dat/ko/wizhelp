@@ -1,0 +1,51 @@
+디버그 모드 빠른 참조:
+
+^E  ==  근처의 비밀 문과 함정을 탐지
+^F  ==  층 지도 작성. 함정과 비밀 통로는 드러나지만 비밀 문은 아님
+^G  ==  이름이나 분류로 괴물을 생성
+^I  ==  가방 안의 물건을 식별
+^T  ==  층 안에서 순간이동
+^V  ==  층 사이를 순간이동. '?'를 입력하면 특수 목적지 메뉴
+^W  ==  물건, 함정, 또는 제한된 몇 가지 지형을 소원으로 빎
+^X  ==  상태, 능력치, 특성을 보여 줌(확장 깨달음)
+
+#debugfuzzer    == 게임을 자동으로 진행. 실패할 때까지 계속하며
+                   impossible 경고를 panic으로 격상
+#levelchange    == 주인공의 경험 레벨을 설정
+#lightsources   == 움직이는 광원을 표시
+#migratemons    == 이동 중인 괴물을 표시. [Opt] 몇 마리 생성할 수도 있음
+#panic          == panic 테스트(경고: 현재 게임이 종료됨)
+#polyself       == 자신을 변신시킴
+#stats          == 메모리 통계 표시
+#terrain        == 현재 층을 표시(일반 게임보다 옵션이 많음)
+#timeout        == 타임아웃 대기열과 주인공의 시한부 내재 능력 보기
+#vision         == 시야 배열 표시
+#wizborn        == 괴물의 탄생/사망/학살/멸종 통계 표시
+#wizcast        == 어떤 주문이든 외움
+#wizdispmacros  == [Opt] 내부 표시 분류를 검사
+#wizfliplevel   == 현재 던전 층을 뒤집음
+#wizintrinsic   == 선택한 내재 능력의 타임아웃을 설정
+#wizkill        == 괴물을 게임에서 제거
+#wizloaddes     == 특수 층 기술 lua 스크립트를 불러와 실행
+#wizloadlua     == lua 스크립트를 불러와 실행
+#wizmakemap     == 현재 던전 층을 다시 생성
+#wizmondiff     == [Opt] 괴물 난이도 등급의 불일치를 검사
+#wizobjprobs    == [Opt] 물건 생성의 실제 확률 목록
+#wizrumorcheck  == 소문 색인을 검증. 첫째, 둘째, 마지막
+                   무작위 새김글, 묘비명, 환각 괴물도 표시
+#wizseenv       == 지도 위치의 시야 벡터 표시
+#wizsmell       == 괴물의 냄새를 맡음
+#wiztelekinesis == 마법으로 괴물을 밀침
+#wizwhere       == 모든 특수 층의 던전 내 위치 표시
+#wmode          == 벽 모드 표시
+
+옵션:
+debug_hunger    == 주인공의 배고픔을 끔
+debug_mongen    == 무작위 괴물 생성을 끔
+debug_overwrite_stairs
+                == 계단을 다른 지형으로 바꿀 수 있게 함
+monpolycontrol  == 괴물이 모습을 바꿀 때마다 새 형태를 물음
+sanity_check    == 매 턴 전에 괴물, 물건, 지도를 검사
+wizweight       == 물건 설명에 무게를 덧붙임
+
+[Opt] = 빌드 설정에 따라 쓸 수 있을 수도 있음

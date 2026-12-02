@@ -1,0 +1,51 @@
+调试模式快速参考：
+
+^E  ==  侦测附近的暗门与陷阱
+^F  ==  绘制楼层地图；显示陷阱与暗道，但不显示暗门
+^G  ==  按名称或类别生成怪物
+^I  ==  鉴定背包里的物品
+^T  ==  在本层内传送
+^V  ==  跨楼层传送；输入 '?' 会显示特殊目的地菜单
+^W  ==  许愿得到物品、陷阱或有限的几种地形
+^X  ==  显示状态、属性与特征（扩展启蒙）
+
+#debugfuzzer    == 让游戏自动进行，直到出错为止；
+                   把 impossible 警告升级为 panic
+#levelchange    == 设置角色的经验等级
+#lightsources   == 显示移动中的光源
+#migratemons    == 显示迁移中的怪物；[Opt] 也可能生成一些
+#panic          == panic 测试（警告：当前的游戏会被终止）
+#polyself       == 让自己变身
+#stats          == 显示内存统计
+#terrain        == 显示当前楼层（选项比一般游戏中多）
+#timeout        == 查看计时队列与角色的限时内在能力
+#vision         == 显示视野数组
+#wizborn        == 显示怪物出生／死亡／灭绝／绝种统计
+#wizcast        == 施放任何法术
+#wizdispmacros  == [Opt] 检查内部的显示分类
+#wizfliplevel   == 翻转当前的地城楼层
+#wizintrinsic   == 设置选定内在能力的计时
+#wizkill        == 把怪物移出游戏
+#wizloaddes     == 加载并执行特殊楼层描述的 lua 脚本
+#wizloadlua     == 加载并执行 lua 脚本
+#wizmakemap     == 重新生成当前的地城楼层
+#wizmondiff     == [Opt] 检查怪物难度评级的不一致之处
+#wizobjprobs    == [Opt] 列出物品生成的实际概率
+#wizrumorcheck  == 验证传闻索引；并显示第一、第二与最后一条
+                   随机刻字、墓志铭与幻觉怪物
+#wizseenv       == 显示地图位置的可见向量
+#wizsmell       == 嗅闻怪物
+#wiztelekinesis == 用魔法推动怪物
+#wizwhere       == 显示所有特殊楼层在地城中的位置
+#wmode          == 显示墙壁模式
+
+选项：
+debug_hunger    == 禁用角色的饥饿
+debug_mongen    == 禁用随机生成怪物
+debug_overwrite_stairs
+                == 允许楼梯被其他地形取代
+monpolycontrol  == 任何怪物变形时都询问新形态
+sanity_check    == 每回合前检查怪物、物品与地图
+wizweight       == 在物品描述中加上物品的重量
+
+[Opt] = 是否可用取决于构建时的设置

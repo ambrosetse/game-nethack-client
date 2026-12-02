@@ -1,0 +1,93 @@
+# NetHack 5.0  engrave.txt       $NHDT-Date: 1596498240 2020/08/03 23:44:00 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.5 $
+# Copyright (c) 2015 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+# Random engravings on the floor
+#
+Elbereth
+# trap engravings
+블라드 다녀감
+ad aerarium
+
+# take-offs and other famous engravings
+Owlbreath
+갈라드리엘
+킬로이 다녀감
+프로도는 살아 있다
+
+# Journey to the Center of the Earth
+A.S. ->
+<- A.S.
+# Adventure
+그걸 계단 위로 올리진 못할걸
+# Inferno
+여기 들어오는 자, 모든 희망을 버려라.
+# Prisoner
+환 영
+# God's Final Message to His Creation (from "So Long, and Thanks for All
+# the Fish" by Douglas Adams):
+불편을 드려 죄송합니다.
+# Thriller
+다음 주 수요일에 보자
+# Smokey Stover
+notary sojak
+
+즐거운 시간을 원하면 8?7-5309로 전화
+# Various zoos around the world
+동물에게 먹이를 주지 마세요.
+# A palindrome
+Madam, in Eden, I'm Adam.
+# Siskel & Ebert
+두 엄지 척!
+# The First C Program
+Hello, World!
+^?MAIL
+# AOL
+메일이 왔습니다!
+^.
+# Clueless
+퍽이나!
+# 200x incarnation of Dr.Who
+BAD WOLF
+
+# Gang tag
+아우우! 옌더의 늑대인간!
+
+# Strategy and pun
+승리를 위해 여기를 파라
+
+# Pompeii
+가이우스 율리우스 프리미게니우스 다녀감. 왜 늦었나?
+
+# Helpful guiding
+이쪽으로 가지 마시오
+왼쪽으로 가시오 --->
+<--- 오른쪽으로 가시오
+X 표시가 그 자리
+X <--- 현재 위치.
+여기에 용이 있다
+지금 저장하고 숙제나 해!
+여기에 구멍이 있었다. 이제는 없다.
+진동하는 칸
+여기는 구덩이다!
+이건 네가 찾는 던전이 아니다.
+조심해, 저 문 뒤에 죽음의 지팡이를 든 노움이 있어!
+
+# Misc fun
+이 칸은 일부러 비워 두었습니다.
+
+# Viking graffiti
+하에르문드 하르닥세가 이 룬을 새겼다
+
+# Advertising
+불이 필요하세요? 이즈샥 조명 가게 광산 마을 지점에 오세요!
+아스트랄 평원의 뱀 - 곧 가까운 던전에서 개봉
+당신은 이곳의 백만 번째 방문객입니다! 소원의 지팡이를 받으려면 200턴만 기다려 주세요.
+
+# DnD
+경고: 폭발하는 룬!
+
+# "Whispers Underground" Ben Aaronovitch
+이 글을 읽을 수 있다면 너는 괴짜일 뿐 아니라 아마 죽었을 것이다.
+
+# Portal
+케이크는 거짓말이다

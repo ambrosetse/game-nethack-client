@@ -1,0 +1,93 @@
+# NetHack 5.0  engrave.txt       $NHDT-Date: 1596498240 2020/08/03 23:44:00 $  $NHDT-Branch: NetHack-3.7 $:$NHDT-Revision: 1.5 $
+# Copyright (c) 2015 by Pasi Kallinen
+# NetHack may be freely redistributed.  See license for details.
+# Random engravings on the floor
+#
+Elbereth
+# trap engravings
+弗拉德到此一遊
+ad aerarium
+
+# take-offs and other famous engravings
+Owlbreath
+凱蘭崔爾
+Kilroy 到此一遊
+佛羅多還活著
+
+# Journey to the Center of the Earth
+A.S. ->
+<- A.S.
+# Adventure
+你沒辦法把它搬上台階的
+# Inferno
+進入此門者，當捨棄一切希望。
+# Prisoner
+歡 迎
+# God's Final Message to His Creation (from "So Long, and Thanks for All
+# the Fish" by Douglas Adams):
+造成不便，敬請見諒。
+# Thriller
+下週三見
+# Smokey Stover
+notary sojak
+
+想找樂子請撥 8?7-5309
+# Various zoos around the world
+請勿餵食動物。
+# A palindrome
+Madam, in Eden, I'm Adam.
+# Siskel & Ebert
+兩隻大拇指都比讚！
+# The First C Program
+Hello, World!
+^?MAIL
+# AOL
+你有新郵件！
+^.
+# Clueless
+才怪！
+# 200x incarnation of Dr.Who
+BAD WOLF
+
+# Gang tag
+嗷嗚！彥多狼人！
+
+# Strategy and pun
+在此挖掘，邁向勝利
+
+# Pompeii
+Gaius Julius Primigenius 到此一遊。你怎麼遲到了？
+
+# Helpful guiding
+別走這條路
+往左走 --->
+<--- 往右走
+X 就是那個地方
+X <--- 你在這裡。
+此處有龍
+快存檔，然後去寫功課！
+這裡原本有個洞。現在沒了。
+震動的方格
+這是個坑！
+這不是你要找的地城。
+小心，那扇門後有個拿著死亡魔杖的地精！
+
+# Misc fun
+此格刻意留白。
+
+# Viking graffiti
+Haermund Hardaxe 刻下了這些符文
+
+# Advertising
+需要照明嗎？請光臨伊薩克照明店的礦坑鎮分店！
+《星界上的蛇》——即將在你附近的地城上映
+你是本地第一百萬位訪客！請等候 200 回合領取你的願望魔杖。
+
+# DnD
+警告：爆炸符文！
+
+# "Whispers Underground" Ben Aaronovitch
+如果你看得懂這些字，那你不只是個書呆子，大概也已經死了。
+
+# Portal
+蛋糕是騙人的
