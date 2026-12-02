@@ -108,6 +108,9 @@ msgstr "渲染模式"
 msgid "OPTIONS_RENDERER_2D"
 msgstr "2D 图块"
 
+msgid "OPTIONS_RENDERER_ISO"
+msgstr "等角视角"
+
 msgid "OPTIONS_RENDERER_3D"
 msgstr "3D"
 
@@ -133,7 +136,7 @@ msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "插画"
 
 msgid "OPTIONS_HINT"
-msgstr "游戏中按 F2 切换 2D/3D。移动按键于下一局生效。"
+msgstr "游戏中按 F2 依次切换 2D／等角／3D。移动按键于下一局生效。"
 
 msgid "HUD_MESSAGES"
 msgstr "消息"

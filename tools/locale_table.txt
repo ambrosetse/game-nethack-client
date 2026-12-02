@@ -36,6 +36,7 @@ OPTIONS_TITLE|Options|選項|选项|옵션|オプション
 OPTIONS_LANGUAGE|Language|語言|语言|언어|言語
 OPTIONS_RENDERER|Renderer|繪製模式|渲染模式|렌더러|表示モード
 OPTIONS_RENDERER_2D|2D tiles|2D 圖塊|2D 图块|2D 타일|2D タイル
+OPTIONS_RENDERER_ISO|Isometric|等角視角|等角视角|아이소메트릭|アイソメトリック
 OPTIONS_RENDERER_3D|3D|3D|3D|3D|3D
 OPTIONS_MOVEMENT|Movement keys|移動按鍵|移动按键|이동 키|移動キー
 OPTIONS_MOVEMENT_VI|vi-keys (hjklyubn)|vi 鍵（hjklyubn）|vi 键（hjklyubn）|vi 키 (hjklyubn)|vi キー（hjklyubn）
@@ -44,7 +45,7 @@ OPTIONS_TILESET|Tileset|圖塊集|图块集|타일셋|タイルセット
 OPTIONS_TILESET_ORIGINAL|Original|原創|原创|오리지널|オリジナル
 OPTIONS_TILESET_CLASSIC|Classic (NetHack tiles)|經典（NetHack 圖塊）|经典（NetHack 图块）|클래식 (NetHack 타일)|クラシック（NetHack タイル）
 OPTIONS_TILESET_ILLUSTRATED|Illustrated|插畫|插画|일러스트|イラスト
-OPTIONS_HINT|F2 switches 2D/3D in game. Movement keys apply to the next game.|遊戲中按 F2 切換 2D/3D。移動按鍵於下一局生效。|游戏中按 F2 切换 2D/3D。移动按键于下一局生效。|게임 중 F2로 2D/3D를 전환합니다. 이동 키는 다음 게임부터 적용됩니다.|ゲーム中は F2 で 2D/3D を切り替えます。移動キーは次のゲームから有効です。
+OPTIONS_HINT|F2 cycles 2D / isometric / 3D in game. Movement keys apply to the next game.|遊戲中按 F2 依序切換 2D／等角／3D。移動按鍵於下一局生效。|游戏中按 F2 依次切换 2D／等角／3D。移动按键于下一局生效。|게임 중 F2로 2D / 아이소메트릭 / 3D를 차례로 전환합니다. 이동 키는 다음 게임부터 적용됩니다.|ゲーム中は F2 で 2D／アイソメトリック／3D を順に切り替えます。移動キーは次のゲームから有効です。
 HUD_MESSAGES|Messages|訊息|消息|메시지|メッセージ
 HUD_HISTORY|History|歷史|历史|기록|履歴
 HUD_HISTORY_HINT|Show earlier messages (F5)|顯示先前訊息（F5）|显示先前消息（F5）|이전 메시지 보기 (F5)|過去のメッセージを表示（F5）

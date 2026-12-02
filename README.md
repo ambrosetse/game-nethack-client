@@ -1,8 +1,8 @@
 # NetHack Godot
 
 A cross-platform Godot 4 frontend for NetHack. The game core runs unchanged
-inside a GDExtension. Godot draws the map in 2D (TileMap) or 3D, and provides
-the HUD, menus and localisation.
+inside a GDExtension. Godot draws the map in 2D (TileMap), isometric or 3D,
+and provides the HUD, menus and localization.
 
 | Pinned component | Version |
 |---|---|
@@ -155,8 +155,9 @@ native/src/         NetHackGame (GDExtension Node): start/stop, send_key,
    │                 send_click, get_glyph_table, events polled per frame
 godot/scripts/core/ GameSession: one shared model (map cells, messages,
    │                 status, inventory), save data staged under user://
-godot/scripts/game/ MapView2D (TileMap) and MapView3D, which both read the
-   │                 same model and can be switched at runtime; InputMapper
+godot/scripts/game/ MapView2D (TileMap), MapViewIso and MapView3D, which all
+   │                 read the same model and can be switched at runtime;
+   │                 InputMapper
 godot/scripts/ui/   HUD (message log, status, conditions, inventory),
                      dialogs (menus, yes/no, text entry), main menu, options
 ```
@@ -171,20 +172,43 @@ godot/scripts/ui/   HUD (message log, status, conditions, inventory),
   `GameSession.core_text()`, which calls the native `core_text`. UI strings
   use `tr()`.
 
+## Views
+
+The map has three views, cycled with F2 (2D → isometric → 3D) or chosen
+under Options → Renderer. The choice is saved.
+
+- **Isometric**, the default: the map seen from the south-east and above,
+  drawn from its own tileset (`tiles_isometric.png`, made by
+  `tools/make_isometric_tileset.py`). The view takes the projection from that
+  tileset's glyph map: where each cell's diamond sits, how cells step across
+  the screen and the draw order. Walls and doors are raised blocks; raised
+  terrain just in front of the hero turns see-through so the hero stays
+  visible.
+  Clicking the top of a wall picks the wall, not the floor behind it.
+- **2D**: flat square tiles, using the tileset chosen under Options → Tileset
+  (illustrated, original or classic).
+- **3D**: meshes for walls and floors, with monsters and items as sprites
+  from the chosen 2D tileset. F3 switches its camera.
+
+The isometric tileset is used only by the isometric view; the 2D and 3D views
+never fall back to it. Settings saved by a build from before the isometric
+view with the 2D view selected switch to isometric once; choosing 2D again
+afterwards is kept.
+
 ## Controls
 
 | Input | Action |
 |---|---|
 | `h j k l y u b n` (shift to run) | vi-keys movement |
 | Numpad 1–9 | Movement (numpad layout); numpad 5 / `.` rests |
-| Arrow keys, Home/End/PgUp/PgDn | Movement (orthogonal, then diagonal) |
+| Arrow keys, Home/End/PgUp/PgDn | Movement (orthogonal, then diagonal); Up is map north in every view, which is up-right on screen in the isometric view |
 | Left-click a cell next to the hero | Step there |
 | Left-click a farther cell | Travel there (`_` travel) |
 | Right-click on the map | Inspect that cell (`;` farlook) |
 | Mouse wheel | Zoom |
 | Dialog buttons | A yes/no prompt shows one button per offered answer |
 | F1 | Help |
-| F2 | Toggle the 2D/3D renderer (also under Options) |
+| F2 | Cycle the view: 2D → isometric → 3D (also under Options) |
 | F3 | Switch the 3D camera mode |
 | F4 | Inventory panel |
 | F5 | Message history (scroll-back) |
@@ -222,8 +246,8 @@ a compatible licence and record it in `assets/LICENSES.md`.
 | Glyph → tile coverage | `python3 tools/check_glyph_coverage.py build/GLYPHS.tsv godot/assets/tiles` |
 | Translation coverage | `python3 tools/check_translations.py` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
-| Godot-side checks (translations, CJK font, atlases, tileset settings) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
-| Exported build loads the illustrated tileset | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
+| Godot-side checks (translations, CJK font, atlases, tileset and view settings, isometric picking and draw order) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
+| Exported build loads the illustrated and isometric tilesets | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
 
 ## Licensing
 

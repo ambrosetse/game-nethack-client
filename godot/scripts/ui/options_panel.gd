@@ -39,10 +39,12 @@ func _ready() -> void:
 	_lang.item_selected.connect(func(i): Settings.set_value("language", Settings.LOCALES[i]))
 
 	_renderer = _row(grid, "OPTIONS_RENDERER")
+	# one item per Settings.RENDERERS entry, in that order
 	_renderer.add_item("OPTIONS_RENDERER_2D")
+	_renderer.add_item("OPTIONS_RENDERER_ISO")
 	_renderer.add_item("OPTIONS_RENDERER_3D")
-	_renderer.select(1 if Settings.renderer == "3d" else 0)
-	_renderer.item_selected.connect(func(i): Settings.set_value("renderer", "3d" if i == 1 else "2d"))
+	_renderer.select(_renderer_index())
+	_renderer.item_selected.connect(func(i): Settings.set_value("renderer", Settings.RENDERERS[i]))
 
 	_input = _row(grid, "OPTIONS_MOVEMENT")
 	_input.add_item("OPTIONS_MOVEMENT_VI")
@@ -70,6 +72,10 @@ func _ready() -> void:
 	Settings.changed.connect(_on_settings_changed)
 
 
+func _renderer_index() -> int:
+	return maxi(Settings.RENDERERS.find(Settings.renderer), 0)
+
+
 func _tileset_index() -> int:
 	return maxi(TILESETS.find(Settings.tileset), 0)
 
@@ -88,7 +94,7 @@ func _row(grid: GridContainer, key: String) -> OptionButton:
 func _on_settings_changed(key: String) -> void:
 	match key:
 		"renderer":
-			_renderer.select(1 if Settings.renderer == "3d" else 0)
+			_renderer.select(_renderer_index())
 		"tileset":
 			_tiles.select(_tileset_index())
 

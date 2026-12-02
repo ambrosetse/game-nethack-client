@@ -108,6 +108,9 @@ msgstr "Renderer"
 msgid "OPTIONS_RENDERER_2D"
 msgstr "2D tiles"
 
+msgid "OPTIONS_RENDERER_ISO"
+msgstr "Isometric"
+
 msgid "OPTIONS_RENDERER_3D"
 msgstr "3D"
 
@@ -133,7 +136,7 @@ msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "Illustrated"
 
 msgid "OPTIONS_HINT"
-msgstr "F2 switches 2D/3D in game. Movement keys apply to the next game."
+msgstr "F2 cycles 2D / isometric / 3D in game. Movement keys apply to the next game."
 
 msgid "HUD_MESSAGES"
 msgstr "Messages"

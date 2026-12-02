@@ -23,7 +23,13 @@ extends SceneTree
 ##    keyboard only restricted by the core's own choices;
 ## 9. tileset: "illustrated" is the default and loads from the imported
 ##    resources, and settings saved by an older build with "original" move to
-##    "illustrated" once while a later explicit choice is kept.
+##    "illustrated" once while a later explicit choice is kept;
+## 10. renderer: isometric is the default, settings saved with "2d" by an
+##     older build move to "isometric" once, F2 cycles 2D -> isometric -> 3D;
+## 11. isometric view: the atlas loads with its projection fields, screen <->
+##     cell picking round-trips on every cell and diamond edge, a raised wall
+##     top picks the wall, cells draw back to front, and in the game scene the
+##     view follows the hero and its clicks step, travel and inspect.
 ##
 ## Exit status 0 = pass.
 
@@ -38,6 +44,7 @@ const DIALOGS := "res://scripts/ui/dialogs.gd"
 const GAME_ROOT := "res://scripts/game/game_root.gd"
 const SETTINGS := "res://scripts/core/settings.gd"
 const TEST_SETTINGS := "user://test_settings.cfg"
+const MapViewIso = preload("res://scripts/game/map_view_iso.gd")
 
 var failures := 0
 
@@ -57,6 +64,8 @@ func _run() -> void:
 	_check_core_text()
 	_check_yn_choices()
 	_check_tileset()
+	_check_renderer_settings()
+	_check_isometric()
 	await _check_game_scene()
 	print("PASSED" if failures == 0 else "FAILED (%d)" % failures)
 	quit(1 if failures else 0)
@@ -160,6 +169,269 @@ func _check_tileset() -> void:
 	print("tileset: default, load and settings migration")
 
 
+## 10. renderer default, the settings migration from "2d" and the F2 order.
+func _check_renderer_settings() -> void:
+	var SettingsScript := load(SETTINGS) as GDScript
+	var fresh: Node = SettingsScript.new()
+	if fresh.renderer != "isometric":
+		_fail("default renderer is %s, want isometric" % fresh.renderer)
+	fresh.free()
+	var cycle := []
+	var r := "2d"
+	for i in 4:
+		r = SettingsScript.next_renderer(r)
+		cycle.append(r)
+	if cycle != ["isometric", "3d", "2d", "isometric"]:
+		_fail("F2 cycle from 2d is %s" % [cycle])
+	# [old file contents, renderer after loading, tileset after loading]
+	var cases := [
+		[{"version": 0, "renderer": "2d", "tileset": "original"}, "isometric", "illustrated"],
+		[{"version": 2, "renderer": "2d", "tileset": "original"}, "isometric", "original"],
+		[{"version": 2, "renderer": "3d", "tileset": "classic"}, "3d", "classic"],
+		[{"version": 3, "renderer": "2d", "tileset": "illustrated"}, "2d", "illustrated"],
+		[{"version": 3, "renderer": "bogus", "tileset": "illustrated"}, "isometric", "illustrated"],
+	]
+	for c in cases:
+		var old := ConfigFile.new()
+		if c[0].version > 0:
+			old.set_value("meta", "version", c[0].version)
+		old.set_value("ui", "language", "ko")
+		old.set_value("ui", "renderer", c[0].renderer)
+		old.set_value("ui", "tileset", c[0].tileset)
+		old.save(TEST_SETTINGS)
+		var s: Node = SettingsScript.new()
+		s.path = TEST_SETTINGS
+		s.load_settings()
+		if s.renderer != c[1] or s.tileset != c[2] or s.language != "ko":
+			_fail("settings %s loaded as renderer %s tileset %s language %s, want %s %s ko"
+					% [c[0], s.renderer, s.tileset, s.language, c[1], c[2]])
+		s.free()
+	# The renderer migration was saved; choosing 2D again afterwards is kept.
+	var old := ConfigFile.new()
+	old.set_value("meta", "version", 2)
+	old.set_value("ui", "renderer", "2d")
+	old.save(TEST_SETTINGS)
+	var first: Node = SettingsScript.new()
+	first.path = TEST_SETTINGS
+	first.load_settings()
+	first.free()
+	var again: Node = SettingsScript.new()
+	again.path = TEST_SETTINGS
+	again.load_settings()
+	if again.renderer != "isometric":
+		_fail("renderer migration not saved (got %s)" % again.renderer)
+	again.renderer = "2d"
+	again.save_settings()
+	again.free()
+	var chosen: Node = SettingsScript.new()
+	chosen.path = TEST_SETTINGS
+	chosen.load_settings()
+	if chosen.renderer != "2d":
+		_fail("explicit '2d' renderer not kept (got %s)" % chosen.renderer)
+	chosen.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	print("renderer: default isometric, migration from 2d once, F2 order")
+
+
+## 11. the isometric atlas, picking and draw order (no scene needed).
+func _check_isometric() -> void:
+	var atlas = TileAtlas.load_isometric({})
+	if atlas.source != "isometric":
+		_fail("isometric tileset did not load (got %s)" % atlas.source)
+		return
+	if TileAtlas.ORDER.has("isometric") or TileAtlas.SETS.has("isometric"):
+		_fail("the isometric atlas is a 2D fallback")
+	var fallback = TileAtlas.load_preferred("no-such-set", {})
+	if fallback.source == "isometric":
+		_fail("load_preferred fell back to the isometric atlas")
+	var iso: Dictionary = atlas.iso
+	var data = JSON.parse_string(FileAccess.get_file_as_string(
+			TileAtlas.DIR + TileAtlas.ISOMETRIC[1]))
+	if iso.anchor != Vector2(data.anchor[0], data.anchor[1]) \
+			or iso.step_x != Vector2(data.step_x[0], data.step_x[1]) \
+			or iso.step_y != Vector2(data.step_y[0], data.step_y[1]) \
+			or atlas.cell_size != Vector2i(data.cell_size[0], data.cell_size[1]):
+		_fail("isometric projection fields differ from the glyph map: %s" % [iso])
+	if atlas.image.get_width() != atlas.columns * atlas.cell_size.x:
+		_fail("isometric atlas is %dpx wide for %d columns of %d"
+				% [atlas.image.get_width(), atlas.columns, atlas.cell_size.x])
+	var w := NhConst.COLNO
+	var h := NhConst.ROWNO
+	var half: Vector2 = iso.footprint_size * 0.5
+	# [offset from the ground centre, cell offset it lands in]: the diamond's
+	# corners and edge midpoints, 1.5px inside and outside.
+	var probes := []
+	for corner in [[Vector2(half.x, 0), Vector2i(1, -1)], [Vector2(-half.x, 0), Vector2i(-1, 1)],
+			[Vector2(0, -half.y), Vector2i(-1, -1)], [Vector2(0, half.y), Vector2i(1, 1)],
+			[Vector2(half.x, -half.y) * 0.5, Vector2i(0, -1)],
+			[Vector2(half.x, half.y) * 0.5, Vector2i(1, 0)],
+			[Vector2(-half.x, half.y) * 0.5, Vector2i(0, 1)],
+			[Vector2(-half.x, -half.y) * 0.5, Vector2i(-1, 0)]]:
+		var v: Vector2 = corner[0]
+		var n := v.normalized() * 1.5
+		if v.x != 0 and v.y != 0:
+			n = Vector2(signf(v.x) * half.y, signf(v.y) * half.x).normalized() * 1.5
+		probes.append([v - n, Vector2i.ZERO])
+		probes.append([v + n, corner[1]])
+	var none := func(_c, _l): return false
+	var bad := 0
+	for y in h:
+		for x in w:
+			var c := Vector2i(x, y)
+			var gp := MapViewIso.ground_point(Vector2(c), iso)
+			if MapViewIso.ground_cell(gp, iso) != c:
+				bad += 1
+			for p in probes:
+				if MapViewIso.ground_cell(gp + p[0], iso) != c + p[1]:
+					bad += 1
+				if MapViewIso.pick(gp + p[0], iso, Vector2(atlas.cell_size), none) != c + p[1]:
+					bad += 1
+	if bad:
+		_fail("isometric picking: %d of %d probes land in the wrong cell"
+				% [bad, w * h * (1 + 2 * probes.size())])
+	# A raised wall at (5, 5): its top hides the floor of (4, 4), whose
+	# diamond is one footprint height higher on screen.
+	var wall := Vector2i(5, 5)
+	var fh: float = iso.footprint_size.y
+	var top: float = iso.anchor.y - iso.wall_height - fh * 0.5
+	var opaque := func(c: Vector2i, l: Vector2) -> bool:
+		if c == wall:
+			return l.y >= top and absf(l.x - iso.anchor.x) < half.x - 1
+		var d: float = absf(l.x - iso.anchor.x) / half.x + absf(l.y - iso.anchor.y) / half.y
+		return d < 1.0
+	var wall_top := MapViewIso.ground_point(Vector2(wall), iso) - Vector2(0, iso.wall_height)
+	var got := MapViewIso.pick(wall_top, iso, Vector2(atlas.cell_size), opaque)
+	if got != wall:
+		_fail("click on the wall top picked %s, want %s" % [got, wall])
+	got = MapViewIso.pick(wall_top, iso, Vector2(atlas.cell_size), none)
+	if got != wall - Vector2i(1, 1):
+		_fail("click above a missing wall picked %s, want %s" % [got, wall - Vector2i(1, 1)])
+	got = MapViewIso.pick(MapViewIso.ground_point(Vector2(wall), iso), iso,
+			Vector2(atlas.cell_size), opaque)
+	if got != wall:
+		_fail("click on the wall's base picked %s" % got)
+	# Back to front: every cell once, x + y never decreasing, and a wall is
+	# drawn after the cells behind it and before the ones in front.
+	var order: Array[Vector2i] = MapViewIso.draw_order(w, h)
+	var seen := {}
+	for c in order:
+		seen[c] = true
+	if order.size() != w * h or seen.size() != w * h:
+		_fail("draw order has %d cells (%d distinct), want %d" % [order.size(), seen.size(), w * h])
+	for i in range(1, order.size()):
+		if not MapViewIso.in_front(order[i], order[i - 1]):
+			_fail("draw order: %s drawn after %s" % [order[i], order[i - 1]])
+			break
+	var at := order.find(wall)
+	for b in [Vector2i(4, 4), Vector2i(4, 5), Vector2i(5, 4)]:
+		if order.find(b) > at:
+			_fail("cell %s behind the wall is drawn over it" % b)
+	for f in [Vector2i(5, 6), Vector2i(6, 5), Vector2i(6, 6)]:
+		if order.find(f) < at:
+			_fail("the wall is drawn over cell %s in front of it" % f)
+	if not MapViewIso.covers_hero(Vector2i(5, 5), Vector2i(6, 6)) \
+			or MapViewIso.covers_hero(Vector2i(5, 5), Vector2i(4, 4)):
+		_fail("see-through cells around the hero are wrong")
+	print("isometric: atlas fields, %d picking probes, draw order" % (w * h * (1 + 2 * probes.size())))
+
+
+## The first glyph whose isometric glyph-map name is `name`.
+func _iso_glyph(name: String) -> int:
+	var data = JSON.parse_string(FileAccess.get_file_as_string(
+			TileAtlas.DIR + TileAtlas.ISOMETRIC[1]))
+	return (data.names as Array).find(name)
+
+
+## 11. the isometric view in the game scene: shown, centred on the hero, and
+## clicks (including on a wall top) reach the mapper as step/travel/inspect.
+func _check_iso_view(gr: Node, session: Node, fake) -> void:
+	var settings: Node = root.get_node("Settings")
+	var view: Node2D = gr.view_iso
+	if view == null:
+		_fail("game scene has no isometric view")
+		return
+	settings.renderer = "isometric"
+	gr._apply_renderer()
+	var model = session.model
+	var wall := _iso_glyph("wall")
+	var floor_g := _iso_glyph("floor of a room")
+	for y in range(3, 12):
+		for x in range(6, 24):
+			model.set_glyph(x, y, floor_g, 7, floor_g)
+	model.set_glyph(14, 9, wall, 7, wall)
+	model.set_glyph(11, 6, wall, 7, wall)
+	await process_frame
+	if not view.is_visible_in_tree() or gr.view_2d.visible or gr.view_3d.visible:
+		_fail("isometric renderer: views visible 2d=%s iso=%s 3d=%s"
+				% [gr.view_2d.visible, view.visible, gr.view_3d.visible])
+	if not view.camera().is_current():
+		_fail("isometric camera is not current")
+	var iso: Dictionary = gr.iso_atlas.iso
+	var want := MapViewIso.ground_point(Vector2(model.hero), iso)
+	if view.camera().position.distance_to(want) > 1.0:
+		_fail("isometric camera not on the hero: %s, want %s" % [view.camera().position, want])
+	if not view._see_through(Vector2i(11, 6), wall):
+		_fail("wall in front of the hero is not see-through")
+	if view.cell_at(MapViewIso.ground_point(Vector2(14, 9), iso) - Vector2(0, iso.wall_height)) \
+			!= Vector2i(14, 9):
+		_fail("isometric click on a wall top did not pick the wall")
+	var top := MapViewIso.ground_point(Vector2(14, 9), iso) - Vector2(0, iso.wall_height)
+	var cases := [
+		# [screen point in the view, button, expected keys, expected clicks]
+		[MapViewIso.ground_point(Vector2(11, 5), iso), MOUSE_BUTTON_LEFT, ["l".unicode_at(0)], []],
+		[MapViewIso.ground_point(Vector2(9, 6), iso), MOUSE_BUTTON_LEFT, ["b".unicode_at(0)], []],
+		[MapViewIso.ground_point(Vector2(20, 8), iso), MOUSE_BUTTON_LEFT, [], [[20, 8, NhConst.CLICK_TRAVEL]]],
+		[MapViewIso.ground_point(Vector2(20, 8), iso), MOUSE_BUTTON_RIGHT, [], [[20, 8, NhConst.CLICK_INSPECT]]],
+		[top, MOUSE_BUTTON_RIGHT, [], [[14, 9, NhConst.CLICK_INSPECT]]],
+	]
+	for c in cases:
+		fake.keys.clear()
+		fake.clicks.clear()
+		session.pending_request = {"type": NhConst.EV_REQ_KEY, "a": 1}
+		var screen: Vector2 = view.get_global_transform_with_canvas() * c[0]
+		var m := InputEventMouseButton.new()
+		m.button_index = c[1]
+		m.pressed = true
+		m.position = screen
+		m.global_position = screen
+		view._unhandled_input(m)
+		await process_frame
+		if fake.keys != c[2] or fake.clicks != c[3]:
+			_fail("isometric click %s at %s sent keys %s clicks %s, want %s %s"
+					% [c[1], c[0], fake.keys, fake.clicks, c[2], c[3]])
+	session.pending_request = {}
+	if view._order != MapViewIso.draw_order(model.width, model.height):
+		_fail("isometric view does not draw in draw_order")
+	print("isometric view: shown, follows the hero, %d clicks" % cases.size())
+
+
+## 10. F2 in the game scene cycles 2D -> isometric -> 3D and shows that view.
+func _check_f2_cycle(gr: Node, settings: Node) -> void:
+	var saved_path: String = settings.path
+	settings.path = TEST_SETTINGS
+	settings.renderer = "2d"
+	gr._apply_renderer()
+	var got := []
+	for i in 3:
+		root.push_input(_key_event(KEY_F2, 0))
+		await process_frame
+		var shown := []
+		for pair in [["2d", gr.view_2d], ["isometric", gr.view_iso], ["3d", gr.view_3d]]:
+			if pair[1].visible:
+				shown.append(pair[0])
+		got.append([settings.renderer, shown])
+	var want := [["isometric", ["isometric"]], ["3d", ["3d"]], ["2d", ["2d"]]]
+	if got != want:
+		_fail("F2 cycle gave %s, want %s" % [got, want])
+	var saved := ConfigFile.new()
+	saved.load(TEST_SETTINGS)
+	if saved.get_value("ui", "renderer", "") != "2d":
+		_fail("F2 choice not saved (file has %s)" % saved.get_value("ui", "renderer", ""))
+	settings.path = saved_path
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	print("F2: 2d -> isometric -> 3d -> 2d, saved")
+
+
 ## 7. the game scene with a fake native game.
 func _check_game_scene() -> void:
 	var session: Node = root.get_node_or_null("Session")
@@ -186,6 +458,8 @@ func _check_game_scene() -> void:
 	await _check_keys(gr, session, fake)
 	await _check_yn_keys(gr, session, fake)
 	await _check_clicks(gr, session, fake)
+	await _check_iso_view(gr, session, fake)
+	await _check_f2_cycle(gr, settings)
 	gr.queue_free()
 	await process_frame
 	session.game = saved_game
@@ -566,11 +840,14 @@ func _check_glyph_coverage() -> void:
 	if count <= 0:
 		_fail("empty glyph table")
 		return
-	for set_name in TileAtlas.ORDER:
+	for set_name in TileAtlas.ORDER + ["isometric"]:
 		var atlas = TileAtlas.new()
-		if not atlas._load_set(set_name):
+		var loaded: bool = atlas._load_files(set_name, TileAtlas.ISOMETRIC) \
+				if set_name == "isometric" else atlas._load_set(set_name)
+		if not loaded:
 			_fail("tileset '%s' missing: run tools/make_tileset.py, " % set_name
-					+ "tools/make_illustrated_tileset.py and tools/convert_share_tiles.py")
+					+ "tools/make_illustrated_tileset.py, tools/make_isometric_tileset.py "
+					+ "and tools/convert_share_tiles.py")
 			continue
 		if atlas.cells.size() < count:
 			_fail("%s: %d cells for %d glyphs" % [set_name, atlas.cells.size(), count])
