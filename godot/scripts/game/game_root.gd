@@ -232,8 +232,7 @@ func _show_ended_when_ready() -> void:
 ## True at the top-level command prompt (the core reads commands with
 ## nh_poskey; direction and other single-key prompts use nhgetch).
 static func at_command_prompt() -> bool:
-	return Session.waiting_for_command() and int(Session.pending_request.get("a", 0)) == 1 \
-		and not Session.pending_request.get("_text", false)
+	return Session.waiting_for_command() and int(Session.pending_request.get("a", 0)) == 1
 
 
 func _send_help() -> void:

@@ -16,8 +16,9 @@ extends SceneTree
 ## 7. the game scene, with a stand-in for the native game (fake_game.gd):
 ##    dialogs stay centred (within 4px) before and after a window resize,
 ##    the map is visible with its camera current after the first map draw
-##    (no F2), keys reach Session.send_key with the HUD present, and map
-##    clicks step or travel;
+##    (no F2), closing a text window the core blocks on answers it, keys
+##    reach Session.send_key with the HUD present, and map clicks step or
+##    travel;
 ## 8. y/n questions: buttons from the core's choices or the prompt, and the
 ##    keyboard only restricted by the core's own choices.
 ##
@@ -133,6 +134,7 @@ func _check_game_scene() -> void:
 	gr._error.visible = false
 	await _check_dialog_centring(gr, session)
 	await _check_first_draw(gr, model)
+	await _check_text_window_answer(gr, session, fake)
 	await _check_keys(gr, session, fake)
 	await _check_yn_keys(gr, session, fake)
 	await _check_clicks(gr, session, fake)
@@ -222,6 +224,44 @@ func _key_event(keycode: int, unicode: int) -> InputEventKey:
 	k.unicode = unicode
 	k.pressed = true
 	return k
+
+
+## A text window the core blocks on (the intro "legacy" text at the start of
+## every new game) is itself the request: the port posts DISPLAY_WINDOW or
+## DISPLAY_FILE with c=1 and waits for a key, with no REQ_KEY after it.
+## Closing it must send that key, or the core never reaches its first command
+## prompt and no movement key or map click is ever accepted.
+func _check_text_window_answer(gr: Node, session: Node, fake) -> void:
+	for ev_type in [NhConst.EV_DISPLAY_WINDOW, NhConst.EV_DISPLAY_FILE]:
+		fake.keys.clear()
+		fake.clicks.clear()
+		session.pending_request = {}
+		session._on_event({"type": ev_type, "a": 5, "b": 1, "c": 1, "d": NhConst.NHW_TEXT,
+				"s": "It is written in the Book of Tyr:", "s2": "legacy"})
+		await process_frame
+		if not gr.dialogs.is_open():
+			_fail("text window %d did not open a dialog" % ev_type)
+			continue
+		root.push_input(_key_event(KEY_ENTER, 0))
+		await process_frame
+		if gr.dialogs.is_open():
+			_fail("Enter did not close text window %d" % ev_type)
+		if fake.keys != [27]:
+			_fail("closing text window %d sent %s to the core, want [27]" % [ev_type, fake.keys])
+		# the core then reaches its command prompt: keys and clicks get through
+		fake.keys.clear()
+		session._on_request({"type": NhConst.EV_REQ_KEY, "a": 1})
+		root.push_input(_key_event(KEY_LEFT, 0))
+		await process_frame
+		if fake.keys != ["h".unicode_at(0)]:
+			_fail("after text window %d, Left reached send_key as %s, want [h]" % [ev_type, fake.keys])
+		session._on_request({"type": NhConst.EV_REQ_KEY, "a": 1})
+		gr.mapper.on_map_clicked(Vector2i(30, 12), MOUSE_BUTTON_LEFT)
+		if fake.clicks.size() != 1:
+			_fail("after text window %d, a far click sent %s, want one travel click"
+					% [ev_type, fake.clicks])
+	session.pending_request = {}
+	print("text windows: closing one answers the core")
 
 
 func _check_keys(gr: Node, session: Node, fake) -> void:
