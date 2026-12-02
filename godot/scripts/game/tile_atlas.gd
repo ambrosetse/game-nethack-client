@@ -32,7 +32,10 @@ static func load_preferred(preferred: String, glyph_table: Dictionary) -> RefCou
 			order.append(name)
 	for name in order:
 		if atlas._load_set(name):
+			if name != preferred:
+				push_warning("tileset '%s' failed to load, using '%s'" % [preferred, name])
 			return atlas
+	push_warning("no tileset loaded, using flat colours")
 	atlas._build_fallback(glyph_table)
 	return atlas
 

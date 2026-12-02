@@ -163,6 +163,12 @@ jobs:
           test -f godot/export/macos/NetHackGodot.zip
           test -f godot/export/linux/NetHackGodot.x86_64
 
+      - name: Exported build loads the illustrated tileset
+        run: |
+          for pck in godot/export/windows/NetHackGodot.pck godot/export/linux/NetHackGodot.pck; do
+            godot --headless --main-pack "$pck" --script "$PWD/godot/tests/check_export.gd"
+          done
+
       - name: Upload Windows x86_64 build
         uses: actions/upload-artifact@v7.0.2
         with:
