@@ -15,19 +15,19 @@ the HUD, menus and localisation.
 ## Download
 
 You don't need a compiler or Godot to play. CI builds the game for each
-platform on every push to `main`. To get the newest build:
+platform on every push to `main`. Download the newest build for your platform:
 
-1. Open [CI's successful runs on `main`](https://github.com/ambrosetse/game-nethack-client/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess)
-   and click the top run.
-2. Under **Artifacts**, download the one for your platform:
-
-| Platform | Artifact | Contents |
+| Platform | Download | Contents |
 |---|---|---|
-| Windows x86_64 | `NetHackGodot-windows-x86_64` | `NetHackGodot.exe`, `NetHackGodot.pck`, `libnethack.windows.*.dll` |
-| macOS universal (Intel and Apple silicon) | `NetHackGodot-macos-universal` | `NetHackGodot.zip`, which holds `NetHack (Godot frontend).app` |
-| Linux x86_64 | `NetHackGodot-linux-x86_64` | `NetHackGodot.x86_64`, `NetHackGodot.pck`, `libnethack.linux.*.so` |
+| Windows x86_64 | [NetHackGodot-windows-x86_64.zip](https://nightly.link/ambrosetse/game-nethack-client/workflows/ci/main/NetHackGodot-windows-x86_64.zip) | `NetHackGodot.exe`, `NetHackGodot.pck`, `libnethack.windows.*.dll` |
+| macOS universal (Intel and Apple silicon) | [NetHackGodot-macos-universal.zip](https://nightly.link/ambrosetse/game-nethack-client/workflows/ci/main/NetHackGodot-macos-universal.zip) | `NetHackGodot.zip`, which holds `NetHack (Godot frontend).app` |
+| Linux x86_64 | [NetHackGodot-linux-x86_64.zip](https://nightly.link/ambrosetse/game-nethack-client/workflows/ci/main/NetHackGodot-linux-x86_64.zip) | `NetHackGodot.x86_64`, `NetHackGodot.pck`, `libnethack.linux.*.so` |
 
-GitHub only lets you download artifacts when you are signed in. Artifacts
+These links go through [nightly.link](https://nightly.link), a third-party
+service that serves GitHub Actions artifacts without a GitHub sign-in. If it
+is unavailable, open [CI's successful runs on `main`](https://github.com/ambrosetse/game-nethack-client/actions/workflows/ci.yml?query=branch%3Amain+is%3Asuccess),
+click the top run and download the artifact of the same name under
+**Artifacts**; that route needs you to be signed in to GitHub. Artifacts
 expire after 90 days; if the newest run's have expired, re-run that workflow
 or push to `main` to get fresh ones.
 
