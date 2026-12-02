@@ -1886,22 +1886,22 @@ custard|卡士達|卡仕达|커스터드|カスタード
 lard|豬油|猪油|라드|ラード
 vinegar|醋|醋|식초|酢
 creosote|雜酚油|杂酚油|크레오소트|クレオソート
-The Colour of Magic|魔法的顏色|魔法的颜色|마법의 색|魔法の色
-The Light Fantastic|奇幻之光|奇幻之光|환상의 빛|幻想の光
-Equal Rites|平等權利|平等权利|평등한 의식|平等の儀式
-Mort|死神學徒|死神学徒|모트|モート
+The Colour of Magic|魔法的顏色|魔法的颜色|마법의 색|ディスクワールド騒動記
+The Light Fantastic|異光|异光|환상의 빛|幻想の光
+Equal Rites|平等權利|平等权利|평등한 의식|魔道士エスカリナ
+Mort|死神學徒|死神学徒|모트|死神の館
 Sourcery|魔源|魔源|마법의 근원|魔法の源
-Wyrd Sisters|怪奇三姐妹|怪奇三姐妹|기묘한 자매들|不思議な三姉妹
+Wyrd Sisters|怪奇三姐妹|怪奇三姐妹|기묘한 자매들|三人の魔女
 Pyramids|金字塔|金字塔|피라미드|ピラミッド
 Guards! Guards!|衛兵！衛兵！|卫兵！卫兵！|경비대! 경비대!|衛兵！衛兵！
 Eric|艾瑞克|艾瑞克|에릭|エリック
 Moving Pictures|活動影像|活动影像|움직이는 그림|動く絵
-Reaper Man|收割者|收割者|사신|死神
+Reaper Man|新手死神|新手死神|사신|刈り入れ
 Witches Abroad|女巫出國|女巫出国|외국에 간 마녀들|旅する魔女たち
-Small Gods|小神|小神|작은 신들|小さな神々
+Small Gods|小神|小神|작은 신들|異端審問
 Lords and Ladies|貴族與淑女|贵族与淑女|영주와 귀부인|貴族と貴婦人
 Men at Arms|武裝之人|武装之人|무장한 사내들|武装した男たち
-Soul Music|靈魂音樂|灵魂音乐|소울 뮤직|ソウルミュージック
+Soul Music|靈魂音樂|灵魂音乐|소울 뮤직|ソウル・ミュージック
 Interesting Times|有趣的時代|有趣的时代|흥미로운 시대|興味深い時代
 Maskerade|假面舞會|假面舞会|가면무도회|仮面舞踏会
 Feet of Clay|泥足|泥足|진흙 발|粘土の足
@@ -1913,20 +1913,20 @@ The Fifth Elephant|第五頭大象|第五头大象|다섯 번째 코끼리|五�
 The Truth|真相|真相|진실|真実
 Thief of Time|時間之賊|时间之贼|시간 도둑|時の盗人
 The Last Hero|最後的英雄|最后的英雄|마지막 영웅|最後の英雄
-The Amazing Maurice and His Educated Rodents|神奇莫里斯與受教育的鼠|神奇莫里斯与受教育的鼠|놀라운 모리스와 교육받은 설치류|すばらしいモーリスと教育されたネズミたち
+The Amazing Maurice and His Educated Rodents|貓和少年魔笛手|猫和少年魔笛手|놀라운 모리스와 똑똑한 쥐들|天才ネコモーリスとその仲間たち
 Night Watch|夜巡|夜巡|야경|夜警
-The Wee Free Men|小小自由人|小小自由人|꼬마 자유인|ちいさな自由人
+The Wee Free Men|實習女巫和小小自由人|实习女巫和小小自由人|꼬마마녀 티파니|魔女になりたいティファニーと奇妙な仲間たち
 Monstrous Regiment|怪物軍團|怪物军团|괴물 연대|怪物連隊
-A Hat Full of Sky|裝滿天空的帽子|装满天空的帽子|하늘을 담은 모자|空いっぱいの帽子
+A Hat Full of Sky|實習女巫和空帽子|实习女巫和空帽子|하늘을 담은 모자|空いっぱいの帽子
 Going Postal|郵差|邮差|고잉 포스탈|郵便局員
 Thud!|砰！|砰！|쿵!|ドスン！
-Wintersmith|冬之匠|冬之匠|윈터스미스|冬の鍛冶屋
+Wintersmith|實習女巫和冬神|实习女巫和冬神|윈터스미스|冬の鍛冶屋
 Making Money|造錢|造钱|돈 만들기|金を作る
 Unseen Academicals|隱形學院隊|隐形学院队|보이지 않는 학자들|見えざる大学の面々
-I Shall Wear Midnight|我將身披午夜|我将身披午夜|나는 한밤을 입으리라|真夜中を纏って
+I Shall Wear Midnight|實習女巫和午夜之袍|实习女巫和午夜之袍|나는 한밤을 입으리라|真夜中を纏って
 Snuff|鼻煙|鼻烟|스너프|嗅ぎ煙草
 Raising Steam|蒸汽崛起|蒸汽崛起|증기를 올려라|蒸気を上げろ
-The Shepherd's Crown|牧羊人的王冠|牧羊人的王冠|양치기의 왕관|羊飼いの冠
+The Shepherd's Crown|實習女巫和王冠|实习女巫和王冠|양치기의 왕관|羊飼いの冠
 a particular object in inventory|物品欄中的某個物品|物品栏中的某个物品|소지품 중 특정 물건|持ち物の中の特定の物
 the type of an object in inventory|物品欄中某物品的種類|物品栏中某物品的种类|소지품 중 물건의 종류|持ち物の中の物の種類
 the type of an object upon the floor|地上某物品的種類|地上某物品的种类|바닥에 있는 물건의 종류|床の上の物の種類

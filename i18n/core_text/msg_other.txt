@@ -1509,8 +1509,8 @@ The message reads:|訊息上寫著：|消息上写着：|글에는 이렇게 쓰
 What a pity that you cannot read it!|可惜你看不懂！|可惜你看不懂！|읽을 수 없다니 안타깝다!|読めないのは残念だ！
 Unfortunately you cannot see what it says.|很遺憾，你看不到上面寫了什麼。|很遗憾，你看不到上面写了什么。|안타깝게도 무엇이 쓰여 있는지 볼 수 없다.|残念ながら、何が書いてあるか見えない。
 It appears to be all gibberish.|上面似乎全是胡言亂語。|上面似乎全是胡言乱语。|전부 횡설수설인 것 같다.|まったく意味不明のようだ。
-It's {1:t} of "{2}"!|這是一份寫著「{2}」的{1}！|这是一份写着“{2}”的{1}！|"{2}"이(가) 적힌 {1}이다!|「{2}」と書かれた{1}だ！
-It seems to be {1:t} of "{2}"!|這似乎是一份寫著「{2}」的{1}！|这似乎是一份写着“{2}”的{1}！|"{2}"이(가) 적힌 {1}인 것 같다!|「{2}」と書かれた{1}のようだ！
+It's {1:t} of "{2:t}"!|這是《{2}》的{1}！|这是《{2}》的{1}！|『{2}』의 {1}이다!|『{2}』の{1}だ！
+It seems to be {1:t} of "{2:t}"!|這似乎是《{2}》的{1}！|这似乎是《{2}》的{1}！|『{2}』의 {1}인 것 같다!|『{2}』の{1}のようだ！
 This message is from '{1}'.|這則訊息來自「{1}」。|这则消息来自“{1}”。|이 메시지는 '{1}'에게서 왔다.|このメッセージは '{1}' からだ。
 You remember this level as {1}.|你記得這層是{1}。|你记得这层是{1}。|이 층을 {1}(으)로 기억한다.|この階は{1}として覚えている。
 
@@ -1754,3 +1754,14 @@ All manual customization and comments are removed from the file!|檔案中所有
 # --- general patterns, after the specific ones they would shadow ------------
 You release {1:t}.|你放開了{1}。|你放开了{1}。|{1}을(를) 놓아주었다.|{1}を放した。
 {1:t} falls into the {2:t}!|{1}掉進了{2}！|{1}掉进了{2}！|{1}이(가) {2}에 빠졌다!|{1}は{2}に落ちた！
+
+# --- novels (files.c read_tribute, spell.c, sounds.c) -----------------------
+# The passages themselves are i18n/dat/<locale>/tribute; the title slots
+# translate through the novel-title rows in names.txt.
+an incomprehensible foreign translation|一部難以理解的外文譯本|一部难以理解的外文译本|이해할 수 없는 외국어 번역본|理解不能な外国語訳
+[{1:t}, by Terry Pratchett]|[《{1}》，泰瑞·普萊契 著]|[《{1}》，特里·普拉切特 著]|[『{1}』, 테리 프래쳇 지음]|[『{1}』テリー・プラチェット著]
+[{1}; passage #{2:d}]|[{1}；第 {2} 段]|[{1}；第 {2} 段]|[{1}; 제{2}절]|[{1}；第{2}節]
+You continue your efforts to read the novel.|你繼續努力讀這本小說。|你继续努力读这本小说。|소설을 읽으려고 계속 애쓴다.|小説を読み進めようと努力を続けた。
+You continue your efforts to memorize the spell.|你繼續努力記住這個法術。|你继续努力记住这个法术。|주문을 외우려고 계속 애쓴다.|呪文を覚えようと努力を続けた。
+"Ah, so you have a copy of /{1:t}/.  I may have been misquoted there."|【啊，原來你有一本《{1}》。我在那本書裡可能被誤引了。】|【啊，原来你有一本《{1}》。我在那本书里可能被误引了。】|【아, 『{1}』을(를) 한 권 가지고 있군. 그 책에서 내 말이 잘못 인용되었을지도 모르겠다.】|【ほう、『{1}』を一冊持っているのか。あの本では私の言葉が誤って引用されているかもしれん。】
+"Ah, so you have a copy of /{1:t}/."|【啊，原來你有一本《{1}》。】|【啊，原来你有一本《{1}》。】|【아, 『{1}』을(를) 한 권 가지고 있군.】|【ほう、『{1}』を一冊持っているのか。】

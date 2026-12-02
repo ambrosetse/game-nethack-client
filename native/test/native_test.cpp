@@ -22,6 +22,11 @@
  *       Checks that data files open their translated copy for the current
  *       language (nhgodot_fopen), using SCRATCHDIR as the game directory.
  *
+ *   nethack_native_test --tribute GAMEDIR
+ *       Reads novel passages and a Death quote through the engine's
+ *       read_tribute() in English and each language, from the staged game
+ *       directory, and checks each is that language's passage of that number.
+ *
  * Exit status 0 = pass.  Uses only the bridge (no Godot).
  *
  * NetHack may be freely redistributed.  See license for details.
@@ -573,6 +578,80 @@ static int dat_i18n(const std::string &dir) {
     return fails ? 1 : 0;
 }
 
+extern "C" signed char read_tribute(const char *, const char *, int, char *, int, unsigned);
+
+/* The first text line of passage `num` of `title` in a tribute file, found
+ * the plain way: the title's % line, then its % passage line, then the
+ * first line that is not a comment. */
+static std::string tribute_line(const std::string &path, const std::string &title, int num) {
+    FILE *f = std::fopen(path.c_str(), "rb");
+    if (!f)
+        return "<no " + path + ">";
+    char buf[512];
+    bool in_title = false, in_passage = false;
+    std::string want = "%passage " + std::to_string(num);
+    std::string got = "<not found>";
+    while (std::fgets(buf, sizeof buf, f)) {
+        std::string ln(buf);
+        while (!ln.empty() && (ln.back() == '\n' || ln.back() == '\r'))
+            ln.pop_back();
+        if (ln.rfind("%title ", 0) == 0)
+            in_title = ln.compare(7, title.size() + 2, title + " (") == 0
+                       || ln.compare(7, title.size() + 3, title + "  (") == 0;
+        else if (in_title && ln == want)
+            in_passage = true;
+        else if (in_passage && !ln.empty() && ln[0] != '#' && ln[0] != '%') {
+            got = ln;
+            break;
+        }
+    }
+    std::fclose(f);
+    return got;
+}
+
+/* read_tribute() through nhgodot_fopen(): with a language set, a novel
+ * passage comes from that language's tribute, found by the English title
+ * and passage number its % lines keep. */
+static int tribute(const std::string &game_dir) {
+    std::string dir = game_dir;
+    if (dir.back() != '/' && dir.back() != '\\')
+        dir += '/';
+    nhgodot_configure(dir.c_str(), 0);
+    struct Case {
+        const char *section, *title;
+        int passage;
+    };
+    const Case cases[] = {
+        {"books", "The Colour of Magic", 2},
+        {"books", "Mort", 3},
+        {"Death", "Death Quotes", 6},
+    };
+    const char *langs[] = {nullptr, "zh_TW", "zh_CN", "ko", "ja"};
+    int fails = 0;
+    for (const Case &c : cases) {
+        std::string english = tribute_line(dir + "tribute", c.title, c.passage);
+        for (const char *lang : langs) {
+            nhb_set_core_lang(lang);
+            char buf[256] = {0};
+            bool ok = read_tribute(c.section, c.title, c.passage, buf, (int) sizeof buf, 0) != 0;
+            std::string want =
+                lang ? tribute_line(dir + "i18n/" + lang + "/tribute", c.title, c.passage) : english;
+            const char *why = !ok                          ? "nothing read"
+                              : want != buf                ? "wrong passage"
+                              : lang && want == english    ? "still English"
+                                                           : nullptr;
+            if (why) {
+                std::printf("FAIL tribute[%s] %s #%d: %s: got \"%s\", want \"%s\"\n",
+                            lang ? lang : "en", c.title, c.passage, why, buf, want.c_str());
+                ++fails;
+            }
+        }
+    }
+    nhb_set_core_lang(nullptr);
+    std::printf(fails ? "tribute FAILED (%d)\n" : "tribute PASSED\n", fails);
+    return fails ? 1 : 0;
+}
+
 int main(int argc, char **argv) {
     std::string game_dir;
     unsigned long seed = 42;
@@ -582,6 +661,8 @@ int main(int argc, char **argv) {
             return dump_glyphs(argv[++k]);
         if (!std::strcmp(argv[k], "--dat-i18n") && k + 1 < argc)
             return dat_i18n(argv[k + 1]);
+        if (!std::strcmp(argv[k], "--tribute") && k + 1 < argc)
+            return tribute(argv[k + 1]);
         if (!std::strcmp(argv[k], "--core-text"))
             return core_text(k + 1 < argc ? argv[k + 1] : "godot/tests");
         if (!std::strcmp(argv[k], "--play") && k + 1 < argc)
@@ -593,7 +674,8 @@ int main(int argc, char **argv) {
     }
     if (game_dir.empty()) {
         std::fprintf(stderr,
-                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --dat-i18n DIR | --play GAMEDIR "
+                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --dat-i18n DIR | --tribute GAMEDIR "
+                     "| --play GAMEDIR "
                      "[--seed N] [--expect-restore]\n",
                      argv[0]);
         return 2;
