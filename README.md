@@ -119,6 +119,11 @@ There are three tilesets, chosen under Options → Tileset:
 - **original**: flat 32px tiles from `make_tileset.py`;
 - **classic**: NetHack's own `win/share` tiles.
 
+Settings saved by a build from before the illustrated set have their
+"original" tileset switched to illustrated once, because those builds saved
+their old default as if the player had chosen it. Choosing original again
+afterwards is kept.
+
 The CJK font is fetched (pinned and checksum-verified), not committed:
 
 ```sh
@@ -217,7 +222,8 @@ a compatible licence and record it in `assets/LICENSES.md`.
 | Glyph → tile coverage | `python3 tools/check_glyph_coverage.py build/GLYPHS.tsv godot/assets/tiles` |
 | Translation coverage | `python3 tools/check_translations.py` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
-| Godot-side checks (translations, CJK font, atlases) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
+| Godot-side checks (translations, CJK font, atlases, tileset settings) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
+| Exported build loads the illustrated tileset | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
 
 ## Licensing
 

@@ -7,6 +7,10 @@ extends Node
 signal changed(key: String)
 
 const PATH := "user://settings.cfg"
+## Written as [meta] version.  Files without it come from builds whose
+## default tileset was "original" and saved it whatever the player chose;
+## _migrate() moves them to "illustrated" once.
+const VERSION := 2
 const LOCALES := ["en", "zh_TW", "zh_CN", "ko", "ja"]
 ## Native names, shown untranslated in the language picker.
 const LOCALE_NAMES := {
@@ -30,6 +34,8 @@ var music_volume := 0.8
 var pending_start := {}
 
 var _cfg := ConfigFile.new()
+## Where load_settings/save_settings read and write; tests point it elsewhere.
+var path := PATH
 
 
 func _ready() -> void:
@@ -39,7 +45,7 @@ func _ready() -> void:
 
 
 func load_settings() -> void:
-	if _cfg.load(PATH) != OK:
+	if _cfg.load(path) != OK:
 		language = _default_language()
 		return
 	language = _cfg.get_value("ui", "language", _default_language())
@@ -54,9 +60,20 @@ func load_settings() -> void:
 	gender = _cfg.get_value("player", "gender", "random")
 	align = _cfg.get_value("player", "align", "random")
 	pending_start = _cfg.get_value("boot", "pending_start", {})
+	if int(_cfg.get_value("meta", "version", 1)) < VERSION:
+		_migrate()
+		save_settings()
+
+
+## Upgrades settings saved by an older build.  Runs once: save_settings()
+## then writes the current VERSION, so a later explicit choice is kept.
+func _migrate() -> void:
+	if tileset == "original":
+		tileset = "illustrated"
 
 
 func save_settings() -> void:
+	_cfg.set_value("meta", "version", VERSION)
 	_cfg.set_value("ui", "language", language)
 	_cfg.set_value("ui", "renderer", renderer)
 	_cfg.set_value("ui", "tileset", tileset)
@@ -67,7 +84,7 @@ func save_settings() -> void:
 	_cfg.set_value("player", "gender", gender)
 	_cfg.set_value("player", "align", align)
 	_cfg.set_value("boot", "pending_start", pending_start)
-	_cfg.save(PATH)
+	_cfg.save(path)
 
 
 ## Change one setting, persist it and notify listeners.

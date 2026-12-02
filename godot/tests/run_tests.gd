@@ -20,7 +20,10 @@ extends SceneTree
 ##    reach Session.send_key with the HUD present, and map clicks step or
 ##    travel;
 ## 8. y/n questions: buttons from the core's choices or the prompt, and the
-##    keyboard only restricted by the core's own choices.
+##    keyboard only restricted by the core's own choices;
+## 9. tileset: "illustrated" is the default and loads from the imported
+##    resources, and settings saved by an older build with "original" move to
+##    "illustrated" once while a later explicit choice is kept.
 ##
 ## Exit status 0 = pass.
 
@@ -33,6 +36,8 @@ const FakeGame = preload("res://tests/fake_game.gd")
 # loaded at run time: dialogs.gd uses the Session autoload
 const DIALOGS := "res://scripts/ui/dialogs.gd"
 const GAME_ROOT := "res://scripts/game/game_root.gd"
+const SETTINGS := "res://scripts/core/settings.gd"
+const TEST_SETTINGS := "user://test_settings.cfg"
 
 var failures := 0
 
@@ -51,6 +56,7 @@ func _run() -> void:
 	_check_save_names()
 	_check_core_text()
 	_check_yn_choices()
+	_check_tileset()
 	await _check_game_scene()
 	print("PASSED" if failures == 0 else "FAILED (%d)" % failures)
 	quit(1 if failures else 0)
@@ -110,6 +116,48 @@ func _check_yn_choices() -> void:
 		if Dialogs.yn_accepts(k[0], k[1]) != k[2]:
 			_fail("yn_accepts(%s, %s) != %s" % [k[0], k[1], k[2]])
 	print("y/n choices: %d cases" % (cases.size() + keys.size()))
+
+
+## 9. tileset default, loading and the settings migration.
+func _check_tileset() -> void:
+	var SettingsScript := load(SETTINGS) as GDScript
+	var fresh: Node = SettingsScript.new()
+	if fresh.tileset != "illustrated":
+		_fail("default tileset is %s, want illustrated" % fresh.tileset)
+	fresh.free()
+	var atlas = TileAtlas.load_preferred("illustrated", {})
+	if atlas.source != "illustrated":
+		_fail("illustrated tileset did not load (got %s)" % atlas.source)
+	# Saved by a build before the illustrated set: no [meta] version.
+	var old := ConfigFile.new()
+	old.set_value("ui", "language", "zh_TW")
+	old.set_value("ui", "tileset", "original")
+	old.save(TEST_SETTINGS)
+	var s: Node = SettingsScript.new()
+	s.path = TEST_SETTINGS
+	s.load_settings()
+	if s.tileset != "illustrated":
+		_fail("old 'original' setting not migrated (got %s)" % s.tileset)
+	if s.language != "zh_TW":
+		_fail("migration lost the language (got %s)" % s.language)
+	s.free()
+	# The migration was saved, and a later explicit choice survives a restart.
+	var again: Node = SettingsScript.new()
+	again.path = TEST_SETTINGS
+	again.load_settings()
+	if again.tileset != "illustrated":
+		_fail("migration not saved (got %s)" % again.tileset)
+	again.tileset = "original"
+	again.save_settings()
+	again.free()
+	var chosen: Node = SettingsScript.new()
+	chosen.path = TEST_SETTINGS
+	chosen.load_settings()
+	if chosen.tileset != "original":
+		_fail("explicit 'original' choice not kept (got %s)" % chosen.tileset)
+	chosen.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	print("tileset: default, load and settings migration")
 
 
 ## 7. the game scene with a fake native game.
