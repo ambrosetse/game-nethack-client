@@ -157,15 +157,19 @@ bool start(const Config &cfg) {
     append_opt(opts, "race", cfg.race);
     append_opt(opts, "gender", cfg.gender);
     append_opt(opts, "alignment", cfg.align);
+    /* the frontend always shows the inventory panel, and the core only
+     * keeps it current (update_inventory at game start) with perm_invent;
+     * the caller's options come after, so "!perm_invent" there still wins */
+    if (!opts.empty())
+        opts += ",";
+    opts += "perm_invent";
     if (!cfg.extra_options.empty()) {
         if (!opts.empty())
             opts += ",";
         opts += cfg.extra_options;
     }
-    /* Never read the player's own ~/.nethackrc: the frontend owns options.
-     * An explicit (possibly empty-ish) option string disables that. */
-    if (opts.empty())
-        opts = "color";
+    /* Never read the player's own ~/.nethackrc: the frontend owns options,
+     * and a set NETHACKOPTIONS disables reading it. */
     g_options_env = opts;
     set_env("NETHACKOPTIONS", g_options_env);
 

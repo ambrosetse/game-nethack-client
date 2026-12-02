@@ -366,9 +366,13 @@ static void
 godot_putstr(winid window, int attr, const char *str)
 {
     struct nhg_window *w = nhg_win(window);
-    const char *text = nhb_core_text(str ? str : "");
+    boolean textwin = w && (w->type == NHW_TEXT || w->type == NHW_MENU);
+    /* a text window is translated whole when it is shown (the frontend's
+     * core_text), so a paragraph the core wrapped over several lines still
+     * matches its row */
+    const char *text = textwin ? (str ? str : "") : nhb_core_text(str ? str : "");
 
-    if (w && (w->type == NHW_TEXT || w->type == NHW_MENU))
+    if (textwin)
         nhg_append_text(w, text);
     if (w && w->type == NHW_MESSAGE)
         nhg_remember_message(text);
@@ -975,7 +979,7 @@ godot_ctrl_nhwindow(winid window, int request, win_request_info *wri)
 struct window_procs shim_procs = {
     WPID(shim),
     (0 | WC_COLOR | WC_HILITE_PET | WC_INVERSE | WC_EIGHT_BIT_IN
-     | WC_MOUSE_SUPPORT),
+     | WC_MOUSE_SUPPORT | WC_PERM_INVENT),
     (0
 #if defined(SELECTSAVED)
      | WC2_SELECTSAVED

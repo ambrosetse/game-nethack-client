@@ -13,7 +13,8 @@ extends SceneTree
 ## 4. player-name cleaning (see _check_player_name);
 ## 5. save-file matching for Continue (see _check_save_names);
 ## 6. core text: the cases shared with the native test, the native and
-##    GDScript translators agreeing on every row, and lookup time at scale;
+##    GDScript translators agreeing on every row, lookup time at scale, and
+##    the miss log recording each still-English line once;
 ## 7. the game scene, with a stand-in for the native game (fake_game.gd):
 ##    dialogs stay centred (within 4px) before and after a window resize,
 ##    the map is visible with its camera current after the first map draw
@@ -103,6 +104,27 @@ func _check_core_text() -> void:
 	print("core text: %d cases" % n)
 	_check_core_text_native()
 	_check_core_text_speed()
+	_check_core_text_miss_log()
+
+
+## The miss log (NETHACK_I18N_MISSLOG) gets each untranslated line once,
+## normalised, and never a translated or non-English line.
+func _check_core_text_miss_log() -> void:
+	var path := "user://test_misslog.txt"
+	var saved_log = CoreText._miss_log
+	var saved_seen: Dictionary = CoreText._miss_seen
+	CoreText._miss_log = FileAccess.open(path, FileAccess.WRITE)
+	CoreText._miss_seen = {}
+	CoreText.translate("Zyx  untranslated line.\nThis door is locked.", "zh_TW")
+	CoreText.translate("Zyx untranslated line.", "ko")
+	CoreText.translate("한국어 only", "ko")
+	CoreText._miss_log.close()
+	CoreText._miss_log = saved_log
+	CoreText._miss_seen = saved_seen
+	var got := FileAccess.get_file_as_string(path).strip_edges().split("\n")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	if Array(got) != ["Zyx untranslated line."]:
+		_fail("miss log: got %s" % [got])
 
 
 ## Every row's English (placeholders filled in) through both translators.
