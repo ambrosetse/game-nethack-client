@@ -2112,891 +2112,859 @@ questtext = {
    },
    Sam = {
       assignquest = {
-         synopsis = "[You must enter %i, then regain %o from %n.]",
+         synopsis = "[%i에 들어가 %n에게서 %o을(를) 되찾아야 한다.]",
          output = "text",
-         text = [["Domo %p-san, indeed you are ready.  I can now tell you what
-it is that I require of you.
+         text = [[“고맙네, %p 님. 그대는 확실히 준비가 되었군. 이제 그대에게 무엇을
+바라는지 말해 줄 수 있겠네.
 
-"The daimyo, %n, has betrayed us.  He has stolen from us
-%o and taken it to his donjon deep within
-%i.
+“다이묘 %n이(가) 우리를 배신했네. 그는 우리에게서 %o을(를) 훔쳐 %i
+깊숙한 곳에 있는 자신의 천수각으로 가져갔네.
 
-"If I cannot show the emperor %o when he comes
-for the festival he will know that I have failed in my duty, and
-request that I commit seppuku.
+“천황께서 축제에 오셨을 때 %o을(를) 보여 드리지 못하면, 내가
+소임을 다하지 못했음을 아시고 할복을 명하실 걸세.
 
-"You must gain entrance to %i and retrieve the
-emperor's property.  Be quick!  The emperor will be here for the
-cha-no-you in 5 sticks.
+“그대는 %i에 들어가 천황의 보물을 되찾아 와야 하네. 서두르게! 향
+다섯 대가 타고 나면 천황께서 다도회에 오실 걸세.
 
-"Wakarimasu ka?"]],
+“알겠는가?”]],
       },
       badalign = {
-         synopsis = "[When you can think %a and act %a then return.]",
+         synopsis = "[%a 마음으로 생각하고 %a 도리로 행동할 수 있을 때 돌아오라.]",
          output = "text",
-         text = [["%p-san, you would do better to join the kyokaku.
+         text = [[“%p 님, 차라리 협객 패거리에 들어가는 편이 낫겠군.
 
-"You have skills, but until you can call upon the bushido to know when and
-how to use them you are not samurai.  When you can think %a and
-act %a then return."]],
+“그대에게는 기량이 있지만, 무사도에 따라 그것을 언제 어떻게 써야
+하는지 알기 전까지는 사무라이가 아니네. %a 마음으로 생각하고 %a
+도리로 행동할 수 있을 때 돌아오게.”]],
       },
       badlevel = {
-         synopsis = "[\"I require %Ra to defeat %n.  Return when you are ready.\"]",
+         synopsis = "[“%n을(를) 쓰러뜨리려면 %Ra이(가) 필요하다. 준비가 되면 돌아오라.”]",
          output = "text",
-         text = [["%p-san, you have learned well and honored your family.
-I require the skills of %Ra in order to defeat %n.
-Go and seek out teachers.  Learn what they have learned.  When you
-are ready, return to me."]],
+         text = [[“%p 님, 그대는 잘 배웠고 가문을 빛냈네. 하지만 %n을(를)
+쓰러뜨리려면 %Ra의 기량이 필요하네. 가서 스승들을 찾게. 그들이
+배운 것을 배우게. 준비가 되거든 내게 돌아오게.”]],
       },
       discourage = {
-         "\"Ahh, I finally meet the daimyo of the kyokaku!\"",
-         "\"There is no honor for me in your death.\"",
-         "\"You know that I cannot resash my swords until they have killed.\"",
-         "\"Your presence only compounds the dishonor of %l in not coming %liself.\"",
-         "\"I will make tea with your hair and serve it to %l.\"",
-         "\"Your fear shows in your eyes, coward!\"",
-         "\"I have not heard of you, %p-san; has your life been that unworthy?\"",
-         "\"If you will not obey me, you will die.\"",
-         "\"Kneel now and make the two cuts of honor.  I will tell your %sp of your honorable death.\"",
-         "\"Your master was a poor teacher.  You will pay for his mistakes in your teaching.\"",
+         "“아, 드디어 협객들의 다이묘를 만나는군!”",
+         "“너를 죽여 봐야 내게는 아무런 명예도 없다.”",
+         "“알겠지만, 내 칼은 피를 보기 전에는 다시 허리에 찰 수 없다.”",
+         "“%l이(가) %li 직접 오지 않은 것도 수치인데, 네가 온 것은 그 수치를 더할 뿐이다.”",
+         "“네 머리카락으로 차를 우려 %l에게 대접하겠다.”",
+         "“네 두려움이 눈에 다 드러나는구나, 겁쟁이 놈!”",
+         "“너에 대해선 들어 본 적이 없다, %p 님. 네 삶이 그토록 하찮았더냐?”",
+         "“내게 복종하지 않는다면 너는 죽는다.”",
+         "“지금 무릎을 꿇고 명예의 두 번 베기를 하라. 네 %sp에게 네가 명예롭게 죽었다고 전해 주마.”",
+         "“네 스승은 형편없는 선생이었다. 그가 너를 가르치며 저지른 실수의 대가를 네가 치르게 될 것이다.”",
       },
       encourage = {
-         "\"To defeat %n you must overcome the seven emotions: hate, adoration, joy, anxiety, anger, grief, and fear.\"",
-         "\"Remember your honor is my honor, you perform in my name.\"",
-         "\"I will go to the temple and burn incense for your safe return.\"",
-         "\"Sayonara.\"",
-         "\"There can be honor in defeat, but no gain.\"",
-         "\"Your kami must be strong in order to succeed.\"",
-         "\"You are indeed a worthy %R, but now you must be a worthy samurai.\"",
-         "\"If you fail, %n will be like a tai-fun on the land.\"",
-         "\"If you are truly %a, %d will listen.\"",
-         "\"Sharpen your swords and your wits for the task before you.\"",
+         "“%n을(를) 쓰러뜨리려면 일곱 가지 감정을 극복해야 하네. 미움, 사랑, 기쁨, 근심, 분노, 슬픔, 두려움.”",
+         "“그대의 명예가 곧 나의 명예임을 잊지 말게. 그대는 내 이름으로 행하는 것이네.”",
+         "“절에 가서 그대가 무사히 돌아오기를 빌며 향을 피우겠네.”",
+         "“잘 가게.”",
+         "“패배에도 명예는 있을 수 있지만, 얻는 것은 없네.”",
+         "“성공하려면 그대의 혼이 강해야 하네.”",
+         "“그대는 참으로 훌륭한 %R이네. 하지만 이제는 훌륭한 사무라이가 되어야 하네.”",
+         "“그대가 실패한다면, %n은(는) 태풍처럼 이 땅을 휩쓸 걸세.”",
+         "“그대가 진정 %a 성향이라면 %d께서 들어 주실 걸세.”",
+         "“눈앞의 임무를 위해 칼과 지혜를 함께 벼리게.”",
       },
       firsttime = {
-         synopsis = "[The banner of %n flies above town.  What has happened to %l?]",
+         synopsis = "[%n의 깃발이 마을 위에 휘날린다. %l께 무슨 일이 생긴 걸까?]",
          output = "text",
-         text = [[Even before your senses adjust, you recognize the kami of
-%H.
+         text = [[감각이 미처 적응하기도 전에, 당신은 %H의 신령을 알아본다.
 
-You %x the standard of your teki, %n, flying above
-the town.  How could such a thing have happened?  Why are ninja
-wandering freely; where are the samurai of your daimyo, %l?
+당신의 원수 %n의 군기가 마을 위에 휘날리는 것이 %x. 어떻게 이런
+일이 일어날 수 있단 말인가? 어째서 닌자들이 마음대로 돌아다니고,
+당신의 다이묘 %l의 사무라이들은 어디에 있는가?
 
-You quickly say a prayer to Izanagi and Izanami and walk towards
-town.]],
+당신은 재빨리 이자나기와 이자나미에게 기도를 올리고 마을로
+걸어간다.]],
       },
       goal_alt = {
-         text = "As you arrive once again at the home of %n.",
+         text = "다시 한 번 %n의 거처에 이르렀을 때.",
       },
       goal_first = {
-         synopsis = "[You feel the taunts %n, but after offering a prayer to %d, you proceed.]",
+         synopsis = "[%n의 조롱이 느껴지지만, %d께 기도를 올린 뒤 나아간다.]",
          output = "text",
-         text = [[In your mind, you hear the taunts of %n.
+         text = [[마음속에서 %n의 조롱이 들려온다.
 
-You become like the rice plant and bend to the ground, offering a
-prayer to %d.  But when the wind has passed, you stand
-proudly again.  Putting your kami in the hands of fate, you advance.]],
+당신은 벼 이삭처럼 땅을 향해 몸을 숙이고 %d께 기도를 올린다.
+그러나 바람이 지나가자 다시 당당히 일어선다. 혼을 운명의 손에
+맡기고 당신은 나아간다.]],
       },
       goal_next = {
-         text = [[As you arrive once again at the home of %n, your thoughts
-turn only to %o.]],
+         text = [[다시 한 번 %n의 거처에 이르자, 당신의 생각은 오로지 %o에만 향한다.]],
       },
       gotit = {
-         synopsis = "[You feel the power of %o and are humbled.]",
+         synopsis = "[%o의 힘이 느껴지고, 겸허해진다.]",
          output = "text",
-         text = [[As you pick up %o, you feel the strength of its karma.
-You realize at once why so many good samurai had to die to defend it.
-You are humbled knowing that you hold one of the artifacts of the
-sun goddess.]],
+         text = [[%o을(를) 집어 들자, 그 업보의 힘이 느껴진다. 그토록 많은 훌륭한
+사무라이가 왜 그것을 지키다 죽어야 했는지 단번에 깨닫는다. 태양
+여신의 신기 가운데 하나를 쥐고 있다는 생각에 겸허해진다.]],
       },
       guardtalk_after = {
-         "\"Come, join us in celebrating with some sake.\"",
-         "\"Ikaga desu ka?\"",
-         "\"You have brought our clan and %l much honor.\"",
-         "\"Please %r, sit for a while and tell us how you overcame the Ninja.\"",
-         "\"%lC still lives!  You have saved us from becoming ronin.\"",
+         "“자, 함께 사케 한잔하며 축하하세.”",
+         "“어떠신가?”",
+         "“그대는 우리 가문과 %l께 큰 명예를 안겨 주었네.”",
+         "“%r, 잠시 앉아서 닌자들을 어떻게 물리쳤는지 들려주게.”",
+         "“%lC께서 아직 살아 계시네! 그대 덕분에 우리가 낭인이 되지 않았네.”",
       },
       guardtalk_before = {
-         "\"To succeed, you must walk like a butterfly on the wind.\"",
-         "\"Ikaga desu ka?\"",
-         "\"I fear for The Land of The Gods.\"",
-         "\"%nC has hired the Ninja -- be careful.\"",
-         "\"If %o is not returned, we will all be ronin.\"",
+         "“성공하려면 바람을 탄 나비처럼 걸어야 하네.”",
+         "“어떠신가?”",
+         "“신들의 나라가 걱정이네.”",
+         "“%nC이(가) 닌자들을 고용했네. 조심하게.”",
+         "“%o을(를) 되찾지 못하면 우리 모두 낭인이 될 걸세.”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to the Astral Plane to finish your task.]",
+         synopsis = "[부적을 아스트랄계로 가져가 임무를 완수하라.]",
          output = "text",
-         text = [["Ah, %p-sama.  You have wasted your efforts returning home.
-Now that you are in possession of the Amulet, you are honor-bound to
-finish the quest you have undertaken.  There will be plenty of time
-for saki and stories when you have finished.
+         text = [[“아, %p 님. 고향에 돌아오느라 헛수고를 하셨군요. 부적을 손에
+넣으셨으니, 명예를 걸고 맡으신 사명을 끝마치셔야 합니다. 다 끝내신
+뒤에는 술과 이야기를 나눌 시간이 얼마든지 있을 겁니다.
 
-"Go now, and may our prayers be a wind at your back."]],
+“이제 가십시오. 우리의 기도가 등 뒤의 순풍이 되기를.”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC dies without honor.]",
+         synopsis = "[%nC은(는) 명예롭지 못하게 죽는다.]",
          output = "text",
-         text = [[Your healing skills tell you that %ns wounds are mortal.
+         text = [[당신의 치료 지식으로 보아 %ns 상처는 치명적이다.
 
-You know that the bushido tells you to finish him and let his kami
-die with honor, but the thought of so many samurai dead due to this
-man's dishonor prevents you from giving the final blow.
+무사도는 그를 끝장내 그의 혼이 명예롭게 죽도록 하라고 가르치지만,
+이자의 불명예 때문에 죽어 간 수많은 사무라이를 생각하니 마지막
+일격을 가할 수가 없다.
 
-You order that his unwashed head be given to the crows and his body
-thrown into the sea.]],
+당신은 그의 씻기지 않은 머리를 까마귀에게 주고 몸은 바다에
+던지라고 명한다.]],
       },
       leader_first = {
-         synopsis = "[%lC needs someone to lead %lj samurai against %n.  Are you ready?]",
+         synopsis = "[%lC께서 %lj 사무라이들을 이끌고 %n에 맞설 자가 필요하시다. 준비되었는가?]",
          output = "text",
-         text = [["Ah, %p-san, it is good to see you again.  I need someone who can
-lead my samurai against %n.  If you are ready, you will be
-that person."]],
+         text = [[“아, %p 님, 다시 보니 반갑네. 내 사무라이들을 이끌고 %n에 맞설
+자가 필요하네. 그대가 준비되었다면, 그대가 바로 그 사람일세.”]],
       },
       leader_last = {
-         synopsis = "[Leave and do not come back.]",
+         synopsis = "[떠나라. 그리고 돌아오지 마라.]",
          output = "text",
-         text = [["You are no longer my samurai, %p.
+         text = [[“그대는 더 이상 나의 사무라이가 아니네, %p.
 
-"Hara-kiri is denied.  You are ordered to shave your head and then to
-become a monk.  Your fief and family are forfeit.  Wakarimasu ka?"]],
+“할복은 허락하지 않네. 머리를 깎고 승려가 되라고 명하겠네. 그대의
+영지와 가문은 몰수되네. 알겠는가?”]],
       },
       leader_next = {
-         text = [["Once again, %p-san, you kneel before me.  Are you yet capable of
-being my vassal?"]],
+         text = [[“%p 님, 그대가 다시 한 번 내 앞에 무릎을 꿇었군. 이제 나의 가신이
+될 만한가?”]],
       },
       leader_other = {
-         synopsis = "[Are you truly a samurai?]",
+         synopsis = "[당신은 진정 사무라이인가?]",
          output = "text",
-         text = [["You begin to test my matsu, %p-san.
-If you cannot determine what I want in a samurai, how can I rely on you
-to figure out what I need from a samurai?"]],
+         text = [[“그대가 내 인내심을 시험하기 시작하는군, %p 님. 내가 사무라이에게
+무엇을 바라는지조차 모른다면, 내가 사무라이에게 무엇을 필요로
+하는지 알아내리라고 어찌 그대를 믿겠나?”]],
       },
       locate_first = {
-         text = [[You instinctively reach for your swords.  You do not recognize the
-lay of this land, but you know that your teki are everywhere.]],
+         text = [[당신은 본능적으로 칼에 손을 뻗는다. 이 땅의 지세는 낯설지만,
+적들이 사방에 있다는 것은 안다.]],
       },
       locate_next = {
-         text = [[Thankful that your %sp at %H cannot see
-your fear, you prepare again to advance.]],
+         text = [[%H에 있는 %sp이 당신의 두려움을 볼 수 없다는 것에 감사하며, 다시
+나아갈 채비를 한다.]],
       },
       nemesis_first = {
-         text = [["Ah, so it is to be you, %p-san.  I offer you seppuku.
-I will be your second if you wish."]],
+         text = [[“아, 결국 너로구나, %p 님. 할복할 기회를 주겠다. 원한다면 내가
+가이샤쿠를 맡아 주지.”]],
       },
       nemesis_next = {
-         text = [["I have offered you the honorable exit.  Now I will have your
-head to send unwashed to %l."]],
+         text = [[“명예로운 퇴로를 주었건만. 이제 네 머리를 베어 씻지도 않은 채
+%l에게 보내 주마.”]],
       },
       nemesis_other = {
-         text = "\"After I have dispatched you, I will curse your kami.\"",
+         text = "“너를 처치한 뒤에는 네 혼까지 저주해 주마.”",
       },
       nemesis_wantsit = {
-         text = [["You have fought my samurai; surely you must know that you
-will not be able to take %o back to
-%H."]],
+         text = [[“내 사무라이들과 싸워 봤으니, %o을(를) %H(으)로 가져갈 수 없다는
+걸 분명 알 텐데.”]],
       },
       nexttime = {
-         text = "Once again, you are back at %H.",
+         text = "다시 한 번 %H(으)로 돌아왔다.",
       },
       offeredit = {
-         synopsis = "[The emperor wants you to take %o and recover the Amulet.]",
+         synopsis = "[천황께서 당신이 %o을(를) 가지고 부적을 되찾기를 바라신다.]",
          output = "text",
-         text = [[As you bow before %l, he welcomes you:
+         text = [[당신이 %l 앞에 절하자, 그가 당신을 맞이한다:
 
-    "You have brought your family great honor, %p-sama.
+    “그대는 가문에 큰 명예를 안겨 주었네, %p 님.
 
-    "While you have been gone the emperor's advisors have discovered in
-    the ancient texts that the karma of the samurai who seeks to recover
-    the Amulet and the karma of %o are joined
-    as the seasons join to make a year.
+    “그대가 없는 동안 천황의 신하들이 옛 문헌에서 알아냈네.
+    부적을 되찾으려는 사무라이의 업과 %o의 업이,
+    사계절이 이어져 한 해를 이루듯 하나로 맺어져 있다는 것을.
 
-    "Because you have shown such fidelity, the emperor requests
-    that you take leave of other obligations and continue on the
-    road that fate has set your feet upon.  I would consider it
-    an honor if you would allow me to watch your household until
-    you return with the Amulet."
+    “그대가 이토록 충절을 보였으니, 천황께서는 그대가 다른
+    의무를 내려놓고 운명이 이끄는 길을 계속 걸어가기를
+    바라시네. 그대가 부적을 가지고 돌아올 때까지 그대의
+    집안을 내가 돌보게 해 준다면 영광으로 여기겠네.”
 
-With that, %l bows, and places his sword atop
-%o.]],
+그 말과 함께 %l은(는) 절을 하고, 자신의 칼을 %o 위에 올려놓는다.]],
       },
       offeredit2 = {
-         synopsis = "[Take %o, return to %Z, and recover the Amulet.]",
+         synopsis = "[%o을(를) 가지고 %Z(으)로 돌아가 부적을 되찾아라.]",
          output = "text",
-         text = [[%l holds %o tightly for a moment, then returns
-his gaze to you.
+         text = [[%l은(는) 잠시 %o을(를) 꽉 쥐고 있다가, 다시 당신에게 시선을
+돌린다.
 
-"The time is ripe to recover the Amulet.  Return to %Z
-through the magic portal that transported you here so that you may
-achieve the destiny which awaits you."]],
+“부적을 되찾을 때가 무르익었네. 그대를 이곳에 데려온 마법 차원문을
+지나 %Z(으)로 돌아가, 그대를 기다리는 운명을 이루게.”]],
       },
       othertime = {
-         synopsis = "[%HC is threatened by %n.]",
+         synopsis = "[%HC이(가) %n에게 위협받고 있다.]",
          output = "text",
-         text = [[You are back at %H.
+         text = [[%H(으)로 돌아왔다.
 
-Instantly you sense a subtle change in your karma.  You seem to know that
-if you do not succeed in your quest, %n will have destroyed
-the kami of %H before you return again.]],
+곧바로 당신의 업에 미묘한 변화가 생겼음을 느낀다. 임무에 성공하지
+못한다면, 당신이 다시 돌아오기 전에 %n이(가) %H의 신령을 파괴하고
+말리라는 것을 알 것만 같다.]],
       },
       posthanks = {
-         text = "%lC bows.  \"%p-sama, tell us of your search for the Amulet.\"",
+         text = "%lC이(가) 절을 한다. “%p 님, 부적을 찾는 여정에 대해 들려주게.”",
       },
    },
    Tou = {
       assignquest = {
-         synopsis = "[Enter %i and recover %o from %n.]",
+         synopsis = "[%i에 들어가 %n에게서 %o을(를) 되찾아라.]",
          output = "text",
-         text = [["You have indeed proven yourself a worthy %c, %p.
+         text = [[“그대는 훌륭한 %c임을 확실히 증명했네, %p.
 
-"But now your kinfolk and I must ask you to put aside your travels and
-help us in our time of need.  After you left us we elected a new mayor,
-%n.  He proved to be a most heinous and vile creature.
+“하지만 이제 그대의 동포들과 나는 그대에게 여행을 잠시 접고
+어려움에 처한 우리를 도와 달라고 부탁해야겠네. 그대가 떠난 뒤
+우리는 새 시장으로 %n을(를) 뽑았네. 그런데 그는 더없이 극악하고
+비열한 놈으로 드러났지.
 
-"Soon after taking office he absconded with %o
-and fled town, leaving behind his henchmen to rule over us.  In order
-for us to regain control of our town, you must enter %i
-and recover %o.
+“취임하자마자 그는 %o을(를) 가지고 마을을 떠나 달아났고, 우리를
+다스리라고 부하들을 남겨 두었네. 우리 마을을 되찾으려면 그대가
+%i에 들어가 %o을(를) 되찾아 와야 하네.
 
-"Do not be distracted on your quest.  If you do not return quickly I fear
-that all will be lost.  Let us both pray now that %d will guide you
-and keep you safe."]],
+“임무 중에 한눈팔지 말게. 그대가 빨리 돌아오지 않으면 모든 것을
+잃을까 두렵네. %d께서 그대를 이끌고 지켜 주시기를 함께 기도하세.”]],
       },
       badalign = {
-         synopsis = "[You are not sufficiently %a.  Return when you are.]",
+         synopsis = "[당신은 충분히 %a 성향이 아니다. 그리되거든 돌아오라.]",
          output = "text",
-         text = [["It would be an affront to %d to have one not true to the
-%a path undertake her bidding.
+         text = [[“%a 길에 충실하지 않은 자에게 %d의 분부를 맡긴다면 그것은 그분께
+대한 모욕일세.
 
-"You must not return to us until you have purified yourself of these
-bad influences on your actions.  Remember, only by following the %a
-path can you hope to overcome the obstacles you will face."]],
+“그대의 행동에 끼친 이 나쁜 영향들을 스스로 씻어 내기 전에는
+우리에게 돌아와서는 안 되네. 기억하게, %a 길을 따를 때에만 앞으로
+마주할 장애물들을 이겨 낼 희망이 있다네.”]],
       },
       badlevel = {
-         synopsis = "[Return when you are %Ra.]",
+         synopsis = "[%Ra이(가) 되면 돌아오라.]",
          output = "text",
-         text = [["There is still too much that you have to learn before you can undertake
-the next step.  Return to us as a proven %R, and perhaps then
-you will be ready.
+         text = [[“다음 단계에 나서기 전에 배워야 할 것이 아직 너무 많네. 검증된
+%R이(가) 되어 우리에게 돌아오게. 그때쯤이면 준비가 되어 있을지도
+모르지.
 
-"Go back now, and may the teachings of %d serve you well."]],
+“이제 돌아가게. %d의 가르침이 그대에게 도움이 되기를.”]],
       },
       discourage = {
-         "\"I defeated %l and I will defeat you, %p.\"",
-         "\"Where is %d now!  You must realize no one can help you here.\"",
-         "\"Beg for mercy now and I may be lenient on you.\"",
-         "\"If you were not so %a, you might have stood a chance.\"",
-         "\"Vengeance is mine at last, %p.\"",
-         "\"I only wish that %l had a more worthy %r to send against me.\"",
-         "\"With %o in my possession you cannot hope to defeat me.\"",
-         "\"%nC has never been defeated, NEVER!\"",
-         "\"Are you truly the best %H has to send against me?  I pity %l.\"",
-         "\"How do you spell %p?  I want to ensure the marker on your grave is correct as a warning to your %sp.\"",
+         "“나는 %l을(를) 물리쳤고, 너도 물리칠 것이다, %p.”",
+         "“지금 %d은(는) 어디 있느냐! 여기선 아무도 너를 도울 수 없다는 걸 알아야지.”",
+         "“지금 자비를 빌면 너그럽게 봐줄 수도 있다.”",
+         "“네가 그렇게 %a 성향만 아니었다면, 승산이 있었을지도 모르지.”",
+         "“마침내 복수할 때가 왔구나, %p.”",
+         "“%l이(가) 좀 더 쓸 만한 %r을(를) 보냈으면 좋았을 텐데.”",
+         "“%o이(가) 내 손에 있는 한 너는 나를 이길 수 없다.”",
+         "“%nC은(는) 한 번도 패배한 적이 없다. 단 한 번도!”",
+         "“정말 네가 %H이(가) 내게 보낼 수 있는 최선이냐? %l이(가) 딱하구나.”",
+         "“%p, 철자가 어떻게 되지? 네 %sp에게 경고가 되도록 묘비에 이름을 제대로 새겨 두고 싶거든.”",
       },
       encourage = {
-         "\"Do not be fooled by the false promises of %n.\"",
-         "\"To enter %i you must pass many traps.\"",
-         "\"If you do not return with %o, your quest will be in vain.\"",
-         "\"Do not be afraid to call upon %d if you truly need help.\"",
-         "\"If you do not destroy %n, he will follow you back here!\"",
-         "\"Take %o from %n and you may be able to defeat him.\"",
-         "\"You must hurry, %p!\"",
-         "\"You are like %Sa to me, %p.  Do not let me down.\"",
-         "\"If you are %a at all times you may succeed, %p.\"",
-         "\"Let all who meet you on your journey know that you are on a quest for %l and grant safe passage.\"",
+         "“%n의 거짓 약속에 속지 말게.”",
+         "“%i에 들어가려면 많은 함정을 지나야 하네.”",
+         "“%o을(를) 가지고 돌아오지 않으면 그대의 임무는 헛수고가 될 걸세.”",
+         "“정말 도움이 필요하다면 %d을(를) 부르기를 두려워하지 말게.”",
+         "“%n을(를) 없애지 않으면 그가 그대를 따라 여기까지 올 걸세!”",
+         "“%n에게서 %o을(를) 빼앗으면 그를 물리칠 수 있을지도 모르네.”",
+         "“서둘러야 하네, %p!”",
+         "“그대는 내게 %Sa(이)나 다름없네, %p. 실망시키지 말게.”",
+         "“언제나 %a 성향을 지킨다면 성공할 수 있을 걸세, %p.”",
+         "“여정에서 만나는 모든 이가 그대가 %l을(를) 위한 임무 중임을 알고, 그대를 무사히 지나가게 해 주기를.”",
       },
       firsttime = {
-         synopsis = "[You find yourself back at %H, but the quiet is ominous.]",
+         synopsis = "[%H(으)로 돌아왔지만, 고요함이 불길하다.]",
          output = "text",
-         text = [[You breathe a sigh of relief as you find yourself back in the familiar
-surroundings of %H.
+         text = [[익숙한 %H의 풍경 속으로 돌아왔다는 것을 알고 안도의 한숨을 내쉰다.
 
-You quickly notice that things do not appear the way they did when you
-left.  The town is dark and quiet.  There are no sounds coming from
-behind the town walls, and no campfires burning in the fields.  As a
-matter of fact, you do not %x any movement in the fields at all, and
-the crops seem as though they have been untended for many weeks.]],
+그런데 곧 모든 것이 당신이 떠날 때와 다르다는 것을 알아챈다.
+마을은 어둡고 조용하다. 성벽 너머에서는 아무 소리도 들리지 않고,
+들판에는 모닥불 하나 타고 있지 않다. 사실 들판에서는 어떤 움직임도
+%x 않고, 농작물은 몇 주째 아무도 돌보지 않은 것처럼 보인다.]],
       },
       goal_alt = {
-         text = "You have returned to %ns lair.",
+         text = "%ns 소굴로 돌아왔다.",
       },
       goal_first = {
-         text = "You sense the presence of %o.",
+         text = "%o의 존재가 느껴진다.",
       },
       goal_next = {
-         text = [[You gain confidence, knowing that you may soon be united with
-%o.]],
+         text = [[곧 %o와(과) 다시 만날 수 있을지도 모른다는 생각에 자신감이 붙는다.]],
       },
       gotit = {
-         synopsis = "[You pick up %o and feel relief.  Return it to %l.]",
+         synopsis = "[%o을(를) 집어 들고 안도한다. 그것을 %l께 돌려드려라.]",
          output = "text",
-         text = [[As you pick up %o, you feel a great
-weight has been lifted from your shoulders.  Your only thoughts are
-to quickly return to %H and find %l.]],
+         text = [[%o을(를) 집어 들자, 어깨를 짓누르던 무거운 짐이 덜어진 느낌이다.
+오로지 서둘러 %H(으)로 돌아가 %l을(를) 찾아야겠다는 생각뿐이다.]],
       },
       guardtalk_after = {
-         "\"Gehennom on 5 zorkmids a day -- more like 500 a day if you ask me.\"",
-         "\"Do you know where I could find some nice postcards of The Gnomish Mines?\"",
-         "\"Have you tried the weird toilets?\"",
-         "\"If you stick around, I'll show you the pictures from my latest trip.\"",
-         "\"Did you bring me back any souvenirs?\"",
+         "“하루 5조크미드로 즐기는 게헨놈이라니. 내가 보기엔 하루 500은 들겠던데.”",
+         "“노움 광산의 예쁜 엽서를 어디서 구할 수 있는지 아나?”",
+         "“그 이상한 변기 써 봤어?”",
+         "“좀 더 있다 가면 지난번 여행 사진을 보여 줄게.”",
+         "“나한테 줄 기념품은 사 왔어?”",
       },
       guardtalk_before = {
-         "\"Gehennom on 5 zorkmids a day -- more like 500 a day if you ask me.\"",
-         "\"Do you know where I could find some nice postcards of The Gnomish Mines?\"",
-         "\"Have you tried the weird toilets?\"",
-         "\"Don't stay at the Inn, I hear the food is terrible and it has rats.\"",
-         "\"They told me that this was the off season!\"",
+         "“하루 5조크미드로 즐기는 게헨놈이라니. 내가 보기엔 하루 500은 들겠던데.”",
+         "“노움 광산의 예쁜 엽서를 어디서 구할 수 있는지 아나?”",
+         "“그 이상한 변기 써 봤어?”",
+         "“그 여관엔 묵지 마. 음식이 끔찍하고 쥐도 나온대.”",
+         "“지금은 비수기라고 하더니!”",
       },
       hasamulet = {
-         synopsis = "[You have the Amulet.  Take it to the Astral Plane to finish your task.]",
+         synopsis = "[부적을 얻었다. 그것을 아스트랄계로 가져가 임무를 완수하라.]",
          output = "text",
-         text = [["Stand back and let me look at you, %p.
-Now that you have recovered the Amulet of Yendor, I'm afraid living
-out your days in %H would seem pretty tame.
+         text = [[“물러서서 그대를 좀 보세, %p. 옌더의 부적을 되찾았으니, %H에서
+여생을 보내는 건 꽤나 따분하게 느껴지겠군.
 
-"You have come too far to stop now, for there are still more tasks that
-our oral history foretells for you.  Forever more, though, your name shall
-be spoken by the %gP with awe.  You are truly an inspiration to your
-%sp!"]],
+“그대는 여기서 멈추기엔 너무 멀리 왔네. 우리의 구전 역사가
+그대에게 아직 더 많은 과업이 있다고 예언하고 있으니까. 하지만
+이제부터 영원히 %gP은 경외심을 품고 그대의 이름을 부를 걸세.
+그대는 참으로 %sp에게 영감을 주는 존재일세!”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC curses at you as %nh dies.]",
+         synopsis = "[%nC이(가) 당신에게 저주를 퍼붓고, %nh은(는) 숨을 거둔다.]",
          output = "text",
-         text = [[You turn in the direction of %n.  As his earthly body begins
-to vanish before your eyes, you hear him curse:
+         text = [[당신은 %n 쪽으로 돌아선다. 그의 육신이 눈앞에서 사라지기 시작하자,
+그가 저주하는 소리가 들린다:
 
-    "You shall never be rid of me, %p!
-    I will find you where ever you go and regain what is rightly mine."]],
+    “너는 결코 나에게서 벗어나지 못한다, %p!
+    네가 어디로 가든 찾아내어, 마땅히 내 것인 것을 되찾으리라.”]],
       },
       leader_first = {
-         synopsis = "[Someone must defeat %n.  Are your ready?]",
+         synopsis = "[누군가 %n을(를) 쓰러뜨려야 한다. 준비되었는가?]",
          output = "text",
-         text = [["Is it really you, %p!  I had given up hope for your return.
-As you can %x, we are desperately in need of your talents.  Someone must
-defeat %n if our town is to become what it once was.
+         text = [[“정말 그대인가, %p! 그대가 돌아오리라는 희망은 버린 참이었네. 그대
+눈에도 %x 우리는 그대의 재능이 절실히 필요하네. 우리 마을이 예전
+모습을 되찾으려면 누군가 %n을(를) 쓰러뜨려야 하네.
 
-"Let me see if you are ready to be that someone."]],
+“그대가 그 누군가가 될 준비가 되었는지 보세.”]],
       },
       leader_last = {
-         synopsis = "[Leave %H and never return.]",
+         synopsis = "[%H을(를) 떠나 다시는 돌아오지 마라.]",
          output = "text",
-         text = [["It is too late, %p.  You are not even worthy to die amongst us.
-Leave %H and never return."]],
+         text = [[“너무 늦었네, %p. 그대는 우리 사이에서 죽을 자격조차 없네.
+%H을(를) 떠나 다시는 돌아오지 말게.”]],
       },
       leader_next = {
-         text = "\"Things are getting worse, %p.  I hope that this time you are ready.\"",
+         text = "“상황이 점점 나빠지고 있네, %p. 이번에는 준비가 되었기를 바라네.”",
       },
       leader_other = {
-         text = "\"I hope that for the sake of %H you have prepared yourself this time.\"",
+         text = "“%H을(를) 위해서라도 이번에는 준비를 갖추었기를 바라네.”",
       },
       locate_first = {
-         synopsis = "[You %x the handiwork of %ns henchlings.]",
+         synopsis = "[%ns 졸개들이 남긴 흔적이 %x.]",
          output = "text",
-         text = [[Only your faith in %d keeps you from trembling.  You %x
-the handiwork of %ns henchlings everywhere.]],
+         text = [[%d에 대한 믿음만이 당신을 떨지 않게 붙잡아 준다. 사방에 %ns
+졸개들이 남긴 흔적이 %x.]],
       },
       locate_next = {
-         text = "You know that this time you must find and destroy %n.",
+         text = "이번에는 반드시 %n을(를) 찾아 없애야 한다는 것을 안다.",
       },
       nemesis_first = {
-         synopsis = "[%rA will not defeat me.]",
+         synopsis = "[%rA 따위는 나를 이길 수 없다.]",
          output = "text",
-         text = [["So, %p, %l thinks that you can wrest
-%o from me!
+         text = [[“그래, %p. %l은(는) 네가 내게서 %o을(를) 빼앗을 수 있다고
+생각하는군!
 
-"It only proves how desperate he has become that he sends %ra to
-try to defeat me.  When this day is over, I will have you enslaved
-in the mines where you will rue the day that you ever entered
-%i."]],
+“나를 쓰러뜨리라고 %ra을(를) 보낸 걸 보니 그가 얼마나 궁지에
+몰렸는지 알겠다. 오늘이 끝나면 너를 광산의 노예로 부려, %i에 발을
+들인 날을 후회하게 해 주마.”]],
       },
       nemesis_next = {
-         text = [["I let you live the last time because it gave me pleasure.
-This time I will destroy you, %p."]],
+         text = [[“지난번엔 재미있어서 살려 두었지. 이번엔 너를 없애 주마, %p.”]],
       },
       nemesis_other = {
-         synopsis = "[Run away or you will suffer severely.]",
+         synopsis = "[도망쳐라. 그렇지 않으면 혹독한 고통을 겪으리라.]",
          output = "text",
-         text = [["These meetings come to bore me.  You disturb my workings with
-%o.
+         text = [[“이런 만남도 이제 지겹군. 너는 %o을(를) 다루는 내 일을 방해하고
+있다.
 
-"If you do not run away now, I will inflict so much suffering on you that
-%l will feel guilty for ever having sent his %S to me!"]],
+“지금 당장 도망치지 않으면, %l이(가) 자기 %S을(를) 내게 보낸 것을
+두고두고 자책할 만큼 고통을 안겨 주마!”]],
       },
       nemesis_wantsit = {
-         synopsis = "[\"Return %o to me and we will rule %H.\"]",
+         synopsis = "[“%o을(를) 내게 돌려다오. 함께 %H을(를) 다스리자.”]",
          output = "text",
-         text = [["You fool.  You do not know how to call upon the powers of
-%o.
+         text = [[“어리석은 놈. 너는 %o의 힘을 끌어내는 법도 모르지.
 
-"Return it to me and I will teach you how to use it, and together we
-will rule %H.  But do so now, as my patience grows thin."]],
+“그걸 내게 돌려주면 쓰는 법을 가르쳐 주마. 그리고 함께 %H을(를)
+다스리자. 하지만 지금 당장 해라. 내 인내심이 바닥나고 있으니.”]],
       },
       nexttime = {
-         text = "Once again, you are back at %H.",
+         text = "다시 한 번 %H(으)로 돌아왔다.",
       },
       offeredit = {
-         synopsis = "[Take %o and with %ds guidance, recover the Amulet.]",
+         synopsis = "[%o을(를) 가지고 %ds 인도 아래 부적을 되찾아라.]",
          output = "text",
-         text = [[As %l detects the presence of %o,
-he almost smiles for the first time in many a full moon.
+         text = [[%l은(는) %o을(를) 알아보고, 여러 번의 보름달이 지나도록 처음으로
+미소를 지을 뻔한다.
 
-As he looks up from %o he says:
+%o에서 눈을 들며 그가 말한다:
 
-    "You have recovered %o.  You are its
-    owner now, but not its master.  Let it work with you as you continue
-    your journey.  With its help, and %d to guide you on the
-    %a path, you may yet recover the Amulet of Yendor."]],
+    “그대가 %o을(를) 되찾았군. 이제 그대가 그 주인이지만,
+    아직 다스리는 자는 아니네. 여정을 이어 가는 동안 그것과
+    함께하게.
+    그것의 도움과, %a 길로 그대를 이끄실 %d이(가) 있다면,
+    그대는 마침내 옌더의 부적을 되찾을 수 있을 걸세.”]],
       },
       offeredit2 = {
-         synopsis = "[Keep %o and return to %Z through the portal.]",
+         synopsis = "[%o을(를) 지니고 차원문을 지나 %Z(으)로 돌아가라.]",
          output = "text",
-         text = [["%oC is yours now.  %Z
-await your return through the magic portal that brought you here."]],
+         text = [[“이제 %oC은(는) 그대의 것일세. 그대를 이곳에 데려온 마법 차원문
+너머에서 %Z이(가) 그대의 귀환을 기다리고 있네.”]],
       },
       othertime = {
-         text = [[You are back at %H.
-Things appear to have become so bad that you fear that soon
-%H will not be here to return to.]],
+         text = [[%H(으)로 돌아왔다. 상황이 너무 나빠져서, 머지않아 %H이(가) 사라져
+돌아올 곳이 없어질까 두렵다.]],
       },
       posthanks = {
-         text = [["I could not be more proud than if you were my own %S, %p!
-Tell me of your adventures in quest of the Amulet of Yendor."]],
+         text = [[“그대가 내 친%S(이)라 해도 이보다 더 자랑스러울 수는 없을 걸세,
+%p! 옌더의 부적을 찾아 떠난 모험 이야기를 들려주게.”]],
       },
    },
    Val = {
       assignquest = {
-         synopsis = "[Find %i; defeat %n; return with %o.]",
+         synopsis = "[%i을(를) 찾아라. %n을(를) 쓰러뜨려라. %o을(를) 가지고 돌아오라.]",
          output = "text",
-         text = [["It is not clear, %p, for my sight is limited without our relic.
-But it is now likely that you can defeat %n, and recover
-%o.
+         text = [[“분명하지는 않네, %p. 우리의 성물 없이는 내 시야가 좁으니까.
+하지만 이제 그대가 %n을(를) 쓰러뜨리고 %o을(를) 되찾을 가능성이
+높아 보이네.
 
-"A short time ago, %n and his minions attacked this place.  They
-opened the huge volcanic vents you %x about the hill, and attacked.  I knew
-that this was to come to pass, and had asked %d for a group of %gP
-to help defend this place.  The few you %x here are the mightiest of
-Valhalla's own, and are all that are left of one hundred %d sent.
+“얼마 전 %n와(과) 그 졸개들이 이곳을 공격했네. 그들은 그대가 언덕
+주위에서 %x 거대한 화산 분화구들을 열고 쳐들어왔지. 나는 이런 일이
+일어나리라는 것을 알고, %d께 이곳을 지킬 %gP 한 무리를 청했었네.
+그대가 이곳에서 %x 몇 안 되는 이들은 발할라에서도 가장 강한
+용사들이며, %d께서 보내신 백 명 가운데 남은 전부라네.
 
-"Despite the great and glorious battle we fought, %n managed at
-last to steal %o.  This has upset the balance of the universe,
-and unless %oh is returned into my care, %n may start Ragnarok.
+“위대하고 영광스러운 전투를 치렀음에도, %n은(는) 끝내 %o을(를)
+훔쳐 갔네. 이로써 우주의 균형이 무너졌고, %oh이(가) 내 손으로
+돌아오지 않는다면 %n이(가) 라그나로크를 일으킬지도 모르네.
 
-"You must find the entrance to %i.  Travel downward
-from there and you will find %ns lair.  Defeat him and
-return %o to me."]],
+“그대는 %i의 입구를 찾아야 하네. 그곳에서 아래로 내려가면 %ns
+소굴을 찾게 될 걸세. 그를 쓰러뜨리고 %o을(를) 내게 돌려주게.”]],
       },
       badalign = {
-         synopsis = "[You have strayed from the %a path.  Return after you purify yourself.]",
+         synopsis = "[당신은 %a 길에서 벗어났다. 스스로를 정화한 뒤 돌아오라.]",
          output = "text",
-         text = [["NO!  This is terrible.  I see you becoming an ally of %n, and
-leading his armies in the final great battles.  This must not come to
-pass!  You have strayed from the %a path.  You must purge yourself,
-and return here only when you have regained a state of purity."]],
+         text = [[“안 돼! 끔찍하구나. 그대가 %n의 동맹이 되어 마지막 대전투에서 그의
+군대를 이끄는 모습이 보이네. 이런 일은 결코 일어나서는 안 되네!
+그대는 %a 길에서 벗어났네. 스스로를 정화하고, 순수함을 되찾았을
+때에만 이곳에 돌아오게.”]],
       },
       badlevel = {
-         synopsis = "[Come back when you are %Ra.]",
+         synopsis = "[%Ra이(가) 되면 돌아오라.]",
          output = "text",
-         text = [["I see you and %n fighting, %p.  But you are not prepared and
-shall die at %ns hand if you proceed.  No.  This will not do.
-Go back out into the world, and grow more experienced at the ways of war.
-Only when you have returned %Ra will you be able to defeat %n."]],
+         text = [[“그대와 %n이(가) 싸우는 모습이 보이네, %p. 하지만 그대는 준비가
+되지 않았고, 이대로 나아간다면 %ns 손에 죽을 걸세. 안 되지.
+이래서는 안 되네. 다시 세상으로 나가 전쟁의 길에서 더 많은 경험을
+쌓게. %Ra이(가) 되어 돌아올 때에야 %n을(를) 쓰러뜨릴 수 있을
+걸세.”]],
       },
       discourage = {
-         "\"I am your death, %c.\"",
-         "\"You cannot prevail, %r.  I have foreseen your every move.\"",
-         "\"With you out of the way, Valhalla will be mine for the taking.\"",
-         "\"I killed scores of %ds best when I took %o. Do you really think that one %c can stand against me?\"",
-         "\"Who bears the souls of %cP to Valhalla, %r?\"",
-         "\"No, %d cannot help you here.\"",
-         "\"Some instrument of %d you are, %p.  You are a weakling!\"",
-         "\"Never have I seen %ca so clumsy in battle.\"",
-         "\"You die now, little %s.\"",
-         "\"Your body I destroy now, your soul when my hordes overrun Valhalla!\"",
+         "“내가 바로 너의 죽음이다, %c.”",
+         "“너는 이길 수 없다, %r. 네 모든 수를 내가 내다보았다.”",
+         "“너만 없어지면 발할라는 내 손아귀에 들어온다.”",
+         "“%o을(를) 빼앗을 때 나는 %ds 정예를 수십 명이나 죽였다. 고작 %c 하나가 나를 막을 수 있다고 정말 생각하느냐?”",
+         "“%cP의 영혼을 발할라로 데려가는 게 누구더냐, %r?”",
+         "“아니, 여기선 %d도 너를 도울 수 없다.”",
+         "“%d의 도구치고는 참 대단하구나, %p. 이 약골아!”",
+         "“싸움에서 이토록 서툰 %ca은(는) 처음 본다.”",
+         "“이제 죽어라, 꼬마 %s.”",
+         "“지금은 네 몸을, 내 군세가 발할라를 휩쓸 때 네 영혼을 부숴 주마!”",
       },
       encourage = {
-         "\"Go with the blessings of %d.\"",
-         "\"Call upon %d when you are in need.\"",
-         "\"Use %o if you can.  It will protect you.\"",
-         "\"Magical cold is very effective against %n.\"",
-         "\"To face %n, you will need to be immune to fire.\"",
-         "\"May %d strengthen your sword-arm.\"",
-         "\"Trust in %d.  He will not desert you.\"",
-         "\"It becomes more likely that Ragnarok will come with every passing moment. You must hurry, %p.\"",
-         "\"If %n can master %o, he will be powerful enough to face %d far earlier than is fated.  This must not be!\"",
-         "\"Remember your training, %p.  You can succeed.\"",
+         "“%d의 축복과 함께 가게.”",
+         "“필요할 때는 %d을(를) 부르게.”",
+         "“할 수 있다면 %o을(를) 사용하게. 그대를 지켜 줄 걸세.”",
+         "“마법의 냉기는 %n에게 매우 효과적이네.”",
+         "“%n와(과) 맞서려면 불에 면역이 되어야 하네.”",
+         "“%d께서 그대의 칼 든 팔에 힘을 주시기를.”",
+         "“%d을(를) 믿게. 그분은 그대를 저버리지 않으실 걸세.”",
+         "“시간이 흐를수록 라그나로크가 닥칠 가능성이 커지네. 서둘러야 하네, %p.”",
+         "“%n이(가) %o을(를) 다룰 수 있게 되면, 운명보다 훨씬 이르게 %d께 맞설 만큼 강해질 걸세. 그래서는 안 되네!”",
+         "“훈련받은 것을 기억하게, %p. 그대는 해낼 수 있네.”",
       },
       firsttime = {
-         synopsis = "[You arrive below %H.  Something is wrong; there is lava present.]",
+         synopsis = "[%H 아래에 도착했다. 무언가 잘못되었다. 용암이 있다.]",
          output = "text",
-         text = [[You materialize at the base of a snowy hill.  Atop the hill sits
-a place you know well, %H.  You immediately realize
-that something here is very wrong!
+         text = [[당신은 눈 덮인 언덕 기슭에 모습을 드러낸다. 언덕 꼭대기에는 당신이
+잘 아는 곳, %H이(가) 있다. 이곳에 무언가 단단히 잘못되었음을
+곧바로 깨닫는다!
 
-In places, the snow and ice have been melted into steaming pools of
-water.  Fumaroles and pools of bubbling lava surround the hill.
-The stench of sulphur is carried through the air, and you %x creatures
-that should not be able to live in this environment moving towards you.]],
+곳곳에서 눈과 얼음이 녹아 김이 피어오르는 웅덩이가 되어 있다.
+분기공과 부글거리는 용암 웅덩이가 언덕을 둘러싸고 있다. 공기 중에
+유황 냄새가 실려 오고, 이런 환경에서 살 수 없을 생물들이 당신
+쪽으로 다가오는 것이 %x.]],
       },
       goal_first = {
-         synopsis = "[This is the lair of %n.]",
+         synopsis = "[여기는 %n의 소굴이다.]",
          output = "text",
-         text = [[Through clouds of sulphurous gasses, you %x a rock palisade
-surrounded with a moat of bubbling lava.  You remember the description
-from something that %l said.  This is the lair of %n.]],
+         text = [[유황 가스 구름 사이로, 부글거리는 용암 해자에 둘러싸인 바위 방책이
+%x. %l께서 하신 말씀 속 묘사가 떠오른다. 이곳이 %n의 소굴이다.]],
       },
       goal_next = {
-         text = "Once again, you stand in sight of %ns lair.",
+         text = "다시 한 번 %ns 소굴이 보이는 곳에 섰다.",
       },
       gotit = {
-         synopsis = "[You must return %o to %l.]",
+         synopsis = "[%o을(를) %l께 돌려드려야 한다.]",
          output = "text",
-         text = [[As you pick up %o, your mind is suddenly filled with images,
-and you perceive all of the possibilities of each potential choice you
-could make.  As you begin to control and channel your thoughts, you
-realize that you must return %o to %l immediately.]],
+         text = [[%o을(를) 집어 들자, 갑자기 머릿속이 온갖 영상으로 가득 차고,
+당신이 내릴 수 있는 모든 선택의 가능성이 보인다. 생각을 다스리고
+가다듬기 시작하자, %o을(를) 즉시 %l께 돌려드려야 한다는 것을
+깨닫는다.]],
       },
       guardtalk_after = {
-         "\"Hail, and well met, brave %c.\"",
-         "\"May %d guide your steps, %p.\"",
-         "\"%lC told us you had succeeded!\"",
-         "\"You recovered %o just in time, %p.\"",
-         "\"Hail %d, for delivering %o back to us.\"",
+         "“반갑소, 용감한 %c.”",
+         "“%d께서 그대의 걸음을 이끄시기를, %p.”",
+         "“%lC께서 그대가 해냈다고 말씀해 주셨소!”",
+         "“때맞춰 %o을(를) 되찾아 왔구려, %p.”",
+         "“%o을(를) 우리에게 돌려주신 %d을(를) 찬양하라.”",
       },
       guardtalk_before = {
-         "\"Hail, and well met, brave %c.\"",
-         "\"May %d guide your steps, %p.\"",
-         "\"%lC weakens.  Without %o, her foresight is dim.\"",
-         "\"You must hurry, %p, else Ragnarok may well come.\"",
-         "\"I would deal with this foul %n myself, but %d forbids it.\"",
+         "“반갑소, 용감한 %c.”",
+         "“%d께서 그대의 걸음을 이끄시기를, %p.”",
+         "“%lC께서 쇠약해지고 계시오. %o 없이는 그분의 예지력도 흐려지오.”",
+         "“서두르시오, %p. 그렇지 않으면 라그나로크가 닥칠지도 모르오.”",
+         "“이 더러운 %n은(는) 내가 직접 처리하고 싶지만, %d께서 허락하지 않으시오.”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to %ds temple on the Astral Plane and offer it.]",
+         synopsis = "[부적을 아스트랄계의 %ds 신전으로 가져가 바쳐라.]",
          output = "text",
-         text = [["Excellent, %p.  I see you have recovered the Amulet!
+         text = [[“훌륭하네, %p. 부적을 되찾았구나!
 
-"You must take the Amulet to the Great Temple of %d, on the Astral
-Plane.  There you must offer the Amulet to %d.
+“그대는 부적을 아스트랄계에 있는 %d의 대신전으로 가져가야 하네.
+그곳에서 부적을 %d께 바쳐야 하네.
 
-"Go now, my %S.  I cannot tell you your fate, as the power of the
-Amulet interferes with mine.  I hope for your success."]],
+“이제 가게, 나의 %S. 부적의 힘이 내 힘을 방해하니 그대의 운명은
+말해 줄 수 없네. 그대의 성공을 바라네.”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC dies.]",
+         synopsis = "[%nC이(가) 죽는다.]",
          output = "text",
-         text = [[A look of surprise and horror appears on %ns face.
+         text = [[%ns 얼굴에 놀라움과 공포가 떠오른다.
 
-    "No!!!  %o has lied to me!  I have been misled!"
+    “안 돼!!! %o이(가) 나를 속였다! 내가 속았어!”
 
-Suddenly, %n grasps his head and screams in agony, then dies.]],
+갑자기 %n이(가) 머리를 움켜쥐고 고통에 찬 비명을 지르더니 죽는다.]],
       },
       leader_first = {
-         synopsis = "[We need your aid.  Are you ready?]",
+         synopsis = "[우리는 당신의 도움이 필요하다. 준비되었는가?]",
          output = "text",
-         text = [["Ah, %p, my %S.  You have returned to %H
-at last.  We are in dire need of your aid, but I must determine if you
-are yet ready for such an undertaking.
+         text = [[“아, %p, 나의 %S. 마침내 %H(으)로 돌아왔구나. 우리는 그대의 도움이
+절실하지만, 그대가 이런 큰일에 나설 준비가 되었는지 확인해야 하네.
 
-"Let me read your fate..."]],
+“그대의 운명을 읽어 보겠네……”]],
       },
       leader_last = {
-         synopsis = "[\"Begone from my presence and never return.\"]",
+         synopsis = "[“내 앞에서 사라지고 다시는 돌아오지 마라.”]",
          output = "text",
-         text = [["No, %p.  Your fate is sealed.  I must cast about for another
-champion.  Begone from my presence, and never return.  Know this, that
-you shall never succeed in this life, and Valhalla is denied to you."]],
+         text = [[“아니, %p. 그대의 운명은 정해졌네. 나는 다른 용사를 찾아야겠네. 내
+앞에서 사라지고, 다시는 돌아오지 말게. 이것만은 알아 두게. 그대는
+이생에서 결코 성공하지 못할 것이며, 발할라는 그대를 받아들이지
+않을 걸세.”]],
       },
       leader_next = {
-         text = [["Let me read the future for you now, %p, perhaps you have managed to
-change it enough..."]],
+         text = [[“이제 그대의 미래를 읽어 보겠네, %p. 어쩌면 그대가 그것을 충분히
+바꾸어 놓았을지도 모르지……”]],
       },
       leader_other = {
-         text = [["Again, I shall read your fate, my %S.  Let us both hope that you have
-made changes to become ready for this task..."]],
+         text = [[“다시 한 번 그대의 운명을 읽겠네, 나의 %S. 그대가 변화하여 이
+임무를 맡을 준비가 되었기를 함께 바라세……”]],
       },
       locate_first = {
-         synopsis = "[This is the entrance to %i.]",
+         synopsis = "[여기는 %i의 입구다.]",
          output = "text",
-         text = [[The ice and snow gives way to a valley floor.  You %x ahead of you
-a huge round hill surrounded by pools of lava.  This then is the entrance
-to %i.  It looks like you're not going to get in without
-a fight though.]],
+         text = [[얼음과 눈이 끝나고 골짜기 바닥이 펼쳐진다. 앞쪽에 용암 웅덩이에
+둘러싸인 거대한 둥근 언덕이 %x. 그렇다면 이곳이 %i의 입구다.
+그런데 싸우지 않고는 들어갈 수 없을 것 같다.]],
       },
       locate_next = {
-         text = "Once again, you stand before the entrance to %i.",
+         text = "다시 한 번 %i의 입구 앞에 섰다.",
       },
       nemesis_first = {
-         synopsis = "[\"%oC has shown me that I must kill you.\"]",
+         synopsis = "[“%oC이(가) 내게 너를 죽여야 한다고 알려 주었다.”]",
          output = "text",
-         text = [["So!  %lC has finally sent %ca to challenge me!
+         text = [[“하! %lC이(가) 마침내 %ca을(를) 보내 내게 도전하는구나!
 
-"I thought that mastering %o would enable me to challenge
-%d, but it has shown me that first I must kill you!  So come, little
-%s.  Once I defeat you, I can at last begin the final battle with %d."]],
+“%o을(를) 다룰 수 있게 되면 %d께 도전할 수 있을 줄 알았는데, 먼저
+너를 죽여야 한다고 알려 주더군! 그러니 덤벼라, 꼬마 %s. 너만
+쓰러뜨리면 드디어 %d와(과)의 마지막 전투를 시작할 수 있다.”]],
       },
       nemesis_next = {
-         text = "\"Again you challenge me, %r.  Good.  I will kill you now.\"",
+         text = "“또 내게 도전하는구나, %r. 좋다. 이제 너를 죽여 주마.”",
       },
       nemesis_other = {
-         text = "\"Have you not learned yet?  You cannot defeat %n!\"",
+         text = "“아직도 모르겠느냐? 너는 %n을(를) 이길 수 없다!”",
       },
       nemesis_wantsit = {
-         text = "\"I will kill you, %c, and wrest %o from your mangled hands.\"",
+         text = "“너를 죽이고, %c, 짓이겨진 네 손에서 %o을(를) 빼앗아 주마.”",
       },
       nexttime = {
-         text = "Once again, you are near the abode of %l.",
+         text = "다시 한 번 %l의 거처 근처에 왔다.",
       },
       offeredit = {
-         synopsis = "[Take %o.  Search for the Amulet.]",
+         synopsis = "[%o을(를) 가지고 부적을 찾아라.]",
          output = "text",
-         text = [[As you approach, %l rises and touches %o.
+         text = [[당신이 다가가자, %l께서 일어나 %o을(를) 만지신다.
 
-"You may take %o with you, %p.  I have removed from
-it the power to foretell the future, for that power no mortal should
-have.  Its other abilities, however, you have at your disposal.
+“%o을(를) 가져가도 좋네, %p. 그것에서 미래를 예언하는 힘은 없앴네.
+그런 힘은 어떤 인간도 가져서는 안 되니까. 하지만 그 밖의 능력은
+그대가 마음대로 쓸 수 있네.
 
-"You must now begin in %ds name to search for the Amulet of Yendor.
-May your steps be guided by %d, my %S."]],
+“이제 그대는 %ds 이름으로 옌더의 부적을 찾기 시작해야 하네. %d께서
+그대의 걸음을 이끄시기를, 나의 %S.”]],
       },
       offeredit2 = {
-         synopsis = "[You are %os keeper now.  Return through the portal and find the Amulet.]",
+         synopsis = "[이제 당신은 %os 수호자다. 차원문을 지나 돌아가 부적을 찾아라.]",
          output = "text",
-         text = [["Careful, %p!  %oC might break, and that would be
-a tragic loss.  You are its keeper now, and the time has come to
-resume your search for the Amulet.  %Z await your
-return through the magic portal that brought you here."]],
+         text = [[“조심하게, %p! %oC은(는) 깨질 수도 있으니, 그리되면 비극적인
+손실일세. 이제 그대가 그 수호자이니, 부적을 다시 찾아 나설 때가
+왔네. 그대를 이곳에 데려온 마법 차원문 너머에서 %Z이(가) 그대의
+귀환을 기다리고 있네.”]],
       },
       othertime = {
-         text = [[Again you materialize near %ls abode.  You have a nagging feeling
-that this may be the last time you come here.]],
+         text = [[다시 %ls 거처 근처에 모습을 드러낸다. 이번이 이곳에 오는
+마지막일지도 모른다는 느낌이 떨쳐지지 않는다.]],
       },
       posthanks = {
-         text = [["Greetings, %p.  I have not been able to pay as much attention to
-your search for the Amulet as I have wished.  How do you fare?"]],
+         text = [[“어서 오게, %p. 그대가 부적을 찾는 일에 바라던 만큼 마음을 쓰지
+못했네. 어찌 지내고 있는가?”]],
       },
    },
    Wiz = {
       assignquest = {
-         synopsis = "[Travel to %i; overcome %n; return with %o.]",
+         synopsis = "[%i(으)로 가라. %n을(를) 물리쳐라. %o을(를) 가지고 돌아오라.]",
          output = "text",
-         text = [["Yes, %p, you truly are ready for this dire task.  Listen,
-carefully, for what I tell you now will be of vital importance.
+         text = [[“그래, %p, 그대는 진정 이 막중한 임무를 맡을 준비가 되었구나. 잘
+듣게. 지금 하는 말은 무엇보다 중요하니.
 
-"Since you left us to hone your skills in the world, we unexpectedly came
-under attack by the forces of %n.  As you know, we thought
-%n had perished at the end of the last age, but, alas, this was
-not the case.
+“그대가 세상에서 기량을 갈고닦으려고 우리를 떠난 뒤, 우리는 뜻밖에
+%n의 군세에게 공격을 받았네. 그대도 알다시피 우리는 %n이(가) 지난
+시대가 끝날 때 죽은 줄 알았지만, 아아, 그렇지 않았네.
 
-"%nC sent an army of abominations against us.  Among them was a
-minion, mindless and ensorcelled, and thus, in the confusion, it was
-able to penetrate our defenses.  Alas, this creature has stolen
-%o and I fear has delivered %oh to %n.
+“%nC은(는) 흉측한 괴물들의 군대를 우리에게 보냈네. 그중에는 정신도
+없이 마법에 홀린 졸개가 하나 있었는데, 그 때문에 혼란을 틈타 우리
+방어를 뚫고 들어올 수 있었지. 아아, 그 생물이 %o을(를) 훔쳐 갔고,
+아마도 %oh을(를) %n에게 넘겼을 걸세.
 
-"Over the years, I had woven most of my power into this amulet, and thus,
-without it, I have but a shadow of my former power, and I fear that I
-shall soon perish.
+“수년에 걸쳐 나는 내 힘의 대부분을 이 부적에 엮어 넣었네. 그래서
+그것이 없으면 예전 힘의 그림자만 남을 뿐이고, 머지않아 죽게 될까
+두렵네.
 
-"You must travel to %i, and within its dungeons,
-find and overcome %n, and return %o to me.
+“그대는 %i(으)로 가서, 그 지하 미궁에서 %n을(를) 찾아 물리치고,
+%o을(를) 내게 돌려주어야 하네.
 
-"Go now, with %d, and complete this quest before it is too late."]],
+“이제 %d와(과) 함께 가서, 너무 늦기 전에 이 임무를 완수하게.”]],
       },
       badalign = {
-         synopsis = "[Go; come back when you are worthy of %d.]",
+         synopsis = "[가라. %d께 합당한 자가 되면 돌아오라.]",
          output = "text",
-         text = [["You amaze me, %p!  How many times did I tell you that the way of a mage
-is an exacting one.  One must use the world with care, lest one leave it
-in ruins and simplify the task of %n.
+         text = [[“정말 놀랍구나, %p! 마법사의 길은 엄격한 길이라고 내가 몇 번이나
+말했던가. 세상을 다룰 때는 조심해야 하네. 그렇지 않으면 세상을
+폐허로 만들어 %n의 일을 쉽게 해 줄 뿐이네.
 
-"You must go back and show your worthiness.  Do not return until you are
-truly ready for this quest.  May %d guide you in this task."]],
+“돌아가서 그대의 자격을 보여 주게. 이 임무에 진정 준비가 될
+때까지는 돌아오지 말게. %d께서 이 일에 그대를 이끄시기를.”]],
       },
       badlevel = {
-         synopsis = "[Go; return when you are %Ra.]",
+         synopsis = "[가라. %Ra이(가) 되면 돌아오라.]",
          output = "text",
-         text = [["Alas, %p, you have not yet shown your proficiency as a worthy
-spellcaster.  As %ra, you would surely be overcome in the challenge
-ahead.  Go, now, expand your horizons, and return when you have attained
-renown as %Ra."]],
+         text = [[“아아, %p, 그대는 아직 훌륭한 주문 시전자로서의 능숙함을 보여 주지
+못했네. %ra(으)로서는 앞에 놓인 시련에서 틀림없이 쓰러질 걸세.
+이제 가서 견문을 넓히고, %Ra(으)로서 명성을 얻거든 돌아오게.”]],
       },
       discourage = {
-         "\"Your puny powers are no match for me, fool!\"",
-         "\"When you are defeated, your torment will last for a thousand years.\"",
-         "\"After your downfall, %p, I shall devour %l for dessert!\"",
-         "\"Are you ready yet to beg for mercy?  I could be lenient...\"",
-         "\"Your soul shall join the enslaved multitude I command!\"",
-         "\"Your lack of will is evident, and you shall die as a result.\"",
-         "\"Your faith in %d is for naught!  Come, submit to me now!\"",
-         "\"A mere %r is nothing compared to my skill!\"",
-         "\"So, you are the best hope of %l?  How droll.\"",
-         "\"Feel my power, %c!  My victory is imminent!\"",
+         "“네 하찮은 힘으로는 나를 상대할 수 없다, 어리석은 놈!”",
+         "“네가 패배하면, 네 고통은 천 년 동안 이어질 것이다.”",
+         "“네가 쓰러지고 나면, %p, %l을(를) 디저트로 먹어 치우겠다!”",
+         "“이제 자비를 빌 준비가 되었느냐? 너그럽게 봐줄 수도 있는데……”",
+         "“네 영혼은 내가 부리는 수많은 노예 무리에 합류하리라!”",
+         "“네게 의지가 없는 것은 뻔하다. 그 때문에 너는 죽으리라.”",
+         "“%d에 대한 네 믿음은 헛된 것이다! 자, 이제 내게 굴복하라!”",
+         "“일개 %r 따위는 내 기량에 비하면 아무것도 아니다!”",
+         "“그래, 네가 %l의 가장 큰 희망이라고? 우습구나.”",
+         "“내 힘을 느껴 보아라, %c! 나의 승리가 코앞이다!”",
       },
       encourage = {
-         "\"Beware, for %n is immune to most magical attacks.\"",
-         "\"To enter %i you must pass many traps.\"",
-         "\"%nC may be vulnerable to physical attacks.\"",
-         "\"%d will come to your aid when you call.\"",
-         "\"You must utterly destroy %n.  He will pursue you otherwise.\"",
-         "\"%oC is a mighty artifact.  With it you can destroy %n.\"",
-         "\"Go forth with the blessings of %d.\"",
-         "\"I will have my %gP watch for your return.\"",
-         "\"Feel free to take any items in that chest that might aid you.\"",
-         "\"You will know when %o is near.  Proceed with care!\"",
+         "“조심하게. %n은(는) 대부분의 마법 공격에 면역이네.”",
+         "“%i에 들어가려면 많은 함정을 지나야 하네.”",
+         "“%nC은(는) 물리 공격에 약할지도 모르네.”",
+         "“그대가 부르면 %d께서 도우러 오실 걸세.”",
+         "“%n을(를) 완전히 없애야 하네. 그렇지 않으면 그가 그대를 쫓아올 걸세.”",
+         "“%oC은(는) 강력한 유물이네. 그것만 있으면 %n을(를) 없앨 수 있네.”",
+         "“%d의 축복과 함께 나아가게.”",
+         "“내 %gP에게 그대가 돌아오는지 지켜보라고 하겠네.”",
+         "“저 상자에 그대에게 도움이 될 만한 물건이 있다면 얼마든지 가져가게.”",
+         "“%o이(가) 가까이 있으면 알게 될 걸세. 조심해서 나아가게!”",
       },
       firsttime = {
-         synopsis = "[You have arrived at %ls tower but something is very wrong.]",
+         synopsis = "[%ls 탑에 도착했지만, 무언가 단단히 잘못되었다.]",
          output = "text",
-         text = [[You are suddenly in familiar surroundings.  You notice what appears to
-be a large, squat stone structure nearby.  Wait!  That looks like the
-tower of your former teacher, %l.
+         text = [[갑자기 익숙한 풍경 속에 서 있다. 근처에 크고 땅딸막한 석조
+건물처럼 보이는 것이 눈에 들어온다. 잠깐! 저건 당신의 옛 스승 %l의
+탑 같다.
 
-However, things are not the same as when you were last here.  Mists and
-areas of unexplained darkness surround the tower.  There is movement in
-the shadows.
+그런데 당신이 마지막으로 왔을 때와는 상황이 다르다. 안개와 알 수
+없는 어둠이 탑을 둘러싸고 있다. 그림자 속에서 무언가가 움직인다.
 
-Your teacher would never allow such unaesthetic forms to surround the
-tower...  unless something were dreadfully wrong!]],
+스승께서는 이런 볼썽사나운 것들이 탑을 둘러싸게 내버려 두실 리가
+없다…… 무언가 끔찍하게 잘못된 것이 아니라면!]],
       },
       goal_alt = {
-         text = "You have returned to %ns lair.",
+         text = "%ns 소굴로 돌아왔다.",
       },
       goal_first = {
-         text = "You feel your mentor's presence; perhaps %o is nearby.",
+         text = "스승의 기운이 느껴진다. 어쩌면 %o이(가) 가까이 있는지도 모른다.",
       },
       goal_next = {
-         text = "The aura of %o tingles at the edge of your perception.",
+         text = "%o의 기운이 감각의 가장자리에서 찌릿하게 느껴진다.",
       },
       gotit = {
-         synopsis = "[You feel %os power and know you should return %oh to %l.]",
+         synopsis = "[%os 힘이 느껴지고, %oh을(를) %l께 돌려드려야 함을 안다.]",
          output = "text",
-         text = [[As you touch %o, its comforting power infuses you
-with new energy.  You feel as if you can detect others' thoughts flowing
-through it.  Although you yearn to wear %o and
-attack the Wizard of Yendor, you know you must return it to its rightful
-owner, %l.]],
+         text = [[%o을(를) 만지자, 그 든든한 힘이 당신에게 새 기운을 불어넣는다.
+다른 이들의 생각이 그것을 통해 흘러가는 것이 느껴지는 듯하다.
+%o을(를) 걸고 옌더의 마법사를 공격하고 싶은 마음이 간절하지만,
+그것을 정당한 주인인 %l께 돌려드려야 한다는 것을 안다.]],
       },
       guardtalk_after = {
-         "\"I have some eye of newt to trade, do you have a spare blind-worm's sting?\"",
-         "\"The magic portal now seems like it will remain stable for quite some time.\"",
-         "\"Have you noticed how much stronger %l is since %o was recovered?\"",
-         "\"Thank %d!  We weren't positive you would defeat %n.\"",
-         "\"I, too, will venture into the world, because %n was but one of many evils to be vanquished.\"",
+         "“영원 눈알이 좀 있는데 바꾸지 않겠나? 남는 발 없는 도마뱀 독침 있어?”",
+         "“이제 마법 차원문이 한동안은 안정적으로 유지될 것 같군.”",
+         "“%o을(를) 되찾은 뒤로 %l께서 얼마나 강해지셨는지 눈치챘나?”",
+         "“%d께 감사를! 그대가 %n을(를) 물리칠 수 있을지 확신이 없었다네.”",
+         "“나도 세상으로 나가 보겠네. %n은(는) 물리쳐야 할 수많은 악 가운데 하나에 불과했으니까.”",
       },
       guardtalk_before = {
-         "\"Would you happen to have some eye of newt in that overstuffed pack, %s?\"",
-         "\"Ah, the spell to create the magic portal worked.  Outstanding!\"",
-         "\"Hurry!  %lC may not survive that casting of the portal spell!\"",
-         "\"The spells of %n were just too powerful for us to withstand.\"",
-         "\"I, too, will venture into the world, because %n is but one of many evils to be vanquished.\"",
+         "“그 터질 듯한 배낭에 혹시 영원 눈알 좀 있나, %s?”",
+         "“아, 마법 차원문을 만드는 주문이 통했군. 훌륭해!”",
+         "“서두르게! %lC께서 차원문 주문을 거신 뒤로 버티지 못하실지도 모르네!”",
+         "“%n의 주문은 우리가 버티기엔 너무나 강력했네.”",
+         "“나도 세상으로 나가 보겠네. %n은(는) 물리쳐야 할 수많은 악 가운데 하나일 뿐이니까.”",
       },
       hasamulet = {
-         synopsis = "[Take the Amulet to %ds altar on the Astral Plane.]",
+         synopsis = "[부적을 아스트랄계의 %ds 제단으로 가져가라.]",
          output = "text",
-         text = [["Congratulations, %p.  I always knew that if anyone could succeed
-in defeating the Wizard of Yendor and his minions, it would be you.
+         text = [[“축하하네, %p. 옌더의 마법사와 그의 졸개들을 물리칠 수 있는 자가
+있다면 그건 바로 그대일 거라고 늘 생각했네.
 
-"Go now, and take the Amulet to the Astral Plane.  Once there, present
-the Amulet on the altar of %d.  Along the way you shall pass through
-the four Elemental Planes.  These planes are like nothing you have ever
-experienced before, so be prepared!
+“이제 가서 부적을 아스트랄계로 가져가게. 그곳에 이르면 %d의 제단에
+부적을 바치게. 가는 길에 네 개의 원소계를 지나게 될 걸세. 그곳들은
+그대가 지금껏 겪어 본 어떤 곳과도 다르니, 단단히 준비하게!
 
-"For this you were born, %s!  I am very proud of you."]],
+“그대는 바로 이를 위해 태어났네, %s! 그대가 정말 자랑스럽네.”]],
       },
       killed_nemesis = {
-         synopsis = "[%nC curses you as %nh dies.]",
+         synopsis = "[%nC이(가) 당신을 저주하고, %nh은(는) 숨을 거둔다.]",
          output = "text",
-         text = [[%nC, whose body begins to shrivel up, croaks out:
+         text = [[몸이 쪼그라들기 시작한 %nC이(가) 쉰 목소리로 내뱉는다:
 
-    "I shall haunt your progress until the end of time.  A thousand
-    curses on you and %l."
+    “시간이 끝날 때까지 네 앞길을 따라다니며 괴롭히리라.
+    너와 %l에게 천 가지 저주가 내리기를.”
 
-Then, the body bursts into a cloud of choking dust, and blows away.]],
+그러고는 몸이 숨 막히는 먼지 구름으로 터져 바람에 흩어진다.]],
       },
       leader_first = {
-         synopsis = "[You have come a long way, but are you ready for the task I require?]",
+         synopsis = "[먼 길을 왔지만, 내가 맡기려는 임무를 할 준비가 되었는가?]",
          output = "text",
-         text = [["Come closer, %p, for my voice falters in my old age.
-Yes, I see that you have come a long way since you went out into the
-world, leaving the safe confines of this tower.  However, I must first
-determine if you have all of the skills required to take on the task
-I require of you."]],
+         text = [[“가까이 오게, %p. 나이가 들어 목소리가 잘 나오지 않네. 그래, 이
+탑의 안전한 울타리를 떠나 세상으로 나간 뒤로 그대가 먼 길을 왔다는
+것을 알겠네. 하지만 먼저, 내가 맡기려는 임무를 감당할 기량을 모두
+갖추었는지 확인해야 하네.”]],
       },
       leader_last = {
-         synopsis = "[\"Get out of here!\"]",
+         synopsis = "[“여기서 나가라!”]",
          output = "text",
-         text = [["You fool, %p!  Why did I waste all of those years teaching you
-the esoteric arts?  Get out of here!  I shall find another."]],
+         text = [[“이 어리석은 것, %p! 내가 왜 그 오랜 세월을 들여 그대에게 비술을
+가르쳤단 말인가? 여기서 나가게! 다른 이를 찾겠네.”]],
       },
       leader_next = {
-         text = "\"Well, %p, you have returned.  Perhaps you are now ready...\"",
+         text = "“그래, %p, 돌아왔구나. 이제는 준비가 되었을지도 모르겠군……”",
       },
       leader_other = {
-         text = [["This is getting tedious, %p, but perseverance is a sign of a true mage.
-I certainly hope that you are truly ready this time!"]],
+         text = [[“점점 지루해지는군, %p. 하지만 끈기는 진정한 마법사의 표시지.
+이번에는 정말로 준비가 되었기를 진심으로 바라네!”]],
       },
       locate_first = {
-         text = "Wisps of fog swirl nearby.  You feel that %ns lair is close.",
+         text = "근처에 안개 자락이 소용돌이친다. %ns 소굴이 가까이 있는 것 같다.",
       },
       locate_next = {
-         text = "You believe that you may once again invade %i.",
+         text = "다시 한 번 %i에 쳐들어갈 수 있을 것 같다.",
       },
       nemesis_first = {
-         synopsis = "[\"Your destruction should make for good sport.\"]",
+         synopsis = "[“너를 박살 내는 건 꽤 좋은 놀잇거리가 되겠군.”]",
          output = "text",
-         text = [["Ah, I recognize you, %p.  So, %l has sent you to steal
-%o from me, hmmm?  Well, %lh is a fool to send such
-a mental weakling against me.
+         text = [[“아, 너를 알아보겠다, %p. 그래, %l이(가) 내게서 %o을(를) 훔쳐
+오라고 너를 보냈단 말이지? 흥, 이런 정신박약을 내게 보내다니
+%lh은(는) 바보로군.
 
-"Your destruction, however, should make for good sport.  In the end, you
-shall beg me to kill you!"]],
+“하지만 너를 박살 내는 건 꽤 좋은 놀잇거리가 되겠지. 결국 너는
+죽여 달라고 내게 애원하게 될 것이다!”]],
       },
       nemesis_next = {
-         synopsis = "[\"Your soul shall soon be mine to command.\"]",
+         synopsis = "[“네 영혼은 곧 내 명령을 따르게 되리라.”]",
          output = "text",
-         text = [["How nice of you to return, %p!  I enjoyed our last meeting.  Are you
-still hungry for more pain?
+         text = [[“다시 와 주다니 친절하기도 하지, %p! 지난번 만남은 즐거웠다.
+아직도 고통이 더 고프냐?
 
-"Come!  Your soul, like %o, shall soon be mine to command."]],
+“오너라! 네 영혼도 %o처럼 곧 내 명령을 따르게 되리라.”]],
       },
       nemesis_other = {
-         text = [["I'm sure that your perseverance shall be the subject of innumerable
-ballads, but you shall not be around to hear them, I fear!"]],
+         text = [[“네 끈기는 분명 수많은 노래의 소재가 되겠지. 하지만 유감스럽게도
+너는 그 노래를 들을 때까지 살아 있지 못할 거다!”]],
       },
       nemesis_wantsit = {
-         text = [["Thief!  %oC belongs to me, now.  I shall feed
-your living flesh to my minions."]],
+         text = [[“도둑놈! %oC은(는) 이제 내 것이다. 네 산 살점을 내 졸개들에게
+먹이로 주마.”]],
       },
       nexttime = {
-         text = "Once again, you are back at %H.",
+         text = "다시 한 번 %H(으)로 돌아왔다.",
       },
       offeredit = {
-         synopsis = "[Take %o with you in your quest for the Amulet.]",
+         synopsis = "[부적을 찾는 여정에 %o을(를) 가지고 가라.]",
          output = "text",
-         text = [[%lC notices %o in your possession,
-beams at you and says:
+         text = [[%lC께서 당신이 %o을(를) 지니고 있는 것을 알아보시고, 환하게 웃으며
+말씀하신다:
 
-    "I knew you could defeat %n and retrieve
-    %o.  We shall never forget this
-    brave service.
+    “그대가 %n을(를) 물리치고 %o을(를) 되찾아 오리라
+    믿었네. 우리는 이 용감한 공을 결코 잊지 않을 걸세.
 
-    "Take %oh with you in your quest for the Amulet of Yendor.
-    I can sense that it has attuned %oiself to you already.
+    “옌더의 부적을 찾는 여정에 %oh을(를) 가져가게.
+    벌써 %oi이(가) 그대에게 맞추어진 것이 느껴지네.
 
-    "May %d guide you in your quest, and keep you from harm."]],
+    “%d께서 그대의 여정을 이끄시고, 해로부터 지켜 주시기를.”]],
       },
       offeredit2 = {
-         synopsis = "[Keep %o, return through the portal to %Z; find the other Amulet.]",
+         synopsis = "[%o을(를) 지니고 차원문을 지나 %Z(으)로 돌아가라. 또 하나의 부적을 찾아라.]",
          output = "text",
-         text = [["You are the keeper of %o now.  It is time to
-recover the /other/ Amulet.  %Z await your return through
-the magic portal which brought you here."]],
+         text = [[“이제 그대가 %o의 수호자일세. *또 하나의* 부적을 되찾을 때가 왔네.
+그대를 이곳에 데려온 마법 차원문 너머에서 %Z이(가) 그대의 귀환을
+기다리고 있네.”]],
       },
       othertime = {
-         text = [[You are back at %H.
-You have an odd feeling this may be the last time you ever come here.]],
+         text = [[%H(으)로 돌아왔다. 이번이 이곳에 오는 마지막일지도 모른다는 묘한
+기분이 든다.]],
       },
       posthanks = {
-         text = [["Come near, my %S, and share your adventures with me.
-So, have you succeeded in your quest for the Amulet of Yendor?"]],
+         text = [[“가까이 오게, 나의 %S. 그대의 모험 이야기를 들려주게. 그래, 옌더의
+부적을 찾는 일은 성공했는가?”]],
       },
    },
 }
