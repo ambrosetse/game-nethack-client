@@ -1718,6 +1718,27 @@ down|下|下|아래|下
 the desired destination|想去的目的地|想去的目的地|원하는 목적지|目的地
 {1} achievement revoked.|成就「{1}」已撤銷。|成就“{1}”已撤销。|{1} 업적이 취소되었습니다.|実績「{1}」は取り消されました。
 
+# --- odds and ends -----------------------------------------------------------
+The Amulet is bestowing a wish upon you!|護符正在賜予你一個願望！|护符正在赐予你一个愿望！|부적이 당신에게 소원을 하나 내려 준다!|魔除けがあなたに願いをひとつ授けている！
+The other presence vanishes.|另一個存在消失了。|另一个存在消失了。|다른 존재가 사라졌다.|もうひとつの気配が消えた。
+You are a very tricky wizard, it seems.|看來你是個非常狡猾的巫師。|看来你是个非常狡猾的巫师。|아무래도 당신은 아주 교활한 마법사인 것 같다.|どうやらあなたはとても狡猾な魔法使いのようだ。
+You are unaffected!|你沒有受到影響！|你没有受到影响！|영향을 받지 않았다!|影響を受けなかった！
+You aren't stealthy anymore.|你不再隱密了。|你不再隐秘了。|더 이상 은밀하지 않다.|もう忍び足ではない。
+You seem less noisy now.|你現在似乎沒那麼吵了。|你现在似乎没那么吵了。|이제 덜 시끄러운 것 같다.|今は前より静かになったようだ。
+You are already as experienced as you can get.|你的經驗已經到頂了。|你的经验已经到顶了。|이미 최고 경험치에 도달했다.|すでに経験は最大だ。
+You are already as inexperienced as you can get.|你的經驗已經低到不能再低了。|你的经验已经低到不能再低了。|이미 최저 경험치다.|すでに経験は最低だ。
+You are already that experienced.|你已經有那樣的經驗了。|你已经有那样的经验了。|이미 그만큼의 경험이 있다.|すでにそれだけの経験がある。
+There is no conventional way out of this mode.|這個模式沒有正常的方式可以離開。|这个模式没有正常的方式可以离开。|이 모드에서는 일반적인 방법으로 나갈 수 없습니다.|このモードから抜ける通常の方法はありません。
+Level teleport to where:|樓層傳送到哪裡：|楼层传送到哪里：|어느 층으로 순간이동하시겠습니까:|どの階へレベルテレポートしますか：
+Or enter a background symbol (ex. '<').|或輸入背景符號（例如「<」）。|或输入背景符号（例如“<”）。|또는 배경 기호를 입력하세요 (예: '<').|または背景記号を入力してください（例：'<'）。
+Capitalized monster type names normally preceded by "the":|通常前面會加上「the」的大寫怪物類型名稱：|通常前面会加上“the”的大写怪物类型名称：|보통 앞에 "the"가 붙는 대문자 괴물 종류 이름:|通常 "the" が前に付く大文字の怪物種名：
+Ctrl+<direction> will run in specified direction until something very|Ctrl+<方向> 會朝指定方向奔跑，直到遇見非常|Ctrl+<方向> 会朝指定方向奔跑，直到遇见非常|Ctrl+<방향>은 아주 흥미로운 것이 보일 때까지|Ctrl+<方向> で指定した方向へ走り続けます。とても
+Cannot unlink old bones.|無法刪除舊的遺骨檔。|无法删除旧的遗骨档。|이전 유골 파일을 삭제할 수 없습니다.|古い骨ファイルを削除できません。
+Cannot open 'data' file!|無法開啟「data」檔案！|无法打开“data”文件！|'data' 파일을 열 수 없습니다!|'data' ファイルを開けません！
+Probably someone removed it.|大概有人把它刪掉了。|大概有人把它删掉了。|아마 누군가 지운 것 같습니다.|たぶん誰かが削除したのでしょう。
+Warning: saveoptions is highly experimental!|警告：saveoptions 仍屬高度實驗性功能！|警告：saveoptions 仍属高度实验性功能！|경고: saveoptions는 매우 실험적인 기능입니다!|警告：saveoptions は非常に実験的な機能です！
+All manual customization and comments are removed from the file!|檔案中所有手動自訂的設定和註解都會被移除！|文件中所有手动自定义的设置和注释都会被移除！|파일의 모든 수동 설정과 주석이 제거됩니다!|ファイルの手動設定とコメントはすべて削除されます！
+
 # --- general patterns, after the specific ones they would shadow ------------
 You release {1:t}.|你放開了{1}。|你放开了{1}。|{1}을(를) 놓아주었다.|{1}を放した。
 {1:t} falls into the {2:t}!|{1}掉進了{2}！|{1}掉进了{2}！|{1}이(가) {2}에 빠졌다!|{1}は{2}に落ちた！
