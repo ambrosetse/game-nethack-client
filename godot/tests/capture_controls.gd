@@ -58,6 +58,9 @@ func _run() -> void:
 	var settings: Node = root.get_node("Settings")
 	# let the autoloads finish _ready (Settings loads its file there)
 	await process_frame
+	# the smallest common laptop window, where the map area is tightest
+	root.size = Vector2i(1280, 720)
+	await process_frame
 	settings.path = "user://capture_controls.cfg"
 	# a --script run does not load the project's translations by itself
 	for p in ProjectSettings.get_setting("internationalization/locale/translations",
