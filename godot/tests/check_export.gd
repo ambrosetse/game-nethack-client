@@ -26,18 +26,18 @@ func _initialize() -> void:
 	if preferred.source != "illustrated":
 		printerr("FAIL: illustrated tileset fell back to '%s'" % preferred.source)
 		failures += 1
-	elif preferred.image.get_width() != preferred.columns * preferred.tile_size:
+	elif preferred.size.x != preferred.columns * preferred.tile_size:
 		printerr("FAIL: illustrated atlas is %dpx wide, glyph map says %d columns of %dpx"
-				% [preferred.image.get_width(), preferred.columns, preferred.tile_size])
+				% [preferred.size.x, preferred.columns, preferred.tile_size])
 		failures += 1
 	for iso_name in TileAtlas.ISO_ORDER:
 		var iso = TileAtlas.load_isometric({}, iso_name)
 		if iso.source != iso_name:
 			printerr("FAIL: isometric tileset '%s' fell back to '%s'" % [iso_name, iso.source])
 			failures += 1
-		elif iso.image.get_width() != iso.columns * iso.cell_size.x:
+		elif iso.size.x != iso.columns * iso.cell_size.x:
 			printerr("FAIL: %s atlas is %dpx wide, glyph map says %d columns of %dpx"
-					% [iso_name, iso.image.get_width(), iso.columns, iso.cell_size.x])
+					% [iso_name, iso.size.x, iso.columns, iso.cell_size.x])
 			failures += 1
 	print("export: PASSED" if failures == 0 else "export: FAILED (%d)" % failures)
 	quit(1 if failures else 0)

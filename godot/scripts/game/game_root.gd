@@ -107,6 +107,8 @@ func _ready() -> void:
 	if not Session.is_running() and not Session.start(Session.next_config):
 		if not Session.used():
 			_fail("ERROR_START_FAILED")
+	# the core gives its glyph table when the game starts, after setup above
+	view_iso.set_glyph_table(Session.glyph_table)
 
 
 func _fail(key: String) -> void:

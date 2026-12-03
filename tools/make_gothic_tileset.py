@@ -1921,28 +1921,32 @@ class Painter:
         return GCanvas()
 
     def sprite(self, letter, color, name):
-        """(finished figure, blurred alpha) standing on ANCHOR."""
+        """(its transform, finished figure, blurred alpha) standing on ANCHOR."""
         key = (letter, color, name)
         if key not in self.sprites:
             col = visible(PALETTE[color % 16])
             stand = scaled_about(STAND, figure_scale(letter, col, name.lower()), *il.FEET)
             cv = GCanvas(record=True)
             il.creature(cv.view(stand), letter, col, name.lower())
-            self.sprites[key] = finish_figure(
+            self.sprites[key] = (stand,) + finish_figure(
                 cv, figure_top(cv), seed=color, body=col,
                 base=BODY_MATERIAL.get(letter, "hide"), humanoid=letter in HUMANOID,
                 armoured=name in ARMOURED)
         return self.sprites[key]
 
     def _monster(self, letter, color, base, cat):
-        cv = ground()
-        fig, blur = self.sprite(letter, color, base)
-        if cat == DETECTED:
-            diamond_glow(cv, (80, 200, 240), 8.0)
-        cast_shadow(cv, blur)
-        contact_shadow(cv)
-        cv.layer(fig)
-        lv = cv.view(STAND)
+        stand, fig, blur = self.sprite(letter, color, base)
+        key = ("standing", letter, color, base, cat == DETECTED)
+        if key not in self.sprites:
+            cv = ground()
+            if cat == DETECTED:
+                diamond_glow(cv, (80, 200, 240), 8.0)
+            cast_shadow(cv, blur)
+            contact_shadow(cv)
+            cv.layer(fig)
+            self.sprites[key] = cv
+        cv = self.sprites[key].copy()
+        lv = cv.view(stand)
         if cat == RIDDEN:
             il.saddle(lv)
         if cat == PET:
@@ -1981,7 +1985,7 @@ class Painter:
         cv = plinth_ground()
         plinth = PLINTH
         stone = (150, 148, 146)
-        fig, _ = self.sprite(letter, mcol, base)
+        _, fig, _ = self.sprite(letter, mcol, base)
         fig = fig.mapped(lambda c: mul(stone, 0.3 + 0.85 * lum(c) / 255.0))
         cv.layer(fig, 0, -int(plinth))
         return cv

@@ -23,10 +23,15 @@ const NhConst = preload("res://scripts/core/nh_const.gd")
 const DIM := Color(0.5, 0.5, 0.62)
 ## Alpha of raised terrain in front of the hero.
 const SEE_THROUGH := 0.35
-## A drawn pixel counts for picking from this alpha.
-const PICK_ALPHA := 0.5
 ## Half the side of the backdrop square drawn in the atlas's background colour.
 const BACKDROP := 200000.0
+## The step across the screen of a 64 px isometric cell.  A set with larger
+## cells is drawn scaled down to it, so every set opens at the same map scale.
+const REFERENCE_STEP := 32.0
+## The player's zoom range, on top of that scale: out far enough to see a
+## whole level in a small window.
+const MIN_ZOOM := 0.25
+const MAX_ZOOM := 3.0
 
 var model
 var atlas
@@ -34,6 +39,9 @@ var glyph_table := {}
 var _drawn := false
 var _camera: Camera2D
 var _view_offset := Vector2.ZERO
+var _zoom := 1.0
+## glyph of the room floor drawn under a see-through cell; -2 until looked up
+var _floor_glyph := -2
 var _order: Array[Vector2i] = []
 ## atlas cell -> true when its sprite rises above its floor diamond
 var _raised := {}
@@ -57,10 +65,23 @@ func setup(p_model, p_atlas, p_glyph_table: Dictionary) -> void:
 func set_atlas(p_atlas) -> void:
 	atlas = p_atlas
 	_raised.clear()
+	# a set drawn scaled down is filtered so its detail averages, not drops out
+	texture_filter = (TEXTURE_FILTER_LINEAR if _scale() < 1.0
+			else TEXTURE_FILTER_PARENT_NODE)
+	if _camera != null:
+		_apply_zoom()
 	redraw()
 	# another set can step across the screen at another size
 	if model != null and _camera != null and _camera.is_inside_tree():
 		_center(true)
+
+
+## The core's glyph table, once a game has started.
+func set_glyph_table(p_glyph_table: Dictionary) -> void:
+	glyph_table = p_glyph_table
+	_raised.clear()
+	_floor_glyph = -2
+	queue_redraw()
 
 
 func activate(on: bool) -> void:
@@ -196,10 +217,29 @@ func _draw() -> void:
 		var mod := Color.WHITE
 		if not model.is_visible(c.x, c.y):
 			mod = DIM
+		var rect := Rect2(sprite_origin(c, atlas.iso), size)
 		if _see_through(c, g):
+			# the floor first, so the backdrop does not show through it
+			var floor_glyph := _floor_under()
+			if floor_glyph >= 0:
+				draw_texture_rect_region(tex, rect, atlas.region(floor_glyph),
+						Color(mod.r, mod.g, mod.b))
 			mod.a = SEE_THROUGH
-		draw_texture_rect_region(tex, Rect2(sprite_origin(c, atlas.iso), size),
-				atlas.region(g), mod)
+		draw_texture_rect_region(tex, rect, atlas.region(g), mod)
+
+
+## The room floor's glyph, or -1 without a glyph table that names it.
+func _floor_under() -> int:
+	if _floor_glyph == -2:
+		_floor_glyph = -1
+		var names: PackedStringArray = glyph_table.get("symname", PackedStringArray())
+		var cats: PackedInt32Array = glyph_table.get("category", PackedInt32Array())
+		for i in mini(names.size(), cats.size()):
+			if names[i] == "S_room" and cats[i] == NhConst.Category.CMAP \
+					and atlas.cell_of(i) >= 0:
+				_floor_glyph = i
+				break
+	return _floor_glyph
 
 
 func _see_through(c: Vector2i, g: int) -> bool:
@@ -225,7 +265,7 @@ func _rises(g: int) -> bool:
 	var top := int(atlas.iso.footprint_origin.y - maxf(atlas.iso.wall_height, 2.0) * 0.5)
 	for y in maxi(top, 0):
 		for x in int(r.size.x):
-			if atlas.image.get_pixel(int(r.position.x) + x, int(r.position.y) + y).a >= PICK_ALPHA:
+			if atlas.opaque_at(Vector2i(int(r.position.x) + x, int(r.position.y) + y)):
 				return true
 	return false
 
@@ -241,7 +281,7 @@ func is_opaque(cell: Vector2i, local: Vector2) -> bool:
 	if p.x < 0 or p.y < 0 or p.x >= atlas.cell_size.x or p.y >= atlas.cell_size.y:
 		return false
 	var r: Rect2 = atlas.region(g)
-	return atlas.image.get_pixel(int(r.position.x) + p.x, int(r.position.y) + p.y).a >= PICK_ALPHA
+	return atlas.opaque_at(Vector2i(int(r.position.x) + p.x, int(r.position.y) + p.y))
 
 
 ## The map cell under a point in this node's coordinates.
@@ -256,7 +296,7 @@ func cell_at(local: Vector2) -> Vector2i:
 func _center(snap := false) -> void:
 	var c: Vector2i = model.hero if model.hero.x >= 0 else model.cursor
 	var p := Vector2(model.width - 1, model.height - 1) * 0.5
-	if c.x >= 0:
+	if c.x >= 0 and not _level_fits():
 		p = Vector2(c)
 	_camera.position = ground_point(p, atlas.iso)
 	if snap and _camera.is_inside_tree():
@@ -264,7 +304,40 @@ func _center(snap := false) -> void:
 
 
 func zoom_by(f: float) -> void:
-	_camera.zoom = (_camera.zoom * f).clamp(Vector2(0.4, 0.4), Vector2(3, 3))
+	_zoom = clampf(_zoom * f, MIN_ZOOM, MAX_ZOOM)
+	_apply_zoom()
+	if model != null:
+		_center()
+
+
+## True when the whole level, at this zoom, fits in the screen with room to
+## spare: the view then holds the level still in the middle.
+func _level_fits() -> bool:
+	if atlas == null or atlas.iso.is_empty() or not is_inside_tree():
+		return false
+	var span: Vector2 = (absf(atlas.iso.step_x.x) + absf(atlas.iso.step_y.x)) \
+			* Vector2(1, 0) * (model.width + model.height) * 0.5
+	span.y = (absf(atlas.iso.step_x.y) + absf(atlas.iso.step_y.y)) \
+			* (model.width + model.height) * 0.5 + atlas.iso.wall_height
+	var shown: Vector2 = span * _camera.zoom.x
+	var room: Vector2 = get_viewport_rect().size * 0.75
+	return shown.x <= room.x and shown.y <= room.y
+
+
+## The player's zoom; 1 is the scale every set opens at.
+func zoom_level() -> float:
+	return _zoom
+
+
+## How much this set is scaled to step across the screen as a 64 px cell does.
+func _scale() -> float:
+	if atlas == null or atlas.iso.is_empty() or atlas.iso.step_x.x <= 0.0:
+		return 1.0
+	return REFERENCE_STEP / atlas.iso.step_x.x
+
+
+func _apply_zoom() -> void:
+	_camera.zoom = Vector2.ONE * _zoom * _scale()
 	_apply_view_offset()
 
 

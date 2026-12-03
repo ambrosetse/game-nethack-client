@@ -27,9 +27,15 @@ const ISO_SETS := {
 }
 ## Tried in this order after the preferred isometric set.
 const ISO_ORDER := ["gothic", "isometric"]
+## The alpha from which a pixel counts as drawn, in `mask`.
+const OPAQUE := 0.5
 
 var texture: Texture2D
-var image: Image
+## The atlas's size in pixels.  Its pixels live only in `texture`, on the
+## GPU; for picking, `mask` keeps one bit a pixel: drawn (alpha at least
+## OPAQUE) or not.
+var size := Vector2i.ZERO
+var mask: BitMap
 var tile_size := 32
 var columns := 100
 var cells := PackedInt32Array()
@@ -95,10 +101,8 @@ func _load_files(name: String, files: Array) -> bool:
 	var data = JSON.parse_string(FileAccess.get_file_as_string(map_path))
 	if typeof(data) != TYPE_DICTIONARY:
 		return false
-	var img := _load_image(DIR + files[0])
-	if img == null:
+	if not _load_texture(DIR + files[0]):
 		return false
-	image = img
 	tile_size = int(data.get("tile_size", 32))
 	var cs = data.get("cell_size", [tile_size, tile_size])
 	cell_size = Vector2i(tile_size, tile_size)
@@ -107,7 +111,6 @@ func _load_files(name: String, files: Array) -> bool:
 	columns = int(data.get("columns", 100))
 	cells = PackedInt32Array(data.get("cells", []))
 	_meta = data
-	texture = ImageTexture.create_from_image(image)
 	source = name
 	return true
 
@@ -148,16 +151,38 @@ static func _color(v) -> Color:
 	return Color8(int(v[0]), int(v[1]), int(v[2]))
 
 
-static func _load_image(path: String) -> Image:
+## The imported texture as it is (an image file without an import, read
+## and uploaded), plus the mask from its pixels, which are then let go.
+func _load_texture(path: String) -> bool:
 	if ResourceLoader.exists(path):
 		var tex := load(path) as Texture2D
 		if tex:
-			return tex.get_image()
+			var img := tex.get_image()
+			if img != null:
+				texture = tex
+				_take(img)
+				return true
 	if FileAccess.file_exists(path):
 		var img := Image.new()
 		if img.load(path) == OK:
-			return img
-	return null
+			texture = ImageTexture.create_from_image(img)
+			_take(img)
+			return true
+	return false
+
+
+func _take(img: Image) -> void:
+	size = img.get_size()
+	if img.is_compressed():
+		img.decompress()
+	mask = BitMap.new()
+	mask.create_from_image_alpha(img, OPAQUE - 0.002)
+
+
+## True when the atlas pixel at p is drawn (see mask).
+func opaque_at(p: Vector2i) -> bool:
+	return mask != null and p.x >= 0 and p.y >= 0 and p.x < size.x and p.y < size.y \
+			and mask.get_bitv(p)
 
 
 func _build_fallback(glyph_table: Dictionary) -> void:
@@ -168,7 +193,8 @@ func _build_fallback(glyph_table: Dictionary) -> void:
 	cell_size = Vector2i(tile_size, tile_size)
 	columns = 64
 	var rows := int(ceil(float(count) / columns))
-	image = Image.create_empty(columns * tile_size, rows * tile_size, false, Image.FORMAT_RGBA8)
+	var image := Image.create_empty(columns * tile_size, rows * tile_size, false,
+			Image.FORMAT_RGBA8)
 	cells.resize(count)
 	for g in count:
 		cells[g] = g
@@ -180,6 +206,7 @@ func _build_fallback(glyph_table: Dictionary) -> void:
 				tile_size - 4, tile_size - 4)
 		image.fill_rect(r, c)
 	texture = ImageTexture.create_from_image(image)
+	_take(image)
 	source = "fallback"
 
 
@@ -199,7 +226,7 @@ func _build_iso_fallback(glyph_table: Dictionary) -> void:
 		"step_y": Vector2(-w / 2.0, w / 4.0), "wall_height": 0.0, "draw_order": "x+y",
 	}
 	var rows := int(ceil(float(count) / columns))
-	image = Image.create_empty(columns * w, rows * w, false, Image.FORMAT_RGBA8)
+	var image := Image.create_empty(columns * w, rows * w, false, Image.FORMAT_RGBA8)
 	cells.resize(count)
 	var a: Vector2 = iso.anchor
 	var half: Vector2 = iso.footprint_size * 0.5
@@ -215,6 +242,7 @@ func _build_iso_fallback(glyph_table: Dictionary) -> void:
 				if absf(x + 0.5 - a.x) / half.x + absf(y + 0.5 - a.y) / half.y <= 0.9:
 					image.set_pixel(o.x + x, o.y + y, c)
 	texture = ImageTexture.create_from_image(image)
+	_take(image)
 	source = "isometric-fallback"
 
 
@@ -233,4 +261,4 @@ func region(glyph: int) -> Rect2:
 
 
 func grid_size() -> Vector2i:
-	return Vector2i(columns, image.get_height() / cell_size.y)
+	return Vector2i(columns, size.y / cell_size.y)

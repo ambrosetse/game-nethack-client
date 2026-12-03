@@ -491,9 +491,15 @@ func _check_isometric() -> void:
 				or fields.step_y != Vector2(data.step_y[0], data.step_y[1]) \
 				or each.cell_size != Vector2i(data.cell_size[0], data.cell_size[1]):
 			_fail("%s projection fields differ from the glyph map: %s" % [set_name, fields])
-		if each.image.get_width() != each.columns * each.cell_size.x:
+		if each.size.x != each.columns * each.cell_size.x:
 			_fail("%s atlas is %dpx wide for %d columns of %d"
-					% [set_name, each.image.get_width(), each.columns, each.cell_size.x])
+					% [set_name, each.size.x, each.columns, each.cell_size.x])
+		# pixels stay on the GPU; picking reads a one-bit mask the atlas's size
+		if each.mask == null or each.mask.get_size() != each.size \
+				or each.texture.get_size() != Vector2(each.size):
+			_fail("%s atlas keeps no picking mask of its size" % set_name)
+		elif "image" in each:
+			_fail("%s atlas keeps a CPU copy of its pixels" % set_name)
 		# the gothic set gives the view a dark backdrop; the bright one none
 		var bg: Color = fields.background
 		if (bg.a > 0) != (set_name == "gothic") or (bg.a > 0 and bg.get_luminance() > 0.1):
@@ -625,6 +631,47 @@ func _check_iso_view(gr: Node, session: Node, fake) -> void:
 		_fail("isometric camera not on the hero: %s, want %s" % [view.camera().position, want])
 	if not view._see_through(Vector2i(11, 6), wall):
 		_fail("wall in front of the hero is not see-through")
+	# with the core's glyph table (here a small one: the fake game has none)
+	# a see-through cell has the room floor drawn under it, so the set's dark
+	# backdrop never shows through as a hole, and creatures stay solid
+	var names: Array = JSON.parse_string(FileAccess.get_file_as_string(
+			TileAtlas.DIR + TileAtlas.ISOMETRIC[1])).names
+	var cats := PackedInt32Array()
+	var syms := PackedStringArray()
+	cats.resize(names.size())
+	syms.resize(names.size())
+	var pet := _iso_glyph("tame kitten")
+	cats[wall] = NhConst.Category.CMAP
+	cats[floor_g] = NhConst.Category.CMAP
+	syms[floor_g] = "S_room"
+	cats[pet] = NhConst.Category.PET
+	var kept: Dictionary = view.glyph_table
+	view.set_glyph_table({"category": cats, "symname": syms})
+	if not view._see_through(Vector2i(11, 6), wall):
+		_fail("wall in front of the hero is not see-through with a glyph table")
+	if view._floor_under() != floor_g:
+		_fail("see-through cells get floor %d, want the room floor %d"
+				% [view._floor_under(), floor_g])
+	model.set_glyph(11, 6, pet, 7, floor_g)
+	if view._see_through(Vector2i(11, 6), pet):
+		_fail("a pet in front of the hero is see-through")
+	model.set_glyph(11, 6, wall, 7, wall)
+	view.set_glyph_table(kept)
+	# every set opens at the scale of a 64 px cell, and zooms out to a level
+	var scale: float = MapViewIso.REFERENCE_STEP / iso.step_x.x
+	if absf(view.camera().zoom.x - scale * view.zoom_level()) > 1e-4:
+		_fail("isometric zoom %s is not the set's scale %s" % [view.camera().zoom.x, scale])
+	var level_w: float = MapViewIso.MIN_ZOOM * MapViewIso.REFERENCE_STEP * 2.0 * (80 + 21) * 0.5
+	var level_h: float = MapViewIso.MIN_ZOOM * MapViewIso.REFERENCE_STEP * 0.5 * (80 + 21)
+	if level_w > 1280 - gr.hud.INVENTORY_WIDTH or level_h > 720 - gr.hud.LOG_BOTTOM - 80:
+		_fail("a whole level (%dx%d px at the least zoom) does not fit at 1280x720"
+				% [level_w, level_h])
+	var was: float = view.zoom_level()
+	for i in 40:
+		view.zoom_by(1.0 / 1.1)
+	if absf(view.zoom_level() - MapViewIso.MIN_ZOOM) > 1e-4:
+		_fail("isometric zoom stops at %s, not %s" % [view.zoom_level(), MapViewIso.MIN_ZOOM])
+	view.zoom_by(was / view.zoom_level())
 	if view.cell_at(MapViewIso.ground_point(Vector2(14, 9), iso) - Vector2(0, iso.wall_height)) \
 			!= Vector2i(14, 9):
 		_fail("isometric click on a wall top did not pick the wall")
