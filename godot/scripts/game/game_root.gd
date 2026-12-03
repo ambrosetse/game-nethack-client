@@ -41,6 +41,8 @@ var _options: PanelContainer
 var _ended: PanelContainer
 var _error: PanelContainer
 var _error_text: Label
+var _view_offset := Vector2(INF, INF)
+var _view_size := Vector2.ZERO
 
 
 func _ready() -> void:
@@ -159,6 +161,31 @@ func _open_pause() -> void:
 
 
 # --- renderers ------------------------------------------------------------
+
+## The part of the screen the HUD leaves for the map: below the message log
+## (as it is collapsed), above the action bar, left of the inventory panel.
+func map_rect() -> Rect2:
+	var vp := get_viewport().get_visible_rect().size
+	var top: float = hud.LOG_BOTTOM
+	var bottom: float = controls.bar_top() if controls else vp.y
+	var right: float = vp.x - (hud.INVENTORY_WIDTH if hud.inventory_visible() else 0.0)
+	return Rect2(0, top, right, maxf(bottom - top, 1.0))
+
+
+## Keeps the hero in the middle of map_rect() in every view, as the window,
+## the bar or the inventory panel change size.
+func _process(_delta: float) -> void:
+	if hud == null:
+		return
+	var vp := get_viewport().get_visible_rect().size
+	var off := map_rect().get_center() - vp * 0.5
+	# the 3D view's shift depends on the screen height as well
+	if off.is_equal_approx(_view_offset) and vp.is_equal_approx(_view_size):
+		return
+	_view_offset = off
+	_view_size = vp
+	for v in [view_2d, view_iso, view_3d]:
+		v.set_view_offset(off)
 
 func _apply_renderer() -> void:
 	view_3d.activate(Settings.renderer == "3d")

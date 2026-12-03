@@ -6,6 +6,10 @@ extends Control
 const NhConst = preload("res://scripts/core/nh_const.gd")
 const Commands = preload("res://scripts/ui/commands.gd")
 const S = NhConst.Status
+## Bottom edge of the collapsed message log, and the inventory panel's width
+## with its margin: the map is shown between them (game_root.map_rect).
+const LOG_BOTTOM := 112.0
+const INVENTORY_WIDTH := 268.0
 
 ## An action picked from an inventory item's menu: command name, item letter.
 signal item_action(command: String, letter: String)
@@ -301,6 +305,10 @@ func _on_item_menu(id: int) -> void:
 	if id < 0 or id >= _item_menu_actions.size():
 		return
 	item_action.emit(_item_menu_actions[id][0], _item_menu_letter)
+
+
+func inventory_visible() -> bool:
+	return _inventory_panel.visible
 
 
 func toggle_inventory() -> void:

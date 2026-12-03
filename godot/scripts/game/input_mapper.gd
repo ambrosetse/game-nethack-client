@@ -88,10 +88,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 ## menu), sent the way the keyboard sends it: `prefix` keys (a count) first,
 ## then the command's key, or '#' and its name (spec {"ext": index}, see
 ## Commands.send_spec).  With `item`, the command's item prompt is answered
-## with that inventory letter.  Only while the core waits for a key and no
-## modal UI is open; returns whether it was sent.
+## with that inventory letter.  Only at the command prompt with no modal UI
+## open (a position pick or a key wait has its own buttons); returns whether
+## it was sent, and arms no item letter when it was not.
 func press_command(spec: Dictionary, prefix: Array = [], item := "") -> bool:
-	if spec.is_empty() or blocked.call() or not Session.waiting_for_command():
+	if spec.is_empty() or blocked.call() or Session.key_prompt() != "command":
+		Session.expect_item("")
 		return false
 	for k in prefix:
 		Session.send_key(k)

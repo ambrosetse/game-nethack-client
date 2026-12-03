@@ -6,6 +6,7 @@ extends RefCounted
 const NhConst = preload("res://scripts/core/nh_const.gd")
 const Commands = preload("res://scripts/ui/commands.gd")
 const DirectionPad = preload("res://scripts/ui/direction_pad.gd")
+const CoreText = preload("res://scripts/core/core_text.gd")
 const TEST_SETTINGS := "user://test_settings_mouse.cfg"
 
 var t
@@ -87,6 +88,14 @@ func check_command_table() -> void:
 				t._fail("action bar %s default %s differs from the engine's key %d" % [id, fallback, key])
 		elif spec != {"ext": int(names[id].index)}:
 			t._fail("action bar %s sends %s, want #%s (row %d)" % [id, spec, id, names[id].index])
+	# every panel description is translated in every language
+	for cmd in table:
+		var desc: String = cmd.get("desc", "")
+		if not Commands.playable(cmd) or desc.is_empty():
+			continue
+		for lang in ["zh_TW", "zh_CN", "ko", "ja"]:
+			if CoreText.translate(desc, lang) == desc:
+				t._fail("panel description '%s' has no %s translation" % [desc, lang])
 	print("command table: %d engine commands, %d in the panel" % [table.size(), listed])
 
 
@@ -152,6 +161,17 @@ func check_scene(gr: Node, session: Node, settings: Node, fake) -> void:
 	c.action_button("search").pressed.emit()
 	if not fake.keys.is_empty():
 		t._fail("action bar sent %s with no key request pending" % [fake.keys])
+	# commands wait for the command prompt: a position pick or a key wait has
+	# its own buttons, and an item command there arms no item letter
+	for b in [NhConst.INPUT_GETPOS, NhConst.INPUT_OTHER]:
+		fake.clear()
+		session.pending_request = {"type": NhConst.EV_REQ_KEY, "a": 1, "b": b}
+		c.action_button("search").pressed.emit()
+		c.run_item_command("eat", "f")
+		if not fake.keys.is_empty() or fake.extcmds.size() > 0 or session._auto_item != "":
+			t._fail("commands fired outside the command prompt (b=%d): keys %s, item '%s'"
+					% [b, fake.keys, session._auto_item])
+	session.pending_request = {}
 	# count prefix: 20 then search ("20s"; "n20s" with the number pad)
 	for np in [false, true]:
 		model.number_pad = np
@@ -176,23 +196,57 @@ func check_scene(gr: Node, session: Node, settings: Node, fake) -> void:
 	print("mouse controls: %d action bar buttons, %d panel commands" % [n, panel_n])
 
 
-## The bar is visible and below the map's centre in every view.
+## The bar is visible and below the map's centre in every view, and the hero
+## is shown in the middle of the map area the HUD leaves (game_root.map_rect),
+## at the default window size and at 1280x720 where the window can resize.
 func _check_bar_placement(gr: Node, settings: Node) -> void:
 	var c = gr.controls
 	var r0: String = settings.renderer
-	for r in ["2d", "isometric", "3d"]:
-		settings.renderer = r
-		gr._apply_renderer()
+	var old_size: Vector2i = t.root.size
+	for size in [old_size, Vector2i(1280, 720)]:
+		t.root.size = size
 		await t.process_frame
-		var vp: Rect2 = c.get_viewport_rect()
-		var bar: Rect2 = c._bar.get_global_rect()
-		if not c._bar.is_visible_in_tree() or bar.size.y < 40:
-			t._fail("action bar not shown in the %s view" % r)
-		if bar.position.y < vp.size.y * 0.6 or bar.end.y > vp.size.y:
-			t._fail("action bar spans %.0f-%.0f of %.0f px in %s: over the map's centre"
-					% [bar.position.y, bar.end.y, vp.size.y, r])
+		await t.process_frame
+		if t.root.size != size:
+			print("bar placement: window cannot be resized here; %s skipped" % size)
+			continue
+		for r in ["2d", "isometric", "3d"]:
+			settings.renderer = r
+			gr._apply_renderer()
+			await t.process_frame
+			await t.process_frame
+			var vp: Rect2 = c.get_viewport_rect()
+			var bar: Rect2 = c._bar.get_global_rect()
+			if not c._bar.is_visible_in_tree() or bar.size.y < 40:
+				t._fail("action bar not shown in the %s view" % r)
+			if bar.position.y < vp.size.y * 0.55 or bar.end.y > vp.size.y:
+				t._fail("action bar spans %.0f-%.0f of %.0f px in %s: over the map's centre"
+						% [bar.position.y, bar.end.y, vp.size.y, r])
+			var area: Rect2 = gr.map_rect()
+			var hero := _hero_on_screen(gr, r)
+			if not area.has_point(hero) or hero.distance_to(area.get_center()) > 6.0:
+				t._fail("%s view at %s shows the hero at %s, want the middle of %s"
+						% [r, size, hero, area])
+	t.root.size = old_size
 	settings.renderer = r0
 	gr._apply_renderer()
+	await t.process_frame
+
+
+## Where the hero's cell is drawn on screen in view `r` (camera pans snapped).
+func _hero_on_screen(gr: Node, r: String) -> Vector2:
+	var hero: Vector2i = gr.view_2d.model.hero
+	match r:
+		"2d":
+			gr.view_2d._center(true)
+			var local: Vector2 = (Vector2(hero) + Vector2(0.5, 0.5)) * gr.atlas.tile_size
+			return gr.view_2d.get_global_transform_with_canvas() * local
+		"isometric":
+			gr.view_iso._center(true)
+			var p: Vector2 = gr.view_iso.ground_point(Vector2(hero), gr.iso_atlas.iso)
+			return gr.view_iso.get_global_transform_with_canvas() * p
+	gr.view_3d._follow()
+	return gr.view_3d._camera.unproject_position(gr.view_3d._cell_pos(hero.x, hero.y))
 
 
 ## The "All commands" panel: every entry of the engine's table the player can

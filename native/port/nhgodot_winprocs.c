@@ -710,6 +710,8 @@ godot_yn_function(const char *query, const char *resp, char def)
     struct nhb_input in;
     int key;
 
+    /* a count belongs to this answer only (tty clears it the same way) */
+    yn_number = 0L;
     for (;;) {
         nhb_begin(NHB_EV_REQ_YN);
         nhb_str(nhb_core_text(query ? query : ""));
@@ -747,9 +749,22 @@ godot_yn_function(const char *query, const char *resp, char def)
         if (key > 0 && key < 256 && strchr(resp, (char) key))
             return (char) key;
         /* digits are allowed when the caller accepts a count */
-        if (strchr(resp, '#') && key >= '0' && key <= '9')
+        if (strchr(resp, '#') && key >= '0' && key <= '9') {
+            yn_number = key - '0';
             return '#';
+        }
     }
+}
+
+/* For native_test: one y/n question answered from the queued input, as the
+ * core would ask it; *count gets yn_number afterwards. */
+char
+nhgodot_test_yn(const char *query, const char *resp, char def, long *count)
+{
+    char c = godot_yn_function(query, resp, def);
+
+    *count = yn_number;
+    return c;
 }
 
 static void

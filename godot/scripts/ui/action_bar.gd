@@ -155,6 +155,11 @@ static func _icon_button(icon: String, color: Color, label: String) -> Button:
 	return b
 
 
+## The bar's top edge on screen: the map is shown above it.
+func bar_top() -> float:
+	return _bar.get_global_rect().position.y
+
+
 func action_button(id: String) -> Button:
 	return _bar_buttons.get(id)
 
