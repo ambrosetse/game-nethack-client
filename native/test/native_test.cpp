@@ -41,6 +41,11 @@
  *       Checks that data files open their translated copy for the current
  *       language (nhgodot_fopen), using SCRATCHDIR as the game directory.
  *
+ *   nethack_native_test --yn-count
+ *       Checks the port's y/n answer to a count prompt ([yn#aq]): a count
+ *       from the frontend's field sets yn_number, and a later '#' or digit
+ *       answer never reuses it.
+ *
  *   nethack_native_test --wipeout
  *       Checks that wearing an engraving (wipeout_text, nhgodot_engrave.c)
  *       rubs out whole UTF-8 characters, so translated text stays valid.
@@ -1219,6 +1224,44 @@ static int wipeout() {
     return fails ? 1 : 0;
 }
 
+extern "C" char nhgodot_test_yn(const char *query, const char *resp, char def, long *count);
+
+/* The port's y/n answer to a count prompt, as pickup and drop ask it. */
+static int yn_count() {
+    struct Case {
+        const char *what;
+        bool text;
+        const char *input;
+        char want;
+        long want_count;
+    };
+    const Case cases[] = {
+        {"count 5 from the field", true, "5", '#', 5},
+        {"'#' typed after it", false, "#", '#', 0},
+        {"count 12 from the field", true, "12", '#', 12},
+        {"'y' after it", false, "y", 'y', 0},
+        {"digit 3 typed", false, "3", '#', 3},
+        {"'n'", false, "n", 'n', 0},
+    };
+    int fails = 0;
+    for (const Case &c : cases) {
+        if (c.text)
+            nhb::send_text(c.input, false);
+        else
+            nhb::send_key((unsigned char) c.input[0]);
+        long count = -1;
+        char got = nhgodot_test_yn("Drop how many?", "yn#aq", 'n', &count);
+        if (got != c.want || count != c.want_count) {
+            std::printf("FAIL yn-count %s: got '%c' count %ld, want '%c' count %ld\n", c.what,
+                        got, count, c.want, c.want_count);
+            ++fails;
+        }
+    }
+    nhb::poll();
+    std::printf(fails ? "yn-count FAILED (%d)\n" : "yn-count PASSED\n", fails);
+    return fails ? 1 : 0;
+}
+
 int main(int argc, char **argv) {
     std::string game_dir;
     unsigned long seed = 42;
@@ -1250,6 +1293,8 @@ int main(int argc, char **argv) {
             return quest_entry(argv[k + 1], argv[k + 2], argv[k + 3]);
         if (!std::strcmp(argv[k], "--wipeout"))
             return wipeout();
+        if (!std::strcmp(argv[k], "--yn-count"))
+            return yn_count();
         if (!std::strcmp(argv[k], "--core-text"))
             return core_text(k + 1 < argc ? argv[k + 1] : "godot/tests");
         if (!std::strcmp(argv[k], "--play") && k + 1 < argc)
@@ -1263,7 +1308,7 @@ int main(int argc, char **argv) {
         return sweep(sweep_which, game_dir, lang, seed, role);
     if (game_dir.empty()) {
         std::fprintf(stderr,
-                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --tombstone | --dat-i18n DIR | --wipeout | --play GAMEDIR "
+                     "usage: %s --dump-glyphs OUT.tsv | --core-text [DIR] | --tombstone | --dat-i18n DIR | --wipeout | --yn-count | --play GAMEDIR "
                      "[--seed N] [--expect-restore] | --sweep play|death GAMEDIR --lang LANG [--seed N] [--role ROLE]\n",
                      argv[0]);
         return 2;

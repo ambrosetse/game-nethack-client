@@ -35,7 +35,12 @@ extends SceneTree
 ##     fields (the gothic one by default), screen <->
 ##     cell picking round-trips on every cell and diamond edge, a raised wall
 ##     top picks the wall, cells draw back to front, and in the game scene the
-##     view follows the hero and its clicks step, travel and inspect.
+##     view follows the hero and its clicks step, travel and inspect;
+## 12. mouse controls (see _check_mouse_controls): the action bar, the
+##     frontend buttons, the "All commands" panel against the engine's
+##     command table, the count prefix, the direction pad, the getpos and
+##     key-wait bars, the '#' count, menus, text windows and the inventory
+##     item menu all send what the keyboard would.
 ##
 ## Exit status 0 = pass.
 
@@ -53,6 +58,9 @@ const GAME_ROOT := "res://scripts/game/game_root.gd"
 const SETTINGS := "res://scripts/core/settings.gd"
 const TEST_SETTINGS := "user://test_settings.cfg"
 const MapViewIso = preload("res://scripts/game/map_view_iso.gd")
+const DirectionPad = preload("res://scripts/ui/direction_pad.gd")
+# loaded at run time: it uses the Session autoload
+const MOUSE_TESTS := "res://tests/mouse_tests.gd"
 
 var failures := 0
 
@@ -74,6 +82,7 @@ func _run() -> void:
 	_check_tileset()
 	_check_renderer_settings()
 	_check_isometric()
+	_mouse().check_command_table()
 	await _check_game_scene()
 	print("PASSED" if failures == 0 else "FAILED (%d)" % failures)
 	quit(1 if failures else 0)
@@ -704,6 +713,7 @@ func _check_game_scene() -> void:
 	await _check_clicks(gr, session, fake)
 	await _check_iso_view(gr, session, fake)
 	await _check_f2_cycle(gr, settings)
+	await _mouse().check_scene(gr, session, settings, fake)
 	gr.queue_free()
 	await process_frame
 	session.game = saved_game
@@ -990,6 +1000,15 @@ func _check_save_names() -> void:
 		_fail("core_player_name does not cut at PL_NSIZ - 1 bytes")
 
 
+var _mouse_tests
+
+
+func _mouse():
+	if _mouse_tests == null:
+		_mouse_tests = (load(MOUSE_TESTS) as GDScript).new(self)
+	return _mouse_tests
+
+
 func _fail(msg: String) -> void:
 	failures += 1
 	printerr("FAIL: " + msg)
@@ -1070,6 +1089,10 @@ func _check_font(translations: Array) -> void:
 	for c in missing:
 		_fail("CJK font has no glyph for U+%04X" % c)
 	print("font: %d CJK characters checked" % checked)
+	# the direction pad's arrows come from the CJK fallback font
+	for i in DirectionPad.ARROWS.length():
+		if not font.has_char(DirectionPad.ARROWS.unicode_at(i)):
+			_fail("CJK font has no glyph for direction arrow U+%04X" % DirectionPad.ARROWS.unicode_at(i))
 	# text windows (help, legacy, tombstone) use dialogs.gd's mono font
 	var Dialogs := load(DIALOGS) as GDScript
 	var mono: Font = Dialogs._mono() if Dialogs else null

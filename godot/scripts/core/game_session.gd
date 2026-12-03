@@ -43,6 +43,10 @@ var finished := false
 var _text_open := 0
 var _outrip_winid := -1
 var _window_types := {}
+## extcmdlist index answering the next extended-command request (send_extended)
+var _auto_ext := -1
+## item letter answering the next item prompt (send_item_command)
+var _auto_item := ""
 
 
 static func extension_available() -> bool:
@@ -197,6 +201,54 @@ func send_extcmd(index: int) -> void:
 		game.call("send_extcmd", index)
 
 
+## Run extended command `index` (a row of the core's command table) the way
+## the keyboard does: '#', then that command at the extended-command prompt.
+func send_extended(index: int) -> void:
+	_auto_ext = index
+	send_key("#".unicode_at(0))
+
+
+## Answer the next item prompt ("What do you want to eat? [fg or ?*]") with
+## `letter`, for a command about to be sent.  The letter goes to the first
+## y/n request without a fixed choice list that is not a direction prompt; a
+## question before it ("eat it? [ynq]") is left to the player, and the letter
+## is dropped if the command prompt comes back first.
+func expect_item(letter: String) -> void:
+	_auto_item = letter
+
+
+## The core's extended command table: [{index, name, desc, key, flags}], or
+## [] without the extension.
+func command_list() -> Array:
+	if game != null and game.has_method("get_command_list"):
+		return game.call("get_command_list")
+	if extension_available():
+		var g: Object = ClassDB.instantiate("NetHackGame")
+		var out: Array = g.call("get_command_list")
+		g.free()
+		return out
+	return []
+
+
+## What the pending key request is for: "command" (the command prompt),
+## "getpos" (pick a map position), "direction" (getdir reading a key), "key"
+## (any other key), or "" when no key is wanted.
+func key_prompt() -> String:
+	if not waiting_for_command():
+		return ""
+	var b := int(pending_request.get("b", -1))
+	if int(pending_request.get("a", 0)) != 1:
+		return "direction" if b == NhConst.INPUT_GETDIR else "key"
+	match b:
+		NhConst.INPUT_GETPOS:
+			return "getpos"
+		NhConst.INPUT_GETDIR:
+			return "direction"
+		NhConst.INPUT_OTHER:
+			return "key"
+	return "command"
+
+
 ## The player closed a text window that the core is waiting on.  The window
 ## event was itself the request (the port posts it and waits for a key; no
 ## REQ_KEY follows), so answer it here.
@@ -288,7 +340,31 @@ func _display_window(ev: Dictionary) -> void:
 
 func _on_request(ev: Dictionary) -> void:
 	pending_request = ev
+	if _auto_answer(ev):
+		return
 	request.emit(ev)
+
+
+## Answers a request on the player's behalf for send_extended and
+## send_item_command.  Returns true when it did.
+func _auto_answer(ev: Dictionary) -> bool:
+	var type := int(ev.get("type", 0))
+	if _auto_ext >= 0:
+		var idx := _auto_ext
+		_auto_ext = -1
+		if type == NhConst.EV_REQ_EXTCMD:
+			send_extcmd(idx)
+			return true
+	if _auto_item != "":
+		if type == NhConst.EV_REQ_YN and String(ev.get("s2", "")).is_empty() \
+				and int(ev.get("b", 0)) != 1:
+			var letter := _auto_item
+			_auto_item = ""
+			send_key(letter.unicode_at(0))
+			return true
+		if type == NhConst.EV_REQ_KEY and key_prompt() == "command":
+			_auto_item = ""
+	return false
 
 
 func _on_game_over(status: int) -> void:

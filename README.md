@@ -221,7 +221,6 @@ it once; choosing the bright set afterwards is kept.
 | Left-click a farther cell | Travel there (`_` travel) |
 | Right-click on the map | Inspect that cell (`;` farlook) |
 | Mouse wheel | Zoom |
-| Dialog buttons | A yes/no prompt shows one button per offered answer |
 | F1 | Help |
 | F2 | Cycle the view: 2D → isometric → 3D (also under Options) |
 | F3 | Switch the 3D camera mode |
@@ -233,6 +232,24 @@ All other keys go to NetHack unchanged, so its normal command set works.
 Movement keys and map clicks work whenever NetHack waits for a command. The
 HUD never takes keyboard focus, so keys always reach the game. The map is
 centred on the hero as soon as it is first drawn.
+
+### Playing with the mouse only
+
+Every command and prompt can be answered by clicking. Each button sends the
+same keys the keyboard would.
+
+| Control | What it does |
+|---|---|
+| Action bar (bottom, above the status panel) | Search, rest, pick up, inventory, look here, apply, eat, quaff, read, wield, wear, take off, put on, remove, throw, fire, zap, cast, pray, open, close, kick, go up, go down, travel, and **Commands** |
+| **Commands** panel | Every command in NetHack's command table, by category, including the extended `#` commands. Set **Count** first to repeat the next command (like typing `n20s`) |
+| Help, View, Camera, Items, Menu, History (beside the messages) | F1, F2, F3, F4, Esc and F5 |
+| Click an inventory item | A menu of what you can do with it (eat, quaff, wear, drop …); picking one answers the "What do you want to …?" prompt with that item |
+| Yes/no and other questions | One button per answer, a **How many** field where a count is allowed, and Cancel |
+| "In what direction?" | A direction pad: eight compass buttons, here (`.`), up (`<`) and down (`>`) |
+| Picking a position | Click the map cell; or move the cursor with the keys and press **Pick**; **Cancel** gives up |
+| Menus | Click items to select or deselect; Previous / Next page, Select all, Select none, OK and Cancel |
+| Text entry | OK and Cancel |
+| Help and other text windows (NetHack's `--More--`) | Close, or click anywhere |
 
 ## Languages
 
@@ -290,7 +307,7 @@ a compatible licence and record it in `assets/LICENSES.md`.
 | Translated data files open for the language | `build/<platform>/nethack_native_test --dat-i18n build/dat-i18n-test` |
 | Worn engravings stay valid UTF-8 | `build/<platform>/nethack_native_test --wipeout` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
-| Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset and view settings, isometric picking and draw order) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
+| Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset and view settings, isometric picking and draw order, mouse controls against the engine's command table) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
 | Exported build loads the illustrated tileset and both isometric tilesets | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
 
 ## Licensing

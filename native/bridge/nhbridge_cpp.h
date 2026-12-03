@@ -94,6 +94,15 @@ void join(int timeout_ms);
 std::vector<GlyphInfo> glyph_table();
 std::vector<std::string> symbol_names(); /* index = symidx */
 
+/* One row of the core's extended command table (extcmdlist). */
+struct CommandInfo {
+    int index = 0; /* row, also the send_extcmd() index */
+    int key = 0;   /* default key, 0 when none */
+    int flags = 0; /* func_tab.h flags */
+    std::string name, desc;
+};
+std::vector<CommandInfo> command_table();
+
 } // namespace nhb
 
 #endif

@@ -425,3 +425,231 @@ msgstr "Wounded legs"
 
 msgid "COND_HOLDING"
 msgstr "Holding"
+
+msgid "ACT_SEARCH"
+msgstr "Search"
+
+msgid "ACT_WAIT"
+msgstr "Rest"
+
+msgid "ACT_PICKUP"
+msgstr "Pick up"
+
+msgid "ACT_INVENTORY"
+msgstr "Inventory"
+
+msgid "ACT_LOOK"
+msgstr "Look here"
+
+msgid "ACT_APPLY"
+msgstr "Apply"
+
+msgid "ACT_EAT"
+msgstr "Eat"
+
+msgid "ACT_QUAFF"
+msgstr "Quaff"
+
+msgid "ACT_READ"
+msgstr "Read"
+
+msgid "ACT_WIELD"
+msgstr "Wield"
+
+msgid "ACT_WEAR"
+msgstr "Wear"
+
+msgid "ACT_TAKEOFF"
+msgstr "Take off"
+
+msgid "ACT_PUTON"
+msgstr "Put on"
+
+msgid "ACT_REMOVE"
+msgstr "Remove"
+
+msgid "ACT_THROW"
+msgstr "Throw"
+
+msgid "ACT_FIRE"
+msgstr "Fire"
+
+msgid "ACT_ZAP"
+msgstr "Zap"
+
+msgid "ACT_CAST"
+msgstr "Cast"
+
+msgid "ACT_PRAY"
+msgstr "Pray"
+
+msgid "ACT_OPEN"
+msgstr "Open"
+
+msgid "ACT_CLOSE"
+msgstr "Close"
+
+msgid "ACT_KICK"
+msgstr "Kick"
+
+msgid "ACT_UP"
+msgstr "Go up"
+
+msgid "ACT_DOWN"
+msgstr "Go down"
+
+msgid "ACT_TRAVEL"
+msgstr "Travel"
+
+msgid "ACT_ALL_COMMANDS"
+msgstr "Commands"
+
+msgid "FKEY_HELP"
+msgstr "Help"
+
+msgid "FKEY_HELP_HINT"
+msgstr "Help and command lists (F1)"
+
+msgid "FKEY_VIEW"
+msgstr "View"
+
+msgid "FKEY_VIEW_HINT"
+msgstr "Switch 2D / isometric / 3D (F2)"
+
+msgid "FKEY_CAMERA"
+msgstr "Camera"
+
+msgid "FKEY_CAMERA_HINT"
+msgstr "Change the 3D camera (F3)"
+
+msgid "FKEY_INVENTORY"
+msgstr "Items"
+
+msgid "FKEY_INVENTORY_HINT"
+msgstr "Show or hide the inventory panel (F4)"
+
+msgid "FKEY_MENU"
+msgstr "Menu"
+
+msgid "FKEY_MENU_HINT"
+msgstr "Game menu: options, help, save and quit (Esc)"
+
+msgid "HUD_INVENTORY_HINT"
+msgstr "Click an item for what you can do with it"
+
+msgid "ITEM_QUIVER"
+msgstr "Ready (quiver)"
+
+msgid "ITEM_DIP"
+msgstr "Dip"
+
+msgid "ITEM_ENGRAVE"
+msgstr "Engrave"
+
+msgid "ITEM_RUB"
+msgstr "Rub"
+
+msgid "ITEM_DROP"
+msgstr "Drop"
+
+msgid "ITEM_ADJUST"
+msgstr "Change letter"
+
+msgid "CMD_PANEL_TITLE"
+msgstr "All commands"
+
+msgid "CMD_CAT_MOVE"
+msgstr "Movement"
+
+msgid "CMD_CAT_ACT"
+msgstr "Actions"
+
+msgid "CMD_CAT_ITEMS"
+msgstr "Items"
+
+msgid "CMD_CAT_WEAR"
+msgstr "Weapons and armor"
+
+msgid "CMD_CAT_INFO"
+msgstr "Look and information"
+
+msgid "CMD_CAT_GAME"
+msgstr "Game and options"
+
+msgid "CMD_CAT_OTHER"
+msgstr "Other"
+
+msgid "CMD_COUNT"
+msgstr "Count"
+
+msgid "CMD_COUNT_HINT"
+msgstr "Repeat the next command this many times (like typing n20s)"
+
+msgid "CMD_COUNT_CLEAR"
+msgstr "Clear"
+
+msgid "DIALOG_COUNT"
+msgstr "How many"
+
+msgid "DIALOG_COUNT_OK"
+msgstr "Use count"
+
+msgid "DIALOG_PAGE_UP"
+msgstr "Previous page"
+
+msgid "DIALOG_PAGE_DOWN"
+msgstr "Next page"
+
+msgid "DIALOG_SELECT_ALL"
+msgstr "Select all"
+
+msgid "DIALOG_SELECT_NONE"
+msgstr "Select none"
+
+msgid "DIR_NW"
+msgstr "Northwest"
+
+msgid "DIR_N"
+msgstr "North"
+
+msgid "DIR_NE"
+msgstr "Northeast"
+
+msgid "DIR_W"
+msgstr "West"
+
+msgid "DIR_SELF"
+msgstr "Here (yourself)"
+
+msgid "DIR_E"
+msgstr "East"
+
+msgid "DIR_SW"
+msgstr "Southwest"
+
+msgid "DIR_S"
+msgstr "South"
+
+msgid "DIR_SE"
+msgstr "Southeast"
+
+msgid "DIR_UP"
+msgstr "Up"
+
+msgid "DIR_DOWN"
+msgstr "Down"
+
+msgid "PROMPT_GETPOS"
+msgstr "Click the map to pick a spot, or move the cursor and press Pick"
+
+msgid "PROMPT_PICK"
+msgstr "Pick"
+
+msgid "PROMPT_DIRECTION"
+msgstr "In what direction?"
+
+msgid "PROMPT_KEY"
+msgstr "The game is waiting for a key"
+
+msgid "PROMPT_CONTINUE"
+msgstr "Continue"

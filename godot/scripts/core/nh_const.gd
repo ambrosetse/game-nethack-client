@@ -67,6 +67,12 @@ const PICK_ANY := 2
 const CLICK_TRAVEL := 1
 const CLICK_INSPECT := 2
 
+# --- what a REQ_KEY is for: its "b" (the core's program_state.input_state) --
+const INPUT_OTHER := 0
+const INPUT_COMMAND := 1
+const INPUT_GETPOS := 2
+const INPUT_GETDIR := 3
+
 # --- map size (include/global.h COLNO / ROWNO) ----------------------------
 const COLNO := 80
 const ROWNO := 21

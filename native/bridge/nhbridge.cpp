@@ -30,6 +30,9 @@ int nhgodot_glyph_info(int glyph, int *symidx, int *color, int *ttychar,
                        const char **name);
 int nhgodot_max_symidx(void);
 const char *nhgodot_symbol_name(int symidx);
+/* implemented in port/nhgodot_winprocs.c */
+int nhgodot_command_info(int k, int *key, int *flags, const char **name,
+                         const char **desc);
 /* implemented in port/nhgodot_main.c */
 void nhgodot_configure(const char *game_dir, unsigned long seed);
 }
@@ -326,6 +329,19 @@ std::vector<std::string> symbol_names() {
     for (int k = 0; k < n; ++k) {
         const char *s = nhgodot_symbol_name(k);
         out.emplace_back(s ? s : "");
+    }
+    return out;
+}
+
+std::vector<CommandInfo> command_table() {
+    std::vector<CommandInfo> out;
+    CommandInfo ci;
+    const char *nm = nullptr, *ds = nullptr;
+    for (int k = 0; nhgodot_command_info(k, &ci.key, &ci.flags, &nm, &ds); ++k) {
+        ci.index = k;
+        ci.name = nm ? nm : "";
+        ci.desc = ds ? ds : "";
+        out.push_back(ci);
     }
     return out;
 }
