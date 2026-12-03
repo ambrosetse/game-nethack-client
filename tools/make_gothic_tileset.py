@@ -139,10 +139,16 @@ def cells2(x, y, n, seed, jitter=0.75):
     """Periodic Voronoi over [0, 1)^2 with n x n jittered sites: (distance to
     the nearest site, to the second nearest, the nearest site's id), the
     distances in units of one site spacing."""
+    return cells_at(x, y, n, seed, jitter)[:3]
+
+
+def cells_at(x, y, n, seed, jitter=0.75):
+    """cells2, plus where the point lies from its nearest site (dx, dy)."""
     fx, fy = x * n, y * n
     ix, iy = math.floor(fx), math.floor(fy)
     b1 = b2 = 9.0
     best = 0
+    ox = oy = 0.0
     lo = (1.0 - jitter) / 2
     for dy in (-1, 0, 1):
         cy = iy + dy
@@ -155,9 +161,10 @@ def cells2(x, y, n, seed, jitter=0.75):
             d = (sx - fx) ** 2 + (sy - fy) ** 2
             if d < b1:
                 b1, b2, best = d, b1, wy * n + wx
+                ox, oy = fx - sx, fy - sy
             elif d < b2:
                 b2 = d
-    return math.sqrt(b1), math.sqrt(b2), best
+    return math.sqrt(b1), math.sqrt(b2), best, ox, oy
 
 
 # --- canvas -----------------------------------------------------------------
@@ -441,17 +448,19 @@ def flagstone_shader(base, seed=11, n=3, warm=None, ao=None, crack=0.3):
     def sh(face, u, v, h):
         u %= 1.0
         v %= 1.0
-        d1, d2, sid = cells2(u, v, n, seed)
+        d1, d2, sid, ou, ov = cells_at(u, v, n, seed)
         edge = (d2 - d1) * UNIT / n * 0.5            # pixels to the joint
         rough = 1.2 * (vnoise(u * 40, v * 40, seed + 5, 40, 40) - 0.5)
         e = edge + rough
         g = fbm(u * 6, v * 6, seed + 9, 6, 6)
         if e < 0.9:
-            c = mix(mul(base, 0.45), MOSS, 0.3 * smooth(0.5, 0.8, g))
+            c = mix(mul(base, 0.5), MOSS, 0.3 * smooth(0.5, 0.8, g))
             c = mul(c, 0.85 + 0.3 * hash2(int(u * 60), int(v * 60), seed))
         else:
             c = hues[int(hash2(sid, 7, seed) * 4)]
-            f = 0.78 + 0.32 * hash2(sid, 3, seed)
+            f = 0.86 + 0.2 * hash2(sid, 3, seed)
+            # each slab worn to a low dome, its side toward the light brighter
+            f *= 1.0 + 0.16 * max(-1.0, min(1.0, ov * 1.5 + ou * 0.5))
             f *= 0.82 + 0.28 * fbm(u * 10, v * 10, seed + 21, 10, 10)
             f *= 0.93 + 0.14 * hash2(int(u * 90), int(v * 90), seed + 2)
             f *= 0.8 + 0.2 * smooth(0.9, 5.0, e)        # worn, rounded edges
@@ -554,9 +563,10 @@ def rough_stone_shader(base, seed=5, moss=0.5, top=None):
             # moss creeps up from the floor, in patches
             m = g * 1.25 - b / WALL_H * 0.9
             c = mix(c, mul(MOSS, 0.8 + 0.4 * k), moss * smooth(0.35, 0.75, m))
-            # damp streaks running down
-            s = vnoise(a / 2.2, b / 26.0, seed + 19, int(UNIT / 2.2 + 0.5) or 1)
-            c = mul(c, 1.0 - 0.22 * smooth(0.6, 0.9, s))
+            # pitting, and damp stains running down
+            c = mul(c, 0.9 + 0.2 * vnoise(a / 1.6, b / 1.6, seed + 23, int(UNIT / 1.6 + 0.5) or 1))
+            s = vnoise(a / 6.0, b / 30.0, seed + 19, int(UNIT / 6.0 + 0.5) or 1)
+            c = mul(c, 1.0 - 0.18 * smooth(0.65, 0.95, s))
         # ambient occlusion where the wall meets the floor
         return mul(c, 0.5 + 0.5 * smooth(0.0, 16.0, b))
     return sh
@@ -629,7 +639,7 @@ def floor_shader(theme="", dark=False, ao=None):
 
 # Floors reach this far past their square so neighbouring diamonds overlap
 # by a pixel and no seam of background shows between them.
-BLEED = 0.012
+BLEED = 0.03
 GROUND = (-BLEED, 1.0 + BLEED, -BLEED, 1.0 + BLEED, 0.0, 0.0)
 
 
@@ -976,7 +986,7 @@ def altar_cell(col, theme):
     cv = GCanvas()
     stone = mix(WALL_BASE.get(theme, WALL_BASE[""]), BONE, 0.25)
     c = visible(col)
-    cloth = mix(mul(c, 0.42), BLOOD, 0.5)
+    cloth = grade(mix(mul(c, 0.5), BLOOD, 0.5), 0.3)
 
     def cloth_sh(face, u, v, h):
         a, b = face_coord(face, u, v, h)
@@ -985,8 +995,8 @@ def altar_cell(col, theme):
             return None
         return mul(cloth, f)
 
-    lights = [at_uvh(0.28, 0.4, 44.0, radius=34.0, strength=1.6),
-              at_uvh(0.72, 0.4, 44.0, radius=34.0, strength=1.6)]
+    lights = [at_uvh(0.28, 0.4, 50.0, radius=30.0, strength=0.9),
+              at_uvh(0.72, 0.4, 50.0, radius=30.0, strength=0.9)]
     blocks(cv, [GROUND + (floor_shader(theme),),
                 (0.18, 0.82, 0.24, 0.76, 0.0, 26.0,
                  rough_stone_shader(stone, seed=61, moss=0.1)),

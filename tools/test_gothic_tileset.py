@@ -154,9 +154,10 @@ class GothicTilesetTest(unittest.TestCase):
         for row in (ROOM, DARKROOM, OTHER_TERRAIN[8], OTHER_TERRAIN[6]):
             px = self.atlas.pixels(self.glyph(row))
             self.assertGreater(len(px), fw * fh // 2 * 0.95, "%s fills its diamond" % row[4])
+            # floors bleed a pixel past the diamond so neighbours overlap
             for x, y, _ in px:
                 inside = abs(x + 0.5 - ax) / (fw / 2) + abs(y + 0.5 - ay) / (fh / 2)
-                self.assertLessEqual(inside, 1.06, "%s pixel (%d, %d) outside" % (row[4], x, y))
+                self.assertLessEqual(inside, 1.1, "%s pixel (%d, %d) outside" % (row[4], x, y))
 
     def test_walls_rise_and_differ_by_shape(self):
         g = self.atlas.gmap
