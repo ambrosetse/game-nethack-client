@@ -86,6 +86,8 @@ void NetHackGame::_bind_methods() {
                          &NetHackGame::get_glyph_table);
     ClassDB::bind_method(D_METHOD("get_symbol_names"),
                          &NetHackGame::get_symbol_names);
+    ClassDB::bind_method(D_METHOD("get_command_list"),
+                         &NetHackGame::get_command_list);
     ClassDB::bind_method(D_METHOD("core_text", "text"),
                          &NetHackGame::core_text);
     ClassDB::bind_method(D_METHOD("set_core_language", "lang"),
@@ -309,6 +311,20 @@ PackedStringArray NetHackGame::get_symbol_names() const {
     PackedStringArray out;
     for (const std::string &s : nhb::symbol_names())
         out.push_back(utf8(s));
+    return out;
+}
+
+Array NetHackGame::get_command_list() const {
+    Array out;
+    for (const nhb::CommandInfo &c : nhb::command_table()) {
+        Dictionary d;
+        d["index"] = c.index;
+        d["key"] = c.key;
+        d["flags"] = c.flags;
+        d["name"] = utf8(c.name);
+        d["desc"] = utf8(c.desc);
+        out.push_back(d);
+    }
     return out;
 }
 

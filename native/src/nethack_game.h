@@ -58,6 +58,7 @@ public:
 
     Dictionary get_glyph_table() const;
     PackedStringArray get_symbol_names() const;
+    Array get_command_list() const;
     String core_text(const String &s) const;
     void set_core_language(const String &lang);
 
