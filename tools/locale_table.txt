@@ -164,7 +164,7 @@ ACT_KICK|Kick|踢|踢|차기|蹴る
 ACT_UP|Go up|上樓|上楼|올라가기|上る
 ACT_DOWN|Go down|下樓|下楼|내려가기|下りる
 ACT_TRAVEL|Travel|前往|前往|이동|移動
-ACT_ALL_COMMANDS|All commands|所有指令|所有命令|모든 명령|全コマンド
+ACT_ALL_COMMANDS|Commands|所有指令|所有命令|모든 명령|全コマンド
 FKEY_HELP|Help|說明|帮助|도움말|ヘルプ
 FKEY_HELP_HINT|Help and command lists (F1)|說明與指令一覽（F1）|帮助与命令一览（F1）|도움말과 명령 목록 (F1)|ヘルプとコマンド一覧（F1）
 FKEY_VIEW|View|視角|视角|시점|視点

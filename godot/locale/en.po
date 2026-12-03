@@ -493,7 +493,7 @@ msgid "ACT_TRAVEL"
 msgstr "Travel"
 
 msgid "ACT_ALL_COMMANDS"
-msgstr "All commands"
+msgstr "Commands"
 
 msgid "FKEY_HELP"
 msgstr "Help"
