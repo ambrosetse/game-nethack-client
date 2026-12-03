@@ -3,9 +3,11 @@ extends SceneTree
 ## view and saves screenshots, for reviewing the view without the native core.
 ## Needs a display (not --headless):
 ##
-##   godot --path godot --script res://tests/capture_iso.gd -- OUT_DIR
+##   godot --path godot --script res://tests/capture_iso.gd -- OUT_DIR [SET]
 ##
-## Writes OUT_DIR/iso_default.png (default zoom) and OUT_DIR/iso_zoomed.png.
+## SET is an isometric tileset (Settings.ISO_TILESETS; default gothic).
+## Writes OUT_DIR/iso_<SET>_default.png (default zoom) and
+## OUT_DIR/iso_<SET>_zoomed.png.
 
 const FakeGame = preload("res://tests/fake_game.gd")
 const GAME_ROOT := "res://scripts/game/game_root.gd"
@@ -30,6 +32,7 @@ func _glyph(names: Array, name: String, nth := 0) -> int:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var out := args[0] if args.size() > 0 else "user://"
+	var tiles := args[1] if args.size() > 1 else "gothic"
 	var data = JSON.parse_string(FileAccess.get_file_as_string(
 			"res://assets/tiles/glyph_map_isometric.json"))
 	var names: Array = data.names
@@ -37,6 +40,7 @@ func _run() -> void:
 	var settings: Node = root.get_node("Settings")
 	settings.path = "user://capture_settings.cfg"
 	settings.renderer = "isometric"
+	settings.iso_tileset = tiles
 	settings.language = "en"
 	settings.apply_language()
 	var fake := FakeGame.new()
@@ -80,6 +84,13 @@ func _run() -> void:
 	set_cell.call(14, 12, _glyph(names, "doorway"), true)
 	set_cell.call(10, 5, _glyph(names, "fountain"), true)
 	set_cell.call(19, 10, _glyph(names, "staircase down"), true)
+	set_cell.call(16, 7, _glyph(names, "altar 0"), true)
+	set_cell.call(8, 10, _glyph(names, "staircase up"), true)
+	set_cell.call(6, 8, _glyph(names, "closed door", 0), true)
+	set_cell.call(12, 6, _glyph(names, "gnome lord"), true)
+	set_cell.call(20, 9, _glyph(names, "giant ant"), true)
+	set_cell.call(15, 10, 3748, true)
+	set_cell.call(9, 7, 3460, true)
 	set_cell.call(13, 8, _glyph(names, "valkyrie"), true)
 	set_cell.call(14, 9, _glyph(names, "kitten", 1), true)  # the tame one
 	set_cell.call(18, 5, _glyph(names, "jackal"), true)
@@ -116,12 +127,12 @@ func _run() -> void:
 	for i in 30:
 		await process_frame
 	var vp := root.get_viewport()
-	vp.get_texture().get_image().save_png(out.path_join("iso_default.png"))
+	vp.get_texture().get_image().save_png(out.path_join("iso_%s_default.png" % tiles))
 	gr.view_iso.zoom_by(1.6)
 	gr.view_iso.camera().reset_smoothing()
 	for i in 10:
 		await process_frame
-	vp.get_texture().get_image().save_png(out.path_join("iso_zoomed.png"))
+	vp.get_texture().get_image().save_png(out.path_join("iso_%s_zoomed.png" % tiles))
 	print("saved to ", out)
 	gr.queue_free()
 	await process_frame

@@ -46,7 +46,7 @@ from make_illustrated_tileset import (  # noqa: E402
 )
 from make_tileset import (  # noqa: E402
     BODY, CMAP, COLUMNS, DETECTED, EXPLODE, INVISIBLE, MONSTER, OBJECT, PALETTE, PET,
-    RIDDEN, STATUE, SWALLOW, WARNING, ZAP, read_glyphs,
+    RIDDEN, STATUE, SWALLOW, UNEXPLORED, WARNING, ZAP, read_glyphs,
 )
 from pngio import Image, write_png  # noqa: E402
 
@@ -314,7 +314,7 @@ AMBIENT = {"top": (0.84, 0.83, 0.88), "south": (0.96, 0.82, 0.68),
            "east": (0.40, 0.46, 0.64)}
 
 
-def light(x, y, z, colour=FLAME, radius=34.0, strength=2.2):
+def light(x, y, z, colour=FLAME, radius=40.0, strength=2.6):
     return (x, y, z, (colour[0] / 255.0, colour[1] / 255.0, colour[2] / 255.0),
             radius, strength)
 
@@ -432,7 +432,7 @@ def flat_shader(color):
 
 # --- stone ------------------------------------------------------------------
 
-def flagstone_shader(base, seed=11, n=3, warm=None, ao=None, crack=0.4):
+def flagstone_shader(base, seed=11, n=3, warm=None, ao=None, crack=0.3):
     """Irregular worn flagstones that tile seamlessly from square to square:
     each stone its own tone, rounded worn edges, grime in the joints, a few
     hairline cracks.  `ao(u, v)` darkens near walls."""
@@ -447,22 +447,25 @@ def flagstone_shader(base, seed=11, n=3, warm=None, ao=None, crack=0.4):
         e = edge + rough
         g = fbm(u * 6, v * 6, seed + 9, 6, 6)
         if e < 0.9:
-            c = mix(MORTAR, MOSS, 0.35 * smooth(0.5, 0.8, g))
+            c = mix(mul(base, 0.45), MOSS, 0.3 * smooth(0.5, 0.8, g))
             c = mul(c, 0.85 + 0.3 * hash2(int(u * 60), int(v * 60), seed))
         else:
             c = hues[int(hash2(sid, 7, seed) * 4)]
             f = 0.78 + 0.32 * hash2(sid, 3, seed)
             f *= 0.82 + 0.28 * fbm(u * 10, v * 10, seed + 21, 10, 10)
             f *= 0.93 + 0.14 * hash2(int(u * 90), int(v * 90), seed + 2)
-            f *= 0.7 + 0.3 * smooth(0.9, 5.0, e)        # worn, rounded edges
+            f *= 0.8 + 0.2 * smooth(0.9, 5.0, e)        # worn, rounded edges
             c = mul(c, f)
             # grime settles in patches and along the joints
             grime = smooth(0.5, 0.85, g) * 0.45 + (1.0 - smooth(0.9, 3.5, e)) * 0.3
             c = mix(c, (50, 42, 36), grime)
-            if hash2(sid, 11, seed) < crack:
-                c1, c2, _ = cells2(u, v, n * 3, seed + 31, 1.0)
-                if (c2 - c1) * UNIT / (n * 3) * 0.5 < 0.55:
-                    c = mul(c, 0.45)
+            if hash2(sid, 11, seed) < crack and e > 3.0:
+                # a hairline crack: one cell edge of a finer pattern, cut
+                # short by a noise mask
+                c1, c2, _ = cells2(u, v, n * 2, seed + 31, 1.0)
+                if (c2 - c1) * UNIT / (n * 2) * 0.5 < 0.5 \
+                        and vnoise(u * 18, v * 18, seed + 33, 18, 18) > 0.55:
+                    c = mul(c, 0.5)
         if warm:
             c = tint(c, warm)
         if ao:
@@ -624,8 +627,14 @@ def floor_shader(theme="", dark=False, ao=None):
     return flagstone_shader(floor_base(theme), warm=DARK if dark else WARM, ao=ao)
 
 
+# Floors reach this far past their square so neighbouring diamonds overlap
+# by a pixel and no seam of background shows between them.
+BLEED = 0.012
+GROUND = (-BLEED, 1.0 + BLEED, -BLEED, 1.0 + BLEED, 0.0, 0.0)
+
+
 def floor_tile(cv, shader, lights=()):
-    blocks(cv, [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, shader)], lights)
+    blocks(cv, [GROUND + (shader,)], lights)
 
 
 _GROUND = {}
@@ -682,7 +691,7 @@ def halo(cv, x, y, radius, colour, strength):
 
 def flame(cv, x, y, s=1.0):
     """A torch or candle flame with its base at (x, y)."""
-    halo(cv, x, y - 6 * s, 30 * s, (255, 150, 70), 0.35)
+    halo(cv, x, y - 6 * s, 40 * s, (255, 150, 70), 0.4)
     tip = (x + 0.8 * s, y - 15 * s)
     r = 4.2 * s
 
@@ -786,7 +795,7 @@ def wall_cell(s, theme, shader=None):
     if spot:
         u, v, h, out = spot
         lights.append(at_uvh(u + out[0] * 0.12, v + out[1] * 0.12, h + 12))
-    blocks(cv, [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, floor)] + wall_boxes(arms, sh), lights)
+    blocks(cv, [GROUND + (floor,)] + wall_boxes(arms, sh), lights)
     if spot:
         torch(cv, *spot)
     return cv
@@ -823,7 +832,7 @@ def door_cell(s, theme):
     cv = GCanvas()
     stone = rough_stone_shader(wall_colour(theme), seed=8)
     along_v = s[0] == "v"
-    boxes = [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, floor_shader(theme))] + door_frame(along_v, stone)
+    boxes = [GROUND + (floor_shader(theme),)] + door_frame(along_v, stone)
     a0, a1 = 0.16 * UNIT, 0.84 * UNIT
     if s in ("vcdoor", "hcdoor"):
         wood = oak_shader(across=not along_v, bands=(9.0, 33.0),
@@ -920,7 +929,7 @@ def stairs_cell(up, theme, ladder_kind=False):
             for y in (76, 86, 96, 106):
                 stroke(lv, 52, y, 76, y, 3.0, mul(OAK, 1.15), outline=0.6)
     elif up:
-        boxes = [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, fl)]
+        boxes = [GROUND + (fl,)]
         for k in range(5):
             boxes.append((0.1, 0.9, 0.1, 0.9 - 0.16 * k, 0.0, 9.0 * (k + 1),
                           rough_stone_shader(mul(stone, 0.85 + 0.05 * k), seed=40 + k,
@@ -967,7 +976,7 @@ def altar_cell(col, theme):
     cv = GCanvas()
     stone = mix(WALL_BASE.get(theme, WALL_BASE[""]), BONE, 0.25)
     c = visible(col)
-    cloth = mix(mul(c, 0.7), BLOOD, 0.25)
+    cloth = mix(mul(c, 0.42), BLOOD, 0.5)
 
     def cloth_sh(face, u, v, h):
         a, b = face_coord(face, u, v, h)
@@ -978,7 +987,7 @@ def altar_cell(col, theme):
 
     lights = [at_uvh(0.28, 0.4, 44.0, radius=34.0, strength=1.6),
               at_uvh(0.72, 0.4, 44.0, radius=34.0, strength=1.6)]
-    blocks(cv, [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, floor_shader(theme)),
+    blocks(cv, [GROUND + (floor_shader(theme),),
                 (0.18, 0.82, 0.24, 0.76, 0.0, 26.0,
                  rough_stone_shader(stone, seed=61, moss=0.1)),
                 (0.14, 0.86, 0.2, 0.8, 26.0, 31.0, flat_shader(mul(stone, 1.1))),
@@ -999,7 +1008,7 @@ def throne_cell(theme):
     wood = oak_shader(bands=(), plank=6.0, rivets=False)
     velvet = flat_shader(mul(BLOOD, 1.25))
     gold = flat_shader((176, 136, 64))
-    blocks(cv, [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, floor_shader(theme)),
+    blocks(cv, [GROUND + (floor_shader(theme),),
                 (0.2, 0.8, 0.2, 0.36, 0.0, 84.0, wood),
                 (0.2, 0.8, 0.36, 0.8, 0.0, 22.0, wood),
                 (0.26, 0.74, 0.36, 0.76, 22.0, 26.0, velvet),
@@ -1021,7 +1030,7 @@ def throne_cell(theme):
 def sink_cell(theme):
     cv = GCanvas()
     stone = mix(WALL_BASE.get(theme, WALL_BASE[""]), BONE, 0.2)
-    blocks(cv, [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, floor_shader(theme)),
+    blocks(cv, [GROUND + (floor_shader(theme),),
                 (0.2, 0.8, 0.2, 0.8, 0.0, 28.0, rough_stone_shader(stone, seed=71, moss=0.3))])
     x, y = screen(0.5, 0.5, 28)
     lv = cv.view(IDENT)
@@ -1035,7 +1044,7 @@ def sink_cell(theme):
 
 def fountain_cell(theme):
     cv = GCanvas()
-    lights = [at_uvh(0.5, 0.5, 30.0, colour=(120, 170, 255), radius=46.0, strength=1.3)]
+    lights = [at_uvh(0.5, 0.5, 30.0, colour=(110, 150, 220), radius=46.0, strength=0.9)]
     floor_tile(cv, floor_shader(theme), lights)
     lv = cv.view(IDENT)
     x, y = ANCHOR
@@ -1056,8 +1065,8 @@ def fountain_cell(theme):
         # dark water with a ripple ring and a cold sheen
         r = math.sqrt(q)
         w = math.sin(r * 24.0 - 1.0)
-        c = mix((18, 34, 58), (60, 100, 150), 0.5 + 0.3 * w)
-        c = mix(c, (150, 190, 230), smooth(0.3, 0.0, abs(a + 0.25) + abs(b + 0.3)) * 0.4)
+        c = mix((12, 22, 36), (44, 72, 104), 0.5 + 0.3 * w)
+        c = mix(c, (130, 160, 190), smooth(0.3, 0.0, abs(a + 0.25) + abs(b + 0.3)) * 0.35)
         return c
 
     lv.paint(basin, (x - 51, y - 26, x + 51, y + 24))
@@ -1067,7 +1076,7 @@ def fountain_cell(theme):
         stroke(lv, x + side * 4, y - 34, x + side * 18, y - 10, 2.0, (170, 210, 255),
                outline=0, alpha=0.7)
     stroke(lv, x, y - 52, x, y - 34, 3.2, (190, 225, 255), outline=0, alpha=0.8)
-    halo(cv, x, y - 40, 22, (170, 210, 255), 0.5)
+    halo(cv, x, y - 40, 22, (150, 190, 235), 0.35)
     return cv
 
 
@@ -1081,7 +1090,7 @@ def grave_cell():
 
     earth = rubble_shader((70, 56, 44), seed=23)
     stone = smooth_stone_shader((118, 116, 118), seed=24, moss=0.7)
-    blocks(cv, [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, grass),
+    blocks(cv, [GROUND + (grass,),
                 (0.28, 0.72, 0.36, 0.88, 0.0, 6.0, earth),
                 (0.28, 0.72, 0.2, 0.32, 0.0, 44.0, stone)])
     lv = cv.view(IDENT)
@@ -1118,7 +1127,7 @@ def tree_cell():
 def bars_cell(theme):
     cv = GCanvas()
     iron = iron_shader(rust=0.55)
-    boxes = [(0.0, 1.0, 0.0, 1.0, 0.0, 0.0, floor_shader(theme, dark=True))]
+    boxes = [GROUND + (floor_shader(theme, dark=True),)]
     for k in range(6):
         v = 0.08 + k * 0.168
         boxes.append((0.47, 0.53, v - 0.025, v + 0.025, 0.0, WALL_H, iron))
@@ -1297,6 +1306,18 @@ def terrain(sym, color, theme):
     return cv
 
 
+def unexplored():
+    """Unseen squares: the cold blue-black the torchlight is set against."""
+    cv = GCanvas()
+
+    def sh(face, u, v, h):
+        n = fbm(u * 3, v * 3, 61, 3, 3)
+        return mul((14, 15, 22), 0.85 + 0.3 * n)
+
+    floor_tile(cv, sh, [])
+    return cv
+
+
 def engraving(cv, colour):
     flat = cv.view(FLAT)
     for k, y in enumerate((11, 15.5, 20)):
@@ -1335,13 +1356,14 @@ def box_blur(vals, r):
     return out
 
 
-def grade(c, warm=0.35):
+def grade(c, warm=0.42):
     """Pull a figure's bright illustrated colour toward the palette: less
-    saturated, a little darker, warmer."""
+    saturated, a little darker, warmer, highlights rolled off."""
     y = lum(c)
     g = (y * 1.04, y * 0.94, y * 0.82)
     c = mix(c, g, warm)
-    return mul(c, 0.9)
+    c = mul(c, 0.86)
+    return (_tone(c[0]), _tone(c[1]), _tone(c[2]))
 
 
 def finish_figure(fig, top_y=0.0, foot_y=ANCHOR[1], seed=0):
@@ -1457,6 +1479,8 @@ class Painter:
                     row["symname"], color)
         if cat == INVISIBLE:
             return ("invis",)
+        if cat == UNEXPLORED:
+            return ("unexplored",)
         return ("blank",)
 
     @staticmethod
@@ -1492,6 +1516,9 @@ class Painter:
             return from_iso(mi.warning(row))
         if kind == "invis":
             return from_iso(mi.invisible())
+        if kind == "unexplored":
+            return unexplored()
+        # nothing: left transparent, the renderer's background
         return GCanvas()
 
     def sprite(self, letter, color, name):
