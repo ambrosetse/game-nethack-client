@@ -636,6 +636,7 @@ godot_nhgetch(void)
 {
     nhb_begin(NHB_EV_REQ_KEY);
     nhb_int(0, 0);
+    nhb_int(1, program_state.input_state);
     return nhg_request_key();
 }
 
@@ -671,6 +672,9 @@ godot_nh_poskey(coordxy *x, coordxy *y, int *mod)
     nhg_post_vision();
     nhb_begin(NHB_EV_REQ_KEY);
     nhb_int(0, 1);
+    /* b: what the key is for (enum InputState), so the frontend can tell
+     * the command prompt from getpos and show the matching buttons */
+    nhb_int(1, program_state.input_state);
     if (nhb_request(&in) < 0)
         return nhg_quit_answer();
     while (in.kind != NHB_IN_KEY && in.kind != NHB_IN_CLICK)
@@ -706,13 +710,28 @@ godot_yn_function(const char *query, const char *resp, char def)
     struct nhb_input in;
     int key;
 
+    /* a count belongs to this answer only (tty clears it the same way) */
+    yn_number = 0L;
     for (;;) {
         nhb_begin(NHB_EV_REQ_YN);
         nhb_str(nhb_core_text(query ? query : ""));
         nhb_str2(resp ? resp : "");
         nhb_int(0, (uchar) def);
+        /* b: 1 when getdir() asks, so the frontend shows a direction pad */
+        nhb_int(1, program_state.input_state == getdirInp);
         if (nhb_request(&in) < 0)
             return (char) nhg_quit_answer();
+        /* a count typed or picked in the frontend's '#' field */
+        if (in.kind == NHB_IN_TEXT && resp && strchr(resp, '#')
+            && in.key != 27) {
+            long n = atol(in.text);
+
+            if (n > 0) {
+                yn_number = n;
+                return '#';
+            }
+            continue;
+        }
         if (in.kind != NHB_IN_KEY)
             continue;
         key = in.key;
@@ -730,9 +749,22 @@ godot_yn_function(const char *query, const char *resp, char def)
         if (key > 0 && key < 256 && strchr(resp, (char) key))
             return (char) key;
         /* digits are allowed when the caller accepts a count */
-        if (strchr(resp, '#') && key >= '0' && key <= '9')
+        if (strchr(resp, '#') && key >= '0' && key <= '9') {
+            yn_number = key - '0';
             return '#';
+        }
     }
+}
+
+/* For native_test: one y/n question answered from the queued input, as the
+ * core would ask it; *count gets yn_number afterwards. */
+char
+nhgodot_test_yn(const char *query, const char *resp, char def, long *count)
+{
+    char c = godot_yn_function(query, resp, def);
+
+    *count = yn_number;
+    return c;
 }
 
 static void
@@ -808,6 +840,26 @@ godot_get_ext_cmd(void)
         if (k == in.key)
             return k;
     return -1;
+}
+
+/* The extended command table for the frontend's command panel: row k of
+ * extcmdlist; returns 0 past the end.  extcmdlist is constant, so this is
+ * safe to call from the frontend thread. */
+int
+nhgodot_command_info(int k, int *key, int *flags, const char **name,
+                     const char **desc)
+{
+    int n;
+
+    for (n = 0; extcmdlist[n].ef_txt; ++n)
+        ;
+    if (k < 0 || k >= n)
+        return 0;
+    *key = (uchar) extcmdlist[k].key;
+    *flags = extcmdlist[k].flags;
+    *name = extcmdlist[k].ef_txt;
+    *desc = extcmdlist[k].ef_desc ? extcmdlist[k].ef_desc : "";
+    return 1;
 }
 
 static void

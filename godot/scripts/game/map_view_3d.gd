@@ -25,6 +25,7 @@ var _features := {}  # cell index -> MeshInstance3D
 var _sprites := {}   # cell index -> Sprite3D
 var _kind_cache := {}
 var _camera: Camera3D
+var _view_offset := Vector2.ZERO
 var _env: WorldEnvironment
 var _environment: Environment
 var _pivot: Node3D
@@ -330,6 +331,27 @@ func _update_camera() -> void:
 	else:
 		_pivot.rotation = Vector3(_pitch, _yaw, 0)
 	_camera.position = Vector3(0, 0, _distance)
+	_apply_view_offset()
+
+
+## Show the hero `px` screen pixels from the viewport's centre: the middle of
+## the part of the screen the HUD leaves for the map (game_root.gd).
+func set_view_offset(px: Vector2) -> void:
+	_view_offset = px
+	_apply_view_offset()
+
+
+## Shifts the camera sideways in its own plane; at the pivot's distance one
+## screen pixel is this many world units (the field of view is vertical).
+func _apply_view_offset() -> void:
+	if _camera == null or not is_inside_tree():
+		return
+	var h := get_viewport().get_visible_rect().size.y
+	if h <= 0:
+		return
+	var per_px := 2.0 * _distance * tan(deg_to_rad(_camera.fov) * 0.5) / h
+	_camera.h_offset = -_view_offset.x * per_px
+	_camera.v_offset = _view_offset.y * per_px
 
 
 func _unhandled_input(event: InputEvent) -> void:

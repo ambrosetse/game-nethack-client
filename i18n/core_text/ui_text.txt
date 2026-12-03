@@ -428,6 +428,7 @@ Other Return Accept current choice(s) and dismiss menu|其他 Return 確認目�
 Switch to excluding commands that don't autocomplete|切換為排除無法自動補全的指令|切换为排除无法自动补全的命令|자동 완성되지 않는 명령 제외로 전환|自動補完しないコマンドを除外する表示に切り替え
 Switch to including commands that don't autocomplete|切換為包含無法自動補全的指令|切换为包含无法自动补全的命令|자동 완성되지 않는 명령 포함으로 전환|自動補完しないコマンドも含める表示に切り替え
 [m] Command accepts '{1}' prefix|[m] 指令可接受「{1}」前綴|[m] 命令可接受“{1}”前缀|[m] '{1}' 접두 키를 받는 명령|[m] 「{1}」前置キーを受け付けるコマンド
+teleport around the level|在本層內傳送|在本层内传送|이 층 안에서 순간이동|この階の中でテレポートする
 
 # --- command descriptions: "<key> <command> <description>" in the key list
 # and "<command> [flags] <description>" in the extended command list; the

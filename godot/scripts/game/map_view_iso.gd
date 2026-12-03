@@ -31,6 +31,7 @@ var atlas
 var glyph_table := {}
 var _drawn := false
 var _camera: Camera2D
+var _view_offset := Vector2.ZERO
 var _order: Array[Vector2i] = []
 ## atlas cell -> true when its sprite rises above its floor diamond
 var _raised := {}
@@ -255,6 +256,19 @@ func _center(snap := false) -> void:
 
 func zoom_by(f: float) -> void:
 	_camera.zoom = (_camera.zoom * f).clamp(Vector2(0.4, 0.4), Vector2(3, 3))
+	_apply_view_offset()
+
+
+## Show the hero `px` screen pixels from the viewport's centre: the middle of
+## the part of the screen the HUD leaves for the map (game_root.gd).
+func set_view_offset(px: Vector2) -> void:
+	_view_offset = px
+	_apply_view_offset()
+
+
+func _apply_view_offset() -> void:
+	# Camera2D.offset is in world units, so it scales with the zoom
+	_camera.offset = -_view_offset / _camera.zoom
 
 
 func _unhandled_input(event: InputEvent) -> void:

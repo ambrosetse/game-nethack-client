@@ -79,6 +79,9 @@ jobs:
       - name: Native test - worn engravings stay valid UTF-8
         run: build/${{ matrix.platform }}/nethack_native_test --wipeout
 
+      - name: Native test - a y/n count never outlives its answer
+        run: build/${{ matrix.platform }}/nethack_native_test --yn-count
+
       - name: Native test - quest text in each language (load, then the quest home's arrival text per role)
         run: |
           build/${{ matrix.platform }}/nethack_native_test --quest-lua godot/nethack_data
