@@ -28,7 +28,11 @@ extends SceneTree
 ##    "illustrated" once while a later explicit choice is kept;
 ## 10. renderer: isometric is the default, settings saved with "2d" by an
 ##     older build move to "isometric" once, F2 cycles 2D -> isometric -> 3D;
-## 11. isometric view: the atlas loads with its projection fields, screen <->
+##     the isometric tileset is "gothic" by default, settings saved before the
+##     choice existed move to it once, and a later choice of the bright set is
+##     kept;
+## 11. isometric view: both isometric atlases load with their projection
+##     fields (the gothic one by default), screen <->
 ##     cell picking round-trips on every cell and diamond edge, a raised wall
 ##     top picks the wall, cells draw back to front, and in the game scene the
 ##     view follows the hero and its clicks step, travel and inspect.
@@ -398,30 +402,99 @@ func _check_renderer_settings() -> void:
 	chosen.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
 	print("renderer: default isometric, migration from 2d once, F2 order")
+	_check_iso_tileset_settings()
 
 
-## 11. the isometric atlas, picking and draw order (no scene needed).
+## 10. the isometric tileset: "gothic" by default; a file saved before the
+## choice existed moves to it once, and a later choice is kept.
+func _check_iso_tileset_settings() -> void:
+	var SettingsScript := load(SETTINGS) as GDScript
+	var fresh: Node = SettingsScript.new()
+	if fresh.iso_tileset != "gothic":
+		_fail("default isometric tileset is %s, want gothic" % fresh.iso_tileset)
+	fresh.free()
+	# [version, saved iso_tileset or "" for none, iso_tileset after loading]
+	var cases := [
+		[0, "", "gothic"],
+		[3, "", "gothic"],
+		[3, "isometric", "gothic"],
+		[4, "isometric", "isometric"],
+		[4, "gothic", "gothic"],
+		[4, "bogus", "gothic"],
+	]
+	for c in cases:
+		var old := ConfigFile.new()
+		if c[0] > 0:
+			old.set_value("meta", "version", c[0])
+		old.set_value("ui", "renderer", "3d")
+		if c[1] != "":
+			old.set_value("ui", "iso_tileset", c[1])
+		old.save(TEST_SETTINGS)
+		var s: Node = SettingsScript.new()
+		s.path = TEST_SETTINGS
+		s.load_settings()
+		if s.iso_tileset != c[2] or s.renderer != "3d":
+			_fail("settings %s loaded as iso_tileset %s renderer %s, want %s 3d"
+					% [c, s.iso_tileset, s.renderer, c[2]])
+		s.free()
+	# The move was saved; choosing the bright set afterwards is kept.
+	var old := ConfigFile.new()
+	old.set_value("meta", "version", 3)
+	old.save(TEST_SETTINGS)
+	var first: Node = SettingsScript.new()
+	first.path = TEST_SETTINGS
+	first.load_settings()
+	first.free()
+	var saved := ConfigFile.new()
+	saved.load(TEST_SETTINGS)
+	if saved.get_value("ui", "iso_tileset", "") != "gothic":
+		_fail("isometric tileset migration not saved")
+	var again: Node = SettingsScript.new()
+	again.path = TEST_SETTINGS
+	again.load_settings()
+	again.iso_tileset = "isometric"
+	again.save_settings()
+	again.free()
+	var chosen: Node = SettingsScript.new()
+	chosen.path = TEST_SETTINGS
+	chosen.load_settings()
+	if chosen.iso_tileset != "isometric":
+		_fail("explicit 'isometric' tileset not kept (got %s)" % chosen.iso_tileset)
+	chosen.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	print("isometric tileset: default gothic, migration once, choice kept")
+
+
+## 11. the isometric atlases, picking and draw order (no scene needed).
 func _check_isometric() -> void:
-	var atlas = TileAtlas.load_isometric({})
-	if atlas.source != "isometric":
-		_fail("isometric tileset did not load (got %s)" % atlas.source)
-		return
-	if TileAtlas.ORDER.has("isometric") or TileAtlas.SETS.has("isometric"):
-		_fail("the isometric atlas is a 2D fallback")
+	for set_name in TileAtlas.ISO_ORDER:
+		var each = TileAtlas.load_isometric({}, set_name)
+		if each.source != set_name:
+			_fail("isometric tileset %s did not load (got %s)" % [set_name, each.source])
+			continue
+		if TileAtlas.ORDER.has(set_name) or TileAtlas.SETS.has(set_name):
+			_fail("the %s atlas is a 2D fallback" % set_name)
+		var fields: Dictionary = each.iso
+		var data = JSON.parse_string(FileAccess.get_file_as_string(
+				TileAtlas.DIR + TileAtlas.ISO_SETS[set_name][1]))
+		if fields.anchor != Vector2(data.anchor[0], data.anchor[1]) \
+				or fields.step_x != Vector2(data.step_x[0], data.step_x[1]) \
+				or fields.step_y != Vector2(data.step_y[0], data.step_y[1]) \
+				or each.cell_size != Vector2i(data.cell_size[0], data.cell_size[1]):
+			_fail("%s projection fields differ from the glyph map: %s" % [set_name, fields])
+		if each.image.get_width() != each.columns * each.cell_size.x:
+			_fail("%s atlas is %dpx wide for %d columns of %d"
+					% [set_name, each.image.get_width(), each.columns, each.cell_size.x])
 	var fallback = TileAtlas.load_preferred("no-such-set", {})
-	if fallback.source == "isometric":
-		_fail("load_preferred fell back to the isometric atlas")
+	if TileAtlas.ISO_SETS.has(fallback.source):
+		_fail("load_preferred fell back to the %s atlas" % fallback.source)
+	if TileAtlas.load_isometric({}, "no-such-set").source != "gothic":
+		_fail("an unknown isometric tileset does not fall back to gothic")
+	var atlas = TileAtlas.load_isometric({})
+	if atlas.source != "gothic":
+		_fail("default isometric tileset is %s, want gothic" % atlas.source)
+		return
 	var iso: Dictionary = atlas.iso
-	var data = JSON.parse_string(FileAccess.get_file_as_string(
-			TileAtlas.DIR + TileAtlas.ISOMETRIC[1]))
-	if iso.anchor != Vector2(data.anchor[0], data.anchor[1]) \
-			or iso.step_x != Vector2(data.step_x[0], data.step_x[1]) \
-			or iso.step_y != Vector2(data.step_y[0], data.step_y[1]) \
-			or atlas.cell_size != Vector2i(data.cell_size[0], data.cell_size[1]):
-		_fail("isometric projection fields differ from the glyph map: %s" % [iso])
-	if atlas.image.get_width() != atlas.columns * atlas.cell_size.x:
-		_fail("isometric atlas is %dpx wide for %d columns of %d"
-				% [atlas.image.get_width(), atlas.columns, atlas.cell_size.x])
 	var w := NhConst.COLNO
 	var h := NhConst.ROWNO
 	var half: Vector2 = iso.footprint_size * 0.5
@@ -1013,14 +1086,14 @@ func _check_glyph_coverage() -> void:
 	if count <= 0:
 		_fail("empty glyph table")
 		return
-	for set_name in TileAtlas.ORDER + ["isometric"]:
+	for set_name in TileAtlas.ORDER + TileAtlas.ISO_ORDER:
 		var atlas = TileAtlas.new()
-		var loaded: bool = atlas._load_files(set_name, TileAtlas.ISOMETRIC) \
-				if set_name == "isometric" else atlas._load_set(set_name)
+		var loaded: bool = atlas._load_files(set_name, TileAtlas.ISO_SETS[set_name]) \
+				if TileAtlas.ISO_SETS.has(set_name) else atlas._load_set(set_name)
 		if not loaded:
 			_fail("tileset '%s' missing: run tools/make_tileset.py, " % set_name
-					+ "tools/make_illustrated_tileset.py, tools/make_isometric_tileset.py "
-					+ "and tools/convert_share_tiles.py")
+					+ "tools/make_illustrated_tileset.py, tools/make_isometric_tileset.py, "
+					+ "tools/make_gothic_tileset.py and tools/convert_share_tiles.py")
 			continue
 		if atlas.cells.size() < count:
 			_fail("%s: %d cells for %d glyphs" % [set_name, atlas.cells.size(), count])

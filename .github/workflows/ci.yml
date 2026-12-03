@@ -102,6 +102,7 @@ jobs:
           python tools/make_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/make_illustrated_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/make_isometric_tileset.py build/GLYPHS.tsv build/tiles-regen
+          python tools/make_gothic_tileset.py build/GLYPHS.tsv build/tiles-regen
           python tools/convert_share_tiles.py build/GLYPHS.tsv thirdparty/NetHack/win/share build/tiles-regen
           cp build/GLYPHS.tsv build/tiles-regen/
 
@@ -208,7 +209,7 @@ jobs:
           test -f godot/export/macos/NetHackGodot.zip
           test -f godot/export/linux/NetHackGodot.x86_64
 
-      - name: Exported build loads the illustrated and isometric tilesets
+      - name: Exported build loads the illustrated and both isometric tilesets
         run: |
           for pck in godot/export/windows/NetHackGodot.pck godot/export/linux/NetHackGodot.pck; do
             godot --headless --main-pack "$pck" --script "$PWD/godot/tests/check_export.gd"
