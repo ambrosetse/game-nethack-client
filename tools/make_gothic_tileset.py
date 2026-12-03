@@ -56,7 +56,7 @@ TOP = (CELL // 2, CELL - FOOT_H)            # the diamond's back corner
 ANCHOR = (CELL // 2, CELL - FOOT_H // 2)     # the diamond's centre
 WALL_H = 64
 FIG_SCALE = 3.3                              # figure size against the 32px set
-ITEM_SCALE = 2.3
+ITEM_SCALE = 2.7
 UNIT = math.hypot(FOOT_W / 2, FOOT_H / 2)    # on-screen length of one map step
 SS = 2                                       # supersampling per axis
 
@@ -69,8 +69,8 @@ FLAT = (FOOT_W / 64.0, -FOOT_W / 64.0, FOOT_H / 64.0, FOOT_H / 64.0,
         float(TOP[0]), float(TOP[1]))
 
 # Illustrated outlines are softened to a translucent dark umber.
-INK = (30, 20, 16)
-INK_ALPHA = 0.62
+INK = (22, 15, 12)
+INK_ALPHA = 0.84
 
 # --- palette ------------------------------------------------------------------
 
@@ -172,6 +172,49 @@ def cells_at(x, y, n, seed, jitter=0.75):
 
 # --- canvas -----------------------------------------------------------------
 
+def _tagged(fn):
+    """An illustrated primitive that first tells a recording canvas the base
+    colour it paints, so a figure's materials can be told apart later."""
+    pos = fn.__code__.co_varnames[:fn.__code__.co_argcount].index("color")
+
+    def wrapper(cv, *args, **kw):
+        st = getattr(cv, "state", None)
+        if st is not None:
+            col = kw.get("color", args[pos - 1] if len(args) >= pos else None)
+            st["tag"] = tuple(col[:3]) if col is not None else None
+        return fn(cv, *args, **kw)
+
+    wrapper.__wrapped__ = fn
+    return wrapper
+
+
+for _name in ("ball", "rrect", "poly", "stroke", "ring", "dome", "hood"):
+    _fn = getattr(il, _name)
+    if not hasattr(_fn, "__wrapped__"):
+        setattr(il, _name, _tagged(_fn))
+
+EYE_WHITE = (198, 188, 166)
+
+
+def _eyes(cv, x0, x1, y, r=1.3, iris=(20, 10, 10)):
+    """On this set's canvas: eyes set in shadowed sockets, smaller and darker
+    than the illustrated set's, with a glint."""
+    if getattr(cv, "state", None) is None:
+        return _eyes.__wrapped__(cv, x0, x1, y, r, iris)
+    for x in (x0, x1):
+        il.ball(cv, x, y - 0.1, r * 1.05, r * 0.9, (40, 26, 22), outline=0, gloss=False,
+                alpha=0.45)
+        il.ball(cv, x, y, r * 0.66, r * 0.5, EYE_WHITE, outline=0.4, gloss=False)
+        il.ball(cv, x + 0.15, y + 0.05, r * 0.38, r * 0.4, iris, outline=0, gloss=False)
+        il.ball(cv, x - 0.12, y - 0.14, r * 0.12, r * 0.12, (255, 250, 235), outline=0,
+                gloss=False)
+
+
+if not hasattr(il.eyes, "__wrapped__"):
+    _eyes.__wrapped__ = il.eyes
+    il.eyes = _eyes
+
+
 
 class GCanvas:
     """A CELL x CELL straight-alpha RGBA buffer drawn through an affine
@@ -179,15 +222,20 @@ class GCanvas:
     illustrated set's primitives paint at any size, standing or laid flat.
     Their dark outlines come out as a translucent umber."""
 
-    def __init__(self, xf=IDENT, px=None):
+    def __init__(self, xf=IDENT, px=None, meta=None, state=None, record=False):
         self.px = px if px is not None else [[0.0, 0.0, 0.0, 0.0] for _ in range(CELL * CELL)]
         self.xf = xf
         a, b, c, d, tx, ty = xf
         det = a * d - b * c
         self.inv = (d / det, -b / det, -c / det, a / det, tx, ty)
+        # With record: meta[i] is (primitive number, its base colour, outline)
+        # for the primitive that covers pixel i most, for finish_figure's
+        # materials.  state carries the colour being painted and the count.
+        self.meta = meta if meta is not None or not record else [None] * (CELL * CELL)
+        self.state = state if state is not None else {"tag": None, "n": 0, "ss": SS}
 
     def view(self, xf):
-        return GCanvas(xf=xf, px=self.px)
+        return GCanvas(xf=xf, px=self.px, meta=self.meta, state=self.state)
 
     def blank(self):
         return GCanvas(xf=self.xf)
@@ -211,14 +259,18 @@ class GCanvas:
 
     def paint(self, fn, box=None, ss=SS):
         x0, y0, x1, y1 = self.device_box(box)
-        ss = min(ss, SS)
+        ss = min(ss, self.state["ss"])
         ia, ib, ic, id_, tx, ty = self.inv
         offs = [(k + 0.5) / ss for k in range(ss)]
         n = float(ss * ss)
         ink = il.OUTLINE
+        meta = self.meta
+        self.state["n"] += 1
+        prim, tag = self.state["n"], self.state["tag"]
         for py in range(y0, y1):
             for px in range(x0, x1):
                 r = g = b = a = 0.0
+                inks = 0
                 for oy in offs:
                     ey = py + oy - ty
                     for ox in offs:
@@ -229,12 +281,16 @@ class GCanvas:
                         ca = c[3] if len(c) > 3 else 1.0
                         if c[0] == ink[0] and c[1] == ink[1] and c[2] == ink[2]:
                             c, ca = INK, ca * INK_ALPHA
+                            inks += 1
                         r += c[0] * ca
                         g += c[1] * ca
                         b += c[2] * ca
                         a += ca
                 if a > 0:
-                    self.over(py * CELL + px, r / a, g / a, b / a, a / n)
+                    i = py * CELL + px
+                    self.over(i, r / a, g / a, b / a, a / n)
+                    if meta is not None and a / n >= 0.5:
+                        meta[i] = (prim, tag, inks * 2 > n)
 
     def layer(self, other, dx=0, dy=0, alpha=1.0):
         """Composite `other` over this, moved (dx, dy) in this transform's units."""
@@ -377,18 +433,21 @@ def screen(u, v, h=0.0):
 
 def blocks(cv, boxes, lights=(), ambient=AMBIENT, ss=SS):
     """Paint boxes (u0, u1, v0, v1, h0, h1, shader); shader(face, u, v, h)
-    returns rgb, rgba or None before lighting."""
+    returns rgb, rgba or None before lighting.  A pixel whose subsamples all
+    see the same faces is shaded once at its centre: only edges, and shaders
+    marked `cutout` (whose own None draws an edge), are supersampled."""
     hw, hh = FOOT_W / 2.0, FOOT_H / 2.0
     lo_y = min(screen(b[0], b[2], b[5])[1] for b in boxes)
     hi_y = max(screen(b[1], b[3], b[4])[1] for b in boxes)
     lo_x = min(screen(b[0], b[3])[0] for b in boxes)
     hi_x = max(screen(b[1], b[2])[0] for b in boxes)
+    cut = [getattr(b[6], "cutout", False) for b in boxes]
 
-    def fn(x, y):
+    def hits_at(x, y):
         d = (x - TOP[0]) / hw
         yp = (y - TOP[1]) / hh
         hits = []
-        for box in boxes:
+        for n, box in enumerate(boxes):
             u0, u1, v0, v1, h0, h1, _ = box
             su1 = 2 * u1 - d
             sv1 = 2 * v1 + d
@@ -399,20 +458,50 @@ def blocks(cv, boxes, lights=(), ambient=AMBIENT, ss=SS):
             if hi < 2 * u0 - d or hi < 2 * v0 + d or hi < yp + h0 / hh:
                 continue
             face = "top" if hi == sh1 else ("east" if hi == su1 else "south")
-            hits.append((-hi, len(hits), face, box[6]))
-        if not hits:
-            return None
+            hits.append((-hi, n, face))
         hits.sort()
-        for nhi, _, face, sh in hits:
+        return d, yp, hits
+
+    def shade(d, yp, hits):
+        for nhi, n, face in hits:
             u, v = (-nhi + d) / 2.0, (-nhi - d) / 2.0
             h = (-nhi - yp) * hh
-            c = sh(face, u, v, h)
+            c = boxes[n][6](face, u, v, h)
             if c is None:
                 continue
             return lit(c, face, u, v, h, lights, ambient) + tuple(c[3:])
         return None
 
-    cv.view(IDENT).paint(fn, (lo_x - 1, lo_y - 1, hi_x + 1, hi_y + 1), ss=ss)
+    x0 = max(0, int(math.floor(lo_x - 1)))
+    y0 = max(0, int(math.floor(lo_y - 1)))
+    x1 = min(CELL, int(math.ceil(hi_x + 1)))
+    y1 = min(CELL, int(math.ceil(hi_y + 1)))
+    ss = min(ss, SS)
+    offs = [(k + 0.5) / ss for k in range(ss)]
+    nsub = float(ss * ss)
+    for py in range(y0, y1):
+        for px in range(x0, x1):
+            subs = [hits_at(px + ox, py + oy) for oy in offs for ox in offs]
+            sig = [(n, f) for _, n, f in subs[0][2]]
+            same = bool(sig) and not any(cut[n] for n, _ in sig) and all(
+                [(n, f) for _, n, f in s[2]] == sig for s in subs[1:])
+            if same:
+                c = shade(*hits_at(px + 0.5, py + 0.5))
+                if c is not None:
+                    cv.over(py * CELL + px, c[0], c[1], c[2], c[3] if len(c) > 3 else 1.0)
+                continue
+            r = g = b = a = 0.0
+            for s in subs:
+                c = shade(*s)
+                if c is None:
+                    continue
+                ca = c[3] if len(c) > 3 else 1.0
+                r += c[0] * ca
+                g += c[1] * ca
+                b += c[2] * ca
+                a += ca
+            if a > 0:
+                cv.over(py * CELL + px, r / a, g / a, b / a, a / nsub)
 
 
 def face_coord(face, u, v, h):
@@ -660,6 +749,20 @@ def ground(theme=""):
         floor_tile(cv, floor_shader(theme))
         _GROUND[theme] = cv
     return _GROUND[theme].copy()
+
+
+PLINTH = 8.0
+_PLINTH = []
+
+
+def plinth_ground():
+    """The floor with a statue's low stone plinth (painted once)."""
+    if not _PLINTH:
+        cv = ground()
+        blocks(cv, [(0.22, 0.78, 0.22, 0.78, 0.0, PLINTH,
+                     rough_stone_shader((120, 118, 120), seed=33, moss=0.4))])
+        _PLINTH.append(cv)
+    return _PLINTH[0].copy()
 
 
 def soft_ellipse(cv, cx, cy, rx, ry, colour, strength):
@@ -998,6 +1101,7 @@ def altar_cell(col, theme):
             return None
         return mul(cloth, f)
 
+    cloth_sh.cutout = True
     lights = [at_uvh(0.28, 0.4, 50.0, radius=30.0, strength=0.9),
               at_uvh(0.72, 0.4, 50.0, radius=30.0, strength=0.9)]
     blocks(cv, [GROUND + (floor_shader(theme),),
@@ -1379,14 +1483,224 @@ def grade(c, warm=0.42):
     return (_tone(c[0]), _tone(c[1]), _tone(c[2]))
 
 
-def finish_figure(fig, top_y=0.0, foot_y=ANCHOR[1], seed=0):
-    """Grade a figure drawn on a transparent canvas, shade it darker toward
-    the feet, give it a painterly texture and rim lights: warm from the torch
-    side (upper left), cold from the right.  Returns (canvas, blurred alpha)."""
+# --- figure materials -----------------------------------------------------------
+#
+# A figure is painted from the illustrated set's primitives at this cell's
+# size, recording which primitive and base colour covers each pixel.  Each
+# pixel is then given a material -- from the colour it was painted with and
+# the creature's class -- and the material's surface detail is computed here,
+# at the full 128 px: fur strands, scales, chitin plates, cloth folds,
+# brushed metal with sheen and lit edges, and so on.
+
+HUMANOID = set("@hGKOTkoHAVWLnQi&lg")
+# People whose own colour is their armour: it is drawn as mail.
+ARMOURED = ("valkyrie", "knight", "soldier", "sergeant", "lieutenant", "captain",
+            "watchman", "watch captain", "warrior", "Woodland-elf", "Grey-elf",
+            "elf-lord", "Elvenking", "dwarf lord", "dwarf king")
+BODY_MATERIAL = {}
+for _letters, _mat in (("dfruqYzBC", "fur"), (":SNDcJ;", "scale"), ("axsR", "chitin"),
+                       ("jbPe", "slime"), ("F", "plant"), ("Z", "rot"), ("M", "wrap"),
+                       ("'X", "stone"), ("vyE", "glow")):
+    for _ch in _letters:
+        BODY_MATERIAL[_ch] = _mat
+ITEM_MATERIAL = {")": "metal", "[": "metal", "!": "glass", "?": "paper", "+": "leather",
+                 "/": "wood", "=": "metal", '"': "metal", "%": "skin", "*": "gem",
+                 "(": "metal", "$": "gold", "`": "stone", "0": "metal", "_": "metal"}
+GLOSS = {"mail": (1.4, 10.0), "metal": (2.4, 12.0), "gold": (2.2, 12.0), "eye": (0.6, 20.0), "chitin": (1.0, 22.0),
+         "slime": (1.1, 12.0), "glass": (2.2, 34.0), "gem": (1.8, 30.0),
+         "scale": (0.45, 14.0), "skin": (0.15, 10.0), "leather": (0.25, 10.0)}
+_TEX = {}
+
+
+def textures():
+    """Surface patterns over the cell, computed once per process."""
+    if _TEX:
+        return _TEX
     n = CELL
+    fur, fold, brush, mottle, grain, fine, cedge, cup, cid = ([0.0] * (n * n) for _ in range(9))
+    for y in range(n):
+        for x in range(n):
+            i = y * n + x
+            fur[i] = (0.62 * vnoise(x / 1.15, y / 4.2 + 2.6 * vnoise(x / 9.0, y / 9.0, 71), 72)
+                      + 0.38 * vnoise(x / 2.3, y / 8.0, 73))
+            fold[i] = 0.5 + 0.5 * math.sin(x * 0.95 + 3.4 * vnoise(x / 7.0, y / 18.0, 74)
+                                           + 0.9 * vnoise(x / 3.0, y / 30.0, 82))
+            brush[i] = 0.6 * vnoise(x / 11.0, y / 0.9, 75) + 0.4 * vnoise(x / 3.0, y / 0.7, 76)
+            mottle[i] = fbm(x / 9.0, y / 9.0, 77)
+            grain[i] = 0.5 + 0.5 * math.sin(x * 1.05 + 5.0 * vnoise(x / 4.0, y / 26.0, 78))
+            fine[i] = hash2(x, y, 79)
+            d1, d2, best, _, oy = cells_at(x / n, y / n, 24, 80)
+            cedge[i] = d2 - d1
+            cup[i] = -oy
+            cid[i] = hash2(best, 7, 81)
+    _TEX.update(fur=fur, fold=fold, brush=brush, mottle=mottle, grain=grain, fine=fine,
+                cedge=cedge, cup=cup, cid=cid)
+    return _TEX
+
+
+def _hsv(c):
+    mx, mn = max(c), min(c)
+    if mx <= 0:
+        return 0.0, 0.0, 0.0
+    s = (mx - mn) / mx
+    if mx == mn:
+        h = 0.0
+    elif mx == c[0]:
+        h = (60.0 * (c[1] - c[2]) / (mx - mn)) % 360.0
+    elif mx == c[1]:
+        h = 60.0 * (c[2] - c[0]) / (mx - mn) + 120.0
+    else:
+        h = 60.0 * (c[0] - c[1]) / (mx - mn) + 240.0
+    return h, s, mx / 255.0
+
+
+def _chroma_near(a, b, tol=0.035):
+    sa, sb = float(sum(a)) or 1.0, float(sum(b)) or 1.0
+    return all(abs(a[k] / sa - b[k] / sb) < tol for k in range(3))
+
+
+def material_of(tag, body, base, humanoid, armoured=False):
+    """The material a primitive of base colour `tag` is, on a figure whose own
+    colour is `body` and whose class material is `base`."""
+    if tag is None:
+        return base
+    if tag == EYE_WHITE or tag == (255, 250, 235):
+        return "eye"
+    if body is not None and _chroma_near(tag, body) and base not in ("metal",):
+        if armoured:
+            return "mail"
+        return "cloth" if humanoid else base
+    h, s, v = _hsv(tag)
+    if _chroma_near(tag, il.BONE, 0.02):
+        return "bone"
+    if _chroma_near(tag, il.SKIN, 0.03):
+        return "skin"
+    if _chroma_near(tag, il.GOLD, 0.03):
+        return "gold"
+    if s < 0.14 and v > 0.5:
+        return "metal"
+    if _chroma_near(tag, il.HAIR, 0.012) and v < 0.4:
+        return "hair"
+    if _chroma_near(tag, il.WOOD, 0.012):
+        return "wood"
+    if _chroma_near(tag, il.LEATHER, 0.012):
+        return "leather"
+    if humanoid:
+        return "mail" if armoured else "cloth"
+    return base
+
+
+def surface(mat, c, i, x, y, t):
+    """(colour, alpha factor) of material `mat` at pixel i of base colour c."""
+    k = 1.0
+    if mat in ("fur", "hair"):
+        f = t["fur"][i]
+        k = 0.55 + 0.75 * f
+    elif mat == "scale":
+        e = t["cedge"][i]
+        k = 0.5 + 0.6 * smooth(0.02, 0.2, e) + 0.3 * t["cup"][i]
+    elif mat == "chitin":
+        band = 0.5 + 0.5 * math.sin(y * 0.5 + 0.15 * x)
+        k = 0.66 + 0.42 * smooth(0.15, 0.85, band)
+    elif mat == "slime":
+        k = 0.84 + 0.22 * t["mottle"][i]
+        if t["cedge"][i] < 0.05 and t["cid"][i] < 0.3:
+            k += 0.35
+    elif mat == "plant":
+        k = 0.8 + 0.28 * t["mottle"][i]
+        if t["cid"][i] < 0.22 and t["cedge"][i] > 0.08:
+            c = mix(c, BONE, 0.4)
+    elif mat == "rot":
+        m = t["mottle"][i]
+        c = mix(c, (96, 112, 84), 0.35 * m)
+        k = 0.7 + 0.38 * m
+        if t["cedge"][i] < 0.03:
+            k *= 0.6
+    elif mat == "wrap":
+        band = math.sin(y * 0.95 + x * 0.38)
+        k = 0.74 + 0.28 * smooth(-0.4, 0.7, band) + 0.08 * t["fine"][i]
+    elif mat == "stone":
+        k = 0.74 + 0.3 * t["mottle"][i] + 0.06 * t["fine"][i]
+        if t["cedge"][i] < 0.025:
+            k *= 0.7
+    elif mat == "bone":
+        k = 0.86 + 0.18 * t["mottle"][i]
+        if t["fine"][i] < 0.04:
+            k *= 0.72
+    elif mat == "cloth":
+        f = t["fold"][i]
+        k = 0.6 + 0.55 * f * f * (3 - 2 * f) + 0.07 * t["fine"][i]
+    elif mat == "leather":
+        k = 0.8 + 0.26 * t["mottle"][i]
+        if t["cedge"][i] < 0.02:
+            k *= 0.8
+    elif mat == "wood":
+        k = 0.66 + 0.46 * t["grain"][i]
+    elif mat in ("metal", "gold"):
+        k = 0.74 + 0.36 * t["brush"][i]
+    elif mat == "mail":
+        # rows of interlocking rings, each lit on its upper left
+        ox = (x + 1.5 * ((y // 3) % 2)) % 3.0 - 1.5
+        oy = y % 3 - 1.0
+        r = math.sqrt(ox * ox + oy * oy)
+        k = 0.62 + 0.55 * smooth(0.4, 0.9, r) * (1.0 - smooth(1.1, 1.5, r)) - 0.1 * (oy > 0)
+    elif mat == "skin":
+        k = 0.88 + 0.2 * t["mottle"][i]
+        c = (c[0] * 1.04, c[1], c[2] * 0.97)
+    elif mat == "paper":
+        k = 0.86 + 0.1 * t["brush"][i] + 0.06 * t["fine"][i]
+    elif mat == "gem":
+        k = 0.62 + 0.62 * t["cid"][i]
+    elif mat == "glass":
+        k = 0.92 + 0.1 * t["mottle"][i]
+    elif mat == "eye":
+        k = 1.0
+    elif mat == "glow":
+        k = 0.9 + 0.25 * t["mottle"][i]
+    else:
+        k = 0.82 + 0.28 * t["mottle"][i] + 0.05 * math.sin(x * 0.9 + y * 0.4)
+    return mul(c, k)
+
+
+def figure_materials(fig, body, base, humanoid, armoured=False):
+    """Per pixel material names (None where nothing is drawn)."""
+    mats = [None] * (CELL * CELL)
+    cache = {}
+    for i, p in enumerate(fig.px):
+        if p[3] <= 0.0:
+            continue
+        m = fig.meta[i] if fig.meta is not None else None
+        if m is None:
+            mats[i] = base
+            continue
+        if m[2]:
+            mats[i] = "ink"
+            continue
+        if m[1] not in cache:
+            cache[m[1]] = material_of(m[1], body, base, humanoid, armoured)
+        mats[i] = cache[m[1]]
+    return mats
+
+
+def finish_figure(fig, top_y=0.0, foot_y=ANCHOR[1], seed=0, body=None, base="hide",
+                  humanoid=False, armoured=False):
+    """Give a figure its materials' surface detail, shape it as a solid lit
+    from the torch side (upper left), crease where its parts meet, light the
+    edges of metal, grade it to the palette, darken it toward the feet, rim
+    it warm from the torch and cold from the right, and outline it dark.
+    Returns (canvas, blurred alpha)."""
+    n = CELL
+    t = textures()
     alpha = [p[3] for p in fig.px]
     blur = box_blur(alpha, 2)
+    form = box_blur(alpha, 3)
+    mats = figure_materials(fig, body, base, humanoid, armoured)
+    meta = fig.meta
     span = max(8.0, foot_y - top_y)
+    lx, ly, lz = -0.5, -0.6, 0.62
+    hx, hy, hz = lx, ly, lz + 1.0
+    hl = math.sqrt(hx * hx + hy * hy + hz * hz)
+    hx, hy, hz = hx / hl, hy / hl, hz / hl
     out = GCanvas()
     for y in range(n):
         for x in range(n):
@@ -1394,20 +1708,62 @@ def finish_figure(fig, top_y=0.0, foot_y=ANCHOR[1], seed=0):
             p = fig.px[i]
             if p[3] <= 0.0:
                 continue
-            c = grade((p[0], p[1], p[2]))
-            t = (y - top_y) / span
-            c = mul(c, 1.08 - 0.42 * smooth(0.25, 1.05, t))
-            c = mul(c, 0.9 + 0.2 * vnoise((x + y * 0.5) / 3.0, (y - x * 0.5) / 7.0, seed + 5))
+            mat = mats[i]
+            c = (p[0], p[1], p[2])
+            a = p[3]
+            # the solid: a normal from the figure's blurred mass
+            fx = form[i + 1 if x + 1 < n else i] - form[i - 1 if x > 0 else i]
+            fy = form[i + n if y + 1 < n else i] - form[i - n if y > 0 else i]
+            nx, ny, nz = -fx * 3.2, -fy * 3.2, 1.0
+            nl = math.sqrt(nx * nx + ny * ny + nz * nz)
+            nx, ny, nz = nx / nl, ny / nl, nz / nl
+            ndl = nx * lx + ny * ly + nz * lz
+            if mat != "ink":
+                c = surface(mat, c, i, x, y, t)
+                c = mul(c, 0.72 + 0.5 * max(0.0, ndl))
+                g = GLOSS.get(mat)
+                if g is not None:
+                    sp = max(0.0, nx * hx + ny * hy + nz * hz) ** g[1] * g[0]
+                    if mat in ("metal", "gold", "gem", "glass", "mail"):
+                        sp += 0.25 * g[0] * smooth(0.55, 1.0, t["brush"][i]) * max(0.0, ndl)
+                    tint = (255, 236, 205) if mat != "gold" else (255, 214, 140)
+                    c = (c[0] + tint[0] * 0.32 * sp, c[1] + tint[1] * 0.32 * sp,
+                         c[2] + tint[2] * 0.32 * sp)
+                # where two parts meet: a crease below and right, a lit lip above
+                # and left
+                if meta is not None and meta[i] is not None:
+                    pid = meta[i][0]
+                    dn = meta[i + n] if y + 1 < n else None
+                    rt = meta[i + 1] if x + 1 < n else None
+                    up = meta[i - n] if y > 0 else None
+                    lf = meta[i - 1] if x > 0 else None
+                    if (dn is not None and dn[0] != pid and not dn[2]) or (
+                            rt is not None and rt[0] != pid and not rt[2]):
+                        c = mul(c, 0.6)
+                    elif (up is not None and up[0] != pid) or (lf is not None and lf[0] != pid):
+                        lip = 85.0 if mat in ("metal", "gold", "mail") else 20.0
+                        c = (c[0] + lip, c[1] + lip * 0.95, c[2] + lip * 0.85)
+                if mat in ("fur", "hair") and (blur[i] < 0.75):
+                    a *= min(1.0, 0.35 + 0.95 * t["fur"][i])
+            c = grade(c)
+            tt = (y - top_y) / span
+            c = mul(c, 1.08 - 0.4 * smooth(0.25, 1.05, tt))
+            c = mul(c, 0.93 + 0.14 * vnoise((x + y * 0.5) / 3.0, (y - x * 0.5) / 7.0, seed + 5))
             gx = blur[i + 1 if x + 1 < n else i] - blur[i - 1 if x > 0 else i]
             gy = blur[i + n if y + 1 < n else i] - blur[i - n if y > 0 else i]
-            g = math.hypot(gx, gy)
-            if g > 1e-4:
-                ex = smooth(0.02, 0.25, g) * (1.0 - smooth(0.6, 1.0, blur[i]))
-                nx, ny = -gx / g, -gy / g
-                w = max(0.0, -0.72 * nx - 0.69 * ny) * ex
-                k = max(0.0, 0.95 * nx - 0.3 * ny) * ex
-                c = (c[0] + 120 * w + 50 * k, c[1] + 78 * w + 66 * k, c[2] + 40 * w + 105 * k)
-            out.px[i] = [c[0], c[1], c[2], p[3]]
+            gl = math.hypot(gx, gy)
+            if gl > 1e-4:
+                ex = smooth(0.02, 0.25, gl) * (1.0 - smooth(0.6, 1.0, blur[i]))
+                ex_x, ex_y = -gx / gl, -gy / gl
+                w = max(0.0, -0.72 * ex_x - 0.69 * ex_y) * ex
+                kk = max(0.0, 0.95 * ex_x - 0.3 * ex_y) * ex
+                c = (c[0] + 130 * w + 48 * kk, c[1] + 84 * w + 64 * kk, c[2] + 42 * w + 104 * kk)
+            # the silhouette: a dark line where the figure meets the floor
+            if alpha[i] > 0.2 and (
+                    (x > 0 and alpha[i - 1] < 0.1) or (x + 1 < n and alpha[i + 1] < 0.1)
+                    or (y > 0 and alpha[i - n] < 0.1) or (y + 1 < n and alpha[i + n] < 0.1)):
+                c = mix(c, INK, 0.6)
+            out.px[i] = [c[0], c[1], c[2], a]
     return out, blur
 
 
@@ -1435,6 +1791,36 @@ def cast_shadow(cv, blur, foot_y=ANCHOR[1], lean=0.55, squash=0.38,
                 cv.over(sy * n + sx, 4, 4, 10, a)
 
 
+# How tall a figure stands, as a part of the cell: people and other humanoids
+# within HUMAN_HEIGHT, and nothing past MAX_HEIGHT or the cell's sides.
+HUMAN_HEIGHT = (0.55, 0.65)
+MAX_HEIGHT = 0.7
+
+
+def figure_scale(letter, col, name):
+    """The factor that brings a figure drawn at STAND to its height, from a
+    quick unsupersampled sketch of it."""
+    k0 = 0.7                                  # small enough that nothing is cut off
+    cv = GCanvas()
+    cv.state["ss"] = 1
+    il.creature(cv.view(scaled_about(STAND, k0, *il.FEET)), letter, col, name)
+    top = figure_top(cv)
+    xs = [i % CELL for i, p in enumerate(cv.px) if p[3] > 0.3]
+    if not xs:
+        return 1.0
+    h = (ANCHOR[1] - top) / CELL / k0         # the height at STAND
+    k = 1.0
+    if letter in HUMANOID:
+        lo, hi = HUMAN_HEIGHT
+        k = lo / h if h < lo else (hi / h if h > hi else 1.0)
+    elif h > MAX_HEIGHT:
+        k = MAX_HEIGHT / h
+    half = max(ANCHOR[0] - min(xs), max(xs) + 1 - ANCHOR[0]) / k0
+    if half * k > CELL / 2 - 3:
+        k = (CELL / 2 - 3) / half
+    return k
+
+
 def figure_top(fig):
     for y in range(CELL):
         row = fig.px[y * CELL:(y + 1) * CELL]
@@ -1446,7 +1832,7 @@ def figure_top(fig):
 # --- the painter ----------------------------------------------------------------
 
 OBJ_ITEM = upright(ITEM_SCALE, (16, 27), (ANCHOR[0], ANCHOR[1] + 4))
-OBJ_BIG = upright(3.2, (16, 28), (ANCHOR[0], ANCHOR[1] + 4))
+OBJ_BIG = upright(3.4, (16, 28), (ANCHOR[0], ANCHOR[1] + 4))
 
 
 class Painter:
@@ -1538,9 +1924,14 @@ class Painter:
         """(finished figure, blurred alpha) standing on ANCHOR."""
         key = (letter, color, name)
         if key not in self.sprites:
-            cv = GCanvas()
-            il.creature(cv.view(STAND), letter, visible(PALETTE[color % 16]), name.lower())
-            self.sprites[key] = finish_figure(cv, figure_top(cv), seed=color)
+            col = visible(PALETTE[color % 16])
+            stand = scaled_about(STAND, figure_scale(letter, col, name.lower()), *il.FEET)
+            cv = GCanvas(record=True)
+            il.creature(cv.view(stand), letter, col, name.lower())
+            self.sprites[key] = finish_figure(
+                cv, figure_top(cv), seed=color, body=col,
+                base=BODY_MATERIAL.get(letter, "hide"), humanoid=letter in HUMANOID,
+                armoured=name in ARMOURED)
         return self.sprites[key]
 
     def _monster(self, letter, color, base, cat):
@@ -1558,7 +1949,24 @@ class Painter:
             il.heart(cv.view(upright(2.2, (6.0, 6.0), (20, 18))))
         return cv
 
+    def _piled(self, kind, paint, args, pile):
+        """A body or statue tile, painted once for both its plain and its
+        pile glyph."""
+        key = (kind,) + args
+        if key not in self.sprites:
+            self.sprites[key] = paint(*args)
+        cv = self.sprites[key].copy()
+        if pile:
+            il.pile_marker(cv.view(upright(2.0, (27, 3), (100, 50))))
+        return cv
+
     def _body(self, letter, color, base, pile):
+        return self._piled("body", self._paint_body, (letter, color, base), pile)
+
+    def _statue(self, letter, mcol, base, pile):
+        return self._piled("statue", self._paint_statue, (letter, mcol, base), pile)
+
+    def _paint_body(self, letter, color, base):
         """The figure laid on its back on the floor, in a pool of blood."""
         cv = ground()
         flat = cv.view(FLAT)
@@ -1567,30 +1975,25 @@ class Painter:
         il.creature(body.view(scaled_about(FLAT, 0.85)), letter,
                     visible(PALETTE[color % 16]), base.lower())
         cv.layer(body.mapped(lambda c: mix(grade(c), (150, 132, 116), 0.3)))
-        if pile:
-            il.pile_marker(cv.view(upright(2.0, (27, 3), (100, 50))))
         return cv
 
-    def _statue(self, letter, mcol, base, pile):
-        cv = ground()
-        plinth = 8.0
-        blocks(cv, [(0.22, 0.78, 0.22, 0.78, 0.0, plinth,
-                     rough_stone_shader((120, 118, 120), seed=33, moss=0.4))])
+    def _paint_statue(self, letter, mcol, base):
+        cv = plinth_ground()
+        plinth = PLINTH
         stone = (150, 148, 146)
         fig, _ = self.sprite(letter, mcol, base)
         fig = fig.mapped(lambda c: mul(stone, 0.3 + 0.85 * lum(c) / 255.0))
         cv.layer(fig, 0, -int(plinth))
-        if pile:
-            il.pile_marker(cv.view(upright(2.0, (27, 3), (100, 50))))
         return cv
 
     def _object(self, ch, color, name, pile):
         col = PALETTE[color % 16]
         cv = ground()
         big = ch in ("`", "0")
-        fig = GCanvas()
+        fig = GCanvas(record=True)
         il.object_icon(fig.view(OBJ_BIG if big else OBJ_ITEM), ch, col, name.lower())
-        fig, blur = finish_figure(fig, figure_top(fig), ANCHOR[1] + 4, seed=color + 40)
+        fig, blur = finish_figure(fig, figure_top(fig), ANCHOR[1] + 4, seed=color + 40,
+                                  body=visible(col), base=ITEM_MATERIAL.get(ch, "metal"))
         cast_shadow(cv, blur, ANCHOR[1] + 4, strength=0.4)
         contact_shadow(cv, 30 if big else 20, 12 if big else 8, cy=ANCHOR[1] + 3,
                        strength=0.55)
