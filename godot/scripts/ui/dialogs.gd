@@ -511,7 +511,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	elif _kind == "direction":
 		var code := InputMapper.key_for(k.keycode, k.unicode, k.ctrl_pressed, k.shift_pressed,
 				_number_pad())
-		if code > 0:
+		# arrows and the keypad map to direction keys; Enter, Tab and
+		# Backspace are not directions
+		if code > 0 and not code in [8, 9, 13]:
 			_answer_key(code)
 		else:
 			handled = false
