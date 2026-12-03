@@ -7,6 +7,9 @@ extends Node
 ##   F1 help (NetHack's '?')   F2 cycle 2D / isometric / 3D   F3 3D camera mode
 ##   F4 inventory panel        F5 message history
 ##   Esc at the command prompt opens the in-game menu.
+## Each also has a button beside the message log's History button, and every
+## game command one in the action bar or its "All commands" panel
+## (action_bar.gd).
 
 const TileAtlas = preload("res://scripts/game/tile_atlas.gd")
 const MapView2D = preload("res://scripts/game/map_view_2d.gd")
@@ -16,6 +19,7 @@ const Hud = preload("res://scripts/ui/hud.gd")
 const Dialogs = preload("res://scripts/ui/dialogs.gd")
 const InputMapper = preload("res://scripts/game/input_mapper.gd")
 const OptionsPanel = preload("res://scripts/ui/options_panel.gd")
+const ActionBar = preload("res://scripts/ui/action_bar.gd")
 const MENU_SCENE := "res://scenes/main_menu.tscn"
 
 var atlas
@@ -27,6 +31,8 @@ var view_3d: Node3D
 var hud: Control
 var dialogs: Control
 var mapper: Node
+## action bar, command panel and prompt bar (action_bar.gd)
+var controls: Control
 
 var _ui: CanvasLayer
 var _overlay: CanvasLayer
@@ -75,6 +81,16 @@ func _ready() -> void:
 	view_2d.clicked.connect(mapper.on_map_clicked)
 	view_iso.clicked.connect(mapper.on_map_clicked)
 	view_3d.clicked.connect(mapper.on_map_clicked)
+	controls = ActionBar.new()
+	_ui.add_child(controls)
+	controls.setup(mapper, hud, {
+		"@help": _help_button,
+		"@view": _cycle_view,
+		"@camera": view_3d.toggle_camera,
+		"@inventory": hud.toggle_inventory,
+		"@history": hud.toggle_history,
+		"@menu": _open_pause,
+	})
 	view_2d.first_drawn.connect(_apply_renderer)
 	view_iso.first_drawn.connect(_apply_renderer)
 
@@ -124,7 +140,22 @@ func _to_menu() -> void:
 
 func _modal_open() -> bool:
 	return dialogs.is_open() or _pause.visible or _options.visible or _ended.visible \
-		or _error.visible
+		or _error.visible or (controls != null and controls.panel_open())
+
+
+func _help_button() -> void:
+	if not _modal_open():
+		_send_help()
+
+
+func _cycle_view() -> void:
+	Settings.set_value("renderer", Settings.next_renderer(Settings.renderer))
+
+
+## The in-game menu (Esc at the command prompt, or its button).
+func _open_pause() -> void:
+	if not dialogs.is_open() and not _ended.visible and not _options.visible:
+		_pause.visible = true
 
 
 # --- renderers ------------------------------------------------------------
@@ -242,7 +273,7 @@ func _show_ended_when_ready() -> void:
 ## True at the top-level command prompt (the core reads commands with
 ## nh_poskey; direction and other single-key prompts use nhgetch).
 static func at_command_prompt() -> bool:
-	return Session.waiting_for_command() and int(Session.pending_request.get("a", 0)) == 1
+	return Session.key_prompt() == "command"
 
 
 func _send_help() -> void:
@@ -262,7 +293,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 			if not _modal_open():
 				_send_help()
 		KEY_F2:
-			Settings.set_value("renderer", Settings.next_renderer(Settings.renderer))
+			_cycle_view()
 		KEY_F3:
 			view_3d.toggle_camera()
 		KEY_F4:

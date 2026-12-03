@@ -4,6 +4,8 @@ extends Control
 ## extended commands, and text windows (help, discoveries, tombstone).
 
 const NhConst = preload("res://scripts/core/nh_const.gd")
+const DirectionPad = preload("res://scripts/ui/direction_pad.gd")
+const InputMapper = preload("res://scripts/game/input_mapper.gd")
 const SettingsScript = preload("res://scripts/core/settings.gd")
 const MENU_ITEMFLAGS_SELECTED := 1
 
@@ -20,6 +22,9 @@ var _checks := {}  # item index -> CheckBox / Button
 var _line: LineEdit
 var _ext_list: ItemList
 var _ext_ids: Array = []
+var _menu_scroll: ScrollContainer
+var _count: SpinBox
+var _count_typed := ""
 
 
 func setup(p_atlas) -> void:
@@ -59,6 +64,9 @@ func _clear() -> void:
 	_menu_items = []
 	_line = null
 	_ext_list = null
+	_menu_scroll = null
+	_count = null
+	_count_typed = ""
 
 
 func _open(kind: String) -> void:
@@ -133,8 +141,11 @@ func _on_request(ev: Dictionary) -> void:
 
 func _show_yn(ev: Dictionary) -> void:
 	_clear()
-	_open("yn")
 	var prompt: String = ev.get("s", "")
+	if int(ev.get("b", 0)) == 1:
+		_show_direction(prompt)
+		return
+	_open("yn")
 	_label(Session.core_text(prompt))
 	var choices := yn_choices(prompt, ev.get("s2", ""))
 	var specs := []
@@ -143,12 +154,55 @@ func _show_yn(ev: Dictionary) -> void:
 		specs.append(["UI_OK", func(): _answer_key(int(ev.get("a", 27)) if int(ev.get("a", 0)) else 32)])
 		specs.append(["UI_CANCEL", _answer_key.bind(27)])
 	else:
+		if choices.contains("#"):
+			_count_row()
 		# one button per offered answer, each sending that key to the core
 		for ch in choices:
-			specs.append([_choice_label(ch), _answer_key.bind(ch.unicode_at(0))])
+			if ch != "#":
+				specs.append([_choice_label(ch), _answer_key.bind(ch.unicode_at(0))])
 		if not choices.contains("q") and not choices.contains("n"):
 			specs.append(["UI_CANCEL", _answer_key.bind(27)])
 	_buttons(specs)
+
+
+## getdir's "In what direction?": the direction pad and Cancel (Esc).
+func _show_direction(prompt: String) -> void:
+	_open("direction")
+	_label(Session.core_text(prompt))
+	var center := CenterContainer.new()
+	_box.add_child(center)
+	center.add_child(DirectionPad.build(_number_pad(), _answer_key))
+	_buttons([["UI_CANCEL", _answer_key.bind(27)]])
+
+
+func _number_pad() -> bool:
+	return Session.model.number_pad if Session.model else false
+
+
+## The '#' answer of a [yn#aq] question: how many, sent as the count.
+func _count_row() -> void:
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_END
+	_box.add_child(row)
+	var l := Label.new()
+	l.text = "DIALOG_COUNT"
+	row.add_child(l)
+	_count = SpinBox.new()
+	_count.min_value = 1
+	_count.max_value = 999999
+	_count.value = 1
+	_count.custom_minimum_size = Vector2(110, 0)
+	row.add_child(_count)
+	var b := Button.new()
+	b.text = "DIALOG_COUNT_OK"
+	b.pressed.connect(_answer_count)
+	row.add_child(b)
+
+
+func _answer_count() -> void:
+	var n := int(_count.value) if _count else 0
+	_close()
+	Session.send_text(str(n), false)
 
 
 ## The answers a y/n question offers: the core's choice string, or, when the
@@ -243,6 +297,7 @@ func _show_menu(ev: Dictionary) -> void:
 	scroll.custom_minimum_size = Vector2(500, mini(36 * _menu_items.size() + 8, 480))
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_box.add_child(scroll)
+	_menu_scroll = scroll
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
@@ -274,13 +329,21 @@ func _show_menu(ev: Dictionary) -> void:
 		_checks[i] = b
 		if first == null:
 			first = b
+	var paging := 36 * _menu_items.size() + 8 > 480
+	var specs := []
+	if paging:
+		specs.append(["DIALOG_PAGE_UP", _page.bind(-1)])
+		specs.append(["DIALOG_PAGE_DOWN", _page.bind(1)])
 	if how == NhConst.PICK_ANY:
-		_buttons([["UI_CANCEL", _finish_menu.bind(true)], ["DIALOG_ALL", _select_all],
-			["UI_OK", _finish_menu.bind(false)]])
+		specs.append(["DIALOG_SELECT_ALL", _set_all.bind(true)])
+		specs.append(["DIALOG_SELECT_NONE", _set_all.bind(false)])
+		specs.append(["UI_CANCEL", _finish_menu.bind(true)])
+		specs.append(["UI_OK", _finish_menu.bind(false)])
 	elif how == NhConst.PICK_ONE:
-		_buttons([["UI_CANCEL", _finish_menu.bind(true)]])
+		specs.append(["UI_CANCEL", _finish_menu.bind(true)])
 	else:
-		_buttons([["UI_OK", _finish_menu.bind(true)]])
+		specs.append(["UI_OK", _finish_menu.bind(true)])
+	_buttons(specs)
 	if first:
 		first.grab_focus.call_deferred()
 
@@ -294,12 +357,15 @@ func _icon(glyph: int) -> Texture2D:
 	return t
 
 
-func _select_all() -> void:
-	var all_on := true
+## Scroll the menu a page up (-1) or down (1).
+func _page(dir: int) -> void:
+	if _menu_scroll:
+		_menu_scroll.scroll_vertical += int(dir * _menu_scroll.size.y * 0.9)
+
+
+func _set_all(on: bool) -> void:
 	for b in _checks.values():
-		all_on = all_on and b.button_pressed
-	for b in _checks.values():
-		b.button_pressed = not all_on
+		b.button_pressed = on
 
 
 func _finish_menu(cancelled: bool) -> void:
@@ -412,6 +478,17 @@ static func _mono() -> Font:
 	return f
 
 
+## A click anywhere outside the dialog dismisses a text window, like the
+## keyboard's Enter or Space (the port's --More--).
+func _unhandled_input(event: InputEvent) -> void:
+	var m := event as InputEventMouseButton
+	if m == null or not m.pressed or not _panel.visible or _kind != "text":
+		return
+	if m.button_index == MOUSE_BUTTON_LEFT or m.button_index == MOUSE_BUTTON_RIGHT:
+		_close_text()
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
 	if not _panel.visible or not event.is_pressed():
 		return
@@ -419,7 +496,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var handled := true
 	if k.keycode == KEY_ESCAPE:
 		match _kind:
-			"yn":
+			"yn", "direction":
 				_answer_key(27)
 			"line":
 				_submit_line(true)
@@ -431,6 +508,19 @@ func _unhandled_key_input(event: InputEvent) -> void:
 				_close_text()
 	elif _kind == "text" and (k.keycode == KEY_ENTER or k.keycode == KEY_SPACE):
 		_close_text()
+	elif _kind == "direction":
+		var code := InputMapper.key_for(k.keycode, k.unicode, k.ctrl_pressed, k.shift_pressed,
+				_number_pad())
+		if code > 0:
+			_answer_key(code)
+		else:
+			handled = false
+	elif _kind == "yn" and _count != null and k.unicode >= 48 and k.unicode <= 57:
+		# digits type the count of a [yn#aq] question; Enter sends it
+		_count_typed += String.chr(k.unicode)
+		_count.value = int(_count_typed)
+	elif _kind == "yn" and _count_typed != "" and (k.keycode == KEY_ENTER or k.keycode == KEY_KP_ENTER):
+		_answer_count()
 	elif _kind == "yn" and k.unicode > 0:
 		if yn_accepts(_request.get("s2", ""), String.chr(k.unicode)):
 			_answer_key(k.unicode)

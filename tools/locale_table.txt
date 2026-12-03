@@ -139,3 +139,79 @@ COND_TRAPPED|Trapped|受困|受困|갇힘|罠にかかり
 COND_UNCONSC|Unconscious|昏迷|昏迷|의식 불명|意識不明
 COND_WOUNDEDL|Wounded legs|腿傷|腿伤|다리 부상|脚の負傷
 COND_HOLDING|Holding|抓住|抓住|붙잡는 중|掴んでいる
+ACT_SEARCH|Search|搜索|搜索|탐색|探す
+ACT_WAIT|Rest|休息|休息|쉬기|休む
+ACT_PICKUP|Pick up|撿起|拾起|줍기|拾う
+ACT_INVENTORY|Inventory|物品欄|物品栏|소지품|持ち物
+ACT_LOOK|Look here|查看這裡|查看这里|여기 보기|ここを見る
+ACT_APPLY|Apply|使用|使用|사용|使う
+ACT_EAT|Eat|吃|吃|먹기|食べる
+ACT_QUAFF|Quaff|喝|喝|마시기|飲む
+ACT_READ|Read|閱讀|阅读|읽기|読む
+ACT_WIELD|Wield|手持|手持|들기|持つ
+ACT_WEAR|Wear|穿上|穿上|입기|着る
+ACT_TAKEOFF|Take off|脫下|脱下|벗기|脱ぐ
+ACT_PUTON|Put on|戴上|戴上|착용|着ける
+ACT_REMOVE|Remove|取下|取下|빼기|外す
+ACT_THROW|Throw|投擲|投掷|던지기|投げる
+ACT_FIRE|Fire|發射|发射|발사|撃つ
+ACT_ZAP|Zap|揮動魔杖|挥动魔杖|지팡이|杖を振る
+ACT_CAST|Cast|施法|施法|시전|唱える
+ACT_PRAY|Pray|祈禱|祈祷|기도|祈る
+ACT_OPEN|Open|開門|开门|열기|開ける
+ACT_CLOSE|Close|關門|关门|닫기|閉める
+ACT_KICK|Kick|踢|踢|차기|蹴る
+ACT_UP|Go up|上樓|上楼|올라가기|上る
+ACT_DOWN|Go down|下樓|下楼|내려가기|下りる
+ACT_TRAVEL|Travel|前往|前往|이동|移動
+ACT_ALL_COMMANDS|All commands|所有指令|所有命令|모든 명령|全コマンド
+FKEY_HELP|Help|說明|帮助|도움말|ヘルプ
+FKEY_HELP_HINT|Help and command lists (F1)|說明與指令一覽（F1）|帮助与命令一览（F1）|도움말과 명령 목록 (F1)|ヘルプとコマンド一覧（F1）
+FKEY_VIEW|View|視角|视角|시점|視点
+FKEY_VIEW_HINT|Switch 2D / isometric / 3D (F2)|切換 2D／等角／3D（F2）|切换 2D／等角／3D（F2）|2D / 아이소메트릭 / 3D 전환 (F2)|2D／アイソメトリック／3D を切り替え（F2）
+FKEY_CAMERA|Camera|鏡頭|镜头|카메라|カメラ
+FKEY_CAMERA_HINT|Change the 3D camera (F3)|切換 3D 鏡頭（F3）|切换 3D 镜头（F3）|3D 카메라 전환 (F3)|3D カメラを切り替え（F3）
+FKEY_INVENTORY|Items|物品|物品|소지품|持ち物
+FKEY_INVENTORY_HINT|Show or hide the inventory panel (F4)|顯示或隱藏物品欄（F4）|显示或隐藏物品栏（F4）|소지품 창 보이기/숨기기 (F4)|持ち物欄の表示／非表示（F4）
+FKEY_MENU|Menu|選單|菜单|메뉴|メニュー
+FKEY_MENU_HINT|Game menu: options, help, save and quit (Esc)|遊戲選單：選項、說明、存檔並離開（Esc）|游戏菜单：选项、帮助、保存并退出（Esc）|게임 메뉴: 옵션, 도움말, 저장 후 종료 (Esc)|ゲームメニュー：オプション、ヘルプ、セーブして終了（Esc）
+HUD_INVENTORY_HINT|Click an item for what you can do with it|點選物品以查看可用動作|点击物品以查看可用动作|물건을 누르면 할 수 있는 일이 나옵니다|持ち物をクリックするとできることを表示
+ITEM_QUIVER|Ready (quiver)|放入箭袋|放入箭袋|화살통에 넣기|矢筒に入れる
+ITEM_DIP|Dip|浸入|浸入|담그기|浸す
+ITEM_ENGRAVE|Engrave|刻字|刻字|새기기|刻む
+ITEM_RUB|Rub|擦|擦|문지르기|こする
+ITEM_DROP|Drop|丟下|丢下|내려놓기|置く
+ITEM_ADJUST|Change letter|調整字母|调整字母|글자 바꾸기|文字を変える
+CMD_PANEL_TITLE|All commands|所有指令|所有命令|모든 명령|全コマンド
+CMD_CAT_MOVE|Movement|移動|移动|이동|移動
+CMD_CAT_ACT|Actions|動作|动作|행동|行動
+CMD_CAT_ITEMS|Items|物品|物品|물건|アイテム
+CMD_CAT_WEAR|Weapons and armor|武器與護甲|武器与护甲|무기와 갑옷|武器と防具
+CMD_CAT_INFO|Look and information|查看與資訊|查看与信息|보기와 정보|調べる・情報
+CMD_CAT_GAME|Game and options|遊戲與選項|游戏与选项|게임과 옵션|ゲームとオプション
+CMD_CAT_OTHER|Other|其他|其他|기타|その他
+CMD_COUNT|Count|次數|次数|횟수|回数
+CMD_COUNT_HINT|Repeat the next command this many times (like typing n20s)|下一個指令重複此次數（如同輸入 n20s）|下一个命令重复此次数（如同输入 n20s）|다음 명령을 이 횟수만큼 반복 (n20s 입력과 같음)|次のコマンドをこの回数繰り返す（n20s と入力するのと同じ）
+CMD_COUNT_CLEAR|Clear|清除|清除|지우기|クリア
+DIALOG_COUNT|How many|數量|数量|몇 개|いくつ
+DIALOG_COUNT_OK|Use count|使用數量|使用数量|이 수량으로|この数で
+DIALOG_PAGE_UP|Previous page|上一頁|上一页|이전 페이지|前のページ
+DIALOG_PAGE_DOWN|Next page|下一頁|下一页|다음 페이지|次のページ
+DIALOG_SELECT_ALL|Select all|全選|全选|모두 선택|すべて選択
+DIALOG_SELECT_NONE|Select none|全不選|全不选|모두 해제|すべて解除
+DIR_NW|Northwest|西北|西北|북서|北西
+DIR_N|North|北|北|북|北
+DIR_NE|Northeast|東北|东北|북동|北東
+DIR_W|West|西|西|서|西
+DIR_SELF|Here (yourself)|此處（自己）|此处（自己）|여기 (자신)|ここ（自分）
+DIR_E|East|東|东|동|東
+DIR_SW|Southwest|西南|西南|남서|南西
+DIR_S|South|南|南|남|南
+DIR_SE|Southeast|東南|东南|남동|南東
+DIR_UP|Up|上|上|위|上
+DIR_DOWN|Down|下|下|아래|下
+PROMPT_GETPOS|Click the map to pick a spot, or move the cursor and press Pick|點選地圖以選擇位置，或移動游標後按「選擇」|点击地图以选择位置，或移动光标后按“选择”|지도를 눌러 위치를 고르거나, 커서를 옮긴 뒤 '선택'을 누르세요|地図をクリックして場所を選ぶか、カーソルを動かして「選択」を押す
+PROMPT_PICK|Pick|選擇|选择|선택|選択
+PROMPT_DIRECTION|In what direction?|往哪個方向？|往哪个方向？|어느 방향으로?|どの方向へ？
+PROMPT_KEY|The game is waiting for a key|遊戲正在等待按鍵|游戏正在等待按键|게임이 키 입력을 기다립니다|ゲームがキー入力を待っています
+PROMPT_CONTINUE|Continue|繼續|继续|계속|続ける

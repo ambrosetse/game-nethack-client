@@ -10,12 +10,10 @@ extends Node
 ##   steps there, left farther away travels, right inspects (see click_action).
 
 const NhConst = preload("res://scripts/core/nh_const.gd")
+const DirectionPad = preload("res://scripts/ui/direction_pad.gd")
 
 ## Direction -> [vi-key, numpad digit]
-const DIRS := {
-	"w": ["h", "4"], "e": ["l", "6"], "n": ["k", "8"], "s": ["j", "2"],
-	"nw": ["y", "7"], "ne": ["u", "9"], "sw": ["b", "1"], "se": ["n", "3"],
-}
+const DIRS := DirectionPad.DIRS
 const KEY_DIRS := {
 	KEY_LEFT: "w", KEY_RIGHT: "e", KEY_UP: "n", KEY_DOWN: "s",
 	KEY_HOME: "nw", KEY_PAGEUP: "ne", KEY_END: "sw", KEY_PAGEDOWN: "se",
@@ -74,7 +72,7 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	# At the command prompt Esc does nothing in NetHack; the game root uses it
 	# for the in-game menu.  Function keys are frontend hotkeys.
-	if k.keycode == KEY_ESCAPE and int(Session.pending_request.get("a", 0)) == 1:
+	if k.keycode == KEY_ESCAPE and Session.key_prompt() == "command":
 		return
 	if k.keycode >= KEY_F1 and k.keycode <= KEY_F12:
 		return
@@ -84,6 +82,36 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	get_viewport().set_input_as_handled()
 	Session.send_key(code)
+
+
+## A command from an on-screen button (action bar, command panel, inventory
+## menu), sent the way the keyboard sends it: `prefix` keys (a count) first,
+## then the command's key, or '#' and its name (spec {"ext": index}, see
+## Commands.send_spec).  With `item`, the command's item prompt is answered
+## with that inventory letter.  Only while the core waits for a key and no
+## modal UI is open; returns whether it was sent.
+func press_command(spec: Dictionary, prefix: Array = [], item := "") -> bool:
+	if spec.is_empty() or blocked.call() or not Session.waiting_for_command():
+		return false
+	for k in prefix:
+		Session.send_key(k)
+	if item != "":
+		Session.expect_item(item)
+	if spec.has("ext"):
+		Session.send_extended(int(spec.ext))
+	else:
+		Session.send_key(int(spec.key))
+	return true
+
+
+## Keys from an on-screen prompt button (direction pad, getpos and key-wait
+## bars), sent like typed keys while the core waits for a key.
+func press_keys(keys: Array) -> bool:
+	if keys.is_empty() or blocked.call() or not Session.waiting_for_command():
+		return false
+	for k in keys:
+		Session.send_key(k)
+	return true
 
 
 ## Pure mapping of a map click, used by on_map_clicked and the tests.
@@ -138,6 +166,11 @@ func on_map_clicked(cell: Vector2i, button: int) -> void:
 	if not model.in_bounds(cell.x, cell.y):
 		return
 	var poskey := int(Session.pending_request.get("a", 0)) == 1
+	if Session.key_prompt() == "getpos":
+		# picking a position: any click picks the clicked cell
+		Session.send_click(cell.x, cell.y,
+				NhConst.CLICK_INSPECT if button == MOUSE_BUTTON_RIGHT else NhConst.CLICK_TRAVEL)
+		return
 	var act := click_action(model.hero, cell, button, poskey, model.number_pad)
 	if act.is_empty():
 		return
