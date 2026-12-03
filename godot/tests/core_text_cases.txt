@@ -84,6 +84,12 @@ real	zh_CN	There doesn't seem to be any object there.	那里似乎没有任何�
 real	zh_TW	a foo	a foo
 real	ko	The foo resists the attempt.	The foo resists the attempt.
 real	zh_TW	an oil lamp (lit)	油燈（點燃中）
+real	ko	Hungry	배고픔
+real	ja	You produce soft music.	柔らかな音楽を奏でた。
+real	zh_CN	You beat a familiar deafening row!	你敲出了一阵熟悉的震耳欲聋的喧闹！
+real	zh_TW	What type of scroll do you want to write?	你要寫哪一種卷軸？
+real	ko	You hear 3 tumblers click and 2 gears turn.	자물쇠 핀 3개가 딸깍하고 톱니바퀴 2개가 도는 소리가 들린다.
+real	zh_TW	The scrolls turn to dust as you pick them up.	你撿起卷軸時，它們化為塵土。
 real	ja	KAABLAMM!!!  You triggered a land mine!	ドカーン！！！ 地雷を踏んだ！
 real	ko	A board beneath you squeaks a C note.	발밑의 판자가 C음으로 삐걱거렸다.
 real	zh_CN	You hear a loud crash as one boulder hits another!	你听到一声巨响，一块巨石撞上了另一块！
@@ -108,3 +114,15 @@ real	zh_TW	It is written in the Book of Amaterasu Omikami:	天照大御神之書
 real	ko	It is written in the Book of Amaterasu Omikami:	아마테라스 오미카미의 책에 이렇게 쓰여 있다:
 real	ko	You are wielding a dagger.	단검을 장비하고 있다.
 real	ko	You are wielding a long sword.	롱소드를 장비하고 있다.
+real	zh_TW	Your hands tingle even more.	你的雙手更加刺痛了。
+real	ja	What do you want to ready? [abc or ?*]	何を準備する？ [abc or ?*]
+real	zh_CN	What do you want to dip the long sword into? [abc or ?*]	你要把长剑浸到什么里？ [abc or ?*]
+real	ko	What kinds of thing do you want to pick up? [$a%B or ?*]	어떤 종류의 물건을 집겠습니까? [$a%B or ?*]
+real	zh_TW	This newt corpse tastes terrible!	這個蠑螈的屍體難吃極了！
+real	ko	This jackal corpse is stringy.	이 자칼의 시체는 질기고 힘줄이 많다.
+real	zh_TW	You are beginning to feel hungry.	你開始覺得餓了。
+real	ko	You only feel hungry now.	이제는 배가 고플 뿐이다.
+real	ja	You feel weak.	衰弱した。
+real	zh_CN	You have a little trouble lifting d - a boulder.	你举起 d - 一块巨石 有点吃力。
+real	zh_TW	You have much trouble lifting a boulder.  Continue? [ynq] (q)	你舉起一塊巨石非常吃力。要繼續嗎？ [ynq] (q)
+real	ja	Your potion of healing dilutes.	治癒の薬が薄まった。

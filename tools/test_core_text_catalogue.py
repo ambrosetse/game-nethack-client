@@ -148,6 +148,15 @@ class Shadowed(unittest.TestCase):
         self.write("names.txt", "here")
         self.assertEqual(len(self.shadowed()), 1)
 
+    def test_capture_with_leading_space_translates(self):
+        # the matcher trims a capture before looking it up, so " even more"
+        # translates through the "even more" row and the general row wins
+        self.write("msg_items.txt", "Your {1:t} tingle{2:t}.", "Your {1:t} tingle even more.")
+        self.write("names.txt", "even more")
+        got = self.shadowed()
+        self.assertEqual(len(got), 1)
+        self.assertIn("'Your {1:t} tingle even more.'", got[0])
+
     def test_copy_and_number_slots_always_match(self):
         self.write("msg_other.txt", "You hear {1}.", "You hear the {1:t}.", "Gold: {1:d}",
                    "Gold: {1:d} pieces")
