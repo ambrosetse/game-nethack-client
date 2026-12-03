@@ -135,6 +135,15 @@ msgstr "Classic (NetHack tiles)"
 msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "Illustrated"
 
+msgid "OPTIONS_ISO_TILESET"
+msgstr "Isometric tiles"
+
+msgid "OPTIONS_ISO_TILESET_GOTHIC"
+msgstr "Gothic (torch-lit)"
+
+msgid "OPTIONS_ISO_TILESET_BRIGHT"
+msgstr "Bright"
+
 msgid "OPTIONS_HINT"
 msgstr "F2 cycles 2D / isometric / 3D in game. Movement keys apply to the next game."
 

@@ -6,9 +6,10 @@ extends RefCounted
 ## tried in ORDER, and when all are missing a flat-colour atlas is built
 ## from the core's glyph table so the game stays playable.
 ##
-## The isometric set (tools/make_isometric_tileset.py) is loaded only by
-## load_isometric() for the isometric view.  It is not in SETS or ORDER, so it
-## is never a fallback for the 2D or 3D views, which draw square tiles.
+## The isometric sets (tools/make_gothic_tileset.py, the default, and
+## tools/make_isometric_tileset.py) are loaded only by load_isometric() for
+## the isometric view.  They are not in SETS or ORDER, so they are never a
+## fallback for the 2D or 3D views, which draw square tiles.
 
 const NhConst = preload("res://scripts/core/nh_const.gd")
 const DIR := "res://assets/tiles/"
@@ -20,6 +21,12 @@ const SETS := {
 ## Tried in this order after the preferred set.
 const ORDER := ["illustrated", "original", "classic"]
 const ISOMETRIC := ["tiles_isometric.png", "glyph_map_isometric.json"]
+const ISO_SETS := {
+	"gothic": ["tiles_gothic.png", "glyph_map_gothic.json"],
+	"isometric": ISOMETRIC,
+}
+## Tried in this order after the preferred isometric set.
+const ISO_ORDER := ["gothic", "isometric"]
 
 var texture: Texture2D
 var image: Image
@@ -53,14 +60,23 @@ static func load_preferred(preferred: String, glyph_table: Dictionary) -> RefCou
 	return atlas
 
 
-## The isometric atlas, or flat diamonds built from the glyph table when it
-## is missing or its glyph map lacks the projection fields.
-static func load_isometric(glyph_table: Dictionary) -> RefCounted:
-	var atlas = new()
-	if atlas._load_files("isometric", ISOMETRIC) and atlas._read_iso():
-		return atlas
+## The preferred isometric atlas (Settings.iso_tileset), else the other
+## isometric set, else flat diamonds built from the glyph table when none
+## loads or its glyph map lacks the projection fields.
+static func load_isometric(glyph_table: Dictionary, preferred := "gothic") -> RefCounted:
+	var order := [preferred]
+	for name in ISO_ORDER:
+		if name != preferred:
+			order.append(name)
+	for name in order:
+		var candidate = new()
+		if candidate._load_files(name, ISO_SETS.get(name, [])) and candidate._read_iso():
+			if name != preferred:
+				push_warning("isometric tileset '%s' failed to load, using '%s'"
+						% [preferred, name])
+			return candidate
 	push_warning("isometric tileset failed to load, using flat diamonds")
-	atlas = new()
+	var atlas = new()
 	atlas._build_iso_fallback(glyph_table)
 	return atlas
 

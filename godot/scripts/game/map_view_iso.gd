@@ -55,6 +55,9 @@ func set_atlas(p_atlas) -> void:
 	atlas = p_atlas
 	_raised.clear()
 	redraw()
+	# another set can step across the screen at another size
+	if model != null and _camera != null and _camera.is_inside_tree():
+		_center(true)
 
 
 func activate(on: bool) -> void:

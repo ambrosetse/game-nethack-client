@@ -44,7 +44,7 @@ func _ready() -> void:
 	view_2d = MapView2D.new()
 	add_child(view_2d)
 	view_2d.setup(model, atlas)
-	iso_atlas = TileAtlas.load_isometric(Session.glyph_table)
+	iso_atlas = TileAtlas.load_isometric(Session.glyph_table, Settings.iso_tileset)
 	view_iso = MapViewIso.new()
 	add_child(view_iso)
 	view_iso.setup(model, iso_atlas, Session.glyph_table)
@@ -145,6 +145,9 @@ func _on_setting(key: String) -> void:
 			view_3d.set_atlas(atlas)
 			hud.set_atlas(atlas)
 			dialogs.atlas = atlas
+		"iso_tileset":
+			iso_atlas = TileAtlas.load_isometric(Session.glyph_table, Settings.iso_tileset)
+			view_iso.set_atlas(iso_atlas)
 
 
 # --- overlays -------------------------------------------------------------

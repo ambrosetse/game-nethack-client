@@ -135,6 +135,15 @@ msgstr "經典（NetHack 圖塊）"
 msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "插畫"
 
+msgid "OPTIONS_ISO_TILESET"
+msgstr "等角圖塊"
+
+msgid "OPTIONS_ISO_TILESET_GOTHIC"
+msgstr "哥德式（火炬照明）"
+
+msgid "OPTIONS_ISO_TILESET_BRIGHT"
+msgstr "明亮"
+
 msgid "OPTIONS_HINT"
 msgstr "遊戲中按 F2 依序切換 2D／等角／3D。移動按鍵於下一局生效。"
 
