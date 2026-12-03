@@ -72,6 +72,8 @@ nhgodot_configure(const char *game_dir, unsigned long seed)
  * starts, so a language change mid-game cannot mix two files' offsets. */
 static char nhg_dat_lang[16];
 
+boolean nhgodot_quest_reading_english(void); /* nhgodot_quest.c */
+
 /* A translated copy of a data file, opened in place of the English one:
  * <game dir>i18n/<lang>/<name> (staged from godot/nethack_data/i18n, built
  * from i18n/dat by SConstruct).  `rel` is the name relative to the game
@@ -83,6 +85,8 @@ nhg_fopen_translated(const char *rel, const char *mode)
     const char *lang;
 
     if (mode[0] != 'r' || !*rel || strpbrk(rel, "/\\"))
+        return (FILE *) 0;
+    if (nhgodot_quest_reading_english() && !strcmp(rel, "quest.lua"))
         return (FILE *) 0;
     lang = (!strcmp(rel, "rumors") || !strcmp(rel, "oracles"))
                ? (*nhg_dat_lang ? nhg_dat_lang : (const char *) 0)

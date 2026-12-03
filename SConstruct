@@ -90,6 +90,26 @@ core_src = sorted(glob.glob(NH + "/src/*.c"))
 # longer occurs exactly once, so a change upstream is looked at rather than
 # compiled past.
 NH_PATCHES = {
+    "questpgr.c": [
+        # quest text in the game language: native/port/nhgodot_quest.c
+        # translates each substituted name and applies its modifier
+        ('#define QTEXT_FILE "quest.lua"\n',
+         '#define QTEXT_FILE "quest.lua"\n'
+         "extern boolean nhgodot_quest_arg(char **, char *, const char *);\n"
+         "extern void nhgodot_quest_english(int);\n"),
+        ("                convert_arg(*(++c));\n",
+         "                convert_arg(*(++c));\n"
+         "                if (nhgodot_quest_arg(&c, cc, &out_line[BUFSZ - 1])) {\n"
+         "                    cc += strlen(cc);\n"
+         "                    continue; /* for */\n"
+         "                }\n"),
+        # the nemesis' gas cloud is decided by words in its English death
+        # message, so read that one from the English quest.lua
+        ('    (void) com_pager_core(gu.urole.filecode, "killed_nemesis", FALSE, &mesg);\n',
+         "    nhgodot_quest_english(TRUE);\n"
+         '    (void) com_pager_core(gu.urole.filecode, "killed_nemesis", FALSE, &mesg);\n'
+         "    nhgodot_quest_english(FALSE);\n"),
+    ],
     "engrave.c": [
         # native/port/nhgodot_engrave.c's wipeout_text() wears whole UTF-8
         # characters and calls the original under this name

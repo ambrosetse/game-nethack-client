@@ -79,6 +79,19 @@ jobs:
       - name: Native test - worn engravings stay valid UTF-8
         run: build/${{ matrix.platform }}/nethack_native_test --wipeout
 
+      - name: Native test - quest text in each language (load, then the quest home's arrival text per role)
+        run: |
+          build/${{ matrix.platform }}/nethack_native_test --quest-lua godot/nethack_data
+          python tools/stage_gamedir.py godot/nethack_data build/questtest
+          for lang in zh_TW zh_CN ko ja; do
+            for role in Archeologist Barbarian Caveman Healer Knight Monk Priest Ranger Rogue Samurai Tourist Valkyrie Wizard; do
+              log=build/quest-$lang-$role.log
+              build/${{ matrix.platform }}/nethack_native_test --quest build/questtest $lang $role > $log 2>&1 \
+                || { cat $log; exit 1; }
+              tail -n 1 $log
+            done
+          done
+
       - name: Extracted engine strings are current
         if: matrix.platform == 'linux'
         run: python tools/extract_core_strings.py --check
