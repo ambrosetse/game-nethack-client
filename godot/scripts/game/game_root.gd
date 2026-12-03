@@ -52,7 +52,7 @@ func _ready() -> void:
 	view_2d = MapView2D.new()
 	add_child(view_2d)
 	view_2d.setup(model, atlas)
-	iso_atlas = TileAtlas.load_isometric(Session.glyph_table)
+	iso_atlas = TileAtlas.load_isometric(Session.glyph_table, Settings.iso_tileset)
 	view_iso = MapViewIso.new()
 	add_child(view_iso)
 	view_iso.setup(model, iso_atlas, Session.glyph_table)
@@ -107,6 +107,8 @@ func _ready() -> void:
 	if not Session.is_running() and not Session.start(Session.next_config):
 		if not Session.used():
 			_fail("ERROR_START_FAILED")
+	# the core gives its glyph table when the game starts, after setup above
+	view_iso.set_glyph_table(Session.glyph_table)
 
 
 func _fail(key: String) -> void:
@@ -203,6 +205,9 @@ func _on_setting(key: String) -> void:
 			view_3d.set_atlas(atlas)
 			hud.set_atlas(atlas)
 			dialogs.atlas = atlas
+		"iso_tileset":
+			iso_atlas = TileAtlas.load_isometric(Session.glyph_table, Settings.iso_tileset)
+			view_iso.set_atlas(iso_atlas)
 
 
 # --- overlays -------------------------------------------------------------

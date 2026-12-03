@@ -135,6 +135,15 @@ msgstr "クラシック（NetHack タイル）"
 msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "イラスト"
 
+msgid "OPTIONS_ISO_TILESET"
+msgstr "アイソメトリックタイル"
+
+msgid "OPTIONS_ISO_TILESET_GOTHIC"
+msgstr "ゴシック（たいまつの灯り）"
+
+msgid "OPTIONS_ISO_TILESET_BRIGHT"
+msgstr "明るい色調"
+
 msgid "OPTIONS_HINT"
 msgstr "ゲーム中は F2 で 2D／アイソメトリック／3D を順に切り替えます。移動キーは次のゲームから有効です。"
 

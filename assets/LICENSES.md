@@ -11,6 +11,7 @@ together with NGPL code.
 | Original 2D tileset (`tiles.png`, `glyph_map.json`) | committed in `godot/assets/tiles/` | Drawn procedurally by `tools/make_tileset.py` from the glyph table dumped by `nethack_native_test --dump-glyphs`.  No third-party artwork is used. | CC0 1.0 (public domain dedication) |
 | Illustrated 2D tileset, the default (`tiles_illustrated.png`, `glyph_map_illustrated.json`) | committed in `godot/assets/tiles/` | Painted procedurally by `tools/make_illustrated_tileset.py` (shapes and gradients drawn in code) from the same glyph table.  Original to this project; no third-party artwork or pixels are used. | CC0 1.0 (public domain dedication) |
 | Isometric tileset (`tiles_isometric.png`, `glyph_map_isometric.json`) | committed in `godot/assets/tiles/` | Painted procedurally by `tools/make_isometric_tileset.py` from the same glyph table: blocks and floors computed in code, figures and items drawn with the illustrated set's shapes.  Original to this project; no third-party artwork or pixels are used. | CC0 1.0 (public domain dedication) |
+| Gothic isometric tileset, the isometric view's default (`tiles_gothic.png`, `glyph_map_gothic.json`) | committed in `godot/assets/tiles/` | Painted procedurally by `tools/make_gothic_tileset.py` from the same glyph table: stone, wood, iron, water and light computed in code from shapes, gradients and hash-based noise; figures and items drawn with the illustrated set's shapes, then graded and lit in code.  Original to this project, in the general mood of dark fantasy dungeon games but copying, tracing or sampling no game's artwork, sprites, palette or characters; no image is read. | CC0 1.0 (public domain dedication) |
 | Classic 2D tileset (`tiles_classic.png`, `glyph_map_classic.json`) | committed in `godot/assets/tiles/` | Converted by `tools/convert_share_tiles.py` from NetHack's `win/share/monsters.txt`, `objects.txt` and `other.txt` (the pinned submodule). | NGPL (same as NetHack) |
 | 3D materials (`wall`, `floor`, `corridor`, `door`, `door_open`, `stairs`, `water`, `lava`, `tree`) | `godot/assets/3d/*.tres` | Hand-written Godot `StandardMaterial3D` resources using flat colours only; meshes are Godot primitives created in `map_view_3d.gd`. | CC0 1.0 |
 | Application icon | `godot/assets/icons/app_icon.svg` | Hand-written SVG, original to this project. | CC0 1.0 |
@@ -38,6 +39,7 @@ build/<platform>/nethack_native_test --dump-glyphs build/GLYPHS.tsv
 python3 tools/make_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/make_illustrated_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/make_isometric_tileset.py build/GLYPHS.tsv godot/assets/tiles
+python3 tools/make_gothic_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/convert_share_tiles.py build/GLYPHS.tsv thirdparty/NetHack/win/share godot/assets/tiles
 python3 tools/check_glyph_coverage.py build/GLYPHS.tsv godot/assets/tiles
 ```
