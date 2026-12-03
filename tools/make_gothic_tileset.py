@@ -90,6 +90,9 @@ FLOOR_BASE = {"": (94, 90, 88), "mines": (100, 84, 66), "gehennom": (94, 62, 54)
               "knox": (100, 96, 82), "sokoban": (80, 86, 98)}
 WALL_BASE = {"": (100, 94, 88), "mines": (104, 86, 66), "gehennom": (96, 56, 46),
              "knox": (108, 102, 86), "sokoban": (78, 88, 106)}
+# Where the renderer draws no square: the cold blue-black the light is set
+# against (the glyph map's "background").
+BACKGROUND = (12, 13, 19)
 # Floor albedo tints: a square the hero sees lit, and a dark one.
 WARM = (1.14, 1.0, 0.86)
 DARK = (0.46, 0.51, 0.68)
@@ -1559,11 +1562,11 @@ class Painter:
         """The figure laid on its back on the floor, in a pool of blood."""
         cv = ground()
         flat = cv.view(FLAT)
-        il.ball(flat, 17, 17, 12, 9, BLOOD, outline=0, gloss=False, alpha=0.85)
+        il.ball(flat, 17, 18, 11, 8, mul(BLOOD, 0.8), outline=0, gloss=False, alpha=0.75)
         body = GCanvas()
         il.creature(body.view(scaled_about(FLAT, 0.85)), letter,
                     visible(PALETTE[color % 16]), base.lower())
-        cv.layer(body.mapped(lambda c: mix(mul(grade(c), 0.62), (96, 80, 70), 0.35)))
+        cv.layer(body.mapped(lambda c: mix(grade(c), (150, 132, 116), 0.3)))
         if pile:
             il.pile_marker(cv.view(upright(2.0, (27, 3), (100, 50))))
         return cv
@@ -1692,6 +1695,7 @@ def write_map(path, rows, cells):
         "wall_height": WALL_H,
         "draw_order": "x+y",
         "floor_in_sprites": True,
+        "background": list(BACKGROUND),
         "cells": cells,
         "names": [r["name"] for r in rows],
     }

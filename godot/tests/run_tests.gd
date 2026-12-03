@@ -485,6 +485,10 @@ func _check_isometric() -> void:
 		if each.image.get_width() != each.columns * each.cell_size.x:
 			_fail("%s atlas is %dpx wide for %d columns of %d"
 					% [set_name, each.image.get_width(), each.columns, each.cell_size.x])
+		# the gothic set gives the view a dark backdrop; the bright one none
+		var bg: Color = fields.background
+		if (bg.a > 0) != (set_name == "gothic") or (bg.a > 0 and bg.get_luminance() > 0.1):
+			_fail("%s background is %s" % [set_name, bg])
 	var fallback = TileAtlas.load_preferred("no-such-set", {})
 	if TileAtlas.ISO_SETS.has(fallback.source):
 		_fail("load_preferred fell back to the %s atlas" % fallback.source)

@@ -39,7 +39,8 @@ var cell_size := Vector2i(32, 32)
 ## Isometric atlases only: where a map square's diamond sits in a cell and
 ## how cells step across the screen, read from the glyph map:
 ##   footprint_size, footprint_origin, anchor, step_x, step_y (Vector2),
-##   wall_height (float), draw_order (String).
+##   wall_height (float), draw_order (String), background (Color: what the
+##   view shows where no cell is drawn; transparent when the map gives none).
 var iso := {}
 var _meta := {}
 
@@ -130,6 +131,7 @@ func _read_iso() -> bool:
 		"step_y": _vec(_meta.get("step_y")),
 		"wall_height": float(_meta.get("wall_height", 0)),
 		"draw_order": str(_meta.get("draw_order", "")),
+		"background": _color(_meta.get("background")),
 	}
 	if _meta.get("projection", "") != "isometric" or iso.draw_order != "x+y":
 		return false
@@ -137,6 +139,13 @@ func _read_iso() -> bool:
 		if iso[k] == Vector2.INF:
 			return false
 	return true
+
+
+## An [r, g, b] array of 0-255 values as a Color; transparent for anything else.
+static func _color(v) -> Color:
+	if typeof(v) != TYPE_ARRAY or v.size() != 3:
+		return Color(0, 0, 0, 0)
+	return Color8(int(v[0]), int(v[1]), int(v[2]))
 
 
 static func _load_image(path: String) -> Image:

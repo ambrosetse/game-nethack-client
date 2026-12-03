@@ -25,6 +25,8 @@ const DIM := Color(0.5, 0.5, 0.62)
 const SEE_THROUGH := 0.35
 ## A drawn pixel counts for picking from this alpha.
 const PICK_ALPHA := 0.5
+## Half the side of the backdrop square drawn in the atlas's background colour.
+const BACKDROP := 200000.0
 
 var model
 var atlas
@@ -182,6 +184,10 @@ func _draw() -> void:
 		return
 	var tex: Texture2D = atlas.texture
 	var size := Vector2(atlas.cell_size)
+	var bg: Color = atlas.iso.get("background", Color(0, 0, 0, 0))
+	if bg.a > 0:
+		# far past any map and any zoom, so panning never shows its edge
+		draw_rect(Rect2(-BACKDROP, -BACKDROP, 2 * BACKDROP, 2 * BACKDROP), bg)
 	for c in _order:
 		var g: int = model.glyph_at(c.x, c.y)
 		if atlas.cell_of(g) < 0:

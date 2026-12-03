@@ -138,6 +138,10 @@ class GothicTilesetTest(unittest.TestCase):
         self.assertEqual(g["footprint"]["origin"], [v * k for v in iso["footprint"]["origin"]])
         for key in ("projection", "draw_order", "floor_in_sprites", "columns"):
             self.assertEqual(g[key], iso[key], key)
+        self.assertNotIn("background", iso, "the bright set keeps the default background")
+        bg = g["background"]
+        self.assertEqual(len(bg), 3)
+        self.assertTrue(sum(bg) < 60 and bg[2] > bg[0], "background is a cold near-black")
         self.assertEqual(g["wall_height"], iso["wall_height"] * k)
 
     def test_full_atlas_fits_a_gpu_texture(self):
