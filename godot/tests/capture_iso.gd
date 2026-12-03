@@ -6,8 +6,9 @@ extends SceneTree
 ##   godot --path godot --script res://tests/capture_iso.gd -- OUT_DIR [SET]
 ##
 ## SET is an isometric tileset (Settings.ISO_TILESETS; default gothic).
-## Writes OUT_DIR/iso_<SET>_default.png (default zoom) and
-## OUT_DIR/iso_<SET>_zoomed.png.
+## Writes OUT_DIR/iso_<SET>_default.png (default zoom),
+## OUT_DIR/iso_<SET>_zoomed.png and OUT_DIR/iso_<SET>_level.png (zoomed out
+## to the whole level), in a 1280x720 window.
 
 const FakeGame = preload("res://tests/fake_game.gd")
 const GAME_ROOT := "res://scripts/game/game_root.gd"
@@ -47,10 +48,17 @@ func _run() -> void:
 	session.game = fake
 	var model = session.model
 	model.reset()
+	DisplayServer.window_set_size(Vector2i(1280, 720))
 	var gr: Node = (load(GAME_ROOT) as GDScript).new()
 	root.add_child(gr)
 	await process_frame
 	gr._error.visible = false
+	# the core's glyph table, when the extension is there, tells creatures
+	# from terrain
+	if ClassDB.class_exists("NetHackGame"):
+		var core: Object = ClassDB.instantiate("NetHackGame")
+		gr.view_iso.set_glyph_table(core.call("get_glyph_table"))
+		core.free()
 
 	var floor_g := _glyph(names, "floor of a room")
 	var dark := _glyph(names, "dark part of a room")
@@ -133,6 +141,11 @@ func _run() -> void:
 	for i in 10:
 		await process_frame
 	vp.get_texture().get_image().save_png(out.path_join("iso_%s_zoomed.png" % tiles))
+	gr.view_iso.zoom_by(0.01)
+	gr.view_iso.camera().reset_smoothing()
+	for i in 10:
+		await process_frame
+	vp.get_texture().get_image().save_png(out.path_join("iso_%s_level.png" % tiles))
 	print("saved to ", out)
 	gr.queue_free()
 	await process_frame

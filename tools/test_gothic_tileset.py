@@ -210,6 +210,39 @@ class GothicTilesetTest(unittest.TestCase):
             above = [p for p in self.atlas.pixels(self.glyph(row)) if p[1] < top - 8]
             self.assertTrue(above, "%s does not stand up from the floor" % row[5])
 
+    def test_people_stand_within_their_height_and_nothing_is_cut_off(self):
+        import make_gothic_tileset as mg
+        painter = mg.Painter({})
+        lo, hi = mg.HUMAN_HEIGHT
+        for letter, color, name in (("@", 7, "valkyrie"), ("@", 1, "samurai"),
+                                    ("G", 5, "gnome lord"), ("h", 1, "dwarf"),
+                                    ("T", 2, "troll"), ("H", 1, "hill giant"),
+                                    ("D", 1, "red dragon"), ("d", 3, "jackal")):
+            _, fig, _ = painter.sprite(letter, color, name)
+            top = mg.figure_top(fig)
+            self.assertGreater(top, 0, "%s is cut off at the top" % name)
+            if letter in mg.HUMANOID:
+                h = (mg.ANCHOR[1] - top) / mg.CELL
+                # measured from an unsupersampled sketch, so a little slack
+                self.assertTrue(lo - 0.03 <= h <= hi + 0.03,
+                                "%s stands %.2f of the cell" % (name, h))
+
+    def test_parts_get_their_own_materials(self):
+        import make_gothic_tileset as mg
+        import make_illustrated_tileset as il
+        from make_tileset import PALETTE
+        for letter, color, name, want in (
+                ("@", 7, "valkyrie", {"mail", "skin", "metal"}),
+                ("@", 4, "wizard", {"cloth", "skin"}),
+                ("f", 15, "kitten", {"fur"}), (":", 3, "newt", {"scale"}),
+                ("a", 3, "giant ant", {"chitin"}), ("Z", 7, "kobold zombie", {"rot"})):
+            cv = mg.GCanvas(record=True)
+            col = il.visible(PALETTE[color])
+            il.creature(cv.view(mg.STAND), letter, col, name)
+            mats = set(mg.figure_materials(cv, col, mg.BODY_MATERIAL.get(letter, "hide"),
+                                           letter in mg.HUMANOID, name in mg.ARMOURED))
+            self.assertTrue(want <= mats, "%s has %s, wants %s" % (name, mats, want))
+
     def test_no_image_is_read(self):
         with open(SCRIPT, encoding="utf-8") as fh:
             src = fh.read()

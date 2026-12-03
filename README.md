@@ -188,14 +188,18 @@ under Options → Renderer. The choice is saved.
     (`tiles_gothic.png`, made by `tools/make_gothic_tileset.py`) —
     weathered flagstones, heavy mossy walls, iron-banded doors, torches on
     the back corners of rooms, warm light on the squares the hero sees and
-    cold blue-black on the rest, large figures with rim light and cast
-    shadows;
+    cold blue-black on the rest, figures painted with their own materials
+    (mail, cloth folds, fur, scales, brushed metal, glass) under rim light
+    with cast shadows;
   - **Bright**: the lighter 64px set (`tiles_isometric.png`, made by
     `tools/make_isometric_tileset.py`).
 
   The view takes the projection from the tileset's glyph map: where each
   cell's diamond sits, how cells step across the screen and the draw order,
-  so both sets draw the same way at their own size. Walls and doors are raised blocks; raised
+  so both sets draw the same way. Both open at the same map scale (the
+  gothic set's larger cells are drawn scaled down, and show their detail as
+  you zoom in), and the mouse wheel zooms out far enough to show a whole
+  level. Walls and doors are raised blocks; raised
   terrain just in front of the hero turns see-through so the hero stays
   visible.
   Clicking the top of a wall picks the wall, not the floor behind it.

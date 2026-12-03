@@ -1566,6 +1566,8 @@ def material_of(tag, body, base, humanoid, armoured=False):
         return base
     if tag == EYE_WHITE or tag == (255, 250, 235):
         return "eye"
+    if _chroma_near(tag, il.STEEL, 0.01):
+        return "metal"
     if body is not None and _chroma_near(tag, body) and base not in ("metal",):
         if armoured:
             return "mail"
