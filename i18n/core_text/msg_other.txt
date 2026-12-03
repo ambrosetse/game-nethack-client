@@ -5,6 +5,2055 @@
 # Format, placeholders and areas: i18n/README.md.  After editing run
 #   python3 tools/build_core_text.py
 
+# remaining m–z
+# (sources m–z and decl.c; see i18n/README.md)
+
+# --- decl.c: shared messages and materials ---
+You shudder for a moment.|你打了個寒顫。|你打了个寒颤。|잠시 몸서리쳤다.|一瞬身震いした。
+shudder for a moment.|打了個寒顫。|打了个寒颤。|잠시 몸서리쳤다.|一瞬身震いした。
+Your vision quickly clears.|你的視線很快就清晰了。|你的视线很快就清晰了。|시야가 금세 맑아졌다.|視界がすぐに晴れた。
+vision quickly clears.|視線很快就清晰了。|视线很快就清晰了。|시야가 금세 맑아졌다.|視界がすぐに晴れた。
+That is a silly thing to read.|讀那個太蠢了。|读那个太蠢了。|그걸 읽다니 어리석은 짓이다.|それを読むなんて馬鹿げている。
+That is a silly thing to eat.|吃那個太蠢了。|吃那个太蠢了。|그걸 먹다니 어리석은 짓이다.|それを食べるなんて馬鹿げている。
+That is a silly thing to drink.|喝那個太蠢了。|喝那个太蠢了。|그걸 마시다니 어리석은 짓이다.|それを飲むなんて馬鹿げている。
+That is a silly thing to wear.|穿那個太蠢了。|穿那个太蠢了。|그걸 입다니 어리석은 짓이다.|それを身に着けるなんて馬鹿げている。
+That is a silly thing to wield.|拿那個當武器太蠢了。|拿那个当武器太蠢了。|그걸 휘두르다니 어리석은 짓이다.|それを構えるなんて馬鹿げている。
+That is a silly thing to put on.|戴那個太蠢了。|戴那个太蠢了。|그걸 착용하다니 어리석은 짓이다.|それを着けるなんて馬鹿げている。
+That is a silly thing to take off.|脫那個太蠢了。|脱那个太蠢了。|그걸 벗다니 어리석은 짓이다.|それを外すなんて馬鹿げている。
+That is a silly thing to remove.|摘下那個太蠢了。|摘下那个太蠢了。|그걸 빼다니 어리석은 짓이다.|それを外すなんて馬鹿げている。
+That is a silly thing to throw.|丟那個太蠢了。|丢那个太蠢了。|그걸 던지다니 어리석은 짓이다.|それを投げるなんて馬鹿げている。
+That is a silly thing to zap.|揮那個太蠢了。|挥那个太蠢了。|그걸 휘두르다니 어리석은 짓이다.|それを振るなんて馬鹿げている。
+That is a silly thing to apply.|使用那個太蠢了。|使用那个太蠢了。|그걸 사용하다니 어리석은 짓이다.|それを使うなんて馬鹿げている。
+That is a silly thing to use or apply.|使用那個太蠢了。|使用那个太蠢了。|그걸 사용하다니 어리석은 짓이다.|それを使うなんて馬鹿げている。
+That is a silly thing to dip.|浸那個太蠢了。|浸那个太蠢了。|그걸 담그다니 어리석은 짓이다.|それを浸すなんて馬鹿げている。
+That is a silly thing to sacrifice.|獻祭那個太蠢了。|献祭那个太蠢了。|그걸 바치다니 어리석은 짓이다.|それを捧げるなんて馬鹿げている。
+That is a silly thing to rub.|摩擦那個太蠢了。|摩擦那个太蠢了。|그걸 문지르다니 어리석은 짓이다.|それをこするなんて馬鹿げている。
+That is a silly thing to invoke.|發動那個太蠢了。|发动那个太蠢了。|그걸 발동하다니 어리석은 짓이다.|それを発動するなんて馬鹿げている。
+dragonhide|龍皮|龙皮|용가죽|竜皮
+flesh|肉|肉|살|肉
+gemstone|寶石|宝石|보석|宝石
+mysterious|神秘|神秘|신비한 물질|謎の物質
+organic|有機物|有机物|유기물|有機物
+transparent|透明|透明|투명|透明
+
+# --- mklev.c, mkmaze.c, stairs.c: levels and features ---
+Saved by the bell!|鈴聲救了一命！|铃声救了一命！|종소리 덕에 살았다!|鐘に救われた！
+Vlad was here|弗拉德到此一遊|弗拉德到此一游|블라드 다녀감|ヴラド参上
+ad aerarium|往金庫|往金库|금고로|宝物庫へ
+You hear a loud whoosh!|你聽到一聲響亮的呼嘯！|你听到一声响亮的呼啸！|요란한 쉬익 소리가 들렸다!|大きなヒューッという音が聞こえた！
+You hear a whoosh!|你聽到一聲呼嘯！|你听到一声呼啸！|쉬익 소리가 들렸다!|ヒューッという音が聞こえた！
+dwarven root|矮人根|矮人根|드워프 뿌리|ドワーフの根
+paddle cactus|團扇仙人掌|团扇仙人掌|부채선인장|ウチワサボテン
+staircase up to level {1:d}|通往第 {1} 層的向上樓梯|通往第 {1} 层的向上楼梯|{1}층으로 올라가는 계단|{1} 階への上り階段
+staircase down to level {1:d}|通往第 {1} 層的向下樓梯|通往第 {1} 层的向下楼梯|{1}층으로 내려가는 계단|{1} 階への下り階段
+ladder up to level {1:d}|通往第 {1} 層的向上梯子|通往第 {1} 层的向上梯子|{1}층으로 올라가는 사다리|{1} 階への上り梯子
+ladder down to level {1:d}|通往第 {1} 層的向下梯子|通往第 {1} 层的向下梯子|{1}층으로 내려가는 사다리|{1} 階への下り梯子
+to level {1:d}|通往第 {1} 層|通往第 {1} 层|{1}층으로|{1} 階へ
+staircase up out of the dungeon|通往地城外的向上樓梯|通往地城外的向上楼梯|던전 밖으로 올라가는 계단|ダンジョンの外への上り階段
+out of the dungeon|通往地城外|通往地城外|던전 밖으로|ダンジョンの外へ
+branch staircase up to the Elemental Planes|通往元素界的向上分支樓梯|通往元素界的向上分支楼梯|원소계로 올라가는 분기 계단|精霊界への上りの分岐階段
+to the Elemental Planes|通往元素界|通往元素界|원소계로|精霊界へ
+branch staircase up to the end game|通往終局的向上分支樓梯|通往终局的向上分支楼梯|최종 단계로 올라가는 분기 계단|最終局面への上りの分岐階段
+to the end game|通往終局|通往终局|최종 단계로|最終局面へ
+branch staircase down to {1:t}|通往{1}的向下分支樓梯|通往{1}的向下分支楼梯|{1}(으)로 내려가는 분기 계단|{1}への下りの分岐階段
+branch staircase up to {1:t}|通往{1}的向上分支樓梯|通往{1}的向上分支楼梯|{1}(으)로 올라가는 분기 계단|{1}への上りの分岐階段
+branch ladder down to {1:t}|通往{1}的向下分支梯子|通往{1}的向下分支梯子|{1}(으)로 내려가는 분기 사다리|{1}への下りの分岐梯子
+branch ladder up to {1:t}|通往{1}的向上分支梯子|通往{1}的向上分支梯子|{1}(으)로 올라가는 분기 사다리|{1}への上りの分岐梯子
+the Gnomish Mines|侏儒礦坑|侏儒矿坑|노움 광산|ノームの鉱山
+the Quest|任務|任务|퀘스트|クエスト
+
+# --- mail.c ---
+**FR33 P0T10N 0F FULL H34L1NG**|**免費 完全治療藥水**|**免费 完全治疗药水**|**무료 완전 치유 물약**|**無料 完全回復の水薬**
+Buy a potion of gain level for only $19.99! Guaranteed to be blessed!|升級藥水只要 $19.99！保證受祝福！|升级药水只要 $19.99！保证受祝福！|레벨 상승 물약이 단돈 $19.99! 축복 보장!|レベルアップの水薬がたったの $19.99！ 祝福保証付き！
+CATS have all the answers.|貓咪知道所有答案。|猫咪知道所有答案。|고양이는 모든 답을 알고 있다.|猫はすべての答えを知っている。
+Gangway!|讓路！|让路！|비켜요!|どいてどいて！
+I have some mail for you|我有你的信|我有你的信|당신에게 편지가 왔습니다|あなた宛ての手紙があります
+Look out!|小心！|小心！|조심해요!|危ない！
+Only Amiga makes it possible.|只有 Amiga 能辦到。|只有 Amiga 能办到。|오직 Amiga만이 가능하게 합니다.|Amiga だけがそれを可能にする。
+Oops!|哎呀！|哎呀！|이런!|おっと！
+Pardon me!|借過！|借过！|실례합니다!|失礼！
+Please disregard previous letter.|請忽略前一封信。|请忽略前一封信。|이전 편지는 무시해 주십시오.|前の手紙は無視してください。
+Please find enclosed a small token to represent your Owlbear|隨信附上一件小紀念品，代表你的梟熊|随信附上一件小纪念品，代表你的枭熊|당신의 아울베어를 기념하는 작은 증표를 동봉합니다|あなたのアウルベアを表す小さな記念品を同封します
+Please return to sender (Asmodeus)|請退回寄件人（阿斯莫德）|请退回寄件人（阿斯莫德）|발신인(아스모데우스)에게 반송 바랍니다|差出人（アスモデウス）に返送してください
+This mail complies with the Yendorian Anti-Spam Act (YASA)|本郵件符合彥多反垃圾郵件法（YASA）|本邮件符合彦多反垃圾邮件法（YASA）|이 메일은 옌더 스팸 방지법(YASA)을 준수합니다|このメールはイェンダー迷惑メール防止法（YASA）に準拠しています
+Welcome to NetHack.|歡迎來到 NetHack。|欢迎来到 NetHack。|NetHack에 오신 것을 환영합니다.|NetHack へようこそ。
+You have some mail in the outside world|你在外面的世界有信件|你在外面的世界有信件|바깥 세상에 당신의 편지가 있습니다|外の世界にあなた宛ての手紙があります
+There is a message on this scroll.|這張卷軸上有一則訊息。|这张卷轴上有一则讯息。|이 두루마리에 메시지가 있다.|この巻物にはメッセージがある。
+There is a strange message on this scroll.|這張卷軸上有一則奇怪的訊息。|这张卷轴上有一则奇怪的讯息。|이 두루마리에 이상한 메시지가 있다.|この巻物には奇妙なメッセージがある。
+It reads: "|上面寫著：「|上面写着：“|이렇게 쓰여 있다: "|こう書かれている：「
+{1}Report bugs to <{2}>.{3}|{1}請將錯誤回報至 <{2}>。{3}|{1}请将错误报告至 <{2}>。{3}|{1}버그는 <{2}>(으)로 보고해 주십시오.{3}|{1}バグは <{2}> に報告してください。{3}
+
+# --- pline.c, windows.c, report.c ---
+(Saving and reloading may fix this problem.)|（存檔後重新載入或許能修正這個問題。）|（存档后重新载入或许能修正这个问题。）|(저장 후 다시 불러오면 이 문제가 해결될 수도 있습니다.)|（セーブしてロードし直すと、この問題が直るかもしれません。）
+Alternatively, contact local support: {1}|或者，請聯絡當地支援：{1}|或者，请联系当地支持：{1}|또는 지역 지원에 문의하십시오: {1}|または、現地のサポートに連絡してください：{1}
+Please report these messages to {1}.|請將這些訊息回報給 {1}。|请将这些讯息报告给 {1}。|이 메시지를 {1}에게 보고해 주십시오.|これらのメッセージを {1} に報告してください。
+Program in disorder!|程式陷入混亂！|程序陷入混乱！|프로그램이 혼란에 빠졌습니다!|プログラムが混乱しています！
+All classes of objects|所有物品類別|所有物品类别|모든 물건 종류|すべての種類の物
+Generating more information you may report:|正在產生更多可回報的資訊：|正在生成更多可报告的信息：|보고할 수 있는 추가 정보를 생성하는 중:|報告用の追加情報を生成しています：
+Unable to send bug report. Please visit {1} instead.|無法傳送錯誤回報。請改為前往 {1}。|无法发送错误报告。请改为访问 {1}。|버그 보고를 보낼 수 없습니다. 대신 {1}을(를) 방문해 주십시오.|バグ報告を送信できません。代わりに {1} をご覧ください。
+
+# --- quest.c, region.c, restore.c, save.c, rip.c, symbols.c ---
+You see a gas cloud dissipate.|你看到一團毒雲消散了。|你看到一团毒云消散了。|가스 구름 하나가 흩어지는 것이 보였다.|ガス雲が消えていくのが見えた。
+You see some gas clouds dissipate.|你看到幾團毒雲消散了。|你看到几团毒云消散了。|가스 구름 몇 개가 흩어지는 것이 보였다.|いくつかのガス雲が消えていくのが見えた。
+Your eyes sting.|你的眼睛刺痛。|你的眼睛刺痛。|눈이 따갑다.|目がひりひりする。
+Your {1:t} sting.|你的{1}刺痛。|你的{1}刺痛。|{1}이(가) 따갑다.|{1}がひりひりする。
+an invisible tree|一棵看不見的樹|一棵看不见的树|보이지 않는 나무|見えない木
+gas cloud|毒雲|毒云|가스 구름|ガス雲
+noxious gas|有毒氣體|有毒气体|유독 가스|有毒ガス
+poison gas ({1:d})|毒氣（{1}）|毒气（{1}）|독가스 ({1})|毒ガス（{1}）
+some kind of invisible wall|某種看不見的牆|某种看不见的墙|일종의 보이지 않는 벽|ある種の見えない壁
+Finishing off {1:t}...|正在用完{1}……|正在用完{1}……|{1}을(를) 마저 처리하는 중...|{1}を片付けている……
+Never mind (quit)|算了（離開）|算了（退出）|됐어요 (종료)|やめる（終了）
+Start a new character|建立新角色|创建新角色|새 캐릭터 시작|新しいキャラクターで始める
+while in debug mode|於除錯模式中|于调试模式中|디버그 모드에서|デバッグモード中に
+while in explore mode|於探索模式中|于探索模式中|탐험 모드에서|探索モード中に
+Be seeing you...|後會有期……|后会有期……|또 만나요...|また会おう……
+Game over:|遊戲結束：|游戏结束：|게임 종료:|ゲームオーバー：
+Default Symbols|預設符號|默认符号|기본 기호|標準シンボル
+Select symbol set:|選擇符號集：|选择符号集：|기호 세트 선택:|シンボルセットを選択：
+Select {1}symbol set:|選擇{1}符號集：|选择{1}符号集：|{1}기호 세트 선택:|{1}シンボルセットを選択：
+There are no appropriate {1} symbol sets available.|沒有可用的合適{1}符號集。|没有可用的合适{1}符号集。|사용할 수 있는 적절한 {1} 기호 세트가 없다.|利用できる適切な{1}シンボルセットがない。
+There were no symbol sets found in "{1}".|在「{1}」中找不到任何符號集。|在“{1}”中找不到任何符号集。|"{1}"에서 기호 세트를 찾지 못했다.|「{1}」にシンボルセットが見つからなかった。
+Unable to access "{1}" file.|無法存取「{1}」檔案。|无法访问“{1}”文件。|"{1}" 파일에 접근할 수 없다.|「{1}」ファイルにアクセスできない。
+rogue level|盜賊層|盗贼层|로그 층|ローグ階層
+Error restoring old game.|還原舊遊戲時發生錯誤。|还原旧游戏时发生错误。|이전 게임을 복원하는 중 오류가 발생했다.|以前のゲームの復元中にエラーが発生した。
+
+# --- mondata.c: how creatures move, and burning ---
+Crawl|爬|爬|기어간다|這う
+Falter|蹣跚|蹒跚|비틀거린다|よろめく
+Float|飄|飘|떠간다|漂う
+Flutter|撲翅|扑翅|퍼덕인다|はばたく
+Ooze|滲流|渗流|스며 나간다|にじみ出る
+Pulsate|搏動|搏动|맥동한다|脈打つ
+Slither|滑行|滑行|미끄러져 간다|這いずる
+Stagger|踉蹌|踉跄|휘청거린다|よろける
+Tremble|顫抖|颤抖|떨린다|震える
+Wiggle|扭動|扭动|꿈틀거린다|くねる
+Wobble|搖晃|摇晃|흔들거린다|ぐらつく
+crawl|爬|爬|기어가다|這う
+falter|蹣跚|蹒跚|비틀거리다|よろめく
+float|飄|飘|떠가다|漂う
+flutter|撲翅|扑翅|퍼덕이다|はばたく
+fly|飛|飞|날다|飛ぶ
+ooze|滲流|渗流|스며 나가다|にじみ出る
+pulsate|搏動|搏动|맥동하다|脈打つ
+slither|滑行|滑行|미끄러져 가다|這いずる
+stagger|踉蹌|踉跄|휘청거리다|よろける
+tremble|顫抖|颤抖|떨다|震える
+wiggle|扭動|扭动|꿈틀거리다|くねる
+wobble|搖晃|摇晃|흔들거리다|ぐらつく
+on fire|著火了|着火了|불타고 있다|燃えている
+being roasted|正被烤著|正被烤着|구워지고 있다|焼かれている
+heating up|正在變熱|正在变热|달아오르고 있다|熱くなっている
+already on fire|已經著火了|已经着火了|이미 불타고 있다|すでに燃えている
+You're on fire!|你著火了！|你着火了！|당신은 불타고 있다!|あなたは燃えている！
+You're being roasted!|你正被烤著！|你正被烤着！|당신은 구워지고 있다!|あなたは焼かれている！
+You're heating up!|你正在變熱！|你正在变热！|당신은 달아오르고 있다!|あなたは熱くなっている！
+{1:t} is on fire!|{1}著火了！|{1}着火了！|{1}이(가) 불타고 있다!|{1}が燃えている！
+{1:t} is being roasted!|{1}正被烤著！|{1}正被烤着！|{1}이(가) 구워지고 있다!|{1}が焼かれている！
+{1:t} is heating up!|{1}正在變熱！|{1}正在变热！|{1}이(가) 달아오르고 있다!|{1}が熱くなっている！
+
+# --- mplayer.c: player-monsters ---
+"Talk? -- The low-life wants to talk, eh?"|「說話？──這個下三濫想說話，是嗎？」|“说话？——这个下三滥想说话，是吗？”|"대화? -- 이 하찮은 놈이 말을 하고 싶다고?"|「話だと？──このろくでなしが話したいってのか？」
+"Talk? -- Fight, scum!"|「說話？──戰鬥吧，人渣！」|“说话？——战斗吧，人渣！”|"대화? -- 싸워라, 쓰레기야!"|「話だと？──戦え、クズめ！」
+"Talk? -- Here is what I have to say!"|「說話？──這就是我要說的！」|“说话？——这就是我要说的！”|"대화? -- 내가 할 말은 이거다!"|「話だと？──言いたいことはこれだ！」
+"Talk? -- I can't win, and neither will you!"|「說話？──我贏不了，你也別想贏！」|“说话？——我赢不了，你也别想赢！”|"대화? -- 나는 이길 수 없고, 너도 마찬가지다!"|「話だと？──俺は勝てない、お前もな！」
+"Talk? -- Mine should be the honor, not yours!"|「說話？──榮耀該屬於我，不是你！」|“说话？——荣耀该属于我，不是你！”|"대화? -- 영광은 네가 아니라 내 것이어야 한다!"|「話だと？──栄誉は俺のものだ、お前のではない！」
+"Talk? -- You don't deserve to win!"|「說話？──你不配獲勝！」|“说话？——你不配获胜！”|"대화? -- 너는 이길 자격이 없다!"|「話だと？──お前に勝つ資格はない！」
+"Talk? -- {1}"|「說話？──{1}」|“说话？——{1}”|"대화? -- {1}"|「話だと？──{1}」
+The low-life wants to talk, eh?|這個下三濫想說話，是嗎？|这个下三滥想说话，是吗？|이 하찮은 놈이 말을 하고 싶다고?|このろくでなしが話したいってのか？
+Fight, scum!|戰鬥吧，人渣！|战斗吧，人渣！|싸워라, 쓰레기야!|戦え、クズめ！
+Here is what I have to say!|這就是我要說的！|这就是我要说的！|내가 할 말은 이거다!|言いたいことはこれだ！
+I can't win, and neither will you!|我贏不了，你也別想贏！|我赢不了，你也别想赢！|나는 이길 수 없고, 너도 마찬가지다!|俺は勝てない、お前もな！
+Mine should be the honor, not yours!|榮耀該屬於我，不是你！|荣耀该属于我，不是你！|영광은 네가 아니라 내 것이어야 한다!|栄誉は俺のものだ、お前のではない！
+You don't deserve to win!|你不配獲勝！|你不配获胜！|너는 이길 자격이 없다!|お前に勝つ資格はない！
+
+# --- rumors.c: fortune cookies and the Oracle ---
+This cookie has a scrap of paper inside.|這塊餅乾裡有一張小紙條。|这块饼干里有一张小纸条。|이 과자 안에 종잇조각이 들어 있다.|このクッキーには紙切れが入っている。
+True to her word, the Oracle offhandedly says:|神諭者信守諾言，隨口說道：|神谕者信守诺言，随口说道：|약속대로, 신탁자가 무심히 말했다:|約束どおり、神託者は何気なく言った：
+True to her word, the Oracle casually says:|神諭者信守諾言，輕描淡寫地說道：|神谕者信守诺言，轻描淡写地说道：|약속대로, 신탁자가 가볍게 말했다:|約束どおり、神託者はさりげなく言った：
+True to her word, the Oracle nonchalantly says:|神諭者信守諾言，漫不經心地說道：|神谕者信守诺言，漫不经心地说道：|약속대로, 신탁자가 아무렇지 않게 말했다:|約束どおり、神託者は平然と言った：
+True to her word, the Oracle {1}says:|神諭者信守諾言，{1}說道：|神谕者信守诺言，{1}说道：|약속대로, 신탁자가 {1}말했다:|約束どおり、神託者は{1}言った：
+rumors not accessible.|無法讀取傳聞。|无法读取传闻。|소문에 접근할 수 없다.|噂にアクセスできない。
+Bogus monsters:|虛假的怪物：|虚假的怪物：|가짜 괴물:|偽の怪物：
+Engravings:|刻字：|刻字：|새겨진 글:|刻まれた文字：
+Epitaphs:|墓誌銘：|墓志铭：|묘비명:|墓碑銘：
+
+# --- role.c: character selection ---
+Fare thee well|一路順風|一路顺风|잘 가시오|さらばだ
+alignment:|陣營：|阵营：|성향:|属性：
+gender:|性別：|性别：|성별:|性別：
+name:|名字：|名字：|이름:|名前：
+race:|種族：|种族：|종족:|種族：
+role:|職業：|职业：|직업:|職業：
+not yet specified|尚未指定|尚未指定|아직 지정되지 않음|未指定
+choosing now|正在選擇|正在选择|지금 선택 중|選択中
+pick a character|挑選角色|挑选角色|캐릭터 선택|キャラクターを選ぶ
+pick character|挑選角色|挑选角色|캐릭터 선택|キャラクター選択
+and/or unpick any that no longer apply|並／或取消不再適用的項目|并／或取消不再适用的项目|또는 더 이상 해당되지 않는 것은 선택 해제|または当てはまらなくなったものの選択を外す
+Pick all that apply|挑選所有適用的項目|挑选所有适用的项目|해당하는 것을 모두 고르세요|当てはまるものをすべて選んでください
+Pick all that apply and/or unpick any that no longer apply|挑選所有適用的項目，並／或取消不再適用的項目|挑选所有适用的项目，并／或取消不再适用的项目|해당하는 것을 모두 고르고, 더 이상 해당되지 않는 것은 선택 해제하세요|当てはまるものをすべて選び、当てはまらなくなったものの選択を外してください
+Shall I pick|要我挑選|要我挑选|제가 고를까요|おまかせで選びますか
+role/race/&c filtering|職業／種族等篩選|职业／种族等筛选|직업/종족 등 필터링|職業／種族などの絞り込み
+
+# --- shknam.c: shop types ---
+Closed for inventory|盤點中，暫停營業|盘点中，暂停营业|재고 정리 중 휴업|棚卸しのため休業中
+armor shop|盔甲店|盔甲店|방어구 상점|防具屋
+food shop|食品店|食品店|식료품점|食料品店
+lighting shop|照明店|照明店|조명 상점|照明屋
+potion shop|藥水店|药水店|물약 상점|水薬屋
+ring shop|戒指店|戒指店|반지 상점|指輪屋
+scroll shop|卷軸店|卷轴店|두루마리 상점|巻物屋
+tool shop|工具店|工具店|도구 상점|道具屋
+vegetarian food shop|素食店|素食店|채식 식료품점|菜食料品店
+wand shop|魔杖店|魔杖店|지팡이 상점|杖屋
+weapon shop|武器店|武器店|무기 상점|武器屋
+book shop|書店|书店|서점|本屋
+candle shop|蠟燭店|蜡烛店|양초 상점|ろうそく屋
+health food shop|健康食品店|健康食品店|건강식품점|健康食品店
+# --- sp_lev.c, selvar.c: traps and regions named by level files ---
+anti magic|反魔法|反魔法|반마법|反魔法
+level teleport|層傳送|层传送|층간 순간이동|階層テレポート
+rolling boulder|滾石|滚石|구르는 바위|転がる大岩
+irregularly shaped|形狀不規則|形状不规则|불규칙한 모양|不規則な形
+
+# --- sit.c: sitting and thrones ---
+"By thine Imperious order, {1}..."|「遵照您的帝王之命，{1}……」|“遵照您的帝王之命，{1}……”|"{1}의 지엄한 명에 따라..."|「{1}の御命により……」
+"Thine audience hath been summoned, {1}!"|「您的朝臣已奉召前來，{1}！」|“您的朝臣已奉召前来，{1}！”|"알현객들을 불러 모았나이다, {1}!"|「謁見の者どもを召し出しました、{1}！」
+The throne vanishes in a puff of logic.|王座在一陣邏輯的輕煙中消失了。|王座在一阵逻辑的轻烟中消失了。|왕좌가 논리의 연기 속으로 사라졌다.|玉座は論理の煙とともに消え去った。
+The throne has vanished in a puff of logic.|王座已在一陣邏輯的輕煙中消失了。|王座已在一阵逻辑的轻烟中消失了。|왕좌가 논리의 연기 속으로 사라져 버렸다.|玉座は論理の煙とともに消え去ってしまった。
+You coil up around your hoard.|你盤起身子繞著你的寶藏。|你盘起身子绕着你的宝藏。|당신은 보물 더미를 감싸고 똬리를 틀었다.|あなたは財宝を抱えてとぐろを巻いた。
+You coil up around your meager hoard.|你盤起身子繞著你那點微薄的寶藏。|你盘起身子绕着你那点微薄的宝藏。|당신은 보잘것없는 보물 더미를 감싸고 똬리를 틀었다.|あなたはわずかな財宝を抱えてとぐろを巻いた。
+You coil up around your {1}hoard.|你盤起身子繞著你的{1}寶藏。|你盘起身子绕着你的{1}宝藏。|당신은 {1}보물 더미를 감싸고 똬리를 틀었다.|あなたは{1}財宝を抱えてとぐろを巻いた。
+You feel extremely out of place.|你覺得極度格格不入。|你觉得极度格格不入。|극도로 어울리지 않는 곳에 있는 기분이다.|ひどく場違いな気がする。
+Males can't lay eggs!|雄性不能下蛋！|雄性不能下蛋！|수컷은 알을 낳을 수 없다!|雄は卵を産めない！
+You may think you are a platypus, but a male still can't lay eggs!|你也許以為自己是鴨嘴獸，但雄性還是不能下蛋！|你也许以为自己是鸭嘴兽，但雄性还是不能下蛋！|오리너구리라고 생각할지 모르지만, 수컷은 여전히 알을 낳을 수 없다!|カモノハシのつもりかもしれないが、雄はやはり卵を産めない！
+You lay an egg.|你下了一顆蛋。|你下了一颗蛋。|알을 낳았다.|卵を産んだ。
+You spawn an egg.|你產下了一顆卵。|你产下了一颗卵。|알을 산란했다.|卵を産み付けた。
+Your eye tingles...|你的眼睛一陣刺麻……|你的眼睛一阵刺麻……|눈이 따끔거린다...|目がちくちくする……
+Your eyes tingle...|你的眼睛一陣刺麻……|你的眼睛一阵刺麻……|눈이 따끔거린다...|目がちくちくする……
+Your {1:t} tingles...|你的{1}一陣刺麻……|你的{1}一阵刺麻……|{1}이(가) 따끔거린다...|{1}がちくちくする……
+Your {1:t} tingle...|你的{1}一陣刺麻……|你的{1}一阵刺麻……|{1}이(가) 따끔거린다...|{1}がちくちくする……
+a bad experience sitting on a throne|坐上王座的糟糕經驗|坐上王座的糟糕经验|왕좌에 앉았다가 겪은 끔찍한 일|玉座に座って味わったひどい体験
+acidic chair|酸性椅子|酸性椅子|산성 의자|酸の椅子
+cursed throne|受詛咒的王座|受诅咒的王座|저주받은 왕좌|呪われた玉座
+electric chair|電椅|电椅|전기의자|電気椅子
+You feel a malignant aura surround the magic-absorbing blade.|你感到一股惡毒的氣息包圍了這把吸收魔力的劍刃。|你感到一股恶毒的气息包围了这把吸收魔力的剑刃。|마력을 흡수하는 칼날을 사악한 기운이 감싸는 것이 느껴졌다.|魔力を吸う刃を邪悪な気配が包むのを感じた。
+You feel a malignant aura surround you.|你感到一股惡毒的氣息包圍了你。|你感到一股恶毒的气息包围了你。|사악한 기운이 당신을 감싸는 것이 느껴졌다.|邪悪な気配があなたを包むのを感じた。
+feel a malignant aura surround {1}.|感到一股惡毒的氣息包圍了{1}。|感到一股恶毒的气息包围了{1}。|사악한 기운이 {1}을(를) 감싸는 것이 느껴졌다.|邪悪な気配が{1}を包むのを感じた。
+the magic-absorbing blade|吸收魔力的劍刃|吸收魔力的剑刃|마력을 흡수하는 칼날|魔力を吸う刃
+has vanished|已經消失了|已经消失了|사라져 버렸다|消え去ってしまった
+You sit on the stairs.|你坐在樓梯上。|你坐在楼梯上。|계단에 앉았다.|階段に座った。
+You sit on the ladder.|你坐在梯子上。|你坐在梯子上。|사다리에 앉았다.|梯子に座った。
+You sit on the lava.|你坐在熔岩上。|你坐在熔岩上。|용암 위에 앉았다.|溶岩の上に座った。
+You sit on the drawbridge.|你坐在吊橋上。|你坐在吊桥上。|도개교 위에 앉았다.|跳ね橋の上に座った。
+You sit on the {1:t}.|你坐在{1}上。|你坐在{1}上。|{1} 위에 앉았다.|{1}の上に座った。
+sit on the {1:t}.|坐在{1}上。|坐在{1}上。|{1} 위에 앉았다.|{1}の上に座った。
+sitting in lava|坐在熔岩裡|坐在熔岩里|용암 속에 앉아 있다가|溶岩の中に座っていて
+sitting on an iron spike|坐在鐵刺上|坐在铁刺上|쇠 가시 위에 앉아 있다가|鉄のトゲの上に座っていて
+sitting on lava|坐在熔岩上|坐在熔岩上|용암 위에 앉아 있다가|溶岩の上に座っていて
+You tawt you taw a puttie tat!|你覺得你看到一隻小貓咪！|你觉得你看到一只小猫咪！|귀여운 야옹이를 본 것 가타!|かわいいにゃんこを見た気がしゅる！
+You thought you saw something!|你以為你看到了什麼！|你以为你看到了什么！|무언가를 본 것 같았다!|何かを見た気がした！
+tawt you taw a puttie tat|覺得你看到一隻小貓咪|觉得你看到一只小猫咪|귀여운 야옹이를 본 것 가타|かわいいにゃんこを見た気がしゅる
+thought you saw something|以為你看到了什麼|以为你看到了什么|무언가를 본 것 같았다|何かを見た気がした
+
+{1:t} won't offer his lap.|{1}不肯讓出他的膝蓋。|{1}不肯让出他的膝盖。|{1}은(는) 무릎을 내주지 않으려 한다.|{1}は膝を貸してくれない。
+{1:t} won't offer her lap.|{1}不肯讓出她的膝蓋。|{1}不肯让出她的膝盖。|{1}은(는) 무릎을 내주지 않으려 한다.|{1}は膝を貸してくれない。
+{1:t} won't offer its lap.|{1}不肯讓出牠的膝蓋。|{1}不肯让出它的膝盖。|{1}은(는) 무릎을 내주지 않으려 한다.|{1}は膝を貸してくれない。
+# --- steed.c: riding ---
+I think {1:t} would mind.|我想{1}會介意的。|我想{1}会介意的。|{1}이(가) 싫어할 것 같다.|{1}は嫌がると思う。
+You are unable to swing your leg over.|你無法把腿跨過去。|你无法把腿跨过去。|다리를 걸쳐 올릴 수 없다.|足を振り上げてまたがることができない。
+You are unable to swing your {1:t} over.|你無法把{1}跨過去。|你无法把{1}跨过去。|{1}을(를) 걸쳐 올릴 수 없다.|{1}を振り上げてまたがることができない。
+You aren't skilled enough to reach from {1:t}.|你的技術不夠，無法從{1}上搆到。|你的技术不够，无法从{1}上够到。|{1} 위에서 닿을 만큼 능숙하지 않다.|{1}の上から届くほど熟練していない。
+You can't mount {1:t} while he's trapped in {2:t}.|{1}被困在{2}裡時，你無法騎上他。|{1}被困在{2}里时，你无法骑上他。|{1}이(가) {2}에 갇혀 있는 동안에는 올라탈 수 없다.|{1}が{2}にはまっている間は乗れない。
+You can't mount {1:t} while she's trapped in {2:t}.|{1}被困在{2}裡時，你無法騎上她。|{1}被困在{2}里时，你无法骑上她。|{1}이(가) {2}에 갇혀 있는 동안에는 올라탈 수 없다.|{1}が{2}にはまっている間は乗れない。
+You can't mount {1:t} while it's trapped in {2:t}.|{1}被困在{2}裡時，你無法騎上牠。|{1}被困在{2}里时，你无法骑上它。|{1}이(가) {2}에 갇혀 있는 동안에는 올라탈 수 없다.|{1}が{2}にはまっている間は乗れない。
+You can't ride that creature while under {1:t}.|在{1}之下時，你無法騎那隻生物。|在{1}之下时，你无法骑那只生物。|{1} 아래에 있는 동안에는 그 생물을 탈 수 없다.|{1}の下にいる間はその生き物に乗れない。
+You can't. The saddle seems to be cursed.|你辦不到。鞍似乎受到了詛咒。|你办不到。鞍似乎受到了诅咒。|할 수 없다. 안장이 저주받은 것 같다.|できない。鞍は呪われているようだ。
+You can't. The saddle is cursed.|你辦不到。鞍受到了詛咒。|你办不到。鞍受到了诅咒。|할 수 없다. 안장이 저주받았다.|できない。鞍は呪われている。
+You are thrown off of {1:t}!|你被從{1}上甩了下來！|你被从{1}上甩了下来！|{1}에게서 내동댕이쳐졌다!|{1}から放り出された！
+You fall off of {1:t}!|你從{1}上摔了下來！|你从{1}上摔了下来！|{1}에게서 떨어졌다!|{1}から落ちた！
+You slide off of {1:t}!|你從{1}上滑了下來！|你从{1}上滑了下来！|{1}에게서 미끄러져 떨어졌다!|{1}から滑り落ちた！
+Your rusty armor is too stiff to be able to mount {1:t}.|你生鏽的盔甲太僵硬，騎不上{1}。|你生锈的盔甲太僵硬，骑不上{1}。|녹슨 갑옷이 너무 뻣뻣해서 {1}에 올라탈 수 없다.|錆びた鎧が硬すぎて{1}に乗れない。
+Your corroded armor is too stiff to be able to mount {1:t}.|你腐蝕的盔甲太僵硬，騎不上{1}。|你腐蚀的盔甲太僵硬，骑不上{1}。|부식된 갑옷이 너무 뻣뻣해서 {1}에 올라탈 수 없다.|腐食した鎧が硬すぎて{1}に乗れない。
+{1:t} resists and its leash comes off!|{1}抵抗了，牽繩也脫落了！|{1}抵抗了，牵绳也脱落了！|{1}이(가) 저항했고, 끈이 풀렸다!|{1}は抵抗し、引き綱が外れた！
+and its leash comes off|牽繩也脫落了|牵绳也脱落了|끈이 풀렸다|引き綱が外れた
+are thrown|被甩下|被甩下|내동댕이쳐졌다|放り出された
+attempting to ride {1:t}|試圖騎上{1}|试图骑上{1}|{1}을(를) 타려다|{1}に乗ろうとして
+attempting to saddle {1:t}|試圖給{1}裝鞍|试图给{1}装鞍|{1}에게 안장을 얹으려다|{1}に鞍をつけようとして
+riding accident|騎乘意外|骑乘意外|승마 사고|乗馬事故
+slipped while mounting {1:t}|騎上{1}時滑倒|骑上{1}时滑倒|{1}에 올라타다 미끄러져|{1}に乗ろうとして滑って
+
+# --- teleport.c: teleportation ---
+A mysterious force prevents you teleporting {1:t}!|一股神秘的力量阻止你傳送{1}！|一股神秘的力量阻止你传送{1}！|신비한 힘이 {1}을(를) 순간이동시키지 못하게 막았다!|謎の力が{1}のテレポートを妨げた！
+Suddenly, {1:t} falls into a hole.|突然，{1}掉進了一個洞。|突然，{1}掉进了一个洞。|갑자기 {1}이(가) 구멍에 빠졌다.|突然、{1}は穴に落ちた。
+Suddenly, {1:t} falls through a trap door.|突然，{1}從活板門掉了下去。|突然，{1}从活板门掉了下去。|갑자기 {1}이(가) 함정문 아래로 떨어졌다.|突然、{1}は落とし戸から落ちていった。
+Suddenly, {1:t} disappears out of sight.|突然，{1}從視線中消失了。|突然，{1}从视线中消失了。|갑자기 {1}이(가) 시야에서 사라졌다.|突然、{1}は視界から消えた。
+falls into a hole|掉進了一個洞|掉进了一个洞|구멍에 빠졌다|穴に落ちた
+falls through a trap door|從活板門掉了下去|从活板门掉了下去|함정문 아래로 떨어졌다|落とし戸から落ちていった
+disappears out of sight|從視線中消失了|从视线中消失了|시야에서 사라졌다|視界から消えた
+Where do you want to be teleported?|你想被傳送到哪裡？|你想被传送到哪里？|어디로 순간이동하겠습니까?|どこへテレポートしますか？
+Where do you and {1:t} want to be teleported?|你和{1}想被傳送到哪裡？|你和{1}想被传送到哪里？|당신과 {1}은(는) 어디로 순간이동하겠습니까?|あなたと{1}はどこへテレポートしますか？
+Where do {1} want to be teleported?|{1}想被傳送到哪裡？|{1}想被传送到哪里？|{1}은(는) 어디로 순간이동하겠습니까?|{1}はどこへテレポートしますか？
+To what level do you want to teleport?|你想傳送到哪一層？|你想传送到哪一层？|몇 층으로 순간이동하겠습니까?|どの階層へテレポートしますか？
+[type a number or name]|［輸入數字或名稱］|［输入数字或名称］|[숫자나 이름을 입력]|［数字か名前を入力］
+[type a number, name, or ? for a menu]|［輸入數字、名稱，或輸入 ? 開啟選單］|［输入数字、名称，或输入 ? 打开菜单］|[숫자나 이름을 입력하거나, ?로 메뉴 표시]|［数字か名前を入力、? でメニュー］
+You are no longer inside {1:t}!|你不再在{1}體內了！|你不再在{1}体内了！|더 이상 {1} 안에 있지 않다!|もう{1}の中にはいない！
+You briefly feel oriented.|你短暫地覺得方向感十足。|你短暂地觉得方向感十足。|잠시 방향 감각이 또렷해졌다.|一瞬、方向感覚がはっきりした。
+You briefly feel centered.|你短暫地覺得心神安定。|你短暂地觉得心神安定。|잠시 마음이 차분해졌다.|一瞬、心が落ち着いた。
+You feel dizzier.|你覺得更暈了。|你觉得更晕了。|더 어지러워졌다.|さらにめまいがした。
+You feel slightly dizzy.|你覺得有點頭暈。|你觉得有点头晕。|약간 어지럽다.|少しめまいがする。
+You feel even more disoriented.|你覺得更加暈頭轉向了。|你觉得更加晕头转向了。|방향 감각을 더욱 잃었다.|ますます方向感覚を失った。
+You feel {1}disoriented.|你覺得{1}暈頭轉向。|你觉得{1}晕头转向。|{1}방향 감각을 잃었다.|{1}方向感覚を失った。
+You materialize in {1} location!|你在{1}位置重新現形了！|你在{1}位置重新现形了！|{1} 장소에 다시 나타났다!|{1}場所に実体化した！
+You materialize on a different level!|你在另一層重新現形了！|你在另一层重新现形了！|다른 층에 다시 나타났다!|別の階層に実体化した！
+the same|同一個|同一个|같은|同じ
+a different|另一個|另一个|다른|別の
+You step onto a level teleport trap!|你踩上了一個層傳送陷阱！|你踩上了一个层传送陷阱！|층간 순간이동 함정을 밟았다!|階層テレポートの罠を踏んだ！
+You fly onto a level teleport trap!|你飛到了一個層傳送陷阱上！|你飞到了一个层传送陷阱上！|층간 순간이동 함정 위로 날아들었다!|階層テレポートの罠の上に飛び込んだ！
+You float onto a level teleport trap!|你飄到了一個層傳送陷阱上！|你飘到了一个层传送陷阱上！|층간 순간이동 함정 위로 떠 들어갔다!|階層テレポートの罠の上に漂い込んだ！
+You slither onto a level teleport trap!|你滑到了一個層傳送陷阱上！|你滑到了一个层传送陷阱上！|층간 순간이동 함정 위로 미끄러져 들어갔다!|階層テレポートの罠の上に這い込んだ！
+You crawl onto a level teleport trap!|你爬到了一個層傳送陷阱上！|你爬到了一个层传送陷阱上！|층간 순간이동 함정 위로 기어 들어갔다!|階層テレポートの罠の上に這い込んだ！
+You enter a level teleport trap!|你進入了一個層傳送陷阱！|你进入了一个层传送陷阱！|층간 순간이동 함정에 들어갔다!|階層テレポートの罠に入った！
+You scream in agony as your body begins to warp...|你痛苦地尖叫，身體開始扭曲……|你痛苦地尖叫，身体开始扭曲……|몸이 뒤틀리기 시작하자 고통에 비명을 질렀다...|体がねじれ始め、あなたは苦悶の叫びを上げた……
+You writhe in agony as your body begins to warp...|你痛苦地扭動，身體開始扭曲……|你痛苦地扭动，身体开始扭曲……|몸이 뒤틀리기 시작하자 고통에 몸부림쳤다...|体がねじれ始め、あなたは苦悶にのたうった……
+You jump onto the teleportation trap.|你跳到了傳送陷阱上。|你跳到了传送陷阱上。|순간이동 함정 위로 뛰어올랐다.|テレポートの罠の上に跳び乗った。
+You fly onto the teleportation trap.|你飛到了傳送陷阱上。|你飞到了传送陷阱上。|순간이동 함정 위로 날아들었다.|テレポートの罠の上に飛び込んだ。
+You float onto the teleportation trap.|你飄到了傳送陷阱上。|你飘到了传送陷阱上。|순간이동 함정 위로 떠 들어갔다.|テレポートの罠の上に漂い込んだ。
+Your body rematerializes, and you gather up all your possessions.|你的身體重新現形了，你收拾好了所有的隨身物品。|你的身体重新现形了，你收拾好了所有的随身物品。|몸이 다시 실체화되었고, 당신은 소지품을 모두 챙겼다.|体が再び実体化し、あなたは持ち物をすべて拾い集めた。
+Your body rematerializes{1}.|你的身體重新現形了{1}。|你的身体重新现形了{1}。|몸이 다시 실체화되었다{1}.|体が再び実体化した{1}。
+, and you gather up all your possessions|，你收拾好了所有的隨身物品|，你收拾好了所有的随身物品|, 그리고 소지품을 모두 챙겼다|、持ち物をすべて拾い集めた
+Your concentration falters from carrying so much.|你帶的東西太多，精神無法集中。|你带的东西太多，精神无法集中。|너무 많은 짐을 지고 있어서 집중력이 흐트러졌다.|荷物が多すぎて集中が乱れた。
+You can't cast that spell.|你無法施放那個法術。|你无法施放那个法术。|그 주문을 외울 수 없다.|その呪文は唱えられない。
+You are not able to teleport at will.|你無法隨意傳送。|你无法随意传送。|마음대로 순간이동할 수 없다.|意のままにテレポートすることはできない。
+You are too weak from hunger for a teleport spell.|你餓得太虛弱，無法施放傳送法術。|你饿得太虚弱，无法施放传送法术。|배가 고파 너무 허약해서 순간이동 주문을 외울 수 없다.|空腹で弱りすぎていてテレポートの呪文を唱えられない。
+You are too weak from hunger to teleport.|你餓得太虛弱，無法傳送。|你饿得太虚弱，无法传送。|배가 고파 너무 허약해서 순간이동할 수 없다.|空腹で弱りすぎていてテレポートできない。
+You lack the strength for a teleport spell.|你缺乏施放傳送法術的力氣。|你缺乏施放传送法术的力气。|순간이동 주문을 외울 힘이 부족하다.|テレポートの呪文を唱える力が足りない。
+You lack the strength to teleport.|你缺乏傳送的力氣。|你缺乏传送的力气。|순간이동할 힘이 부족하다.|テレポートする力が足りない。
+You lack the energy for a teleport spell.|你缺乏施放傳送法術的魔力。|你缺乏施放传送法术的魔力。|순간이동 주문을 외울 마력이 부족하다.|テレポートの呪文を唱える魔力が足りない。
+You lack the energy to teleport.|你缺乏傳送的魔力。|你缺乏传送的魔力。|순간이동할 마력이 부족하다.|テレポートする魔力が足りない。
+are not able to teleport at will|無法隨意傳送|无法随意传送|마음대로 순간이동할 수 없다|意のままにテレポートできない
+are too weak from hunger|餓得太虛弱|饿得太虚弱|배가 고파 너무 허약하다|空腹で弱りすぎている
+can't cast that spell|無法施放那個法術|无法施放那个法术|그 주문을 외울 수 없다|その呪文は唱えられない
+don't know that spell|不會那個法術|不会那个法术|그 주문을 모른다|その呪文を知らない
+lack the energy|缺乏魔力|缺乏魔力|마력이 부족하다|魔力が足りない
+lack the strength|缺乏力氣|缺乏力气|힘이 부족하다|力が足りない
+for a teleport spell|施放傳送法術|施放传送法术|순간이동 주문을 위해|テレポートの呪文には
+to teleport|傳送|传送|순간이동하기에|テレポートするには
+You can't get there from here.|你從這裡到不了那裡。|你从这里到不了那里。|여기서는 그곳에 갈 수 없다.|ここからはそこへ行けない。
+You can't get there from anywhere.|你從哪裡都到不了那裡。|你从哪里都到不了那里。|어디서도 그곳에 갈 수 없다.|どこからもそこへは行けない。
+get there from {1}.|從{1}到那裡。|从{1}到那里。|{1}에서 그곳에 가다.|{1}からそこへ行く。
+You float gently down to earth.|你輕輕地飄落到地面。|你轻轻地飘落到地面。|천천히 땅으로 내려앉았다.|ゆっくりと地上へ降り立った。
+You fly down to the ground.|你飛降到地面。|你飞降到地面。|땅으로 날아 내려갔다.|地面へ飛び降りた。
+You find yourself back on the surface.|你發現自己回到了地面上。|你发现自己回到了地面上。|정신을 차려 보니 지상으로 돌아와 있었다.|気がつくと地上に戻っていた。
+float gently down to earth|輕輕地飄落到地面|轻轻地飘落到地面|천천히 땅으로 내려앉다|ゆっくりと地上へ降り立つ
+fly down to the ground|飛降到地面|飞降到地面|땅으로 날아 내려가다|地面へ飛び降りる
+find yourself back on the surface|發現自己回到了地面上|发现自己回到了地面上|지상으로 돌아와 있다|地上に戻っている
+committed suicide|自殺|自杀|자살했다|自殺した
+went to heaven prematurely|過早升天|过早升天|너무 일찍 천국에 갔다|早々と天国へ行った
+teleported out of the dungeon and fell to his death|傳送出地城後摔死|传送出地城后摔死|던전 밖으로 순간이동해 떨어져 죽었다|ダンジョンの外へテレポートして墜落死した
+teleported out of the dungeon and fell to her death|傳送出地城後摔死|传送出地城后摔死|던전 밖으로 순간이동해 떨어져 죽었다|ダンジョンの外へテレポートして墜落死した
+{1:t} vanishes and reappears.|{1}消失後又重新出現了。|{1}消失后又重新出现了。|{1}이(가) 사라졌다가 다시 나타났다.|{1}は消えて、また現れた。
+{1:t} vanishes and reappears next to you.|{1}消失後又在你身旁出現了。|{1}消失后又在你身旁出现了。|{1}이(가) 사라졌다가 당신 옆에 다시 나타났다.|{1}は消えて、あなたの隣に現れた。
+{1:t} vanishes and reappears close by.|{1}消失後又在附近出現了。|{1}消失后又在附近出现了。|{1}이(가) 사라졌다가 가까이에 다시 나타났다.|{1}は消えて、近くに現れた。
+{1:t} vanishes and reappears closer to you.|{1}消失後又在離你更近處出現了。|{1}消失后又在离你更近处出现了。|{1}이(가) 사라졌다가 더 가까이에 다시 나타났다.|{1}は消えて、より近くに現れた。
+{1:t} vanishes and reappears farther away.|{1}消失後又在更遠處出現了。|{1}消失后又在更远处出现了。|{1}이(가) 사라졌다가 더 멀리에 다시 나타났다.|{1}は消えて、より遠くに現れた。
+closer to you|離你更近|离你更近|더 가까이|より近くに
+farther away|更遠|更远|더 멀리|より遠くに
+{1:t} appears next to you!|{1}出現在你身旁！|{1}出现在你身旁！|{1}이(가) 당신 옆에 나타났다!|{1}があなたの隣に現れた！
+{1:t} appears close by!|{1}出現在附近！|{1}出现在附近！|{1}이(가) 가까이에 나타났다!|{1}が近くに現れた！
+{1:t} suddenly appears next to you!|{1}突然出現在你身旁！|{1}突然出现在你身旁！|{1}이(가) 갑자기 당신 옆에 나타났다!|{1}が突然あなたの隣に現れた！
+{1:t} suddenly appears close by!|{1}突然出現在附近！|{1}突然出现在附近！|{1}이(가) 갑자기 가까이에 나타났다!|{1}が突然近くに現れた！
+{1:t} arrives!|{1}來了！|{1}来了！|{1}이(가) 왔다!|{1}がやって来た！
+{1:t} arrives next to you!|{1}來到你身旁！|{1}来到你身旁！|{1}이(가) 당신 옆에 왔다!|{1}があなたの隣にやって来た！
+{1:t} arrives close by!|{1}來到附近！|{1}来到附近！|{1}이(가) 가까이에 왔다!|{1}が近くにやって来た！
+{1:t} suddenly arrives!|{1}突然來了！|{1}突然来了！|{1}이(가) 갑자기 왔다!|{1}が突然やって来た！
+
+# --- vault.c: the vault guard ---
+"Hey! Who left that {1:t} in here?"|「喂！是誰把那個{1}留在這裡的？」|“喂！是谁把那个{1}留在这里的？”|"이봐! 누가 여기에 {1}을(를) 두고 간 거야?"|「おい！ 誰がこんなところに{1}を置いていった？」
+"How dare you consume that gold, scoundrel!"|「你竟敢吞掉那些金子，惡棍！」|“你竟敢吞掉那些金子，恶棍！”|"감히 그 금을 먹어 치우다니, 이 악당아!"|「よくもその金を食らったな、悪党め！」
+"How dare you destroy that gold, scoundrel!"|「你竟敢毀掉那些金子，惡棍！」|“你竟敢毁掉那些金子，恶棍！”|"감히 그 금을 없애 버리다니, 이 악당아!"|「よくもその金を壊したな、悪党め！」
+"How dare you {1} that gold, scoundrel!"|「你竟敢{1}那些金子，惡棍！」|“你竟敢{1}那些金子，恶棍！”|"감히 그 금을 {1}, 이 악당아!"|「よくもその金を{1}、悪党め！」
+"I repeat, follow me!"|「我再說一次，跟我來！」|“我再说一次，跟我来！”|"다시 말하지만, 따라오시오!"|「繰り返す、ついて来い！」
+"I repeat, drop that gold and follow me!"|「我再說一次，放下那些金子跟我來！」|“我再说一次，放下那些金子跟我来！”|"다시 말하지만, 그 금을 내려놓고 따라오시오!"|「繰り返す、その金を置いてついて来い！」
+"I repeat, drop that hidden gold and follow me!"|「我再說一次，放下你藏著的金子跟我來！」|“我再说一次，放下你藏着的金子跟我来！”|"다시 말하지만, 숨긴 금을 내려놓고 따라오시오!"|「繰り返す、隠した金を置いてついて来い！」
+"I repeat, {1}"|「我再說一次，{1}」|“我再说一次，{1}”|"다시 말하지만, {1}"|「繰り返す、{1}」
+"Drop that gold and follow me!"|「放下那些金子跟我來！」|“放下那些金子跟我来！”|"그 금을 내려놓고 따라오시오!"|「その金を置いてついて来い！」
+"Drop that hidden gold and follow me!"|「放下你藏著的金子跟我來！」|“放下你藏着的金子跟我来！”|"숨긴 금을 내려놓고 따라오시오!"|「隠した金を置いてついて来い！」
+"Follow me!"|「跟我來！」|“跟我来！”|"따라오시오!"|「ついて来い！」
+drop that gold and|放下那些金子|放下那些金子|그 금을 내려놓고|その金を置いて
+drop that hidden gold and|放下你藏著的金子|放下你藏着的金子|숨긴 금을 내려놓고|隠した金を置いて
+To Croesus: here's the gold recovered from {1} the {2:t}.|致克羅伊斯：這是從{2}{1}身上追回的金子。|致克罗伊斯：这是从{2}{1}身上追回的金子。|크로이소스님께: {2} {1}에게서 되찾은 금입니다.|クロイソス様へ：{2}の{1}から取り戻した金です。
+You are confronted by {1:t}.|你被{1}攔住了。|你被{1}拦住了。|{1}이(가) 당신을 가로막았다.|{1}に立ちはだかられた。
+Your {1:d} zorkmid goes into the Magic Memory Vault.|你的 {1} 枚佐克幣進入了魔法記憶金庫。|你的 {1} 枚佐克币进入了魔法记忆金库。|당신의 {1} 조크미드가 마법 기억 금고로 들어갔다.|あなたの {1} ゾークミドは魔法記憶金庫に収められた。
+Your {1:d} zorkmids goes into the Magic Memory Vault.|你的 {1} 枚佐克幣進入了魔法記憶金庫。|你的 {1} 枚佐克币进入了魔法记忆金库。|당신의 {1} 조크미드가 마법 기억 금고로 들어갔다.|あなたの {1} ゾークミドは魔法記憶金庫に収められた。
+the shrill sound of a guard's whistle|守衛刺耳的哨音|守卫刺耳的哨音|경비병의 날카로운 호루라기 소리|衛兵の甲高い笛の音
+angry shouting|憤怒的叫喊|愤怒的叫喊|성난 고함 소리|怒鳴り声
+You hear angry shouting.|你聽到憤怒的叫喊聲。|你听到愤怒的叫喊声。|성난 고함 소리가 들렸다.|怒鳴り声が聞こえた。
+{1:t} doesn't recognize you.|{1}不認得你。|{1}不认得你。|{1}은(는) 당신을 알아보지 못했다.|{1}はあなたに気づかない。
+{1:t} doesn't appear to recognize you.|{1}似乎不認得你。|{1}似乎不认得你。|{1}은(는) 당신을 알아보지 못하는 것 같다.|{1}はあなたに気づいていないようだ。
+{1:t} glares at you.|{1}瞪著你。|{1}瞪着你。|{1}이(가) 당신을 노려보았다.|{1}はあなたをにらみつけた。
+{1:t} glares at your stuff.|{1}瞪著你的東西。|{1}瞪着你的东西。|{1}이(가) 당신의 소지품을 노려보았다.|{1}はあなたの持ち物をにらみつけた。
+{1:t} holds out his palm and beckons with his other hand.|{1}伸出一隻手掌，用另一隻手向你招手。|{1}伸出一只手掌，用另一只手向你招手。|{1}이(가) 한 손바닥을 내밀고 다른 손으로 손짓했다.|{1}は片方の手のひらを差し出し、もう一方の手で手招きした。
+{1:t} holds out her palm and beckons with her other hand.|{1}伸出一隻手掌，用另一隻手向你招手。|{1}伸出一只手掌，用另一只手向你招手。|{1}이(가) 한 손바닥을 내밀고 다른 손으로 손짓했다.|{1}は片方の手のひらを差し出し、もう一方の手で手招きした。
+{1:t} holds out his palm demandingly!|{1}伸出手掌討要！|{1}伸出手掌讨要！|{1}이(가) 내놓으라는 듯 손바닥을 내밀었다!|{1}は催促するように手のひらを差し出した！
+{1:t} holds out her palm demandingly!|{1}伸出手掌討要！|{1}伸出手掌讨要！|{1}이(가) 내놓으라는 듯 손바닥을 내밀었다!|{1}は催促するように手のひらを差し出した！
+{1:t} rubs his hands with enraged delight!|{1}帶著憤怒的喜悅搓著雙手！|{1}带着愤怒的喜悦搓着双手！|{1}이(가) 분노에 찬 기쁨으로 두 손을 비볐다!|{1}は怒りに満ちた喜びで両手をこすり合わせた！
+{1:t} rubs her hands with enraged delight!|{1}帶著憤怒的喜悅搓著雙手！|{1}带着愤怒的喜悦搓着双手！|{1}이(가) 분노에 찬 기쁨으로 두 손을 비볐다!|{1}は怒りに満ちた喜びで両手をこすり合わせた！
+You see a boulder shatter.|你看到一塊巨石碎裂了。|你看到一块巨石碎裂了。|바위 하나가 산산조각 나는 것이 보였다.|大岩が砕けるのが見えた。
+You see boulders shatter.|你看到巨石碎裂了。|你看到巨石碎裂了。|바위들이 산산조각 나는 것이 보였다.|大岩が砕けるのが見えた。
+You hear a boulder shatter.|你聽到一塊巨石碎裂的聲音。|你听到一块巨石碎裂的声音。|바위 하나가 산산조각 나는 소리가 들렸다.|大岩が砕ける音が聞こえた。
+You hear boulders shatter.|你聽到巨石碎裂的聲音。|你听到巨石碎裂的声音。|바위들이 산산조각 나는 소리가 들렸다.|大岩が砕ける音が聞こえた。
+{1:t} stomps.|{1}跺了跺腳。|{1}跺了跺脚。|{1}이(가) 발을 굴렀다.|{1}は地団駄を踏んだ。
+{1:t} stomps and beckons.|{1}跺了跺腳，向你招手。|{1}跺了跺脚，向你招手。|{1}이(가) 발을 구르며 손짓했다.|{1}は地団駄を踏んで手招きした。
+{1:t} picks up the gold from beneath you.|{1}從你腳下撿起了金子。|{1}从你脚下捡起了金子。|{1}이(가) 당신 발밑에서 금을 주웠다.|{1}はあなたの足元から金を拾い上げた。
+{1:t} calms down and picks up the gold.|{1}冷靜下來，撿起了金子。|{1}冷静下来，捡起了金子。|{1}이(가) 진정하고 금을 주웠다.|{1}は落ち着いて金を拾い上げた。
+{1:t} calms down and picks up the gold from beneath you.|{1}冷靜下來，從你腳下撿起了金子。|{1}冷静下来，从你脚下捡起了金子。|{1}이(가) 진정하고 당신 발밑에서 금을 주웠다.|{1}は落ち着いて、あなたの足元から金を拾い上げた。
+from beneath you|從你腳下|从你脚下|당신 발밑에서|あなたの足元から
+calms down and|冷靜下來|冷静下来|진정하고|落ち着いて
+and beckons|並招手|并招手|손짓하며|手招きして
+
+# --- priest.c: temples and priests ---
+A nearby voice|附近的一個聲音|附近的一个声音|근처의 목소리|近くの声
+A nearby voice intones:|附近的一個聲音吟誦道：|附近的一个声音吟诵道：|근처의 목소리가 읊조렸다:|近くの声が唱えた：
+A shiver runs down your spine.|一股寒意竄下你的脊背。|一股寒意窜下你的脊背。|등골이 오싹했다.|背筋に震えが走った。
+A shiver runs down your {1:t}.|一股寒意竄下你的{1}。|一股寒意窜下你的{1}。|{1}이(가) 오싹했다.|{1}に震えが走った。
+An enormous ghost appears next to you!|一個巨大的鬼魂出現在你身旁！|一个巨大的鬼魂出现在你身旁！|거대한 유령이 당신 옆에 나타났다!|巨大な幽霊があなたの隣に現れた！
+A ghost appears next to you!|一個鬼魂出現在你身旁！|一个鬼魂出现在你身旁！|유령이 당신 옆에 나타났다!|幽霊があなたの隣に現れた！
+A ghost appears next to you.|一個鬼魂出現在你身旁。|一个鬼魂出现在你身旁。|유령이 당신 옆에 나타났다.|幽霊があなたの隣に現れた。
+Be gone!|滾開！|滚开！|썩 꺼져라!|消え失せろ！
+How much will you offer (suggested: {1:d} or {2:d})?|你要奉獻多少？（建議：{1} 或 {2}）|你要奉献多少？（建议：{1} 或 {2}）|얼마를 바치겠습니까? (권장: {1} 또는 {2})|いくら寄進しますか？（目安：{1} か {2}）
+Infidel, you have entered Moloch's Sanctum!|異教徒，你已踏入摩洛的聖所！|异教徒，你已踏入摩洛的圣所！|이교도여, 너는 몰록의 성소에 들어왔도다!|不信心者め、モロクの聖域に踏み込んだな！
+Pilgrim, I would speak no longer with thee.|朝聖者，我不願再與你交談。|朝圣者，我不愿再与你交谈。|순례자여, 나는 더 이상 그대와 말하지 않으리라.|巡礼者よ、もはや汝と語ることはない。
+Pilgrim, you enter a sacred place!|朝聖者，你踏入了一處神聖之地！|朝圣者，你踏入了一处神圣之地！|순례자여, 그대는 신성한 곳에 들어섰도다!|巡礼者よ、汝は聖なる地に入った！
+Pilgrim, you enter a desecrated place!|朝聖者，你踏入了一處遭褻瀆之地！|朝圣者，你踏入了一处遭亵渎之地！|순례자여, 그대는 더럽혀진 곳에 들어섰도다!|巡礼者よ、汝は穢された地に入った！
+"Pilgrim, you enter a sacred place!"|「朝聖者，你踏入了一處神聖之地！」|“朝圣者，你踏入了一处神圣之地！”|"순례자여, 그대는 신성한 곳에 들어섰도다!"|「巡礼者よ、汝は聖なる地に入った！」
+"Pilgrim, you enter a desecrated place!"|「朝聖者，你踏入了一處遭褻瀆之地！」|“朝圣者，你踏入了一处遭亵渎之地！”|"순례자여, 그대는 더럽혀진 곳에 들어섰도다!"|「巡礼者よ、汝は穢された地に入った！」
+"Infidel, you have entered Moloch's Sanctum!"|「異教徒，你已踏入摩洛的聖所！」|“异教徒，你已踏入摩洛的圣所！”|"이교도여, 너는 몰록의 성소에 들어왔도다!"|「不信心者め、モロクの聖域に踏み込んだな！」
+"Be gone!"|「滾開！」|“滚开！”|"썩 꺼져라!"|「消え失せろ！」
+"You desecrate this place by your presence!"|「你的存在玷污了此地！」|“你的存在玷污了此地！”|"너의 존재가 이곳을 더럽히는구나!"|「汝の存在がこの地を穢している！」
+Pilgrim, you enter a {1} place!|朝聖者，你踏入了一處{1}之地！|朝圣者，你踏入了一处{1}之地！|순례자여, 그대는 {1} 곳에 들어섰도다!|巡礼者よ、汝は{1}地に入った！
+Talk? Here is what I have to say!|說話？這就是我要說的！|说话？这就是我要说的！|대화? 내가 할 말은 이거다!|話だと？ 言いたいことはこれだ！
+"Talk? Here is what I have to say!"|「說話？這就是我要說的！」|“说话？这就是我要说的！”|"대화? 내가 할 말은 이거다!"|「話だと？ 言いたいことはこれだ！」
+Thou wouldst have words, eh? I'll give thee a word or two!|你想說話，是嗎？我就給你一兩句！|你想说话，是吗？我就给你一两句！|말을 하고 싶다고? 몇 마디 해 주지!|言葉が欲しいのか？ ひとつふたつくれてやろう！
+"Thou wouldst have words, eh? I'll give thee a word or two!"|「你想說話，是嗎？我就給你一兩句！」|“你想说话，是吗？我就给你一两句！”|"말을 하고 싶다고? 몇 마디 해 주지!"|「言葉が欲しいのか？ ひとつふたつくれてやろう！」
+You desecrate this place by your presence!|你的存在玷污了此地！|你的存在玷污了此地！|너의 존재가 이곳을 더럽히는구나!|汝の存在がこの地を穢している！
+Your displaced image doesn't fool {1:t}!|你的幻影騙不了{1}！|你的幻影骗不了{1}！|당신의 환영은 {1}을(를) 속이지 못했다!|あなたの幻影は{1}を欺けなかった！
+being terrified of a ghost|被鬼魂嚇壞|被鬼魂吓坏|유령에게 겁에 질려|幽霊に怯えて
+You experience a sense of peace.|你感受到一股平靜。|你感受到一股平静。|평온함을 느꼈다.|安らぎを感じた。
+You experience an unusual sense of peace.|你感受到一股不尋常的平靜。|你感受到一股不寻常的平静。|색다른 평온함을 느꼈다.|ただならぬ安らぎを感じた。
+experience {1} sense of peace.|感受到{1}平靜。|感受到{1}平静。|{1} 평온함을 느꼈다.|{1}安らぎを感じた。
+an unusual|不尋常的|不寻常的|색다른|ただならぬ
+You have a forbidding feeling...|你有一種不祥的感覺……|你有一种不祥的感觉……|불길한 느낌이 든다...|不吉な感じがする……
+You have a strange forbidding feeling...|你有一種奇怪的不祥感覺……|你有一种奇怪的不祥感觉……|이상하게 불길한 느낌이 든다...|妙に不吉な感じがする……
+have a{1} forbidding feeling...|有一種{1}不祥的感覺……|有一种{1}不祥的感觉……|{1} 불길한 느낌이 든다...|{1}不吉な感じがする……
+{1:t} asks you for a contribution for the temple (base {2:d}).|{1}請你為神殿捐獻（基準 {2}）。|{1}请你为神殿捐献（基准 {2}）。|{1}이(가) 신전에 헌금을 청했다 (기준 {2}).|{1}は神殿への寄進を求めた（基準 {2}）。
+{1:t} breaks out of his reverie!|{1}從冥想中驚醒！|{1}从冥想中惊醒！|{1}이(가) 몽상에서 깨어났다!|{1}は瞑想から我に返った！
+{1:t} breaks out of her reverie!|{1}從冥想中驚醒！|{1}从冥想中惊醒！|{1}이(가) 몽상에서 깨어났다!|{1}は瞑想から我に返った！
+{1:t} breaks out of its reverie!|{1}從冥想中驚醒！|{1}从冥想中惊醒！|{1}이(가) 몽상에서 깨어났다!|{1}は瞑想から我に返った！
+{1:t} gives you one bit for an ale.|{1}給了你一枚銅板去買杯麥酒。|{1}给了你一枚铜板去买杯麦酒。|{1}이(가) 맥주 한잔하라며 한 푼을 주었다.|{1}はエール代に一銭くれた。
+{1:t} gives you two bits for an ale.|{1}給了你兩枚銅板去買杯麥酒。|{1}给了你两枚铜板去买杯麦酒。|{1}이(가) 맥주 한잔하라며 두 푼을 주었다.|{1}はエール代に二銭くれた。
+{1:t} voice booms: "How darest thou harm my servant!"|{1}的聲音轟然響起：「你竟敢傷害我的僕人！」|{1}的声音轰然响起：“你竟敢伤害我的仆人！”|{1}의 목소리가 울려 퍼졌다: "감히 나의 종을 해치다니!"|{1}の声が轟いた：「よくも我が僕を傷つけたな！」
+
+# --- spell.c: spellbooks and casting ---
+As you read the book, it radiates explosive energy in your face!|當你閱讀這本書時，它在你臉上釋放出爆炸性的能量！|当你阅读这本书时，它在你脸上释放出爆炸性的能量！|책을 읽자 책이 당신 얼굴에 폭발적인 에너지를 내뿜었다!|本を読んでいると、本があなたの顔面に爆発的なエネルギーを放った！
+The book radiates explosive energy, but you are unharmed!|這本書釋放出爆炸性的能量，但你毫髮無傷！|这本书释放出爆炸性的能量，但你毫发无伤！|책이 폭발적인 에너지를 내뿜었지만, 당신은 무사했다!|本は爆発的なエネルギーを放ったが、あなたは無傷だった！
+radiates explosive energy|釋放出爆炸性的能量|释放出爆炸性的能量|폭발적인 에너지를 내뿜었다|爆発的なエネルギーを放った
+The Book seems to be ignoring you!|這本書似乎對你視而不見！|这本书似乎对你视而不见！|책이 당신을 무시하는 것 같다!|本はあなたを無視しているようだ！
+The runes appear scrambled. You can't read them!|符文看起來亂七八糟。你讀不懂！|符文看起来乱七八糟。你读不懂！|룬 문자가 뒤죽박죽이다. 읽을 수 없다!|ルーンがごちゃごちゃだ。読めない！
+Book seems to be ignoring you|書似乎對你視而不見|书似乎对你视而不见|책이 당신을 무시하는 것 같다|本はあなたを無視しているようだ
+runes appear scrambled. You can't read them|符文看起來亂七八糟。你讀不懂|符文看起来乱七八糟。你读不懂|룬 문자가 뒤죽박죽이다. 읽을 수 없다|ルーンがごちゃごちゃだ。読めない
+Choose which spell to cast|選擇要施放的法術|选择要施放的法术|외울 주문을 고르세요|唱える呪文を選んでください
+Currently known spells|目前已知的法術|目前已知的法术|현재 알고 있는 주문|現在覚えている呪文
+Reordering spells; swap '{1}' with|重新排序法術；將「{1}」與|重新排序法术；将“{1}”与|주문 순서 변경; '{1}'와(과) 교환할 주문|呪文の並べ替え：'{1}' と入れ替える呪文
+The slime disappears!|黏液消失了！|黏液消失了！|점액이 사라졌다!|粘液が消えた！
+The air around you begins to shimmer with a golden haze.|你周圍的空氣開始閃耀著金色的薄霧。|你周围的空气开始闪耀着金色的薄雾。|주변 공기가 황금빛 안개로 일렁이기 시작했다.|周囲の空気が金色のもやで揺らめき始めた。
+The water around you begins to shimmer with a golden haze.|你周圍的水開始閃耀著金色的薄霧。|你周围的水开始闪耀着金色的薄雾。|주변 물이 황금빛 안개로 일렁이기 시작했다.|周囲の水が金色のもやで揺らめき始めた。
+The stone around you begins to shimmer with a golden haze.|你周圍的岩石開始閃耀著金色的薄霧。|你周围的岩石开始闪耀着金色的薄雾。|주변 바위가 황금빛 안개로 일렁이기 시작했다.|周囲の岩が金色のもやで揺らめき始めた。
+The vegetation around you begins to shimmer with a golden haze.|你周圍的植物開始閃耀著金色的薄霧。|你周围的植物开始闪耀着金色的薄雾。|주변 초목이 황금빛 안개로 일렁이기 시작했다.|周囲の草木が金色のもやで揺らめき始めた。
+The cloud around you begins to shimmer with a golden haze.|你周圍的雲開始閃耀著金色的薄霧。|你周围的云开始闪耀着金色的薄雾。|주변 구름이 황금빛 안개로 일렁이기 시작했다.|周囲の雲が金色のもやで揺らめき始めた。
+The {1:t} around you begins to shimmer with {2:t} haze.|你周圍的{1}開始閃耀著{2}薄霧。|你周围的{1}开始闪耀着{2}薄雾。|주변 {1}이(가) {2} 안개로 일렁이기 시작했다.|周囲の{1}が{2}もやで揺らめき始めた。
+The golden haze around you becomes more dense.|你周圍的金色薄霧變得更濃了。|你周围的金色薄雾变得更浓了。|주변의 황금빛 안개가 더 짙어졌다.|周囲の金色のもやが濃くなった。
+The {1:t} haze around you becomes more dense.|你周圍的{1}薄霧變得更濃了。|你周围的{1}薄雾变得更浓了。|주변의 {1} 안개가 더 짙어졌다.|周囲の{1}もやが濃くなった。
+This spellbook is difficult to comprehend. Continue?|這本法術書很難理解。要繼續嗎？|这本法术书很难理解。要继续吗？|이 마법서는 이해하기 어렵다. 계속하겠습니까?|この魔法書は理解するのが難しい。続けますか？
+This spellbook is very difficult to comprehend. Continue?|這本法術書非常難理解。要繼續嗎？|这本法术书非常难理解。要继续吗？|이 마법서는 이해하기 매우 어렵다. 계속하겠습니까?|この魔法書は理解するのがとても難しい。続けますか？
+This spellbook is {1}difficult to comprehend. Continue?|這本法術書{1}難理解。要繼續嗎？|这本法术书{1}难理解。要继续吗？|이 마법서는 이해하기 {1}어렵다. 계속하겠습니까?|この魔法書は理解するのが{1}難しい。続けますか？
+You are no longer ill.|你不再生病了。|你不再生病了。|더 이상 아프지 않다.|もう病気ではない。
+You are not ill.|你沒有生病。|你没有生病。|아프지 않다.|病気ではない。
+You are {1} ill.|你{1}生病。|你{1}生病。|{1} 아프다.|{1}病気だ。
+You begin to memorize the runes.|你開始記誦符文。|你开始记诵符文。|룬 문자를 외우기 시작했다.|ルーンを暗記し始めた。
+You begin to recite the runes.|你開始吟誦符文。|你开始吟诵符文。|룬 문자를 낭송하기 시작했다.|ルーンを唱え始めた。
+You continue your efforts to read the novel.|你繼續努力讀這本小說。|你继续努力读这本小说。|소설을 계속 읽으려고 애썼다.|小説を読み続けようと努めた。
+You continue your efforts to memorize the spell.|你繼續努力記住這個法術。|你继续努力记住这个法术。|주문을 계속 외우려고 애썼다.|呪文を覚えようと努め続けた。
+read the novel|讀這本小說|读这本小说|소설을 읽다|小説を読む
+memorize the spell|記住這個法術|记住这个法术|주문을 외우다|呪文を覚える
+You don't have enough energy to cast that spell yet.|你還沒有足夠的魔力施放那個法術。|你还没有足够的魔力施放那个法术。|그 주문을 외울 마력이 아직 부족하다.|その呪文を唱える魔力がまだ足りない。
+You don't have enough energy to cast that spell anymore.|你已經沒有足夠的魔力施放那個法術了。|你已经没有足够的魔力施放那个法术了。|그 주문을 외울 마력이 이제는 부족하다.|その呪文を唱える魔力がもう足りない。
+You don't have enough energy to cast that spell{1}.|你沒有足夠的魔力施放那個法術{1}。|你没有足够的魔力施放那个法术{1}。|그 주문을 외울 마력이 부족하다{1}.|その呪文を唱える魔力が足りない{1}。
+You find yourself reading the first line over and over again.|你發現自己一遍又一遍地讀著第一行。|你发现自己一遍又一遍地读着第一行。|첫 줄만 계속 되풀이해서 읽고 있다.|気がつくと最初の行を何度も繰り返し読んでいた。
+You find yourself reading the next line over and over again.|你發現自己一遍又一遍地讀著下一行。|你发现自己一遍又一遍地读着下一行。|다음 줄만 계속 되풀이해서 읽고 있다.|気がつくと次の行を何度も繰り返し読んでいた。
+You find yourself reading the {1} line over and over again.|你發現自己一遍又一遍地讀著{1}行。|你发现自己一遍又一遍地读着{1}行。|{1} 줄만 계속 되풀이해서 읽고 있다.|気がつくと{1}行を何度も繰り返し読んでいた。
+You shock {1:t}!|你電擊了{1}！|你电击了{1}！|{1}에게 전기 충격을 주었다!|{1}に電撃を与えた！
+You shock {1:t}.|你電擊了{1}。|你电击了{1}。|{1}에게 전기 충격을 주었다.|{1}に電撃を与えた。
+Your concentration falters while carrying so much stuff.|你帶著這麼多東西，精神無法集中。|你带着这么多东西，精神无法集中。|너무 많은 짐을 지고 있어서 집중력이 흐트러졌다.|荷物が多すぎて集中が乱れた。
+Your knowledge of {1:t} is keener.|你對{1}的了解更加深刻了。|你对{1}的了解更加深刻了。|{1}에 대한 지식이 더 깊어졌다.|{1}の知識がより確かになった。
+Your knowledge of {1:t} is restored.|你對{1}的了解恢復了。|你对{1}的了解恢复了。|{1}에 대한 지식이 되살아났다.|{1}の知識がよみがえった。
+Your knowledge of {1:t} is {2}.|你對{1}的了解{2}。|你对{1}的了解{2}。|{1}에 대한 지식이 {2}.|{1}の知識が{2}。
+the "{1:t}" spell|「{1}」法術|“{1}”法术|"{1}" 주문|「{1}」の呪文
+[sort spells]|［排序法術］|［排序法术］|[주문 정렬]|［呪文を並べ替え］
+by casting letter|依施法字母|依施法字母|시전 문자순|呪文の文字順
+by level, high to low|依等級，由高到低|依等级，由高到低|레벨순, 높은 것부터|レベル順（高い順）
+by level, low to high|依等級，由低到高|依等级，由低到高|레벨순, 낮은 것부터|レベル順（低い順）
+by skill group, alphabetized within each group|依技能組別，組內依字母排序|依技能组别，组内依字母排序|기술 분류별, 분류 안에서는 알파벳순|技能系統別、系統内はアルファベット順
+by skill group, high to low level within group|依技能組別，組內依等級由高到低|依技能组别，组内依等级由高到低|기술 분류별, 분류 안에서는 높은 레벨부터|技能系統別、系統内はレベルの高い順
+by skill group, low to high level within group|依技能組別，組內依等級由低到高|依技能组别，组内依等级由低到高|기술 분류별, 분류 안에서는 낮은 레벨부터|技能系統別、系統内はレベルの低い順
+maintain current ordering|維持目前的順序|维持目前的顺序|현재 순서 유지|現在の順序を維持
+reassign casting letters to retain current order|重新分配施法字母以保留目前的順序|重新分配施法字母以保留目前的顺序|현재 순서를 유지하도록 시전 문자 재배정|現在の順序を保つよう呪文の文字を割り当て直す
+contact-poisoned spellbook|塗有接觸性毒藥的法術書|涂有接触性毒药的法术书|접촉 독이 묻은 마법서|接触毒が塗られた魔法書
+exploding rune|爆炸符文|爆炸符文|폭발하는 룬|爆発するルーン
+reading a book|讀書|读书|책을 읽다가|本を読んでいて
+zapped himself with a spell|用法術擊中了自己|用法术击中了自己|주문으로 자기 자신을 맞혔다|呪文で自分自身を撃った
+zapped herself with a spell|用法術擊中了自己|用法术击中了自己|주문으로 자기 자신을 맞혔다|呪文で自分自身を撃った
+
+# --- timeout.c: stoning, vomiting, choking, sickness, sliming ---
+You are slowing down.|你的動作變慢了。|你的动作变慢了。|몸이 느려지고 있다.|動きが鈍くなってきた。
+Your limbs are stiffening.|你的四肢正在僵硬。|你的四肢正在僵硬。|팔다리가 굳어 가고 있다.|手足がこわばってきた。
+Your extremities are stiffening.|你的末端正在僵硬。|你的末端正在僵硬。|몸 끝이 굳어 가고 있다.|体の先端がこわばってきた。
+Your limbs have turned to stone.|你的四肢變成了石頭。|你的四肢变成了石头。|팔다리가 돌로 변했다.|手足が石になった。
+Your extremities have turned to stone.|你的末端變成了石頭。|你的末端变成了石头。|몸 끝이 돌로 변했다.|体の先端が石になった。
+You have turned to stone.|你變成了石頭。|你变成了石头。|돌로 변해 버렸다.|石になってしまった。
+You are a statue.|你成了一座雕像。|你成了一座雕像。|당신은 석상이 되었다.|あなたは石像になった。
+You are feeling mildly nauseated.|你覺得有點噁心。|你觉得有点恶心。|약간 메스껍다.|少し吐き気がする。
+You feel slightly confused.|你覺得有點混亂。|你觉得有点混乱。|약간 혼란스럽다.|少し混乱している。
+You feel slightly more confused.|你覺得更混亂了一點。|你觉得更混乱了一点。|조금 더 혼란스럽다.|少し混乱がひどくなった。
+You can't seem to think straight.|你似乎無法清楚思考。|你似乎无法清楚思考。|제대로 생각할 수가 없는 것 같다.|まともに考えられないようだ。
+You can't think straight.|你無法清楚思考。|你无法清楚思考。|제대로 생각할 수가 없다.|まともに考えられない。
+You feel incredibly sick.|你覺得難受極了。|你觉得难受极了。|엄청나게 속이 안 좋다.|ひどく気分が悪い。
+You are about to vomit.|你快要吐了。|你快要吐了。|곧 토할 것 같다.|今にも吐きそうだ。
+You gag uncontrollably.|你忍不住乾嘔。|你忍不住干呕。|헛구역질을 참을 수 없다.|えずきが止まらない。
+You are about to hurl!|你快要狂吐了！|你快要狂吐了！|곧 왈칵 쏟아낼 것 같다!|今にもぶちまけそうだ！
+You hurl chunks!|你吐得一塌糊塗！|你吐得一塌糊涂！|왈칵 쏟아냈다!|盛大にぶちまけた！
+are feeling mildly nauseated.|覺得有點噁心。|觉得有点恶心。|약간 메스껍다.|少し吐き気がする。
+feel slightly confused.|覺得有點混亂。|觉得有点混乱。|약간 혼란스럽다.|少し混乱している。
+can't seem to think straight.|似乎無法清楚思考。|似乎无法清楚思考。|제대로 생각할 수가 없는 것 같다.|まともに考えられないようだ。
+feel incredibly sick.|覺得難受極了。|觉得难受极了。|엄청나게 속이 안 좋다.|ひどく気分が悪い。
+are about to vomit.|快要吐了。|快要吐了。|곧 토할 것 같다.|今にも吐きそうだ。
+gag uncontrollably.|忍不住乾嘔。|忍不住干呕。|헛구역질을 참을 수 없다.|えずきが止まらない。
+are about to hurl!|快要狂吐了！|快要狂吐了！|곧 왈칵 쏟아낼 것 같다!|今にもぶちまけそうだ！
+hurl chunks|狂吐|狂吐|왈칵 쏟아내다|ぶちまける
+more confused|更混亂|更混乱|더 혼란스럽다|さらに混乱した
+can't seem to|似乎無法|似乎无法|할 수 없는 것 같다|できないようだ
+You find it hard to breathe.|你覺得呼吸困難。|你觉得呼吸困难。|숨쉬기가 힘들다.|息が苦しい。
+You're gasping for air.|你在大口喘氣。|你在大口喘气。|숨을 헐떡이고 있다.|あえいでいる。
+You can no longer breathe.|你再也無法呼吸了。|你再也无法呼吸了。|더 이상 숨을 쉴 수 없다.|もう息ができない。
+You're turning blue.|你的臉色發青了。|你的脸色发青了。|얼굴이 파래지고 있다.|顔が青くなってきた。
+You're turning {1:t}.|你的臉色發{1}了。|你的脸色发{1}了。|얼굴이 {1} 변하고 있다.|顔が{1}なってきた。
+You suffocate.|你窒息了。|你窒息了。|질식했다.|窒息した。
+Your neck is becoming constricted.|你的脖子被勒緊了。|你的脖子被勒紧了。|목이 조여 오고 있다.|首が締めつけられてきた。
+Your {1:t} is becoming constricted.|你的{1}被勒緊了。|你的{1}被勒紧了。|{1}이(가) 조여 오고 있다.|{1}が締めつけられてきた。
+Your blood is having trouble reaching your brain.|你的血液難以流到大腦。|你的血液难以流到大脑。|피가 뇌까지 잘 닿지 않는다.|血が脳に届きにくくなっている。
+The pressure on your neck increases.|你脖子上的壓力增加了。|你脖子上的压力增加了。|목을 누르는 압박이 심해졌다.|首への圧迫が強まった。
+The pressure on your {1:t} increases.|你{1}上的壓力增加了。|你{1}上的压力增加了。|{1}을(를) 누르는 압박이 심해졌다.|{1}への圧迫が強まった。
+Your consciousness is fading.|你的意識逐漸模糊。|你的意识逐渐模糊。|의식이 흐려지고 있다.|意識が薄れていく。
+Your illness feels worse.|你的病情惡化了。|你的病情恶化了。|병이 악화된 것 같다.|病状が悪化した気がする。
+Your sickness feels worse.|你的病情惡化了。|你的病情恶化了。|병세가 악화된 것 같다.|病状が悪化した気がする。
+Your illness is severe.|你病得很重。|你病得很重。|병이 위중하다.|病状が深刻だ。
+Your sickness is severe.|你病得很重。|你病得很重。|병세가 위중하다.|病状が深刻だ。
+You are at Death's door.|你已經站在死亡門前。|你已经站在死亡门前。|죽음의 문턱에 서 있다.|死の扉の前にいる。
+You are at Death's door. He is inviting you in.|你已經站在死亡門前。他正邀請你進去。|你已经站在死亡门前。他正邀请你进去。|죽음의 문턱에 서 있다. 그가 당신을 안으로 초대하고 있다.|死の扉の前にいる。彼があなたを招き入れている。
+You are at Death's door. She is inviting you in.|你已經站在死亡門前。她正邀請你進去。|你已经站在死亡门前。她正邀请你进去。|죽음의 문턱에 서 있다. 그녀가 당신을 안으로 초대하고 있다.|死の扉の前にいる。彼女があなたを招き入れている。
+You are at Death's door. It is inviting you in.|你已經站在死亡門前。它正邀請你進去。|你已经站在死亡门前。它正邀请你进去。|죽음의 문턱에 서 있다. 그것이 당신을 안으로 초대하고 있다.|死の扉の前にいる。それがあなたを招き入れている。
+You are at Death's door. They are inviting you in.|你已經站在死亡門前。他們正邀請你進去。|你已经站在死亡门前。他们正邀请你进去。|죽음의 문턱에 서 있다. 그들이 당신을 안으로 초대하고 있다.|死の扉の前にいる。彼らがあなたを招き入れている。
+You float slightly lower.|你飄得稍微低了一點。|你飘得稍微低了一点。|조금 낮게 떠 있게 되었다.|少し高度が下がった。
+You wobble unsteadily in the air.|你在空中搖搖晃晃。|你在空中摇摇晃晃。|공중에서 불안하게 흔들렸다.|空中で不安定にふらついた。
+You wobble unsteadily over the water.|你在水面上搖搖晃晃。|你在水面上摇摇晃晃。|물 위에서 불안하게 흔들렸다.|水の上で不安定にふらついた。
+You wobble unsteadily over the lava.|你在熔岩上搖搖晃晃。|你在熔岩上摇摇晃晃。|용암 위에서 불안하게 흔들렸다.|溶岩の上で不安定にふらついた。
+You wobble unsteadily over the {1:t}.|你在{1}上搖搖晃晃。|你在{1}上摇摇晃晃。|{1} 위에서 불안하게 흔들렸다.|{1}の上で不安定にふらついた。
+You are turning a little green.|你的臉色有點發綠了。|你的脸色有点发绿了。|조금 초록빛으로 변하고 있다.|少し緑色になってきた。
+You are turning a little {1:t}.|你的臉色有點發{1}了。|你的脸色有点发{1}了。|조금 {1} 변하고 있다.|少し{1}なってきた。
+Your limbs are getting oozy.|你的四肢變得黏糊糊的。|你的四肢变得黏糊糊的。|팔다리가 끈적끈적해지고 있다.|手足がどろどろになってきた。
+Your extremities are getting oozy.|你的末端變得黏糊糊的。|你的末端变得黏糊糊的。|몸 끝이 끈적끈적해지고 있다.|体の先端がどろどろになってきた。
+Your skin begins to peel away.|你的皮膚開始剝落。|你的皮肤开始剥落。|피부가 벗겨지기 시작했다.|皮膚がはがれ始めた。
+You are turning into a green slime.|你正在變成綠色黏液。|你正在变成绿色黏液。|초록 점액으로 변하고 있다.|緑色スライムになりつつある。
+You are turning into {1:t}.|你正在變成{1}。|你正在变成{1}。|{1}(으)로 변하고 있다.|{1}になりつつある。
+You have become a green slime.|你變成了綠色黏液。|你变成了绿色黏液。|초록 점액이 되어 버렸다.|緑色スライムになってしまった。
+You have become {1:t}.|你變成了{1}。|你变成了{1}。|{1}이(가) 되어 버렸다.|{1}になってしまった。
+The slime that covers you is burned away!|覆蓋你的黏液被燒掉了！|覆盖你的黏液被烧掉了！|당신을 덮은 점액이 타서 없어졌다!|あなたを覆っていた粘液が焼き払われた！
+turned into green slime|變成了綠色黏液|变成了绿色黏液|초록 점액으로 변했다|緑色スライムになった
+becoming slime|正在變成黏液|正在变成黏液|점액으로 변하는 중|スライム化しつつある
+Unfortunately, green slime has been genocided...|不幸的是，綠色黏液已經被滅絕了……|不幸的是，绿色黏液已经被灭绝了……|안타깝게도, 초록 점액은 이미 멸종되었다...|あいにく、緑色スライムはすでに虐殺されている……
+Yes, you do. Green slime has been genocided...|是的，你會。綠色黏液已經被滅絕了……|是的，你会。绿色黏液已经被灭绝了……|그래, 죽는다. 초록 점액은 이미 멸종되었다...|ああ、死ぬとも。緑色スライムはすでに虐殺されている……
+green slime has been genocided...|綠色黏液已經被滅絕了……|绿色黏液已经被灭绝了……|초록 점액은 이미 멸종되었다...|緑色スライムはすでに虐殺されている……
+You start to feel bloated.|你開始覺得身體腫脹。|你开始觉得身体肿胀。|몸이 부풀어 오르는 느낌이다.|体がふくれてきた気がする。
+You are feeling rather flabby.|你覺得身體相當鬆垮。|你觉得身体相当松垮。|몸이 꽤 물렁해진 느낌이다.|体がかなりたるんできた気がする。
+You seem to have some trouble breathing.|你似乎有點呼吸困難。|你似乎有点呼吸困难。|숨쉬기가 약간 힘든 것 같다.|少し息苦しいようだ。
+The air here seems foul.|這裡的空氣似乎很污濁。|这里的空气似乎很污浊。|이곳의 공기가 탁한 것 같다.|ここの空気は汚れているようだ。
+You cough.|你咳嗽了。|你咳嗽了。|기침을 했다.|咳き込んだ。
+and spit blood!|並吐出了血！|并吐出了血！|피를 토했다!|血を吐いた！
+You wake up.|你醒了。|你醒了。|잠에서 깨어났다.|目が覚めた。
+You're back to your normal self again.|你又恢復成平常的自己了。|你又恢复成平常的自己了。|다시 평소의 모습으로 돌아왔다.|いつもの自分に戻った。
+You're back to your unusual self again.|你又恢復成不尋常的自己了。|你又恢复成不寻常的自己了。|다시 평소와 다른 모습으로 돌아왔다.|いつもと違う自分に戻った。
+killed by petrification|死於石化|死于石化|석화로 사망|石化により死亡
+
+# --- timeout.c: tripping and slipping ---
+Egads! It bites your foot!|天哪！牠咬了你的腳！|天哪！它咬了你的脚！|이런! 그것이 당신의 발을 물었다!|なんてこった！ それがあなたの足を噛んだ！
+Egads! They bite your foot!|天哪！牠們咬了你的腳！|天哪！它们咬了你的脚！|이런! 그것들이 당신의 발을 물었다!|なんてこった！ それらがあなたの足を噛んだ！
+Egads! {1:t} bites your foot!|天哪！{1}咬了你的腳！|天哪！{1}咬了你的脚！|이런! {1}이(가) 당신의 발을 물었다!|なんてこった！ {1}があなたの足を噛んだ！
+Egads! {1:t} bite your foot!|天哪！{1}咬了你的腳！|天哪！{1}咬了你的脚！|이런! {1}이(가) 당신의 발을 물었다!|なんてこった！ {1}があなたの足を噛んだ！
+You trip over a rock.|你被一塊石頭絆倒了。|你被一块石头绊倒了。|돌에 걸려 넘어졌다.|石につまずいた。
+You trip over some rocks.|你被一些石頭絆倒了。|你被一些石头绊倒了。|돌 몇 개에 걸려 넘어졌다.|石につまずいた。
+some rocks|一些石頭|一些石头|돌 몇 개|いくつかの石
+tripping over {1:t} corpse|被{1}的屍體絆倒|被{1}的尸体绊倒|{1} 시체에 걸려 넘어져|{1}の死体につまずいて
+You slip on the ice.|你在冰上滑了一跤。|你在冰上滑了一跤。|얼음 위에서 미끄러졌다.|氷の上で滑った。
+You slide on the ice.|你在冰上滑了一下。|你在冰上滑了一下。|얼음 위에서 미끄러졌다.|氷の上を滑った。
+You slip off the ice.|你滑出了冰面。|你滑出了冰面。|얼음에서 미끄러져 나갔다.|氷から滑り出た。
+You slide off the ice.|你滑離了冰面。|你滑离了冰面。|얼음에서 미끄러져 나갔다.|氷から滑り出た。
+{1:t} slips on the ice.|{1}在冰上滑了一跤。|{1}在冰上滑了一跤。|{1}이(가) 얼음 위에서 미끄러졌다.|{1}は氷の上で滑った。
+{1:t} slides on the ice.|{1}在冰上滑了一下。|{1}在冰上滑了一下。|{1}이(가) 얼음 위에서 미끄러졌다.|{1}は氷の上を滑った。
+{1:t} slips off the ice.|{1}滑出了冰面。|{1}滑出了冰面。|{1}이(가) 얼음에서 미끄러져 나갔다.|{1}は氷から滑り出た。
+{1:t} slides off the ice.|{1}滑離了冰面。|{1}滑离了冰面。|{1}이(가) 얼음에서 미끄러져 나갔다.|{1}は氷から滑り出た。
+You slip on a banana peel.|你踩到香蕉皮滑了一跤。|你踩到香蕉皮滑了一跤。|바나나 껍질을 밟고 미끄러졌다.|バナナの皮で滑った。
+You slip and nearly fall.|你滑了一下，差點跌倒。|你滑了一下，差点跌倒。|미끄러져 넘어질 뻔했다.|滑って転びそうになった。
+on a banana peel|踩到香蕉皮|踩到香蕉皮|바나나 껍질을 밟고|バナナの皮で
+and nearly fall|差點跌倒|差点跌倒|넘어질 뻔했다|転びそうになった
+
+# --- timeout.c: eggs hatching, lamps and candles ---
+You see {1:t} drop out of your pack!|你看到{1}從你的背包裡掉了出來！|你看到{1}从你的背包里掉了出来！|{1}이(가) 당신의 배낭에서 떨어져 나오는 것이 보였다!|{1}があなたの荷物から落ちてくるのが見えた！
+You see {1:t} drop out of {2:t}!|你看到{1}從{2}裡掉了出來！|你看到{1}从{2}里掉了出来！|{1}이(가) {2}에서 떨어져 나오는 것이 보였다!|{1}が{2}から落ちてくるのが見えた！
+You feel something drop from your pack!|你感覺到有東西從你的背包裡掉了出來！|你感觉到有东西从你的背包里掉了出来！|무언가가 배낭에서 떨어져 나오는 것이 느껴졌다!|何かが荷物から落ちたのを感じた！
+Its cries sound like "mommy".|牠的叫聲聽起來像是「媽咪」。|它的叫声听起来像是“妈咪”。|그것의 울음소리가 "엄마"처럼 들린다.|その鳴き声は「ママ」のように聞こえる。
+Its cries sound like "daddy".|牠的叫聲聽起來像是「爹地」。|它的叫声听起来像是“爹地”。|그것의 울음소리가 "아빠"처럼 들린다.|その鳴き声は「パパ」のように聞こえる。
+Their cries sound like "mommy".|牠們的叫聲聽起來像是「媽咪」。|它们的叫声听起来像是“妈咪”。|그것들의 울음소리가 "엄마"처럼 들린다.|それらの鳴き声は「ママ」のように聞こえる。
+Their cries sound like "daddy".|牠們的叫聲聽起來像是「爹地」。|它们的叫声听起来像是“爹地”。|그것들의 울음소리가 "아빠"처럼 들린다.|それらの鳴き声は「パパ」のように聞こえる。
+Its cries sound like "mommies".|牠的叫聲聽起來像是「媽咪們」。|它的叫声听起来像是“妈咪们”。|그것의 울음소리가 "엄마들"처럼 들린다.|その鳴き声は「ママたち」のように聞こえる。
+Its cries sound like "daddies".|牠的叫聲聽起來像是「爹地們」。|它的叫声听起来像是“爹地们”。|그것의 울음소리가 "아빠들"처럼 들린다.|その鳴き声は「パパたち」のように聞こえる。
+Their cries sound like "mommies".|牠們的叫聲聽起來像是「媽咪們」。|它们的叫声听起来像是“妈咪们”。|그것들의 울음소리가 "엄마들"처럼 들린다.|それらの鳴き声は「ママたち」のように聞こえる。
+Their cries sound like "daddies".|牠們的叫聲聽起來像是「爹地們」。|它们的叫声听起来像是“爹地们”。|그것들의 울음소리가 "아빠들"처럼 들린다.|それらの鳴き声は「パパたち」のように聞こえる。
+{1:t} flickers considerably.|{1}劇烈地閃爍著。|{1}剧烈地闪烁着。|{1}이(가) 심하게 깜박거렸다.|{1}が激しくちらついた。
+You see {1:t} flicker.|你看到{1}閃爍著。|你看到{1}闪烁着。|{1}이(가) 깜박거리는 것이 보였다.|{1}がちらつくのが見えた。
+You see {1:t} flicker considerably.|你看到{1}劇烈地閃爍著。|你看到{1}剧烈地闪烁着。|{1}이(가) 심하게 깜박거리는 것이 보였다.|{1}が激しくちらつくのが見えた。
+{1:t} lantern is getting dim.|{1}的提燈越來越暗了。|{1}的提灯越来越暗了。|{1}의 랜턴이 어두워지고 있다.|{1}のランタンが暗くなってきた。
+Your lantern has run out of power.|你的提燈沒電了。|你的提灯没电了。|당신의 랜턴의 전원이 다 되었다.|あなたのランタンの電池が切れた。
+Your potion of oil has burnt away.|你的油藥水燒光了。|你的油药水烧光了。|당신의 기름 물약이 다 타 버렸다.|あなたの油の水薬は燃え尽きた。
+Your candle is getting short.|你的蠟燭越燒越短了。|你的蜡烛越烧越短了。|당신의 양초가 짧아지고 있다.|あなたのろうそくが短くなってきた。
+Your candles are getting short.|你的蠟燭越燒越短了。|你的蜡烛越烧越短了。|당신의 양초들이 짧아지고 있다.|あなたのろうそくが短くなってきた。
+Your candelabrum's candle is getting short.|你燭台上的蠟燭越燒越短了。|你烛台上的蜡烛越烧越短了。|당신의 촛대의 양초가 짧아지고 있다.|あなたの燭台のろうそくが短くなってきた。
+Your candelabrum's candles are getting short.|你燭台上的蠟燭越燒越短了。|你烛台上的蜡烛越烧越短了。|당신의 촛대의 양초들이 짧아지고 있다.|あなたの燭台のろうそくが短くなってきた。
+You see a candle getting short.|你看到一根蠟燭越燒越短。|你看到一根蜡烛越烧越短。|양초 하나가 짧아지는 것이 보였다.|ろうそくが短くなっていくのが見えた。
+You see some candles getting short.|你看到一些蠟燭越燒越短。|你看到一些蜡烛越烧越短。|양초 몇 개가 짧아지는 것이 보였다.|何本かのろうそくが短くなっていくのが見えた。
+You see a candelabrum's candle getting short.|你看到燭台上的蠟燭越燒越短。|你看到烛台上的蜡烛越烧越短。|촛대의 양초가 짧아지는 것이 보였다.|燭台のろうそくが短くなっていくのが見えた。
+You see a candelabrum's candles getting short.|你看到燭台上的蠟燭越燒越短。|你看到烛台上的蜡烛越烧越短。|촛대의 양초들이 짧아지는 것이 보였다.|燭台のろうそくが短くなっていくのが見えた。
+Your candle's flame flickers low!|你的蠟燭火焰變得微弱！|你的蜡烛火焰变得微弱！|당신의 양초 불꽃이 약하게 깜박인다!|あなたのろうそくの炎が弱々しく揺れている！
+Your candles' flames flicker low!|你的蠟燭火焰變得微弱！|你的蜡烛火焰变得微弱！|당신의 양초 불꽃들이 약하게 깜박인다!|あなたのろうそくの炎が弱々しく揺れている！
+Your candelabrum's candle's flame flickers low!|你燭台上的蠟燭火焰變得微弱！|你烛台上的蜡烛火焰变得微弱！|당신의 촛대의 양초 불꽃이 약하게 깜박인다!|あなたの燭台のろうそくの炎が弱々しく揺れている！
+Your candelabrum's candles' flames flicker low!|你燭台上的蠟燭火焰變得微弱！|你烛台上的蜡烛火焰变得微弱！|당신의 촛대의 양초 불꽃들이 약하게 깜박인다!|あなたの燭台のろうそくの炎が弱々しく揺れている！
+You see a candle's flame flicker low!|你看到一根蠟燭的火焰變得微弱！|你看到一根蜡烛的火焰变得微弱！|양초 불꽃 하나가 약하게 깜박이는 것이 보였다!|ろうそくの炎が弱々しく揺れるのが見えた！
+You see some candles' flames flicker low!|你看到一些蠟燭的火焰變得微弱！|你看到一些蜡烛的火焰变得微弱！|양초 불꽃 몇 개가 약하게 깜박이는 것이 보였다!|何本かのろうそくの炎が弱々しく揺れるのが見えた！
+You see a candelabrum's candle's flame flicker low!|你看到燭台上的蠟燭火焰變得微弱！|你看到烛台上的蜡烛火焰变得微弱！|촛대의 양초 불꽃이 약하게 깜박이는 것이 보였다!|燭台のろうそくの炎が弱々しく揺れるのが見えた！
+You see a candelabrum's candles' flames flicker low!|你看到燭台上的蠟燭火焰變得微弱！|你看到烛台上的蜡烛火焰变得微弱！|촛대의 양초 불꽃들이 약하게 깜박이는 것이 보였다!|燭台のろうそくの炎が弱々しく揺れるのが見えた！
+Your candelabrum's flame dies.|你燭台上的火焰熄滅了。|你烛台上的火焰熄灭了。|당신의 촛대의 불꽃이 꺼졌다.|あなたの燭台の炎が消えた。
+Your candelabrum's flames die.|你燭台上的火焰熄滅了。|你烛台上的火焰熄灭了。|당신의 촛대의 불꽃들이 꺼졌다.|あなたの燭台の炎が消えた。
+You see a candelabrum's flame die.|你看到燭台上的火焰熄滅了。|你看到烛台上的火焰熄灭了。|촛대의 불꽃이 꺼지는 것이 보였다.|燭台の炎が消えるのが見えた。
+You see a candelabrum's flames die.|你看到燭台上的火焰熄滅了。|你看到烛台上的火焰熄灭了。|촛대의 불꽃들이 꺼지는 것이 보였다.|燭台の炎が消えるのが見えた。
+a candelabrum's|燭台的|烛台的|촛대의|燭台の
+{1:t} is consumed!|{1}燒盡了！|{1}烧尽了！|{1}이(가) 다 타 버렸다!|{1}は燃え尽きた！
+{1:t} are consumed!|{1}燒盡了！|{1}烧尽了！|{1}이(가) 다 타 버렸다!|{1}は燃え尽きた！
+You see {1:t} consumed!|你看到{1}燒盡了！|你看到{1}烧尽了！|{1}이(가) 다 타 버리는 것이 보였다!|{1}が燃え尽きるのが見えた！
+
+# --- pray.c: the voice of a god ---
+The voice of {1:t} booms out: "{2:t}"|{1}的聲音轟然響起：「{2}」|{1}的声音轰然响起：“{2}”|{1}의 목소리가 울려 퍼졌다: "{2}"|{1}の声が轟きわたった：「{2}」
+The voice of {1:t} thunders: "{2:t}"|{1}的聲音如雷鳴般響起：「{2}」|{1}的声音如雷鸣般响起：“{2}”|{1}의 목소리가 천둥처럼 울렸다: "{2}"|{1}の声が雷鳴のように響いた：「{2}」
+The voice of {1:t} rings out: "{2:t}"|{1}的聲音嘹亮地響起：「{2}」|{1}的声音嘹亮地响起：“{2}”|{1}의 목소리가 쩌렁쩌렁 울렸다: "{2}"|{1}の声が鳴り響いた：「{2}」
+The voice of {1:t} booms: "{2:t}"|{1}的聲音轟然響起：「{2}」|{1}的声音轰然响起：“{2}”|{1}의 목소리가 울려 퍼졌다: "{2}"|{1}の声が轟いた：「{2}」
+The voice of {1:t} booms out:|{1}的聲音轟然響起：|{1}的声音轰然响起：|{1}의 목소리가 울려 퍼졌다:|{1}の声が轟きわたった：
+The voice of {1:t} thunders:|{1}的聲音如雷鳴般響起：|{1}的声音如雷鸣般响起：|{1}의 목소리가 천둥처럼 울렸다:|{1}の声が雷鳴のように響いた：
+The voice of {1:t} rings out:|{1}的聲音嘹亮地響起：|{1}的声音嘹亮地响起：|{1}의 목소리가 쩌렁쩌렁 울렸다:|{1}の声が鳴り響いた：
+booms out|轟然響起|轰然响起|울려 퍼졌다|轟きわたった
+thunders|如雷鳴般響起|如雷鸣般响起|천둥처럼 울렸다|雷鳴のように響いた
+rings out|嘹亮地響起|嘹亮地响起|쩌렁쩌렁 울렸다|鳴り響いた
+booms|轟然響起|轰然响起|울려 퍼졌다|轟いた
+Thou hast angered me.|汝已激怒了吾。|汝已激怒了吾。|그대는 나를 노하게 하였노라.|汝は我を怒らせた。
+I believe it not!|吾不信！|吾不信！|믿을 수 없도다!|信じられぬ！
+Mortal, thou hast done well!|凡人，汝做得好！|凡人，汝做得好！|필멸자여, 잘 해내었도다!|人の子よ、よくやった！
+Suffer, infidel!|受苦吧，異教徒！|受苦吧，异教徒！|고통받아라, 이교도여!|苦しむがよい、不信心者め！
+Use my gift wisely!|善用吾之賜禮！|善用吾之赐礼！|나의 선물을 현명하게 쓰거라!|我が贈り物を賢く使え！
+How darest thou desecrate my altar!|汝竟敢褻瀆吾之祭壇！|汝竟敢亵渎吾之祭坛！|감히 나의 제단을 더럽히다니!|よくも我が祭壇を穢したな！
+Vile creature, thou durst call upon me?|卑劣的生物，汝竟敢呼喚吾？|卑劣的生物，汝竟敢呼唤吾？|비열한 피조물이여, 감히 나를 부르느냐?|卑しき者よ、我を呼ぶとは何事か？
+Walk no more, perversion of nature!|別再行走於世了，違逆自然之物！|别再行走于世了，违逆自然之物！|더는 걷지 마라, 자연을 거스른 존재여!|もう歩くな、自然の摂理に背く者よ！
+Thou hast pleased me with thy progress,|汝之進展令吾欣慰，|汝之进展令吾欣慰，|그대의 성장이 나를 기쁘게 하였으니,|汝の成長は我を喜ばせた、
+So, mortal! You dare desecrate my altar!|好啊，凡人！你竟敢褻瀆我的祭壇！|好啊，凡人！你竟敢亵渎我的祭坛！|그래, 필멸자여! 감히 나의 제단을 더럽히다니!|ほう、人の子よ！ 我が祭壇を穢すとはな！
+So, mortal! You dare desecrate my High Temple!|好啊，凡人！你竟敢褻瀆我的至高神殿！|好啊，凡人！你竟敢亵渎我的至高神殿！|그래, 필멸자여! 감히 나의 대신전을 더럽히다니!|ほう、人の子よ！ 我が大神殿を穢すとはな！
+High Temple|至高神殿|至高神殿|대신전|大神殿
+"and thus I grant thee the gift of Telepathy!"|「因此吾賜予汝心靈感應之禮！」|“因此吾赐予汝心灵感应之礼！”|"그리하여 그대에게 텔레파시의 선물을 내리노라!"|「ゆえに汝にテレパシーの力を授けよう！」
+"and thus I grant thee the gift of Speed!"|「因此吾賜予汝迅捷之禮！」|“因此吾赐予汝迅捷之礼！”|"그리하여 그대에게 신속함의 선물을 내리노라!"|「ゆえに汝に俊足の力を授けよう！」
+"and thus I grant thee the gift of Stealth!"|「因此吾賜予汝隱匿之禮！」|“因此吾赐予汝隐匿之礼！”|"그리하여 그대에게 은신의 선물을 내리노라!"|「ゆえに汝に隠密の力を授けよう！」
+"and thus I grant thee the gift of my protection!"|「因此吾賜予汝吾之庇護！」|“因此吾赐予汝吾之庇护！”|"그리하여 그대에게 나의 가호를 내리노라!"|「ゆえに汝に我が加護を授けよう！」
+"and thus I grant thee the gift of {1}!"|「因此吾賜予汝{1}之禮！」|“因此吾赐予汝{1}之礼！”|"그리하여 그대에게 {1}의 선물을 내리노라!"|「ゆえに汝に{1}の力を授けよう！」
+my protection|吾之庇護|吾之庇护|나의 가호|我が加護
+"Thou art chosen to take lives for My Glory!"|「汝被選中，為吾之榮耀奪取性命！」|“汝被选中，为吾之荣耀夺取性命！”|"그대는 나의 영광을 위해 목숨을 앗아 가도록 선택되었노라!"|「汝は我が栄光のために命を奪う者に選ばれた！」
+"Thou art chosen to steal souls for My Glory!"|「汝被選中，為吾之榮耀竊取靈魂！」|“汝被选中，为吾之荣耀窃取灵魂！”|"그대는 나의 영광을 위해 영혼을 훔치도록 선택되었노라!"|「汝は我が栄光のために魂を盗む者に選ばれた！」
+take lives|奪取性命|夺取性命|목숨을 앗다|命を奪う
+steal souls|竊取靈魂|窃取灵魂|영혼을 훔치다|魂を盗む
+"Thou durst scorn me?"|「汝竟敢藐視吾？」|“汝竟敢藐视吾？”|"감히 나를 업신여기느냐?"|「我を蔑むとは何事か？」
+"Thou durst call upon me?"|「汝竟敢呼喚吾？」|“汝竟敢呼唤吾？”|"감히 나를 부르느냐?"|「我を呼ぶとは何事か？」
+call upon|呼喚|呼唤|부르다|呼ぶ
+"Thou hast strayed from the path, mortal."|「汝已偏離正道，凡人。」|“汝已偏离正道，凡人。”|"그대는 길을 벗어났도다, 필멸자여."|「汝は道を外れた、人の子よ。」
+"Thou hast strayed from the path, creature."|「汝已偏離正道，生物。」|“汝已偏离正道，生物。”|"그대는 길을 벗어났도다, 피조물이여."|「汝は道を外れた、生き物よ。」
+"Thou art arrogant, mortal."|「汝太過傲慢，凡人。」|“汝太过傲慢，凡人。”|"그대는 오만하도다, 필멸자여."|「汝は傲慢だ、人の子よ。」
+"Thou art arrogant, creature."|「汝太過傲慢，生物。」|“汝太过傲慢，生物。”|"그대는 오만하도다, 피조물이여."|「汝は傲慢だ、生き物よ。」
+hast strayed from the path|已偏離正道|已偏离正道|길을 벗어났다|道を外れた
+art arrogant|太過傲慢|太过傲慢|오만하다|傲慢だ
+A voice (could it be {1:t}?) whispers:|一個聲音（會是{1}嗎？）低語道：|一个声音（会是{1}吗？）低语道：|어떤 목소리가 (혹시 {1}일까?) 속삭였다:|声が（{1}だろうか？）ささやいた：
+Despite your deafness, you seem to hear {1:t} say:|儘管你聽不見，你似乎聽到{1}說：|尽管你听不见，你似乎听到{1}说：|귀가 들리지 않는데도, {1}이(가) 말하는 것이 들리는 듯했다:|耳が聞こえないのに、{1}がこう言うのが聞こえた気がした：
+A voice (could it be|一個聲音（會是|一个声音（会是|어떤 목소리가 (혹시|声が（
+?) whispers|嗎？）低語道|吗？）低语道|일까?) 속삭였다|だろうか？）ささやいた
+Despite your deafness, you seem to hear|儘管你聽不見，你似乎聽到|尽管你听不见，你似乎听到|귀가 들리지 않는데도, 들리는 듯했다|耳が聞こえないのに、聞こえた気がした
+Cthulhu|克蘇魯|克苏鲁|크툴루|クトゥルフ
+Eris|厄莉絲|厄莉丝|에리스|エリス
+Morgoth|魔苟斯|魔苟斯|모르고스|モルゴス
+Om|歐姆|欧姆|옴|オム
+Tooth Fairy|牙仙子|牙仙子|이빨 요정|歯の妖精
+Yawgmoth|約格摩斯|约格摩斯|요그모스|ヨーグモス
+AnDoR dRaKoN|安多爾·德拉肯|安多尔·德拉肯|안도르 드라콘|アンドール・ドラコン
+the Central Bank of Yendor|彥多中央銀行|彦多中央银行|옌더 중앙은행|イェンダー中央銀行
+the Flying Spaghetti Monster|飛天義大利麵怪物|飞天意大利面怪物|날아다니는 스파게티 괴물|空飛ぶスパゲッティ・モンスター
+the Martians|火星人|火星人|화성인들|火星人
+the Ori|奧瑞|奥瑞|오리|オーライ
+destiny|命運|命运|운명|運命
+your Friend the Computer|你的朋友電腦|你的朋友电脑|당신의 친구 컴퓨터|あなたの友、コンピュータ
+
+# --- pray.c: prayer results ---
+A sword|一把劍|一把剑|검 한 자루|剣
+A cloud of black smoke surrounds you...|一團黑煙包圍了你……|一团黑烟包围了你……|검은 연기가 당신을 감쌌다...|黒い煙があなたを包んだ……
+A cloud of orange smoke surrounds you...|一團橘色的煙包圍了你……|一团橘色的烟包围了你……|주황색 연기가 당신을 감쌌다...|橙色の煙があなたを包んだ……
+A cloud of {1:t} smoke surrounds you...|一團{1}煙包圍了你……|一团{1}烟包围了你……|{1} 연기가 당신을 감쌌다...|{1}煙があなたを包んだ……
+Force the gods to be pleased?|強迫眾神感到滿意？|强迫众神感到满意？|신들을 억지로 만족시키겠습니까?|神々を無理やり喜ばせますか？
+Since you are in Gehennom, {1:t} won't help you.|由於你身在葛汗諾姆，{1}不會幫助你。|由于你身在葛汗诺姆，{1}不会帮助你。|게헨놈에 있기 때문에 {1}은(는) 당신을 돕지 않을 것이다.|ゲヘナにいるので、{1}はあなたを助けないだろう。
+The altar glows white.|祭壇發出白光。|祭坛发出白光。|제단이 하얗게 빛났다.|祭壇が白く輝いた。
+The altar glows black.|祭壇發出黑光。|祭坛发出黑光。|제단이 검게 빛났다.|祭壇が黒く輝いた。
+The altar glows gray.|祭壇發出灰光。|祭坛发出灰光。|제단이 회색으로 빛났다.|祭壇が灰色に輝いた。
+The altar glows {1:t}.|祭壇發出{1}光芒。|祭坛发出{1}光芒。|제단이 {1} 빛났다.|祭壇が{1}輝いた。
+The blood floods the altar, which vanishes in a black cloud!|鮮血淹沒了祭壇，祭壇在一團黑雲中消失了！|鲜血淹没了祭坛，祭坛在一团黑云中消失了！|피가 제단을 뒤덮더니, 제단이 검은 구름 속으로 사라졌다!|血が祭壇にあふれ、祭壇は黒い雲の中に消えた！
+The blood floods the altar, which vanishes in {1:t} cloud!|鮮血淹沒了祭壇，祭壇在一團{1}雲中消失了！|鲜血淹没了祭坛，祭坛在一团{1}云中消失了！|피가 제단을 뒤덮더니, 제단이 {1} 구름 속으로 사라졌다!|血が祭壇にあふれ、祭壇は{1}雲の中に消えた！
+The slime disappears.|黏液消失了。|黏液消失了。|점액이 사라졌다.|粘液が消えた。
+The very idea of praying to a lawful god is repugnant to you.|光是想到要向守序之神祈禱就令你反感。|光是想到要向守序之神祈祷就令你反感。|질서의 신에게 기도한다는 생각만으로도 혐오스럽다.|秩序の神に祈るなど考えただけでおぞましい。
+The very idea of praying to a neutral god is repugnant to you.|光是想到要向中立之神祈禱就令你反感。|光是想到要向中立之神祈祷就令你反感。|중립의 신에게 기도한다는 생각만으로도 혐오스럽다.|中立の神に祈るなど考えただけでおぞましい。
+The very idea of praying to a {1} god is repugnant to you.|光是想到要向{1}之神祈禱就令你反感。|光是想到要向{1}之神祈祷就令你反感。|{1} 신에게 기도한다는 생각만으로도 혐오스럽다.|{1}の神に祈るなど考えただけでおぞましい。
+You are not on an altar.|你不在祭壇上。|你不在祭坛上。|제단 위에 있지 않다.|祭壇の上にいない。
+You are not over an altar.|你不在祭壇上方。|你不在祭坛上方。|제단 위에 떠 있지 않다.|祭壇の上空にいない。
+You are surrounded by a golden glow.|你被一道金色的光芒包圍。|你被一道金色的光芒包围。|황금빛 광채가 당신을 감쌌다.|金色の輝きがあなたを包んだ。
+You are surrounded by {1:t} glow.|你被一道{1}光芒包圍。|你被一道{1}光芒包围。|{1} 광채가 당신을 감쌌다.|{1}輝きがあなたを包んだ。
+You are surrounded by a light blue aura.|你被一圈淡藍色的光環包圍。|你被一圈淡蓝色的光环包围。|연푸른 기운이 당신을 감쌌다.|淡い青色のオーラがあなたを包んだ。
+You are surrounded by {1:t} aura.|你被一圈{1}光環包圍。|你被一圈{1}光环包围。|{1} 기운이 당신을 감쌌다.|{1}オーラがあなたを包んだ。
+You are not able to call upon {1:t} to turn aside evilness.|你無法呼喚{1}來驅散邪惡。|你无法呼唤{1}来驱散邪恶。|악을 물리치기 위해 {1}을(를) 부를 수 없다.|悪を退けるために{1}を呼ぶことができない。
+You are incapable of calling upon {1:t} to turn aside evilness.|你沒有能力呼喚{1}來驅散邪惡。|你没有能力呼唤{1}来驱散邪恶。|악을 물리치기 위해 {1}을(를) 부를 능력이 없다.|悪を退けるために{1}を呼ぶ力がない。
+not able to call|無法呼喚|无法呼唤|부를 수 없다|呼ぶことができない
+incapable of calling|沒有能力呼喚|没有能力呼唤|부를 능력이 없다|呼ぶ力がない
+You ascend to the status of Demigod...|你晉升為半神……|你晋升为半神……|당신은 반신의 지위에 올랐다...|あなたは半神の座に昇った……
+You ascend to the status of Demigoddess...|你晉升為半女神……|你晋升为半女神……|당신은 반여신의 지위에 올랐다...|あなたは半女神の座に昇った……
+You ascend to the status of Demigod{1}...|你晉升為半神{1}……|你晋升为半神{1}……|당신은 반신{1}의 지위에 올랐다...|あなたは半神{1}の座に昇った……
+You bask in its black glow for a minute...|你沐浴在它的黑色光芒中片刻……|你沐浴在它的黑色光芒中片刻……|잠시 그 검은 광채를 쬐었다...|しばしその黒い輝きを浴びた……
+You bask in its {1:t} glow for a minute...|你沐浴在它的{1}光芒中片刻……|你沐浴在它的{1}光芒中片刻……|잠시 그 {1} 광채를 쬐었다...|しばしその{1}輝きを浴びた……
+You feel appropriately lawful.|你覺得自己恰如其分地守序。|你觉得自己恰如其分地守序。|적절히 질서로운 기분이다.|ふさわしく秩序だった気分だ。
+You feel appropriately neutral.|你覺得自己恰如其分地中立。|你觉得自己恰如其分地中立。|적절히 중립적인 기분이다.|ふさわしく中立な気分だ。
+You feel appropriately chaotic.|你覺得自己恰如其分地混沌。|你觉得自己恰如其分地混沌。|적절히 혼돈스러운 기분이다.|ふさわしく混沌とした気分だ。
+You feel more limber.|你覺得身體靈活了些。|你觉得身体灵活了些。|몸이 더 유연해진 느낌이다.|体がしなやかになった気がする。
+You feel that {1:t} is displeased.|你覺得{1}不高興。|你觉得{1}不高兴。|{1}이(가) 불쾌해하는 것 같다.|{1}は不機嫌なようだ。
+You feel that {1:t} is bummed.|你覺得{1}很掃興。|你觉得{1}很扫兴。|{1}이(가) 실망한 것 같다.|{1}はがっかりしているようだ。
+You feel that {1:t} is well-pleased.|你覺得{1}非常滿意。|你觉得{1}非常满意。|{1}이(가) 매우 흡족해하는 것 같다.|{1}は大いに満足しているようだ。
+You feel that {1:t} is pleased as punch.|你覺得{1}樂不可支。|你觉得{1}乐不可支。|{1}이(가) 신이 나서 어쩔 줄 모르는 것 같다.|{1}は大喜びしているようだ。
+You feel that {1:t} is pleased.|你覺得{1}很滿意。|你觉得{1}很满意。|{1}이(가) 흡족해하는 것 같다.|{1}は満足しているようだ。
+You feel that {1:t} is ticklish.|你覺得{1}很怕癢。|你觉得{1}很怕痒。|{1}이(가) 간지러워하는 것 같다.|{1}はくすぐったがっているようだ。
+You feel that {1:t} is satisfied.|你覺得{1}還算滿意。|你觉得{1}还算满意。|{1}이(가) 만족하는 것 같다.|{1}は納得しているようだ。
+You feel that {1:t} is full.|你覺得{1}吃飽了。|你觉得{1}吃饱了。|{1}이(가) 배부른 것 같다.|{1}は満腹のようだ。
+pleased as punch|樂不可支|乐不可支|신이 나서 어쩔 줄 모르다|大喜び
+You feel the power of {1:t} over {2:t}.|你感覺到{1}的力量籠罩著{2}。|你感觉到{1}的力量笼罩着{2}。|{2}에 깃든 {1}의 힘이 느껴졌다.|{2}に{1}の力が及ぶのを感じた。
+You feel the blessing of {1:t} over {2:t}.|你感覺到{1}的祝福籠罩著{2}。|你感觉到{1}的祝福笼罩着{2}。|{2}에 깃든 {1}의 축복이 느껴졌다.|{2}に{1}の祝福が及ぶのを感じた。
+You feel {1}stronger.|你覺得自己{1}變強了。|你觉得自己{1}变强了。|{1}강해진 느낌이다.|{1}強くなった気がする。
+You finish your prayer.|你結束了祈禱。|你结束了祈祷。|기도를 마쳤다.|祈りを終えた。
+You realize you have made a mistake.|你意識到自己犯了一個錯誤。|你意识到自己犯了一个错误。|실수를 저질렀다는 것을 깨달았다.|過ちを犯したことに気づいた。
+You realize you have made a boo-boo.|你意識到自己闖了個小禍。|你意识到自己闯了个小祸。|실수를 저질렀다는 것을 깨달았다. 아이쿠.|やらかしてしまったことに気づいた。
+You hear diabolical laughter all around you...|你聽到四周傳來魔鬼般的笑聲……|你听到四周传来魔鬼般的笑声……|사방에서 악마 같은 웃음소리가 들렸다...|周囲から悪魔のような笑い声が聞こえた……
+You intuit diabolical laughter all around you...|你察覺到四周有魔鬼般的笑聲……|你察觉到四周有魔鬼般的笑声……|사방에서 악마 같은 웃음소리가 느껴졌다...|周囲に悪魔のような笑い声を感じ取った……
+Your knowledge of spell '{1}' - {2:t} is {3}.|你對法術「{1}」──{2}的了解{3}。|你对法术“{1}”——{2}的了解{3}。|주문 '{1}' - {2}에 대한 지식이 {3}.|呪文 '{1}' - {2}の知識が{3}。
+Your left ring softly glows|你的左手戒指柔和地發光|你的左手戒指柔和地发光|왼손의 반지가 은은하게 빛난다|左手の指輪が柔らかく輝く
+Your right ring softly glows|你的右手戒指柔和地發光|你的右手戒指柔和地发光|오른손의 반지가 은은하게 빛난다|右手の指輪が柔らかく輝く
+Your left ring softly glows amber.|你的左手戒指柔和地發出琥珀色光芒。|你的左手戒指柔和地发出琥珀色光芒。|왼손의 반지가 호박색으로 은은하게 빛났다.|左手の指輪が琥珀色に柔らかく輝いた。
+Your right ring softly glows amber.|你的右手戒指柔和地發出琥珀色光芒。|你的右手戒指柔和地发出琥珀色光芒。|오른손의 반지가 호박색으로 은은하게 빛났다.|右手の指輪が琥珀色に柔らかく輝いた。
+Your sacrifice is consumed in a flash of light!|你的祭品在一道閃光中消失了！|你的祭品在一道闪光中消失了！|제물이 섬광 속에 사라졌다!|捧げ物は閃光とともに消え去った！
+Your sacrifice is consumed in a plume of smoke!|你的祭品在一縷煙中消失了！|你的祭品在一缕烟中消失了！|제물이 연기 속에 사라졌다!|捧げ物は煙とともに消え去った！
+Your sacrifice is consumed in a burst of flame!|你的祭品在一陣火焰中消失了！|你的祭品在一阵火焰中消失了！|제물이 불길 속에 사라졌다!|捧げ物は炎とともに消え去った！
+flash of light|一道閃光|一道闪光|섬광|閃光
+plume of smoke|一縷煙|一缕烟|연기|煙
+burst of flame|一陣火焰|一阵火焰|불길|炎
+Your eyes feel better.|你的眼睛感覺好多了。|你的眼睛感觉好多了。|눈이 한결 나아졌다.|目の具合がよくなった。
+Your eyes feel better and you can hear again.|你的眼睛感覺好多了，你也能聽見了。|你的眼睛感觉好多了，你也能听见了。|눈이 한결 나아졌고, 다시 들을 수 있게 되었다.|目の具合がよくなり、耳も聞こえるようになった。
+Your eye feels better.|你的眼睛感覺好多了。|你的眼睛感觉好多了。|눈이 한결 나아졌다.|目の具合がよくなった。
+Your eye feels better and you can hear again.|你的眼睛感覺好多了，你也能聽見了。|你的眼睛感觉好多了，你也能听见了。|눈이 한결 나아졌고, 다시 들을 수 있게 되었다.|目の具合がよくなり、耳も聞こえるようになった。
+You feel an urge to return to the surface.|你感到一股想回到地面的衝動。|你感到一股想回到地面的冲动。|지상으로 돌아가고 싶은 충동이 느껴졌다.|地上へ戻りたい衝動に駆られた。
+You feel homesick.|你覺得想家了。|你觉得想家了。|향수병에 걸린 기분이다.|ホームシックになった。
+You feel ashamed.|你覺得很羞愧。|你觉得很羞愧。|부끄러운 기분이다.|恥ずかしくなった。
+an urge to return to the surface|一股想回到地面的衝動|一股想回到地面的冲动|지상으로 돌아가고 싶은 충동|地上へ戻りたい衝動
+{1:t} seems slightly mollified.|{1}似乎稍微消氣了。|{1}似乎稍微消气了。|{1}이(가) 약간 누그러진 것 같다.|{1}は少し機嫌を直したようだ。
+{1:t} seems groovy.|{1}似乎心情很嗨。|{1}似乎心情很嗨。|{1}이(가) 신이 난 것 같다.|{1}はノリノリのようだ。
+slightly mollified|稍微消氣|稍微消气|약간 누그러진|少し機嫌を直した
+A black glow surrounds you.|一道黑色光芒包圍了你。|一道黑色光芒包围了你。|검은 광채가 당신을 감쌌다.|黒い輝きがあなたを包んだ。
+{1:t} glow surrounds you.|{1}光芒包圍了你。|{1}光芒包围了你。|{1} 광채가 당신을 감쌌다.|{1}輝きがあなたを包んだ。
+The potion on the altar glows light blue for a moment.|祭壇上的藥水發出淡藍色光芒片刻。|祭坛上的药水发出淡蓝色光芒片刻。|제단 위의 물약이 잠시 연푸른빛으로 빛났다.|祭壇の上の水薬が一瞬淡い青色に輝いた。
+The potions on the altar glow light blue for a moment.|祭壇上的藥水發出淡藍色光芒片刻。|祭坛上的药水发出淡蓝色光芒片刻。|제단 위의 물약들이 잠시 연푸른빛으로 빛났다.|祭壇の上の水薬が一瞬淡い青色に輝いた。
+The potion on the altar glows black for a moment.|祭壇上的藥水發出黑色光芒片刻。|祭坛上的药水发出黑色光芒片刻。|제단 위의 물약이 잠시 검게 빛났다.|祭壇の上の水薬が一瞬黒く輝いた。
+The potions on the altar glow black for a moment.|祭壇上的藥水發出黑色光芒片刻。|祭坛上的药水发出黑色光芒片刻。|제단 위의 물약들이 잠시 검게 빛났다.|祭壇の上の水薬が一瞬黒く輝いた。
+One of the potions on the altar glows light blue for a moment.|祭壇上的其中一瓶藥水發出淡藍色光芒片刻。|祭坛上的其中一瓶药水发出淡蓝色光芒片刻。|제단 위의 물약 하나가 잠시 연푸른빛으로 빛났다.|祭壇の上の水薬のひとつが一瞬淡い青色に輝いた。
+One of the potions on the altar glows black for a moment.|祭壇上的其中一瓶藥水發出黑色光芒片刻。|祭坛上的其中一瓶药水发出黑色光芒片刻。|제단 위의 물약 하나가 잠시 검게 빛났다.|祭壇の上の水薬のひとつが一瞬黒く輝いた。
+Some of the potions on the altar glow light blue for a moment.|祭壇上的幾瓶藥水發出淡藍色光芒片刻。|祭坛上的几瓶药水发出淡蓝色光芒片刻。|제단 위의 물약 몇 개가 잠시 연푸른빛으로 빛났다.|祭壇の上の水薬のいくつかが一瞬淡い青色に輝いた。
+Some of the potions on the altar glow black for a moment.|祭壇上的幾瓶藥水發出黑色光芒片刻。|祭坛上的几瓶药水发出黑色光芒片刻。|제단 위의 물약 몇 개가 잠시 검게 빛났다.|祭壇の上の水薬のいくつかが一瞬黒く輝いた。
+It reflects from your {1:t}.|它從你的{1}上反射開來。|它从你的{1}上反射开来。|그것이 당신의 {1}에 반사되었다.|それはあなたの{1}で反射した。
+{1:t} softly glows amber.|{1}柔和地發出琥珀色光芒。|{1}柔和地发出琥珀色光芒。|{1}이(가) 호박색으로 은은하게 빛났다.|{1}は琥珀色に柔らかく輝いた。
+{1:t} softly glow amber.|{1}柔和地發出琥珀色光芒。|{1}柔和地发出琥珀色光芒。|{1}이(가) 호박색으로 은은하게 빛났다.|{1}は琥珀色に柔らかく輝いた。
+{1:t} softly glows with a light blue aura.|{1}柔和地散發出淡藍色光環。|{1}柔和地散发出淡蓝色光环。|{1}이(가) 연푸른 기운으로 은은하게 빛났다.|{1}は淡い青色のオーラで柔らかく輝いた。
+{1:t} softly glow with a light blue aura.|{1}柔和地散發出淡藍色光環。|{1}柔和地散发出淡蓝色光环。|{1}이(가) 연푸른 기운으로 은은하게 빛났다.|{1}は淡い青色のオーラで柔らかく輝いた。
+{1:t} softly glows amber and is now as good as new.|{1}柔和地發出琥珀色光芒，現在完好如新。|{1}柔和地发出琥珀色光芒，现在完好如新。|{1}이(가) 호박색으로 은은하게 빛나더니 이제 새것처럼 되었다.|{1}は琥珀色に柔らかく輝き、新品同様になった。
+{1:t} softly glow amber and are now as good as new.|{1}柔和地發出琥珀色光芒，現在完好如新。|{1}柔和地发出琥珀色光芒，现在完好如新。|{1}이(가) 호박색으로 은은하게 빛나더니 이제 새것처럼 되었다.|{1}は琥珀色に柔らかく輝き、新品同様になった。
+{1:t} softly glows with a light blue aura and is now as good as new.|{1}柔和地散發出淡藍色光環，現在完好如新。|{1}柔和地散发出淡蓝色光环，现在完好如新。|{1}이(가) 연푸른 기운으로 은은하게 빛나더니 이제 새것처럼 되었다.|{1}は淡い青色のオーラで柔らかく輝き、新品同様になった。
+{1:t} softly glow with a light blue aura and are now as good as new.|{1}柔和地散發出淡藍色光環，現在完好如新。|{1}柔和地散发出淡蓝色光环，现在完好如新。|{1}이(가) 연푸른 기운으로 은은하게 빛나더니 이제 새것처럼 되었다.|{1}は淡い青色のオーラで柔らかく輝き、新品同様になった。
+softly glow|柔和地發光|柔和地发光|은은하게 빛나다|柔らかく輝く
+{1:t} appears at your feet!|{1}出現在你腳邊！|{1}出现在你脚边！|{1}이(가) 당신 발치에 나타났다!|{1}があなたの足元に現れた！
+{1:t} appear at your feet!|{1}出現在你腳邊！|{1}出现在你脚边！|{1}이(가) 당신 발치에 나타났다!|{1}があなたの足元に現れた！
+{1:t} appears beneath your feet!|{1}出現在你腳下！|{1}出现在你脚下！|{1}이(가) 당신 발밑에 나타났다!|{1}があなたの足の下に現れた！
+{1:t} lands at your feet!|{1}落在你腳邊！|{1}落在你脚边！|{1}이(가) 당신 발치에 떨어졌다!|{1}があなたの足元に落ちた！
+Something lands at your feet!|有東西落在你腳邊！|有东西落在你脚边！|무언가가 당신 발치에 떨어졌다!|何かがあなたの足元に落ちた！
+Something lands beneath your feet!|有東西落在你腳下！|有东西落在你脚下！|무언가가 당신 발밑에 떨어졌다!|何かがあなたの足の下に落ちた！
+{1:t} drops into {2:t} stomach.|{1}掉進了{2}的胃裡。|{1}掉进了{2}的胃里。|{1}이(가) {2} 위장 속으로 떨어졌다.|{1}は{2}の胃の中に落ちた。
+{1:t} drop into {2:t} stomach.|{1}掉進了{2}的胃裡。|{1}掉进了{2}的胃里。|{1}이(가) {2} 위장 속으로 떨어졌다.|{1}は{2}の胃の中に落ちた。
+being terrified of a demon|被惡魔嚇壞|被恶魔吓坏|악마에게 겁에 질려|悪魔に怯えて
+residual undead turning effect|殘留的驅除不死效果|残留的驱除不死效果|남아 있는 언데드 퇴치 효과|残留するアンデッド退散の効果
+trying to turn the monsters|試圖驅散怪物|试图驱散怪物|괴물들을 물리치려다|怪物を退散させようとして
+the wrath of {1:t}|{1}的憤怒|{1}的愤怒|{1}의 분노|{1}の怒り
+fry to a crisp|被烤得焦脆|被烤得焦脆|바삭하게 타 버리다|黒焦げになる
+disintegrate into a pile of dust|分解成一堆塵土|分解成一堆尘土|분해되어 한 줌의 먼지가 되다|分解されて塵の山になる
+cosmic (not a new fact)|宇宙的（並非新的事實）|宇宙的（并非新的事实）|우주적인 (새로운 사실은 아님)|宇宙的（新しい事実ではない）
+something dreadful|某種可怕的東西|某种可怕的东西|끔찍한 무언가|何か恐ろしいもの
+a doodad|一個小玩意|一个小玩意|자그마한 물건|ちょっとした物
+cloud dissipates|雲霧消散了|云雾消散了|구름이 흩어졌다|雲が消えた
+blood coagulates|血液凝固了|血液凝固了|피가 굳었다|血が固まった
+
+# --- polyself.c: body parts of other forms, for {n:t} slots ---
+abdomen|腹部|腹部|복부|腹部
+anal fin|臀鰭|臀鳍|뒷지느러미|しりびれ
+anal fins|臀鰭|臀鳍|뒷지느러미|しりびれ
+anterior segment|前體節|前体节|앞마디|前体節
+anterior segments|前體節|前体节|앞마디|前体節
+appendage|附肢|附肢|부속지|付属肢
+appendages|附肢|附肢|부속지|付属肢
+bill|鳥喙|鸟喙|부리|くちばし
+book lung|書肺|书肺|책허파|書肺
+book lungs|書肺|书肺|책허파|書肺
+cap area|菌傘|菌伞|갓 부분|かさの部分
+caudal fin|尾鰭|尾鳍|꼬리지느러미|尾びれ
+center|中心|中心|중심|中心
+central core|中心核|中心核|중심핵|中心核
+cephalothorax|頭胸部|头胸部|머리가슴|頭胸部
+cerebral area|腦部區域|脑部区域|뇌 부분|脳の部分
+cilia|纖毛|纤毛|섬모|繊毛
+claw|爪|爪|발톱|爪
+claws|爪|爪|발톱|爪
+claw tip|爪尖|爪尖|발톱 끝|爪の先
+claw tips|爪尖|爪尖|발톱 끝|爪の先
+clitellum|環帶|环带|환대|環帯
+currents|氣流|气流|흐름|流れ
+dark spot|暗斑|暗斑|검은 점|暗い斑点
+dark spots|暗斑|暗斑|검은 점|暗い斑点
+digestive tract|消化道|消化道|소화관|消化管
+dorsal fin|背鰭|背鳍|등지느러미|背びれ
+edge|邊緣|边缘|가장자리|縁
+equator|赤道|赤道|적도|赤道
+fin|鰭|鳍|지느러미|ひれ
+fins|鰭|鳍|지느러미|ひれ
+forked tongue|分岔的舌頭|分岔的舌头|갈라진 혀|二股の舌
+front|前端|前端|앞부분|前面
+gill|鰓|鳃|아가미|えら
+gills|鰓|鳃|아가미|えら
+grasp|抓握|抓握|붙잡는 부분|つかむ部分
+hemolymph|血淋巴|血淋巴|혈림프|血リンパ
+hoof tip|蹄尖|蹄尖|발굽 끝|蹄の先
+hoof tips|蹄尖|蹄尖|발굽 끝|蹄の先
+hypha|菌絲|菌丝|균사|菌糸
+hyphae|菌絲|菌丝|균사|菌糸
+hyphas|菌絲|菌丝|균사|菌糸
+interior|內部|内部|내부|内部
+juices|汁液|汁液|체액|体液
+labrum|上唇|上唇|윗입술|上唇
+large scale|大鱗片|大鳞片|큰 비늘|大きな鱗
+large scales|大鱗片|大鳞片|큰 비늘|大きな鱗
+large scale tip|大鱗片尖端|大鳞片尖端|큰 비늘 끝|大きな鱗の先
+large scale tips|大鱗片尖端|大鳞片尖端|큰 비늘 끝|大きな鱗の先
+leading edge|前緣|前缘|앞 가장자리|前縁
+length|身長|身长|몸길이|胴
+life force|生命力|生命力|생명력|生命力
+light sensitive cell|感光細胞|感光细胞|감광 세포|感光細胞
+light sensitive cells|感光細胞|感光细胞|감광 세포|感光細胞
+lower appendage|下附肢|下附肢|아래 부속지|下部付属肢
+lower appendages|下附肢|下附肢|아래 부속지|下部付属肢
+lower current|下層氣流|下层气流|아래 흐름|下層の流れ
+lower currents|下層氣流|下层气流|아래 흐름|下層の流れ
+lower pseudopod|下偽足|下伪足|아래 위족|下部の仮足
+lower pseudopods|下偽足|下伪足|아래 위족|下部の仮足
+lower tentacle|下觸手|下触手|아래 촉수|下部の触手
+lower tentacles|下觸手|下触手|아래 촉수|下部の触手
+lower tentacle tip|下觸手尖端|下触手尖端|아래 촉수 끝|下部の触手の先
+lower tentacle tips|下觸手尖端|下触手尖端|아래 촉수 끝|下部の触手の先
+middle|中段|中段|가운데|真ん中
+minor current|小氣流|小气流|작은 흐름|小さな流れ
+minor currents|小氣流|小气流|작은 흐름|小さな流れ
+mycelium|菌絲體|菌丝体|균사체|菌糸体
+nostril|鼻孔|鼻孔|콧구멍|鼻孔
+olfactory nerve|嗅覺神經|嗅觉神经|후각 신경|嗅神経
+optic nerve|視神經|视神经|시신경|視神経
+optic nerves|視神經|视神经|시신경|視神経
+pectoral fin|胸鰭|胸鳍|가슴지느러미|胸びれ
+pectoral fins|胸鰭|胸鳍|가슴지느러미|胸びれ
+pedipalp|觸肢|触肢|더듬이다리|触肢
+pedipalps|觸肢|触肢|더듬이다리|触肢
+peduncle|尾柄|尾柄|꼬리자루|尾柄
+pelvic axillary|腹鰭腋|腹鳍腋|배지느러미 겨드랑이|腹びれの付け根
+pelvic fin|腹鰭|腹鳍|배지느러미|腹びれ
+pelvic fins|腹鰭|腹鳍|배지느러미|腹びれ
+posterior|後端|后端|뒷부분|後部
+posterior segment|後體節|后体节|뒷마디|後体節
+posterior segments|後體節|后体节|뒷마디|後体節
+posterior setae|後剛毛|后刚毛|뒤쪽 강모|後部の剛毛
+premaxillary|前上頜|前上颌|앞위턱|前上顎
+prostomium|口前葉|口前叶|구전엽|口前葉
+pseudopod extension|偽足延伸|伪足延伸|위족 끝자락|仮足の先端部
+pseudopod extensions|偽足延伸|伪足延伸|위족 끝자락|仮足の先端部
+pseudopod extremity|偽足末端|伪足末端|위족 말단|仮足の末端
+pseudopod extremities|偽足末端|伪足末端|위족 말단|仮足の末端
+pseudopod root|偽足根部|伪足根部|위족 뿌리|仮足の根元
+pseudopods|偽足|伪足|위족|仮足
+rear claw tip|後爪尖|后爪尖|뒷발톱 끝|後ろ爪の先
+rear claw tips|後爪尖|后爪尖|뒷발톱 끝|後ろ爪の先
+rear hoof tip|後蹄尖|后蹄尖|뒷발굽 끝|後ろ蹄の先
+rear hoof tips|後蹄尖|后蹄尖|뒷발굽 끝|後ろ蹄の先
+rear paw|後掌|后掌|뒷발|後ろ足
+rear paws|後掌|后掌|뒷발|後ろ足
+rear region|後部|后部|뒷부분|後部
+rear regions|後部|后部|뒷부분|後部
+rear scale|後鱗片|后鳞片|뒤 비늘|後ろの鱗
+rear scales|後鱗片|后鳞片|뒤 비늘|後ろの鱗
+region|區域|区域|영역|領域
+regions|區域|区域|영역|領域
+retina|視網膜|视网膜|망막|網膜
+rhizome|根莖|根茎|뿌리줄기|根茎
+rhizomes|根莖|根茎|뿌리줄기|根茎
+rhizome tip|根莖尖端|根茎尖端|뿌리줄기 끝|根茎の先
+rhizome tips|根莖尖端|根茎尖端|뿌리줄기 끝|根茎の先
+ripples|波紋|波纹|물결|波紋
+root|根|根|뿌리|根
+roots|根|根|뿌리|根
+scale gap|鱗片間隙|鳞片间隙|비늘 틈|鱗の隙間
+scales|鱗片|鳞片|비늘|鱗
+segment|體節|体节|마디|体節
+segments|體節|体节|마디|体節
+sensor|感應器|感应器|감지기|感覚器
+setae|剛毛|刚毛|강모|剛毛
+skin|皮膚|皮肤|피부|皮膚
+stalk|菌柄|菌柄|자루|柄
+strand|菌索|菌索|가닥|菌糸束
+strands|菌索|菌索|가닥|菌糸束
+surface|表面|表面|표면|表面
+swirl|渦旋|涡旋|소용돌이|渦
+swirls|渦旋|涡旋|소용돌이|渦
+tarsus|跗節|跗节|발목마디|跗節
+tarsi|跗節|跗节|발목마디|跗節
+tentacle tip|觸手尖端|触手尖端|촉수 끝|触手の先
+tentacle tips|觸手尖端|触手尖端|촉수 끝|触手の先
+vestigial limb|退化的肢體|退化的肢体|흔적 기관|退化した肢
+vestigial limbs|退化的肢體|退化的肢体|흔적 기관|退化した肢
+visual area|視覺區|视觉区|시각 부분|視覚部
+wing tip|翼尖|翼尖|날개 끝|翼の先
+wing tips|翼尖|翼尖|날개 끝|翼の先
+mystery part|神秘部位|神秘部位|정체불명의 부위|謎の部位
+
+# --- polyself.c: polymorph messages ---
+Become {1:t}?|要變成{1}嗎？|要变成{1}吗？|{1}(으)로 변하겠습니까?|{1}になりますか？
+Gazing at the awake {1:t} is not a very good idea.|凝視醒著的{1}可不是什麼好主意。|凝视醒着的{1}可不是什么好主意。|깨어 있는 {1}을(를) 응시하는 건 그다지 좋은 생각이 아니다.|起きている{1}を見つめるのはあまり良い考えではない。
+Hiding under {1:t} corpse is a fatal mistake...|躲在{1}屍體底下是個致命的錯誤……|躲在{1}尸体底下是个致命的错误……|{1} 시체 밑에 숨은 것은 치명적인 실수였다...|{1}の死体の下に隠れたのは致命的な過ちだった……
+Hiding under {1:t} corpses is a fatal mistake...|躲在{1}屍體底下是個致命的錯誤……|躲在{1}尸体底下是个致命的错误……|{1} 시체들 밑에 숨은 것은 치명적인 실수였다...|{1}の死体の下に隠れたのは致命的な過ちだった……
+Hiding under {1:t} is a fatal mistake...|躲在{1}底下是個致命的錯誤……|躲在{1}底下是个致命的错误……|{1} 밑에 숨은 것은 치명적인 실수였다...|{1}の下に隠れたのは致命的な過ちだった……
+hiding under {1:t} corpse|躲在{1}屍體底下|躲在{1}尸体底下|{1} 시체 밑에 숨어 있다가|{1}の死体の下に隠れていて
+hiding under {1:t} corpses|躲在{1}屍體底下|躲在{1}尸体底下|{1} 시체들 밑에 숨어 있다가|{1}の死体の下に隠れていて
+hiding under {1:t}|躲在{1}底下|躲在{1}底下|{1} 밑에 숨어 있다가|{1}の下に隠れていて
+No longer petrify-resistant, you touch {1:t}.|不再具有石化抗性的你碰到了{1}。|不再具有石化抗性的你碰到了{1}。|더 이상 석화 저항이 없는 당신은 {1}을(를) 만졌다.|もはや石化耐性のないあなたは{1}に触れた。
+Really confuse {1:t}?|真的要讓{1}陷入混亂嗎？|真的要让{1}陷入混乱吗？|정말 {1}을(를) 혼란시키겠습니까?|本当に{1}を混乱させますか？
+The web is swept away!|蛛網被掃除了！|蛛网被扫除了！|거미줄이 쓸려 나갔다!|蜘蛛の巣は払いのけられた！
+The web ignites and is swept away!|蛛網著火並被掃除了！|蛛网着火并被扫除了！|거미줄이 불붙더니 쓸려 나갔다!|蜘蛛の巣は燃え上がって払いのけられた！
+The web fries and is swept away!|蛛網被烤焦並被掃除了！|蛛网被烤焦并被扫除了！|거미줄이 타들어 가더니 쓸려 나갔다!|蜘蛛の巣は焦げて払いのけられた！
+The web freezes, shatters and is swept away!|蛛網結凍、碎裂並被掃除了！|蛛网结冻、碎裂并被扫除了！|거미줄이 얼어붙고 산산조각 나더니 쓸려 나갔다!|蜘蛛の巣は凍りつき、砕けて払いのけられた！
+The web {1}is swept away!|蛛網{1}被掃除了！|蛛网{1}被扫除了！|거미줄이 {1}쓸려 나갔다!|蜘蛛の巣は{1}払いのけられた！
+Use the command #monster to use your breath weapon.|使用 #monster 指令來使用你的吐息武器。|使用 #monster 命令来使用你的吐息武器。|#monster 명령으로 브레스 무기를 사용하세요.|#monster コマンドでブレス攻撃が使える。
+Use the command #monster to spit venom.|使用 #monster 指令來吐出毒液。|使用 #monster 命令来吐出毒液。|#monster 명령으로 독을 뱉으세요.|#monster コマンドで毒を吐ける。
+Use the command #monster to remove an iron ball.|使用 #monster 指令來移除鐵球。|使用 #monster 命令来移除铁球。|#monster 명령으로 쇠공을 떼어 내세요.|#monster コマンドで鉄球を外せる。
+Use the command #monster to gaze at monsters.|使用 #monster 指令來凝視怪物。|使用 #monster 命令来凝视怪物。|#monster 명령으로 괴물을 응시하세요.|#monster コマンドで怪物をにらめる。
+Use the command #monster to hide or to spin a web.|使用 #monster 指令來躲藏或結網。|使用 #monster 命令来躲藏或结网。|#monster 명령으로 숨거나 거미줄을 치세요.|#monster コマンドで隠れたり巣を張ったりできる。
+Use the command #monster to hide.|使用 #monster 指令來躲藏。|使用 #monster 命令来躲藏。|#monster 명령으로 숨으세요.|#monster コマンドで隠れられる。
+Use the command #monster to spin a web.|使用 #monster 指令來結網。|使用 #monster 命令来结网。|#monster 명령으로 거미줄을 치세요.|#monster コマンドで巣を張れる。
+Use the command #monster to summon help.|使用 #monster 指令來召喚援助。|使用 #monster 命令来召唤援助。|#monster 명령으로 도움을 부르세요.|#monster コマンドで助けを呼べる。
+Use the command #monster to multiply in a fountain.|使用 #monster 指令在噴泉中繁殖。|使用 #monster 命令在喷泉中繁殖。|#monster 명령으로 분수에서 번식하세요.|#monster コマンドで泉の中で増殖できる。
+Use the command #monster to use your horn.|使用 #monster 指令來使用你的角。|使用 #monster 命令来使用你的角。|#monster 명령으로 뿔을 사용하세요.|#monster コマンドで角が使える。
+Use the command #monster to emit a mental blast.|使用 #monster 指令來發出精神衝擊。|使用 #monster 命令来发出精神冲击。|#monster 명령으로 정신 파동을 방출하세요.|#monster コマンドで精神波を放てる。
+Use the command #monster to shriek.|使用 #monster 指令來尖叫。|使用 #monster 命令来尖叫。|#monster 명령으로 비명을 지르세요.|#monster コマンドで金切り声を上げられる。
+Use the command #monster to change shape.|使用 #monster 指令來變換形體。|使用 #monster 命令来变换形体。|#monster 명령으로 모습을 바꾸세요.|#monster コマンドで姿を変えられる。
+Use the command #sit to lay an egg.|使用 #sit 指令來下蛋。|使用 #sit 命令来下蛋。|#sit 명령으로 알을 낳으세요.|#sit コマンドで卵を産める。
+Use the command #sit to spawn in the water.|使用 #sit 指令在水中產卵。|使用 #sit 命令在水中产卵。|#sit 명령으로 물속에 알을 낳으세요.|#sit コマンドで水中に産卵できる。
+Use the command #{1} to {2}.|使用 #{1} 指令來{2}。|使用 #{1} 命令来{2}。|#{1} 명령으로 {2}.|#{1} コマンドで{2}。
+use your breath weapon|使用你的吐息武器|使用你的吐息武器|브레스 무기를 사용하다|ブレス攻撃を使う
+spit venom|吐出毒液|吐出毒液|독을 뱉다|毒を吐く
+remove an iron ball|移除鐵球|移除铁球|쇠공을 떼어 내다|鉄球を外す
+gaze at monsters|凝視怪物|凝视怪物|괴물을 응시하다|怪物をにらむ
+hide or to spin a web|躲藏或結網|躲藏或结网|숨거나 거미줄을 치다|隠れるか巣を張る
+spin a web|結網|结网|거미줄을 치다|巣を張る
+summon help|召喚援助|召唤援助|도움을 부르다|助けを呼ぶ
+multiply in a fountain|在噴泉中繁殖|在喷泉中繁殖|분수에서 번식하다|泉の中で増殖する
+use your horn|使用你的角|使用你的角|뿔을 사용하다|角を使う
+emit a mental blast|發出精神衝擊|发出精神冲击|정신 파동을 방출하다|精神波を放つ
+lay an egg|下蛋|下蛋|알을 낳다|卵を産む
+spawn in the water|在水中產卵|在水中产卵|물속에 알을 낳다|水中に産卵する
+You can't hide while you're trapped.|被困住時無法躲藏。|被困住时无法躲藏。|갇혀 있는 동안에는 숨을 수 없다.|罠にかかっている間は隠れられない。
+You can't hide while you're swallowed.|被吞下時無法躲藏。|被吞下时无法躲藏。|삼켜진 동안에는 숨을 수 없다.|飲み込まれている間は隠れられない。
+You can't hide while you're engulfed.|被吞沒時無法躲藏。|被吞没时无法躲藏。|휩싸여 있는 동안에는 숨을 수 없다.|包み込まれている間は隠れられない。
+You can't hide while you're being held.|被抓住時無法躲藏。|被抓住时无法躲藏。|붙잡혀 있는 동안에는 숨을 수 없다.|つかまれている間は隠れられない。
+You can't hide while you're holding someone.|抓著別人時無法躲藏。|抓着别人时无法躲藏。|누군가를 붙잡고 있는 동안에는 숨을 수 없다.|誰かをつかんでいる間は隠れられない。
+You can't hide while you're holding that creature.|抓著那隻生物時無法躲藏。|抓着那只生物时无法躲藏。|그 생물을 붙잡고 있는 동안에는 숨을 수 없다.|その生き物をつかんでいる間は隠れられない。
+holding someone|抓著別人|抓着别人|누군가를 붙잡고 있는|誰かをつかんでいる
+holding that creature|抓著那隻生物|抓着那只生物|그 생물을 붙잡고 있는|その生き物をつかんでいる
+You drop your gloves!|你的手套掉了！|你的手套掉了！|장갑을 떨어뜨렸다!|手袋を落とした！
+You drop your gloves and weapon!|你的手套和武器掉了！|你的手套和武器掉了！|장갑과 무기를 떨어뜨렸다!|手袋と武器を落とした！
+You feel like a new man!|你覺得自己煥然一新！|你觉得自己焕然一新！|새사람이 된 기분이다!|生まれ変わった気分だ！
+You feel like a new woman!|你覺得自己煥然一新！|你觉得自己焕然一新！|새사람이 된 기분이다!|生まれ変わった気分だ！
+You feel like a new {1:t}!|你覺得自己像個全新的{1}！|你觉得自己像个全新的{1}！|새로운 {1}이(가) 된 기분이다!|新しい{1}になった気分だ！
+You feel rather {1:t}-ish.|你覺得自己有點像{1}。|你觉得自己有点像{1}。|어쩐지 {1} 같은 기분이다.|なんだか{1}っぽい気分だ。
+You turn into {1:t}!|你變成了{1}！|你变成了{1}！|{1}(으)로 변했다!|{1}になった！
+You feel like {1:t}!|你覺得自己像{1}！|你觉得自己像{1}！|{1}이(가) 된 기분이다!|{1}になった気分だ！
+turn into|變成|变成|변하다|なる
+feel like|覺得像|觉得像|기분이 들다|気分だ
+You find you must drop your weapon!|你發現你必須放下你的武器！|你发现你必须放下你的武器！|무기를 떨어뜨려야만 한다는 것을 알았다!|武器を落とさざるを得ないとわかった！
+You find you must drop your weapons!|你發現你必須放下你的武器！|你发现你必须放下你的武器！|무기들을 떨어뜨려야만 한다는 것을 알았다!|武器を落とさざるを得ないとわかった！
+You find you must drop the corpse!|你發現你必須放下那具屍體！|你发现你必须放下那具尸体！|시체를 떨어뜨려야만 한다는 것을 알았다!|死体を落とさざるを得ないとわかった！
+You find you must drop the corpses!|你發現你必須放下那些屍體！|你发现你必须放下那些尸体！|시체들을 떨어뜨려야만 한다는 것을 알았다!|死体を落とさざるを得ないとわかった！
+You find you must release your weapon!|你發現你必須鬆開你的武器！|你发现你必须松开你的武器！|무기를 놓아야만 한다는 것을 알았다!|武器を手放さざるを得ないとわかった！
+You find you must release your weapons!|你發現你必須鬆開你的武器！|你发现你必须松开你的武器！|무기들을 놓아야만 한다는 것을 알았다!|武器を手放さざるを得ないとわかった！
+You lock in on {1:t} telepathy.|你鎖定了{1}的心靈感應。|你锁定了{1}的心灵感应。|{1} 텔레파시를 포착했다.|{1}のテレパシーを捉えた。
+You lock in on {1:t} latent telepathy.|你鎖定了{1}潛在的心靈感應。|你锁定了{1}潜在的心灵感应。|{1} 잠재된 텔레파시를 포착했다.|{1}の潜在的なテレパシーを捉えた。
+You lock in on {1:t} mind.|你鎖定了{1}的心智。|你锁定了{1}的心智。|{1} 정신을 포착했다.|{1}の精神を捉えた。
+You must be on solid ground to spin a web.|你必須站在堅實的地面上才能結網。|你必须站在坚实的地面上才能结网。|거미줄을 치려면 단단한 땅 위에 있어야 한다.|巣を張るには固い地面の上にいなければならない。
+You must be on the ground to spin a web.|你必須站在地面上才能結網。|你必须站在地面上才能结网。|거미줄을 치려면 땅 위에 있어야 한다.|巣を張るには地面の上にいなければならない。
+You no longer seem to be petrifying.|你似乎不再石化了。|你似乎不再石化了。|더 이상 석화되고 있지 않은 것 같다.|もう石化していないようだ。
+You return to human form!|你恢復成人類的模樣！|你恢复成人类的模样！|인간의 모습으로 돌아왔다!|人間の姿に戻った！
+You return to elven form!|你恢復成精靈的模樣！|你恢复成精灵的模样！|엘프의 모습으로 돌아왔다!|エルフの姿に戻った！
+You return to dwarven form!|你恢復成矮人的模樣！|你恢复成矮人的模样！|드워프의 모습으로 돌아왔다!|ドワーフの姿に戻った！
+You return to gnomish form!|你恢復成侏儒的模樣！|你恢复成侏儒的模样！|노움의 모습으로 돌아왔다!|ノームの姿に戻った！
+You return to orcish form!|你恢復成獸人的模樣！|你恢复成兽人的模样！|오크의 모습으로 돌아왔다!|オークの姿に戻った！
+You stiffen momentarily under {1:t} gaze.|在{1}的凝視下，你一時僵住了。|在{1}的凝视下，你一时僵住了。|{1} 시선에 잠시 몸이 굳었다.|{1}の視線を受け、一瞬体がこわばった。
+You turn to stone!|你變成了石頭！|你变成了石头！|돌로 변했다!|石になった！
+Your boots slide off your feet!|你的靴子從腳上滑落了！|你的靴子从脚上滑落了！|장화가 발에서 미끄러져 벗겨졌다!|ブーツが足から滑り落ちた！
+Your boots are pushed off your feet!|你的靴子被從腳上擠掉了！|你的靴子被从脚上挤掉了！|장화가 발에서 밀려 벗겨졌다!|ブーツが足から押し出された！
+Your {1:t} reverts to scales as you merge with them.|你的{1}在你與之融合時變回了鱗片。|你的{1}在你与之融合时变回了鳞片。|당신이 비늘과 하나가 되면서 {1}이(가) 비늘로 되돌아갔다.|あなたが鱗と一体化すると、{1}は鱗に戻った。
+Your horn pierces through {1:t}.|你的角刺穿了{1}。|你的角刺穿了{1}。|당신의 뿔이 {1}을(를) 뚫고 나왔다.|あなたの角が{1}を突き破った。
+Your horns pierce through {1:t}.|你的角刺穿了{1}。|你的角刺穿了{1}。|당신의 뿔들이 {1}을(를) 뚫고 나왔다.|あなたの角が{1}を突き破った。
+Your {1:t} begins constricting your neck!|你的{1}開始勒緊你的脖子！|你的{1}开始勒紧你的脖子！|{1}이(가) 목을 조이기 시작했다!|{1}があなたの首を締めつけ始めた！
+Your {1:t} still constricts your neck!|你的{1}仍然勒著你的脖子！|你的{1}仍然勒着你的脖子！|{1}이(가) 여전히 목을 조이고 있다!|{1}はまだあなたの首を締めつけている！
+Your {1:t} begins constricting your {2:t}!|你的{1}開始勒緊你的{2}！|你的{1}开始勒紧你的{2}！|{1}이(가) {2}을(를) 조이기 시작했다!|{1}があなたの{2}を締めつけ始めた！
+Your {1:t} still constricts your {2:t}!|你的{1}仍然勒著你的{2}！|你的{1}仍然勒着你的{2}！|{1}이(가) 여전히 {2}을(를) 조이고 있다!|{1}はまだあなたの{2}を締めつけている！
+begins constricting|開始勒緊|开始勒紧|조이기 시작했다|締めつけ始めた
+still constricts|仍然勒著|仍然勒着|여전히 조이고 있다|まだ締めつけている
+addled|昏亂|昏乱|어지러운|ぼんやりした
+clawed|有爪的|有爪的|발톱 달린|爪のある
+finned|有鰭的|有鳍的|지느러미 달린|ひれのある
+grasped|抓握的|抓握的|쥐는|つかむ
+handed|手的|手的|손을 쓰는|利き手の
+hooved|有蹄的|有蹄的|발굽 달린|蹄のある
+light headed|頭暈|头晕|머리가 어지러운|頭がくらくらする
+over stretched|過度伸展|过度伸展|지나치게 늘어난|伸びすぎた
+palped|有觸肢的|有触肢的|더듬이다리 달린|触肢のある
+played out|筋疲力盡|筋疲力尽|기진맥진한|疲れ果てた
+rotational|旋轉的|旋转的|회전하는|回転する
+scale gapped|鱗片間的|鳞片间的|비늘 틈의|鱗の隙間の
+segmented|分節的|分节的|마디진|体節のある
+sporulated|產孢的|产孢的|포자를 맺은|胞子をつけた
+spun out|暈頭轉向|晕头转向|정신이 어지러운|目が回った
+stranded|有菌索的|有菌索的|가닥 달린|菌糸束のある
+swirled|旋繞的|旋绕的|소용돌이치는|渦を巻いた
+tentacled|有觸手的|有触手的|촉수 달린|触手のある
+viscous|黏稠|黏稠|끈적이는|粘り気のある
+winged|有翅的|有翅的|날개 달린|翼のある
+deliberately meeting Medusa's gaze|故意與美杜莎對視|故意与美杜莎对视|일부러 메두사의 시선과 마주쳐|わざとメデューサと目を合わせて
+frozen by a monster's gaze|被怪物的凝視定住|被怪物的凝视定住|괴물의 시선에 얼어붙어|怪物の視線で凍りついて
+killed while stuck in creature form|困在生物形態時被殺|困在生物形态时被杀|생물의 모습에 갇힌 채 죽었다|生き物の姿のまま殺された
+reverting to unhealthy human form|恢復成不健康的人類形態|恢复成不健康的人类形态|건강하지 않은 인간의 모습으로 돌아가다가|不健康な人間の姿に戻って
+reverting to unhealthy {1} form|恢復成不健康的{1}形態|恢复成不健康的{1}形态|건강하지 않은 {1} 모습으로 돌아가다가|不健康な{1}の姿に戻って
+system shock|系統性休克|系统性休克|전신 쇼크|ショック症状
+unsuccessful polymorph|變形失敗|变形失败|변신 실패|変化の失敗
+
+# --- pager.c: help menu ---
+Using the O command to set options.|使用 O 指令設定選項。|使用 O 命令设置选项。|O 명령으로 옵션 설정하기.|O コマンドでオプションを設定する。
+Ask about '&' or '?' to get more info. (For ESC, type it twice.)|詢問「&」或「?」以取得更多資訊。（ESC 請按兩次。）|询问“&”或“?”以获取更多信息。（ESC 请按两次。）|'&'나 '?'에 대해 물으면 더 많은 정보를 얻을 수 있다. (ESC는 두 번 누르세요.)|'&' か '?' について尋ねると詳しい情報が得られる。（ESC は二回押してください。）
+(For ESC, type it twice.)|（ESC 請按兩次。）|（ESC 请按两次。）|(ESC는 두 번 누르세요.)|（ESC は二回押してください。）
+To contact local support, contact {1}.|如需當地支援，請聯絡 {1}。|如需当地支持，请联系 {1}。|지역 지원이 필요하면 {1}에게 문의하십시오.|現地のサポートは {1} に連絡してください。
+To contact local support, {1}|如需當地支援，{1}|如需当地支持，{1}|지역 지원이 필요하면, {1}|現地のサポートは、{1}
+see the 'Contact' form on our website or email <{1}>.|請參閱我們網站上的「聯絡」表單，或寄電子郵件至 <{1}>。|请参阅我们网站上的“联系”表单，或发送电子邮件至 <{1}>。|웹사이트의 '연락처' 양식을 이용하거나 <{1}>(으)로 이메일을 보내십시오.|ウェブサイトの「お問い合わせ」フォームを使うか、<{1}> へメールしてください。
+visit our website "{1}".|請造訪我們的網站「{1}」。|请访问我们的网站“{1}”。|웹사이트 "{1}"을(를) 방문하십시오.|ウェブサイト「{1}」をご覧ください。
+
+# --- pager.c: looking at things ---
+Monsters currently shown near you:|目前顯示在你附近的怪物：|目前显示在你附近的怪物：|현재 당신 근처에 표시된 괴물:|現在あなたの近くに表示されている怪物：
+Objects currently shown near you:|目前顯示在你附近的物品：|目前显示在你附近的物品：|현재 당신 근처에 표시된 물건:|現在あなたの近くに表示されている物：
+Monsters currently shown near your position:|目前顯示在你所在位置附近的怪物：|目前显示在你所在位置附近的怪物：|현재 당신의 위치 근처에 표시된 괴물:|現在あなたの位置の近くに表示されている怪物：
+Objects currently shown near your position:|目前顯示在你所在位置附近的物品：|目前显示在你所在位置附近的物品：|현재 당신의 위치 근처에 표시된 물건:|現在あなたの位置の近くに表示されている物：
+Monsters currently shown near {1}:|目前顯示在 {1} 附近的怪物：|目前显示在 {1} 附近的怪物：|현재 {1} 근처에 표시된 괴물:|現在 {1} の近くに表示されている怪物：
+Objects currently shown near {1}:|目前顯示在 {1} 附近的物品：|目前显示在 {1} 附近的物品：|현재 {1} 근처에 표시된 물건:|現在 {1} の近くに表示されている物：
+{1} currently shown near {2}:|目前顯示在 {2} 附近的{1}：|目前显示在 {2} 附近的{1}：|현재 {2} 근처에 표시된 {1}:|現在 {2} の近くに表示されている{1}：
+your position|你的位置|你的位置|당신의 위치|あなたの位置
+All monsters currently shown on the map:|目前顯示在地圖上的所有怪物：|目前显示在地图上的所有怪物：|현재 지도에 표시된 모든 괴물:|現在地図上に表示されているすべての怪物：
+All objects currently shown on the map:|目前顯示在地圖上的所有物品：|目前显示在地图上的所有物品：|현재 지도에 표시된 모든 물건:|現在地図上に表示されているすべての物：
+All {1} currently shown on the map:|目前顯示在地圖上的所有{1}：|目前显示在地图上的所有{1}：|현재 지도에 표시된 모든 {1}:|現在地図上に表示されているすべての{1}：
+No monsters are currently shown nearby.|附近目前沒有顯示任何怪物。|附近目前没有显示任何怪物。|현재 근처에 표시된 괴물이 없다.|現在近くに表示されている怪物はいない。
+No objects are currently shown nearby.|附近目前沒有顯示任何物品。|附近目前没有显示任何物品。|현재 근처에 표시된 물건이 없다.|現在近くに表示されている物はない。
+No monsters are currently shown on the map.|地圖上目前沒有顯示任何怪物。|地图上目前没有显示任何怪物。|현재 지도에 표시된 괴물이 없다.|現在地図上に表示されている怪物はいない。
+No objects are currently shown on the map.|地圖上目前沒有顯示任何物品。|地图上目前没有显示任何物品。|현재 지도에 표시된 물건이 없다.|現在地図上に表示されている物はない。
+No {1} are currently shown {2}.|目前{2}沒有顯示任何{1}。|目前{2}没有显示任何{1}。|현재 {2}에 표시된 {1}이(가) 없다.|現在{2}に表示されている{1}はない。
+on the map|地圖上|地图上|지도 위|地図上
+on this level|這一層|这一层|이 층|この階層
+Nearby seen or remembered traps:|附近看過或記得的陷阱：|附近看过或记得的陷阱：|근처에서 보았거나 기억하는 함정:|近くで見た、または覚えている罠：
+Seen or remembered traps on this level:|這一層看過或記得的陷阱：|这一层看过或记得的陷阱：|이 층에서 보았거나 기억하는 함정:|この階層で見た、または覚えている罠：
+Nearby seen or remembered engravings:|附近看過或記得的刻字：|附近看过或记得的刻字：|근처에서 보았거나 기억하는 새겨진 글:|近くで見た、または覚えている刻まれた文字：
+Seen or remembered engravings on this level:|這一層看過或記得的刻字：|这一层看过或记得的刻字：|이 층에서 보았거나 기억하는 새겨진 글:|この階層で見た、または覚えている刻まれた文字：
+nearby seen or remembered traps:|附近看過或記得的陷阱：|附近看过或记得的陷阱：|근처에서 보았거나 기억하는 함정:|近くで見た、または覚えている罠：
+seen or remembered traps on this level:|這一層看過或記得的陷阱：|这一层看过或记得的陷阱：|이 층에서 보았거나 기억하는 함정:|この階層で見た、または覚えている罠：
+nearby seen or remembered engravings:|附近看過或記得的刻字：|附近看过或记得的刻字：|근처에서 보았거나 기억하는 새겨진 글:|近くで見た、または覚えている刻まれた文字：
+seen or remembered engravings on this level:|這一層看過或記得的刻字：|这一层看过或记得的刻字：|이 층에서 보았거나 기억하는 새겨진 글:|この階層で見た、または覚えている刻まれた文字：
+No traps seen or remembered.|沒有看過或記得的陷阱。|没有看过或记得的陷阱。|보았거나 기억하는 함정이 없다.|見た、または覚えている罠はない。
+No traps seen or remembered nearby.|附近沒有看過或記得的陷阱。|附近没有看过或记得的陷阱。|근처에 보았거나 기억하는 함정이 없다.|近くに見た、または覚えている罠はない。
+No traps seen or remembered{1}.|{1}沒有看過或記得的陷阱。|{1}没有看过或记得的陷阱。|{1}보았거나 기억하는 함정이 없다.|{1}見た、または覚えている罠はない。
+No engravings seen or remembered.|沒有看過或記得的刻字。|没有看过或记得的刻字。|보았거나 기억하는 새겨진 글이 없다.|見た、または覚えている刻まれた文字はない。
+No engravings seen or remembered nearby.|附近沒有看過或記得的刻字。|附近没有看过或记得的刻字。|근처에 보았거나 기억하는 새겨진 글이 없다.|近くに見た、または覚えている刻まれた文字はない。
+No engravings seen or remembered{1}.|{1}沒有看過或記得的刻字。|{1}没有看过或记得的刻字。|{1}보았거나 기억하는 새겨진 글이 없다.|{1}見た、または覚えている刻まれた文字はない。
+That is a trapped chest.|那是一個設有陷阱的箱子。|那是一个设有陷阱的箱子。|그것은 함정이 설치된 상자다.|それは罠の仕掛けられた箱だ。
+That is a trapped door.|那是一扇設有陷阱的門。|那是一扇设有陷阱的门。|그것은 함정이 설치된 문이다.|それは罠の仕掛けられた扉だ。
+That is a trapped {1:t}.|那是一個設有陷阱的{1}。|那是一个设有陷阱的{1}。|그것은 함정이 설치된 {1}이다.|それは罠の仕掛けられた{1}だ。
+That is {1:t}.|那是{1}。|那是{1}。|그것은 {1}이다.|それは{1}だ。
+That is {1:t} woven by you.|那是你織的{1}。|那是你织的{1}。|그것은 당신이 친 {1}이다.|それはあなたが張った{1}だ。
+That is {1:t} dug by you.|那是你挖的{1}。|那是你挖的{1}。|그것은 당신이 판 {1}이다.|それはあなたが掘った{1}だ。
+That is {1:t} set by you.|那是你設置的{1}。|那是你设置的{1}。|그것은 당신이 설치한 {1}이다.|それはあなたが仕掛けた{1}だ。
+by you|你|你|당신이|あなたが
+remembered, unseen, creature|記得但沒看到的生物|记得但没看到的生物|기억하지만 보이지 않는 생물|覚えているが見えていない生き物
+a remembered, unseen, creature|一隻記得但沒看到的生物|一只记得但没看到的生物|기억하지만 보이지 않는 생물|覚えているが見えていない生き物
+the dark part of a room|房間的黑暗處|房间的黑暗处|방의 어두운 부분|部屋の暗い部分
+the interior of a monster|怪物的體內|怪物的体内|괴물의 몸속|怪物の体内
+interior of {1:t}|{1}的體內|{1}的体内|{1}의 몸속|{1}の体内
+blocked staircase down|被堵住的向下樓梯|被堵住的向下楼梯|막힌 내려가는 계단|ふさがれた下り階段
+cloudy area|雲霧區域|云雾区域|구름 지대|雲の領域
+fog/vapor cloud|霧／水氣雲|雾／水汽云|안개/수증기 구름|霧／水蒸気の雲
+limitless water|無邊無際的水|无边无际的水|끝없는 물|果てしない水
+shallow sea|淺海|浅海|얕은 바다|浅い海
+pool of {1:t}|{1}池|{1}池|{1} 웅덩이|{1}の池
+wall of {1:t}|{1}牆|{1}墙|{1}의 벽|{1}の壁
+solid ice|堅固的冰|坚固的冰|단단한 얼음|固い氷
+sturdy ice|結實的冰|结实的冰|튼튼한 얼음|しっかりした氷
+steady ice|穩固的冰|稳固的冰|안정된 얼음|安定した氷
+unsteady ice|不穩的冰|不稳的冰|불안정한 얼음|不安定な氷
+slushy ice|半融的冰|半融的冰|녹아 질척한 얼음|ぬかるんだ氷
+solid|堅固的|坚固的|단단한|固い
+sturdy|結實的|结实的|튼튼한|しっかりした
+steady|穩固的|稳固的|안정된|安定した
+unsteady|不穩的|不稳的|불안정한|不安定な
+slushy|半融的|半融的|녹아 질척한|ぬかるんだ
+normal vision|一般視覺|一般视觉|일반 시야|通常の視覚
+astral vision|星界視覺|星界视觉|아스트랄 시야|アストラル視覚
+paranoid delusion|偏執妄想|偏执妄想|편집증적 망상|偏執的な妄想
+[seen: {1}]|［察覺方式：{1}］|［察觉方式：{1}］|[인지: {1}]|［認識：{1}］
+[seen: normal vision]|［察覺方式：一般視覺］|［察觉方式：一般视觉］|[인지: 일반 시야]|［認識：通常の視覚］
+warned of {1:t}|被警告有{1}|被警告有{1}|{1}에 대한 경고|{1}の警告
+{1:t} in a tree|樹上的{1}|树上的{1}|나무 위의 {1}|木の上の{1}
+{1:t} embedded in stone|嵌在石中的{1}|嵌在石中的{1}|돌에 박힌 {1}|石に埋まった{1}
+{1:t} embedded in a wall|嵌在牆中的{1}|嵌在墙中的{1}|벽에 박힌 {1}|壁に埋まった{1}
+{1:t} embedded in a door|嵌在門中的{1}|嵌在门中的{1}|문에 박힌 {1}|扉に埋まった{1}
+{1:t} in molten lava|熔岩中的{1}|熔岩中的{1}|용암 속의 {1}|溶岩の中の{1}
+{1:t} in murky water|混濁水中的{1}|混浊水中的{1}|탁한 물속의 {1}|濁った水の中の{1}
+embedded in stone|嵌在石中|嵌在石中|돌에 박힌|石に埋まった
+embedded in a wall|嵌在牆中|嵌在墙中|벽에 박힌|壁に埋まった
+embedded in a door|嵌在門中|嵌在门中|문에 박힌|扉に埋まった
+in molten lava|在熔岩中|在熔岩中|용암 속의|溶岩の中の
+in murky water|在混濁的水中|在混浊的水中|탁한 물속의|濁った水の中の
+co-located with a boulder|與巨石在同一處|与巨石在同一处|바위와 같은 자리에 있는|大岩と同じ場所にいる
+, being held|，被抓住|，被抓住|, 붙잡혀 있음|、つかまれている
+, holding you|，抓住了你|，抓住了你|, 당신을 붙잡고 있음|、あなたをつかんでいる
+, can't move (paralyzed or sleeping or busy)|，無法移動（麻痺、睡著或忙碌中）|，无法移动（麻痹、睡着或忙碌中）|, 움직일 수 없음 (마비, 수면 또는 작업 중)|、動けない（麻痺、睡眠、作業中のいずれか）
+, leashed to you|，用牽繩拴在你身上|，用牵绳拴在你身上|, 당신에게 끈으로 묶여 있음|、あなたに引き綱でつながれている
+, hiding|，躲藏中|，躲藏中|, 숨어 있음|、隠れている
+, mimicking|，正在模仿|，正在模仿|, 흉내 내는 중|、擬態している
+, masquerading as|，偽裝成|，伪装成|, 위장하고 있음|、なりすましている
+, mounted on {1:t}|，騎在{1}上|，骑在{1}上|, {1}에 타고 있음|、{1}に乗っている
+, chained to {1:t}|，被鎖在{1}上|，被锁在{1}上|, {1}에 사슬로 묶여 있음|、{1}に鎖でつながれている
+, trapped in {1:t}|，困在{1}中|，困在{1}中|, {1}에 갇혀 있음|、{1}にはまっている
+, obscured by {1}|，被 {1} 遮蔽|，被 {1} 遮蔽|, {1}에 가려져 있음|、{1} に隠されている
+nothing?|什麼都沒有？|什么都没有？|아무것도?|何もない？
+tail of|尾巴：|尾巴：|꼬리:|尾：
+tail of a|尾巴：|尾巴：|꼬리:|尾：
+{1}can be many things|{1}可能是很多東西|{1}可能是很多东西|{1}여러 가지일 수 있다|{1}いろいろなものでありうる
+{1}a trap|{1}陷阱|{1}陷阱|{1}함정|{1}罠
+headstone reading|墓碑上寫著|墓碑上写着|비석에 새겨진 글|墓碑の文
+remembered text|記得的文字|记得的文字|기억하는 글|覚えている文
+whose headstone|它的墓碑|它的墓碑|비석이|その墓碑
+(engraving with|（刻字內容|（刻字内容|(새겨진 글:|（刻まれた文字：
+(grave with|（墓碑內容|（墓碑内容|(무덤의 글:|（墓碑の文：
+(grave whose|（墓碑|（墓碑|(무덤의 비석이|（墓碑が
+More info about "|更多關於「|更多关于“|다음에 대한 추가 정보: "|次についての詳しい情報：「
+
+# --- pager.c: the orc-town notes ---
+{1} is a member of a marauding horde of orcs|{1}是一支劫掠獸人大軍的成員，|{1}是一支劫掠兽人大军的成员，|{1}은(는) 약탈을 일삼는 오크 무리의 일원으로,|{1}は略奪を繰り返すオークの大群の一員で、
+rumored to have brutally attacked and plundered|據傳曾殘暴地襲擊並洗劫了|据传曾残暴地袭击并洗劫了|무자비하게 습격하고 약탈했다는 소문이 있는 곳은|残虐に襲撃し略奪したと噂されているのは、
+the ordinarily sheltered town that is located|那座平時受到庇護、位於|那座平时受到庇护、位于|평소에는 안전하게 보호받는 마을로,|ふだんは守られている町で、
+deep within The Gnomish Mines.|侏儒礦坑深處的城鎮。|侏儒矿坑深处的城镇。|노움 광산 깊숙한 곳에 있다.|ノームの鉱山の奥深くにある。
+The members of that vicious horde proudly and|那支兇殘大軍的成員們驕傲而|那支凶残大军的成员们骄傲而|그 사악한 무리의 일원들은 자랑스럽고|その凶悪な大群の者たちは誇らしげに、
+defiantly acclaim their allegiance to their|挑釁地宣示他們效忠於|挑衅地宣示他们效忠于|도전적으로 자신들의 충성을 외치며,|挑むように忠誠を叫び、
+leader {1} in their names.|首領{1}，並將之冠於自己的名字中。|首领{1}，并将之冠于自己的名字中。|이름에 우두머리 {1}의 이름을 붙인다.|名前に首領{1}の名を冠している。
+"{1}" is the common dungeon name of|「{1}」是地城中對以下人物的通稱：|“{1}”是地城中对以下人物的通称：|"{1}"은(는) 던전에서 흔히 부르는 이름으로,|「{1}」は、ダンジョンでよく知られた次の者の呼び名だ：
+a nefarious orc who is known to acquire property|一個惡名昭彰的獸人，以從小偷那裡|一个恶名昭彰的兽人，以从小偷那里|도둑들에게서 물건을 사들여|盗賊から品物を仕入れて
+from thieves and sell it off for profit.|收購財物再轉賣圖利而聞名。|收购财物再转卖图利而闻名。|팔아 이득을 챙기는 것으로 알려진 악명 높은 오크다.|売りさばき、儲けることで知られる悪名高いオークだ。
+The perpetrator was last seen hanging around the|最後有人看到這名惡徒在|最后有人看到这名恶徒在|그 범인은 마지막으로|その悪党が最後に目撃されたのは、
+stairs leading to the Gnomish Mines.|通往侏儒礦坑的樓梯附近徘徊。|通往侏儒矿坑的楼梯附近徘徊。|노움 광산으로 가는 계단 근처에서 목격되었다.|ノームの鉱山へ通じる階段のあたりだった。
+
+# --- shk.c: prices and quotes ---
+"For you, {1:t}; only {2:d} zorkmids for this {3:t}."|「對您這位{1}來說，這個{3}只要 {2} 佐克幣。」|“对您这位{1}来说，这个{3}只要 {2} 佐克币。”|"{1}께는 이 {3}을(를) 단돈 {2} 조크미드에 드리지요."|「{1}にはこの{3}をたったの {2} ゾークミドで。」
+"For you, {1:t}; only {2:d} zorkmids per {3:t}."|「對您這位{1}來說，每個{3}只要 {2} 佐克幣。」|“对您这位{1}来说，每个{3}只要 {2} 佐克币。”|"{1}께는 {3} 하나에 단돈 {2} 조크미드에 드리지요."|「{1}には{3}ひとつたったの {2} ゾークミドで。」
+"For you, {1:t}; only {2:d} zorkmids for the contents of this {3:t}."|「對您這位{1}來說，這個{3}裡的東西只要 {2} 佐克幣。」|“对您这位{1}来说，这个{3}里的东西只要 {2} 佐克币。”|"{1}께는 이 {3}의 내용물을 단돈 {2} 조크미드에 드리지요."|「{1}にはこの{3}の中身をたったの {2} ゾークミドで。」
+"For you, {1:t}; only {2:d} zorkmids for this {3:t} and its contents."|「對您這位{1}來說，這個{3}連同裡面的東西只要 {2} 佐克幣。」|“对您这位{1}来说，这个{3}连同里面的东西只要 {2} 佐克币。”|"{1}께는 이 {3}과(와) 내용물을 단돈 {2} 조크미드에 드리지요."|「{1}にはこの{3}を中身ごとたったの {2} ゾークミドで。」
+"For you, scum; {1:d} zorkmids for this {2:t}."|「對你這人渣，這個{2}要 {1} 佐克幣。」|“对你这人渣，这个{2}要 {1} 佐克币。”|"너 같은 쓰레기에게는 이 {2}이(가) {1} 조크미드다."|「お前のようなクズには、この{2}は {1} ゾークミドだ。」
+"For you, scum; {1:d} zorkmids per {2:t}."|「對你這人渣，每個{2}要 {1} 佐克幣。」|“对你这人渣，每个{2}要 {1} 佐克币。”|"너 같은 쓰레기에게는 {2} 하나에 {1} 조크미드다."|「お前のようなクズには、{2}ひとつ {1} ゾークミドだ。」
+"For you, {1:d} zorkmids for this {2:t}."|「對你來說，這個{2}要 {1} 佐克幣。」|“对你来说，这个{2}要 {1} 佐克币。”|"당신에게는 이 {2}이(가) {1} 조크미드요."|「あんたには、この{2}は {1} ゾークミドだ。」
+"For you, {1:d} zorkmids per {2:t}."|「對你來說，每個{2}要 {1} 佐克幣。」|“对你来说，每个{2}要 {1} 佐克币。”|"당신에게는 {2} 하나에 {1} 조크미드요."|「あんたには、{2}ひとつ {1} ゾークミドだ。」
+"For you,|「對您來說，|“对您来说，|"당신에게는,|「あなたには、
+; only|，只要|，只要|, 단돈|、たったの
+for this|這個|这个|이것에|これに
+for the contents of this|這裡面的東西|这里面的东西|이것의 내용물에|この中身に
+{1:t} will cost you {2:d} zorkmids.|{1}要花你 {2} 佐克幣。|{1}要花你 {2} 佐克币。|{1}은(는) {2} 조크미드입니다.|{1}は {2} ゾークミドだ。
+{1:t} will cost you {2:d} zorkmids each.|{1}每個要花你 {2} 佐克幣。|{1}每个要花你 {2} 佐克币。|{1}은(는) 하나에 {2} 조크미드입니다.|{1}はひとつ {2} ゾークミドだ。
+{1:t} will cost you {2:d} zorkmid.|{1}要花你 {2} 佐克幣。|{1}要花你 {2} 佐克币。|{1}은(는) {2} 조크미드입니다.|{1}は {2} ゾークミドだ。
+The list price of {1:t} is {2:d} zorkmids.|{1}的定價是 {2} 佐克幣。|{1}的定价是 {2} 佐克币。|{1}의 정가는 {2} 조크미드다.|{1}の定価は {2} ゾークミドだ。
+The list price of {1:t} is {2:d} zorkmids each.|{1}的定價是每個 {2} 佐克幣。|{1}的定价是每个 {2} 佐克币。|{1}의 정가는 하나에 {2} 조크미드다.|{1}の定価はひとつ {2} ゾークミドだ。
+The list price of the contents of {1:t} is {2:d} zorkmids.|{1}裡面東西的定價是 {2} 佐克幣。|{1}里面东西的定价是 {2} 佐克币。|{1}의 내용물 정가는 {2} 조크미드다.|{1}の中身の定価は {2} ゾークミドだ。
+The list price of {1:t} and its contents is {2:d} zorkmids.|{1}連同裡面東西的定價是 {2} 佐克幣。|{1}连同里面东西的定价是 {2} 佐克币。|{1}과(와) 내용물의 정가는 {2} 조크미드다.|{1}と中身の定価は {2} ゾークミドだ。
+"{1:t}, price {2:d} zorkmids."|「{1}，價格 {2} 佐克幣。」|“{1}，价格 {2} 佐克币。”|"{1}, 가격 {2} 조크미드."|「{1}、お値段 {2} ゾークミド。」
+"{1:t}, price {2:d} zorkmids each."|「{1}，價格每個 {2} 佐克幣。」|“{1}，价格每个 {2} 佐克币。”|"{1}, 가격 하나에 {2} 조크미드."|「{1}、お値段ひとつ {2} ゾークミド。」
+"{1:t}, price {2:d} zorkmids, a real bargain."|「{1}，價格 {2} 佐克幣，真是物超所值。」|“{1}，价格 {2} 佐克币，真是物超所值。”|"{1}, 가격 {2} 조크미드, 정말 싼 값이오."|「{1}、お値段 {2} ゾークミド、お買い得ですよ。」
+"{1:t}, price {2:d} zorkmids each, a real bargain."|「{1}，價格每個 {2} 佐克幣，真是物超所值。」|“{1}，价格每个 {2} 佐克币，真是物超所值。”|"{1}, 가격 하나에 {2} 조크미드, 정말 싼 값이오."|「{1}、お値段ひとつ {2} ゾークミド、お買い得ですよ。」
+"{1:t}, price {2:d} zorkmids, an excellent choice."|「{1}，價格 {2} 佐克幣，絕佳的選擇。」|“{1}，价格 {2} 佐克币，绝佳的选择。”|"{1}, 가격 {2} 조크미드, 탁월한 선택이오."|「{1}、お値段 {2} ゾークミド、すばらしいお目が高い。」
+"{1:t}, price {2:d} zorkmids each, an excellent choice."|「{1}，價格每個 {2} 佐克幣，絕佳的選擇。」|“{1}，价格每个 {2} 佐克币，绝佳的选择。”|"{1}, 가격 하나에 {2} 조크미드, 탁월한 선택이오."|「{1}、お値段ひとつ {2} ゾークミド、すばらしいお目が高い。」
+"{1:t}, price {2:d} zorkmids, finest quality."|「{1}，價格 {2} 佐克幣，頂級品質。」|“{1}，价格 {2} 佐克币，顶级品质。”|"{1}, 가격 {2} 조크미드, 최상급 품질이오."|「{1}、お値段 {2} ゾークミド、最高級品です。」
+"{1:t}, price {2:d} zorkmids each, finest quality."|「{1}，價格每個 {2} 佐克幣，頂級品質。」|“{1}，价格每个 {2} 佐克币，顶级品质。”|"{1}, 가격 하나에 {2} 조크미드, 최상급 품질이오."|「{1}、お値段ひとつ {2} ゾークミド、最高級品です。」
+"{1:t}, price {2:d} zorkmids, gourmets' delight!"|「{1}，價格 {2} 佐克幣，美食家的最愛！」|“{1}，价格 {2} 佐克币，美食家的最爱！”|"{1}, 가격 {2} 조크미드, 미식가들의 기쁨이오!"|「{1}、お値段 {2} ゾークミド、美食家の喜び！」
+"{1:t}, price {2:d} zorkmids each, gourmets' delight!"|「{1}，價格每個 {2} 佐克幣，美食家的最愛！」|“{1}，价格每个 {2} 佐克币，美食家的最爱！”|"{1}, 가격 하나에 {2} 조크미드, 미식가들의 기쁨이오!"|「{1}、お値段ひとつ {2} ゾークミド、美食家の喜び！」
+"{1:t}, price {2:d} zorkmids, painstakingly developed!"|「{1}，價格 {2} 佐克幣，精心研製！」|“{1}，价格 {2} 佐克币，精心研制！”|"{1}, 가격 {2} 조크미드, 심혈을 기울여 개발했소!"|「{1}、お値段 {2} ゾークミド、苦心の逸品！」
+"{1:t}, price {2:d} zorkmids each, painstakingly developed!"|「{1}，價格每個 {2} 佐克幣，精心研製！」|“{1}，价格每个 {2} 佐克币，精心研制！”|"{1}, 가격 하나에 {2} 조크미드, 심혈을 기울여 개발했소!"|「{1}、お値段ひとつ {2} ゾークミド、苦心の逸品！」
+"{1:t}, price {2:d} zorkmids, superb craftsmanship!"|「{1}，價格 {2} 佐克幣，做工精湛！」|“{1}，价格 {2} 佐克币，做工精湛！”|"{1}, 가격 {2} 조크미드, 훌륭한 솜씨요!"|「{1}、お値段 {2} ゾークミド、見事な職人技！」
+"{1:t}, price {2:d} zorkmids each, superb craftsmanship!"|「{1}，價格每個 {2} 佐克幣，做工精湛！」|“{1}，价格每个 {2} 佐克币，做工精湛！”|"{1}, 가격 하나에 {2} 조크미드, 훌륭한 솜씨요!"|「{1}、お値段ひとつ {2} ゾークミド、見事な職人技！」
+"{1:t}, price {2:d} zorkmids, one of a kind!"|「{1}，價格 {2} 佐克幣，獨一無二！」|“{1}，价格 {2} 佐克币，独一无二！”|"{1}, 가격 {2} 조크미드, 세상에 하나뿐이오!"|「{1}、お値段 {2} ゾークミド、唯一無二の品！」
+"{1:t}, no charge!"|「{1}，免費！」|“{1}，免费！”|"{1}, 무료요!"|「{1}、お代は結構！」
+, a real bargain.|，真是物超所值。|，真是物超所值。|, 정말 싼 값이오.|、お買い得ですよ。
+, an excellent choice.|，絕佳的選擇。|，绝佳的选择。|, 탁월한 선택이오.|、すばらしいお目が高い。
+, finest quality.|，頂級品質。|，顶级品质。|, 최상급 품질이오.|、最高級品です。
+, gourmets' delight!|，美食家的最愛！|，美食家的最爱！|, 미식가들의 기쁨이오!|、美食家の喜び！
+, one of a kind!|，獨一無二！|，独一无二！|, 세상에 하나뿐이오!|、唯一無二の品！
+, painstakingly developed!|，精心研製！|，精心研制！|, 심혈을 기울여 개발했소!|、苦心の逸品！
+, superb craftsmanship!|，做工精湛！|，做工精湛！|, 훌륭한 솜씨요!|、見事な職人技！
+no charge|免費|免费|무료|無料
+
+# --- shk.c: entering, paying, buying and selling ---
+You enter {1}'s {2:t}!|你走進了{1}的{2}！|你走进了{1}的{2}！|{1}의 {2}에 들어섰다!|{1}の{2}に入った！
+You enter {1}'s {2:t}.|你走進了{1}的{2}。|你走进了{1}的{2}。|{1}의 {2}에 들어섰다.|{1}の{2}に入った。
+"Thank you for shopping in {1}'s {2:t}!"|「感謝您光臨{1}的{2}！」|“感谢您光临{1}的{2}！”|"{1}의 {2}을(를) 이용해 주셔서 감사하오!"|「{1}の{2}をご利用いただきありがとうございます！」
+"Thank you for shopping in {1}'s {2:t}."|「感謝你光臨{1}的{2}。」|“感谢你光临{1}的{2}。”|"{1}의 {2}을(를) 이용해 줘서 고맙소."|「{1}の{2}をご利用どうも。」
+{1:t} nods appreciatively at you for shopping in his {2:t}!|{1}感激地向你點頭，謝謝你光臨他的{2}！|{1}感激地向你点头，谢谢你光临他的{2}！|{1}이(가) 자기 {2}을(를) 이용해 줘서 고맙다는 듯 고개를 끄덕였다!|{1}は自分の{2}を利用してくれたことに感謝してうなずいた！
+{1:t} nods appreciatively at you for shopping in her {2:t}!|{1}感激地向你點頭，謝謝你光臨她的{2}！|{1}感激地向你点头，谢谢你光临她的{2}！|{1}이(가) 자기 {2}을(를) 이용해 줘서 고맙다는 듯 고개를 끄덕였다!|{1}は自分の{2}を利用してくれたことに感謝してうなずいた！
+{1:t} nods at you for shopping in his {2:t}.|{1}向你點頭，謝謝你光臨他的{2}。|{1}向你点头，谢谢你光临他的{2}。|{1}이(가) 자기 {2}을(를) 이용해 줘서 고개를 끄덕였다.|{1}は自分の{2}を利用してくれたことにうなずいた。
+{1:t} nods at you for shopping in her {2:t}.|{1}向你點頭，謝謝你光臨她的{2}。|{1}向你点头，谢谢你光临她的{2}。|{1}이(가) 자기 {2}을(를) 이용해 줘서 고개를 끄덕였다.|{1}は自分の{2}を利用してくれたことにうなずいた。
+You bought {1:t} for {2:d} gold pieces.|你花了 {2} 枚金幣買下{1}。|你花了 {2} 枚金币买下{1}。|{1}을(를) 금화 {2}닢에 샀다.|{1}を金貨 {2} 枚で買った。
+You bought {1:t} for {2:d} gold piece.|你花了 {2} 枚金幣買下{1}。|你花了 {2} 枚金币买下{1}。|{1}을(를) 금화 {2}닢에 샀다.|{1}を金貨 {2} 枚で買った。
+You paid for {1:t} at a cost of {2:d} gold pieces.|你為{1}付了 {2} 枚金幣。|你为{1}付了 {2} 枚金币。|{1} 값으로 금화 {2}닢을 치렀다.|{1}の代金として金貨 {2} 枚を払った。
+You paid for {1:t} at a cost of {2:d} gold piece.|你為{1}付了 {2} 枚金幣。|你为{1}付了 {2} 枚金币。|{1} 값으로 금화 {2}닢을 치렀다.|{1}の代金として金貨 {2} 枚を払った。
+You sold {1:t} for {2:d} gold pieces.|你以 {2} 枚金幣賣掉了{1}。|你以 {2} 枚金币卖掉了{1}。|{1}을(를) 금화 {2}닢에 팔았다.|{1}を金貨 {2} 枚で売った。
+You sold {1:t} for {2:d} gold piece.|你以 {2} 枚金幣賣掉了{1}。|你以 {2} 枚金币卖掉了{1}。|{1}을(를) 금화 {2}닢에 팔았다.|{1}を金貨 {2} 枚で売った。
+You sold some items inside {1:t} for {2:d} gold pieces.|你以 {2} 枚金幣賣掉了{1}裡的一些物品。|你以 {2} 枚金币卖掉了{1}里的一些物品。|{1} 안의 물건 몇 개를 금화 {2}닢에 팔았다.|{1}の中の品をいくつか金貨 {2} 枚で売った。
+You traded {1:t} for {2:d} zorkmids in credit.|你用{1}換得了 {2} 佐克幣的信用額度。|你用{1}换得了 {2} 佐克币的信用额度。|{1}을(를) {2} 조크미드어치 외상 잔고로 바꿨다.|{1}を {2} ゾークミド分の掛けと交換した。
+You relinquish {1:t} and acquire {2:d} zorkmids in credit.|你交出了{1}，獲得了 {2} 佐克幣的信用額度。|你交出了{1}，获得了 {2} 佐克币的信用额度。|{1}을(를) 내주고 {2} 조크미드어치 외상 잔고를 얻었다.|{1}を手放し、{2} ゾークミド分の掛けを得た。
+You relinquish {1:t} and receive {2:d} gold pieces in compensation.|你交出了{1}，獲得了 {2} 枚金幣作為補償。|你交出了{1}，获得了 {2} 枚金币作为补偿。|{1}을(를) 내주고 보상으로 금화 {2}닢을 받았다.|{1}を手放し、補償として金貨 {2} 枚を受け取った。
+{1:t}; you bought them for {2:d} gold pieces.|{1}；你花了 {2} 枚金幣買下了它們。|{1}；你花了 {2} 枚金币买下了它们。|{1}; 금화 {2}닢에 샀다.|{1}。金貨 {2} 枚で買った。
+{1:t}; you bought it for {2:d} gold pieces.|{1}；你花了 {2} 枚金幣買下了它。|{1}；你花了 {2} 枚金币买下了它。|{1}; 금화 {2}닢에 샀다.|{1}。金貨 {2} 枚で買った。
+{1:t}; you sold them for {2:d} gold pieces.|{1}；你以 {2} 枚金幣賣掉了它們。|{1}；你以 {2} 枚金币卖掉了它们。|{1}; 금화 {2}닢에 팔았다.|{1}。金貨 {2} 枚で売った。
+{1:t}; you sold it for {2:d} gold pieces.|{1}；你以 {2} 枚金幣賣掉了它。|{1}；你以 {2} 枚金币卖掉了它。|{1}; 금화 {2}닢에 팔았다.|{1}。金貨 {2} 枚で売った。
+{1:t} offers {2:d} gold pieces for your {3:t}. Sell it?|{1}出價 {2} 枚金幣收購你的{3}。要賣嗎？|{1}出价 {2} 枚金币收购你的{3}。要卖吗？|{1}이(가) 당신의 {3}에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers {2:d} gold pieces for your {3:t}. Sell them?|{1}出價 {2} 枚金幣收購你的{3}。要賣嗎？|{1}出价 {2} 枚金币收购你的{3}。要卖吗？|{1}이(가) 당신의 {3}에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers {2:d} gold piece for your {3:t}. Sell it?|{1}出價 {2} 枚金幣收購你的{3}。要賣嗎？|{1}出价 {2} 枚金币收购你的{3}。要卖吗？|{1}이(가) 당신의 {3}에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers {2:d} gold piece for your {3:t}. Sell them?|{1}出價 {2} 枚金幣收購你的{3}。要賣嗎？|{1}出价 {2} 枚金币收购你的{3}。要卖吗？|{1}이(가) 당신의 {3}에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers only {2:d} gold pieces for your {3:t}. Sell it?|{1}只肯出 {2} 枚金幣收購你的{3}。要賣嗎？|{1}只肯出 {2} 枚金币收购你的{3}。要卖吗？|{1}이(가) 당신의 {3}에 금화 {2}닢밖에 제시하지 않았다. 팔겠습니까?|{1}はあなたの{3}に金貨 {2} 枚しか提示しなかった。売りますか？
+{1:t} offers only {2:d} gold pieces for your {3:t}. Sell them?|{1}只肯出 {2} 枚金幣收購你的{3}。要賣嗎？|{1}只肯出 {2} 枚金币收购你的{3}。要卖吗？|{1}이(가) 당신의 {3}에 금화 {2}닢밖에 제시하지 않았다. 팔겠습니까?|{1}はあなたの{3}に金貨 {2} 枚しか提示しなかった。売りますか？
+{1:t} offers {2:d} gold pieces for the {3:t}. Sell it?|{1}出價 {2} 枚金幣收購這個{3}。要賣嗎？|{1}出价 {2} 枚金币收购这个{3}。要卖吗？|{1}이(가) {3}에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}は{3}に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers {2:d} gold pieces for your {3:t} and its contents. Sell them?|{1}出價 {2} 枚金幣收購你的{3}連同裡面的東西。要賣嗎？|{1}出价 {2} 枚金币收购你的{3}连同里面的东西。要卖吗？|{1}이(가) 당신의 {3}과(와) 내용물에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}と中身に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers {2:d} gold pieces for your item in your {3:t}. Sell it?|{1}出價 {2} 枚金幣收購你{3}裡的物品。要賣嗎？|{1}出价 {2} 枚金币收购你{3}里的物品。要卖吗？|{1}이(가) 당신의 {3} 안의 물건에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}の中の品に金貨 {2} 枚を提示した。売りますか？
+{1:t} offers {2:d} gold pieces for your items in your {3:t}. Sell them?|{1}出價 {2} 枚金幣收購你{3}裡的物品。要賣嗎？|{1}出价 {2} 枚金币收购你{3}里的物品。要卖吗？|{1}이(가) 당신의 {3} 안의 물건들에 금화 {2}닢을 제시했다. 팔겠습니까?|{1}はあなたの{3}の中の品に金貨 {2} 枚を提示した。売りますか？
+{1:t} seems uninterested.|{1}似乎不感興趣。|{1}似乎不感兴趣。|{1}은(는) 관심이 없는 것 같다.|{1}は興味がなさそうだ。
+Unpaid item:|未付款物品：|未付款物品：|미지불 물건:|未払いの品：
+Unpaid items:|未付款物品：|未付款物品：|미지불 물건:|未払いの品：
+Used up item:|已用掉的物品：|已用掉的物品：|다 쓴 물건:|使い切った品：
+Used up items:|已用掉的物品：|已用掉的物品：|다 쓴 물건:|使い切った品：
+You owe {1} {2:d} zorkmids for gold picked up and the use of merchandise.|你欠{1} {2} 佐克幣，作為撿起的金子和商品使用費。|你欠{1} {2} 佐克币，作为捡起的金子和商品使用费。|주운 금과 상품 사용료로 {1}에게 {2} 조크미드를 빚졌다.|拾った金と商品の使用料として、{1}に {2} ゾークミドの借りがある。
+You owe {1} {2:d} zorkmids for the use of merchandise.|你欠{1} {2} 佐克幣的商品使用費。|你欠{1} {2} 佐克币的商品使用费。|상품 사용료로 {1}에게 {2} 조크미드를 빚졌다.|商品の使用料として、{1}に {2} ゾークミドの借りがある。
+You owe {1} {2:d} zorkmids you picked up in the store.|你欠{1}在店裡撿起的 {2} 佐克幣。|你欠{1}在店里捡起的 {2} 佐克币。|가게에서 주운 {2} 조크미드를 {1}에게 빚졌다.|店で拾った {2} ゾークミドを{1}に借りている。
+You have {1:d} zorkmids credit at {2}'s {3:t}.|你在{2}的{3}有 {1} 佐克幣的信用額度。|你在{2}的{3}有 {1} 佐克币的信用额度。|{2}의 {3}에 {1} 조크미드의 외상 잔고가 있다.|{2}の{3}に {1} ゾークミドの掛けがある。
+You have established {1:d} zorkmids credit.|你建立了 {1} 佐克幣的信用額度。|你建立了 {1} 佐克币的信用额度。|{1} 조크미드의 외상 잔고를 만들었다.|{1} ゾークミドの掛けができた。
+You have {1:d} zorkmids credit.|你有 {1} 佐克幣的信用額度。|你有 {1} 佐克币的信用额度。|{1} 조크미드의 외상 잔고가 있다.|{1} ゾークミドの掛けがある。
+{1:d} zorkmids added to your credit; total is now {2:d} zorkmids.|你的信用額度增加了 {1} 佐克幣，現在總共 {2} 佐克幣。|你的信用额度增加了 {1} 佐克币，现在总共 {2} 佐克币。|외상 잔고에 {1} 조크미드가 더해져, 이제 총 {2} 조크미드다.|掛けに {1} ゾークミドが加わり、合計 {2} ゾークミドになった。
+Your debt is partially paid off.|你的債務還清了一部分。|你的债务还清了一部分。|빚을 일부 갚았다.|借金を一部返した。
+You seem to have no gold.|你似乎沒有金子。|你似乎没有金子。|금이 없는 것 같다.|金を持っていないようだ。
+You have no gold or credit.|你沒有金子也沒有信用額度。|你没有金子也没有信用额度。|금도 외상 잔고도 없다.|金も掛けもない。
+You have no gold or credit left.|你已經沒有金子或信用額度了。|你已经没有金子或信用额度了。|금도 외상 잔고도 남아 있지 않다.|金も掛けも残っていない。
+You don't have enough gold to buy the item.|你的金子不夠買這件物品。|你的金子不够买这件物品。|그 물건을 살 만큼 금이 없다.|その品を買うだけの金がない。
+You don't have enough gold to buy the items.|你的金子不夠買這些物品。|你的金子不够买这些物品。|그 물건들을 살 만큼 금이 없다.|それらの品を買うだけの金がない。
+You don't have gold enough to pay for {1:t}.|你的金子不夠支付{1}。|你的金子不够支付{1}。|{1} 값을 치를 만큼 금이 없다.|{1}の代金を払うだけの金がない。
+But you don't have enough gold.|但你的金子不夠。|但你的金子不够。|하지만 금이 충분하지 않다.|しかし金が足りない。
+"{1:t}, {2}! Didn't you forget to pay?"|「{1}，{2}！你是不是忘了付錢？」|“{1}，{2}！你是不是忘了付钱？”|"{1}, {2}! 계산하는 걸 잊지 않았소?"|「{1}、{2}！ 支払いを忘れていないかね？」
+"{1:t} {2}! Didn't you forget to pay?"|「{1}，{2}！你是不是忘了付錢？」|“{1}，{2}！你是不是忘了付钱？”|"{1} {2}! 돈 내는 걸 잊지 않으셨소?"|「{1}、{2}！ お支払いをお忘れでは？」
+"Will you please leave your pick-axe outside?"|「可以請你把鶴嘴鋤留在外面嗎？」|“可以请你把鹤嘴锄留在外面吗？”|"곡괭이는 밖에 두고 오시겠소?"|「つるはしは外に置いてきてもらえますか？」
+"Will you please leave your dwarvish mattock outside?"|「可以請你把矮人鶴嘴鎬留在外面嗎？」|“可以请你把矮人鹤嘴镐留在外面吗？”|"드워프 곡괭이는 밖에 두고 오시겠소?"|「ドワーフのつるはしは外に置いてきてもらえますか？」
+"Will you please leave your {1:t} outside?"|「可以請你把{1}留在外面嗎？」|“可以请你把{1}留在外面吗？”|"{1}은(는) 밖에 두고 오시겠소?"|「{1}は外に置いてきてもらえますか？」
+"Leave the pick-axe outside."|「把鶴嘴鋤留在外面。」|“把鹤嘴锄留在外面。”|"곡괭이는 밖에 두고 오시오."|「つるはしは外に置いてこい。」
+"Leave the {1:t} outside."|「把{1}留在外面。」|“把{1}留在外面。”|"{1}은(는) 밖에 두고 오시오."|「{1}は外に置いてこい。」
+"You sneaky cad! Get out of here with that pick!"|「你這卑鄙的傢伙！帶著那把鋤頭滾出去！」|“你这卑鄙的家伙！带着那把锄头滚出去！”|"이 비열한 놈! 그 곡괭이 들고 썩 나가!"|「この卑怯者め！ そのつるはしを持って出ていけ！」
+"You sneaky minx! Get out of here with that pick!"|「你這狡猾的女人！帶著那把鋤頭滾出去！」|“你这狡猾的女人！带着那把锄头滚出去！”|"이 앙큼한 것! 그 곡괭이 들고 썩 나가!"|「このずる賢い女め！ そのつるはしを持って出ていけ！」
+"So, {1}, you dare return to {2}'s {3:t}?!"|「好啊，{1}，你竟敢回到{2}的{3}？！」|“好啊，{1}，你竟敢回到{2}的{3}？！”|"그래, {1}, 감히 {2}의 {3}에 돌아오다니?!"|「ほう、{1}、よくも{2}の{3}に戻ってこられたな？！」
+"Back again, {1}? I've got my eye on you."|「又來了，{1}？我盯著你呢。」|“又来了，{1}？我盯着你呢。”|"또 왔소, {1}? 내가 지켜보고 있소."|「また来たのか、{1}？ 見張ってるからな。」
+"Back again, {1}? I've got my eyes on you."|「又來了，{1}？我盯著你呢。」|“又来了，{1}？我盯着你呢。”|"또 왔소, {1}? 내가 지켜보고 있소."|「また来たのか、{1}？ 見張ってるからな。」
+"This is no free library, {1}!"|「這裡不是免費圖書館，{1}！」|“这里不是免费图书馆，{1}！”|"여기는 무료 도서관이 아니오, {1}!"|「ここは無料の図書館じゃないぞ、{1}！」
+This shop appears to be deserted.|這家店似乎沒人看管。|这家店似乎没人看管。|이 가게는 버려진 것 같다.|この店は無人のようだ。
+{1:t} returns to his shop.|{1}回到了他的店裡。|{1}回到了他的店里。|{1}이(가) 자기 가게로 돌아왔다.|{1}は自分の店に戻った。
+{1:t} returns to her shop.|{1}回到了她的店裡。|{1}回到了她的店里。|{1}이(가) 자기 가게로 돌아왔다.|{1}は自分の店に戻った。
+{1:t} is combing through his inventory list.|{1}正在仔細查看他的存貨清單。|{1}正在仔细查看他的存货清单。|{1}이(가) 재고 목록을 꼼꼼히 살피고 있다.|{1}は在庫表に目を通している。
+{1:t} is combing through her inventory list.|{1}正在仔細查看她的存貨清單。|{1}正在仔细查看她的存货清单。|{1}이(가) 재고 목록을 꼼꼼히 살피고 있다.|{1}は在庫表に目を通している。
+{1:t} blocks your way!|{1}擋住了你的去路！|{1}挡住了你的去路！|{1}이(가) 길을 막아섰다!|{1}が行く手をふさいだ！
+The Kops (disappointed) vanish into thin air.|警察們（失望地）消失得無影無蹤。|警察们（失望地）消失得无影无踪。|경찰들이 (실망하며) 허공으로 사라졌다.|警官たちは（がっかりして）かき消えた。
+The Kop (disappointed) vanishes into thin air.|警察（失望地）消失得無影無蹤。|警察（失望地）消失得无影无踪。|경찰이 (실망하며) 허공으로 사라졌다.|警官は（がっかりして）かき消えた。
+Ahem.|咳咳。|咳咳。|에헴.|ゴホン。
+Hey!|喂！|喂！|이봐!|おい！
+Watch it!|小心點！|小心点！|조심해!|気をつけろ！
+Whoa!|哇！|哇！|워!|おっと！
+Please pay|請付款|请付款|돈을 내시오|お支払いを
+stinking batch!|臭烘烘的一鍋！|臭烘烘的一锅！|역겨운 혼합물!|臭いまぜもの！
+digging tool|挖掘工具|挖掘工具|굴착 도구|掘削道具
+this one|這一個|这一个|이것|これ
+{1} says that getting the devteam's agreement on anything is difficult.|{1}說，要讓開發團隊對任何事達成共識都很難。|{1}说，要让开发团队对任何事达成共识都很难。|{1}은(는) 개발팀의 합의를 얻는 건 무엇이든 어렵다고 말한다.|{1}は、開発チームに何であれ合意させるのは難しいと言う。
+{1} says that he has noticed those who serve their deity will prosper.|{1}說，他注意到侍奉神明的人都會興旺。|{1}说，他注意到侍奉神明的人都会兴旺。|{1}은(는) 신을 섬기는 자가 번영한다는 걸 알아챘다고 말한다.|{1}は、神に仕える者は栄えると気づいたと言う。
+{1} says: 'Don't try to steal from me - I have friends in high places!'|{1}說：「別想從我這裡偷東西──我上頭有人！」|{1}说：“别想从我这里偷东西——我上头有人！”|{1}이(가) 말한다: '내 물건 훔칠 생각은 마시오. 높은 분들과 친하니까!'|{1}は言う：「わしから盗もうなんて思うなよ。お偉方に知り合いがいるんだ！」
+{1} says: 'I don't like poofy coffee... give me Colombian Supremo.'|{1}說：「我不喜歡花俏的咖啡……給我哥倫比亞特級咖啡。」|{1}说：“我不喜欢花哨的咖啡……给我哥伦比亚特级咖啡。”|{1}이(가) 말한다: '난 거품 낀 커피는 싫소... 콜롬비아 수프리모를 주시오.'|{1}は言う：「ふわふわしたコーヒーは嫌いだ……コロンビア・スプレモをくれ。」
+{1} says: 'Slow down. Think clearly.'|{1}說：「慢慢來。想清楚。」|{1}说：“慢慢来。想清楚。”|{1}이(가) 말한다: '천천히 하시오. 머리를 맑게.'|{1}は言う：「落ち着け。頭をすっきりさせろ。」
+{1} says: 'These shopping malls give me a headache.'|{1}說：「這些購物中心讓我頭痛。」|{1}说：“这些购物中心让我头痛。”|{1}이(가) 말한다: '이런 쇼핑몰은 머리가 아프오.'|{1}は言う：「こういうショッピングモールは頭が痛くなる。」
+{1} says: 'You may well need something from this shop in the future.'|{1}說：「將來你很可能會需要這家店裡的東西。」|{1}说：“将来你很可能会需要这家店里的东西。”|{1}이(가) 말한다: '앞으로 이 가게의 물건이 필요할지도 모르오.'|{1}は言う：「いずれこの店の品が必要になるかもしれんぞ。」
+{1} says: 'You need to take things one at a time.'|{1}說：「事情要一件一件來。」|{1}说：“事情要一件一件来。”|{1}이(가) 말한다: '한 번에 하나씩 하시오.'|{1}は言う：「物事はひとつずつやるんだ。」
+{1} comments about the Valley of the Dead as being a gateway.|{1}談到死者之谷是一道門戶。|{1}谈到死者之谷是一道门户。|{1}은(는) 죽은 자의 골짜기가 관문이라고 말한다.|{1}は死者の谷が入り口であることについて語る。
+
+# --- shk.c: honorifics in price quotes ---
+good sir|好先生|好先生|선량한 나리|善き旦那
+good lady|好女士|好女士|선량한 부인|善き奥様
+good creature|好生物|好生物|선량한 분|善きお方
+good hir|好大人|好大人|선량한 나리|善き殿
+good hiril|好夫人|好夫人|선량한 마님|善き姫
+good dark lord|好黑暗領主|好黑暗领主|선량한 어둠의 군주|善き闇の君
+good dark lady|好黑暗女士|好黑暗女士|선량한 어둠의 여군주|善き闇の姫君
+honored sir|尊貴的先生|尊贵的先生|존경하는 나리|尊敬すべき旦那
+honored lady|尊貴的女士|尊贵的女士|존경하는 부인|尊敬すべき奥様
+honored creature|尊貴的生物|尊贵的生物|존경하는 분|尊敬すべきお方
+honored hir|尊貴的大人|尊贵的大人|존경하는 나리|尊敬すべき殿
+honored hiril|尊貴的夫人|尊贵的夫人|존경하는 마님|尊敬すべき姫
+honored dark lord|尊貴的黑暗領主|尊贵的黑暗领主|존경하는 어둠의 군주|尊敬すべき闇の君
+honored dark lady|尊貴的黑暗女士|尊贵的黑暗女士|존경하는 어둠의 여군주|尊敬すべき闇の姫君
+most gracious sir|最仁慈的先生|最仁慈的先生|더없이 자비로운 나리|いとも慈悲深き旦那
+most gracious lady|最仁慈的女士|最仁慈的女士|더없이 자비로운 부인|いとも慈悲深き奥様
+most gracious creature|最仁慈的生物|最仁慈的生物|더없이 자비로운 분|いとも慈悲深きお方
+most gracious hir|最仁慈的大人|最仁慈的大人|더없이 자비로운 나리|いとも慈悲深き殿
+most gracious hiril|最仁慈的夫人|最仁慈的夫人|더없이 자비로운 마님|いとも慈悲深き姫
+most gracious dark lord|最仁慈的黑暗領主|最仁慈的黑暗领主|더없이 자비로운 어둠의 군주|いとも慈悲深き闇の君
+most gracious dark lady|最仁慈的黑暗女士|最仁慈的黑暗女士|더없이 자비로운 어둠의 여군주|いとも慈悲深き闇の姫君
+esteemed sir|可敬的先生|可敬的先生|존귀한 나리|敬愛する旦那
+esteemed lady|可敬的女士|可敬的女士|존귀한 부인|敬愛する奥様
+esteemed creature|可敬的生物|可敬的生物|존귀한 분|敬愛するお方
+esteemed hir|可敬的大人|可敬的大人|존귀한 나리|敬愛する殿
+esteemed hiril|可敬的夫人|可敬的夫人|존귀한 마님|敬愛する姫
+esteemed dark lord|可敬的黑暗領主|可敬的黑暗领主|존귀한 어둠의 군주|敬愛する闇の君
+esteemed dark lady|可敬的黑暗女士|可敬的黑暗女士|존귀한 어둠의 여군주|敬愛する闇の姫君
+most renowned and sacred sir|最負盛名而神聖的先生|最负盛名而神圣的先生|가장 이름 높고 신성한 나리|いとも名高く神聖なる旦那
+most renowned and sacred lady|最負盛名而神聖的女士|最负盛名而神圣的女士|가장 이름 높고 신성한 부인|いとも名高く神聖なる奥様
+most renowned and sacred creature|最負盛名而神聖的生物|最负盛名而神圣的生物|가장 이름 높고 신성한 분|いとも名高く神聖なるお方
+most renowned and sacred hir|最負盛名而神聖的大人|最负盛名而神圣的大人|가장 이름 높고 신성한 나리|いとも名高く神聖なる殿
+most renowned and sacred hiril|最負盛名而神聖的夫人|最负盛名而神圣的夫人|가장 이름 높고 신성한 마님|いとも名高く神聖なる姫
+most renowned and sacred dark lord|最負盛名而神聖的黑暗領主|最负盛名而神圣的黑暗领主|가장 이름 높고 신성한 어둠의 군주|いとも名高く神聖なる闇の君
+most renowned and sacred dark lady|最負盛名而神聖的黑暗女士|最负盛名而神圣的黑暗女士|가장 이름 높고 신성한 어둠의 여군주|いとも名高く神聖なる闇の姫君
+
+# --- sounds.c: what you hear on a level ---
+You hear the tones of courtly conversation.|你聽到宮廷談話的聲音。|你听到宫廷谈话的声音。|궁정의 대화 소리가 들렸다.|宮廷の会話が聞こえた。
+You hear a sceptre pounded in judgment.|你聽到權杖在審判中重重敲擊的聲音。|你听到权杖在审判中重重敲击的声音。|판결을 내리며 홀을 내리치는 소리가 들렸다.|裁きの笏が打ち鳴らされる音が聞こえた。
+Someone shouts "Off with his head!"|有人大喊：「砍掉他的頭！」|有人大喊：“砍掉他的头！”|누군가 외쳤다. "저자의 목을 쳐라!"|誰かが叫んだ：「その首をはねよ！」
+Someone shouts "Off with her head!"|有人大喊：「砍掉她的頭！」|有人大喊：“砍掉她的头！”|누군가 외쳤다. "저자의 목을 쳐라!"|誰かが叫んだ：「その首をはねよ！」
+You hear Queen Beruthiel's cats!|你聽到貝魯希爾王后的貓！|你听到贝鲁希尔王后的猫！|베루시엘 왕비의 고양이 소리가 들렸다!|ベルシエル王妃の猫の声が聞こえた！
+the tones of courtly conversation.|宮廷談話的聲音。|宫廷谈话的声音。|궁정의 대화 소리.|宮廷の会話。
+a sceptre pounded in judgment.|權杖在審判中重重敲擊的聲音。|权杖在审判中重重敲击的声音。|판결을 내리며 홀을 내리치는 소리.|裁きの笏が打ち鳴らされる音。
+Queen Beruthiel's cats!|貝魯希爾王后的貓！|贝鲁希尔王后的猫！|베루시엘 왕비의 고양이!|ベルシエル王妃の猫！
+You hear bees in your {1}bonnet!|你聽到{1}帽子裡有蜜蜂！|你听到{1}帽子里有蜜蜂！|{1}모자 속에서 벌 소리가 들렸다!|{1}帽子の中で蜂の羽音が聞こえた！
+You hear a sound reminiscent of an elephant stepping on a peanut.|你聽到一個像大象踩到花生的聲音。|你听到一个像大象踩到花生的声音。|코끼리가 땅콩을 밟는 듯한 소리가 들렸다.|象がピーナッツを踏んだような音が聞こえた。
+You hear a sound reminiscent of a seal barking.|你聽到一個像海豹叫的聲音。|你听到一个像海豹叫的声音。|물개가 짖는 듯한 소리가 들렸다.|アザラシが鳴くような音が聞こえた。
+You hear Doctor Dolittle!|你聽到杜立德醫生的聲音！|你听到杜立德医生的声音！|두리틀 선생의 목소리가 들렸다!|ドリトル先生の声が聞こえた！
+a sound reminiscent of an elephant stepping on a peanut.|像大象踩到花生的聲音。|像大象踩到花生的声音。|코끼리가 땅콩을 밟는 듯한 소리.|象がピーナッツを踏んだような音。
+a sound reminiscent of a seal barking.|像海豹叫的聲音。|像海豹叫的声音。|물개가 짖는 듯한 소리.|アザラシが鳴くような音。
+Doctor Dolittle!|杜立德醫生！|杜立德医生！|두리틀 선생!|ドリトル先生！
+You hear someone praising {1:t}.|你聽到有人在讚美{1}。|你听到有人在赞美{1}。|누군가 {1}을(를) 찬양하는 소리가 들렸다.|誰かが{1}を讃えるのが聞こえた。
+You hear someone beseeching {1:t}.|你聽到有人在懇求{1}。|你听到有人在恳求{1}。|누군가 {1}에게 간청하는 소리가 들렸다.|誰かが{1}に懇願するのが聞こえた。
+You hear an animal carcass being offered in sacrifice.|你聽到有動物屍體被獻作祭品。|你听到有动物尸体被献作祭品。|동물의 시체가 제물로 바쳐지는 소리가 들렸다.|動物の死骸が生贄として捧げられる音が聞こえた。
+You hear a strident plea for donations.|你聽到刺耳的募捐請求。|你听到刺耳的募捐请求。|헌금을 요구하는 날카로운 호소가 들렸다.|献金を求める甲高い声が聞こえた。
+You hear a strange wind.|你聽到一陣奇怪的風聲。|你听到一阵奇怪的风声。|이상한 바람 소리가 들렸다.|奇妙な風の音が聞こえた。
+You hear convulsive ravings.|你聽到痙攣般的胡言亂語。|你听到痉挛般的胡言乱语。|발작적인 헛소리가 들렸다.|痙攣するようなうわごとが聞こえた。
+You hear snoring snakes.|你聽到蛇在打鼾。|你听到蛇在打鼾。|뱀들이 코 고는 소리가 들렸다.|蛇のいびきが聞こえた。
+You hear someone say "No more woodchucks!"|你聽到有人說：「別再來土撥鼠了！」|你听到有人说：“别再来土拨鼠了！”|누군가 "우드척은 이제 그만!"이라고 말하는 소리가 들렸다.|誰かが「ウッドチャックはもうたくさんだ！」と言うのが聞こえた。
+You hear a loud ZOT!|你聽到一聲響亮的「滋」！|你听到一声响亮的“滋”！|요란한 '지직!' 소리가 들렸다!|大きな「ズォット！」という音が聞こえた！
+a strange wind.|一陣奇怪的風聲。|一阵奇怪的风声。|이상한 바람 소리.|奇妙な風の音。
+convulsive ravings.|痙攣般的胡言亂語。|痉挛般的胡言乱语。|발작적인 헛소리.|痙攣するようなうわごと。
+snoring snakes.|蛇在打鼾。|蛇在打鼾。|뱀들이 코 고는 소리.|蛇のいびき。
+someone say "No more woodchucks!"|有人說：「別再來土撥鼠了！」|有人说：“别再来土拨鼠了！”|누군가 "우드척은 이제 그만!"이라고 말하는 소리|誰かが「ウッドチャックはもうたくさんだ！」と言う声
+a loud ZOT!|一聲響亮的「滋」！|一声响亮的“滋”！|요란한 '지직!' 소리!|大きな「ズォット！」という音！
+You hear bubbling water.|你聽到水冒泡的聲音。|你听到水冒泡的声音。|물이 보글거리는 소리가 들렸다.|水が泡立つ音が聞こえた。
+You hear water falling on coins.|你聽到水落在硬幣上的聲音。|你听到水落在硬币上的声音。|동전 위로 물이 떨어지는 소리가 들렸다.|硬貨に水が落ちる音が聞こえた。
+You hear the splashing of a naiad.|你聽到水精靈的潑水聲。|你听到水精灵的泼水声。|나이아스가 물장구치는 소리가 들렸다.|ナイアスの水しぶきの音が聞こえた。
+You hear a soda fountain!|你聽到汽水機的聲音！|你听到汽水机的声音！|탄산음료 기계 소리가 들렸다!|ソーダファウンテンの音が聞こえた！
+You hear a slow drip.|你聽到緩慢的滴水聲。|你听到缓慢的滴水声。|물이 천천히 떨어지는 소리가 들렸다.|ゆっくりと水が滴る音が聞こえた。
+You hear a gurgling noise.|你聽到咕嚕咕嚕的聲音。|你听到咕噜咕噜的声音。|꾸르륵거리는 소리가 들렸다.|ゴボゴボという音が聞こえた。
+You hear dishes being washed!|你聽到洗碗的聲音！|你听到洗碗的声音！|설거지하는 소리가 들렸다!|皿を洗う音が聞こえた！
+bubbling water.|水冒泡的聲音。|水冒泡的声音。|물이 보글거리는 소리.|水が泡立つ音。
+water falling on coins.|水落在硬幣上的聲音。|水落在硬币上的声音。|동전 위로 물이 떨어지는 소리.|硬貨に水が落ちる音。
+the splashing of a naiad.|水精靈的潑水聲。|水精灵的泼水声。|나이아스가 물장구치는 소리.|ナイアスの水しぶきの音。
+a soda fountain!|汽水機的聲音！|汽水机的声音！|탄산음료 기계 소리!|ソーダファウンテンの音！
+a slow drip.|緩慢的滴水聲。|缓慢的滴水声。|물이 천천히 떨어지는 소리.|ゆっくりと水が滴る音。
+a gurgling noise.|咕嚕咕嚕的聲音。|咕噜咕噜的声音。|꾸르륵거리는 소리.|ゴボゴボという音。
+dishes being washed!|洗碗的聲音！|洗碗的声音！|설거지하는 소리!|皿を洗う音！
+You hear mosquitoes!|你聽到蚊子的聲音！|你听到蚊子的声音！|모기 소리가 들렸다!|蚊の羽音が聞こえた！
+You smell marsh gas!|你聞到沼氣！|你闻到沼气！|늪 가스 냄새가 난다!|沼気の臭いがする！
+You hear Donald Duck!|你聽到唐老鴨的聲音！|你听到唐老鸭的声音！|도널드 덕의 목소리가 들렸다!|ドナルドダックの声が聞こえた！
+hear mosquitoes!|聽到蚊子的聲音！|听到蚊子的声音！|모기 소리가 들렸다!|蚊の羽音が聞こえた！
+smell marsh gas!|聞到沼氣！|闻到沼气！|늪 가스 냄새가 난다!|沼気の臭いがする！
+hear Donald Duck!|聽到唐老鴨的聲音！|听到唐老鸭的声音！|도널드 덕의 목소리가 들렸다!|ドナルドダックの声が聞こえた！
+You hear blades being honed.|你聽到磨刀的聲音。|你听到磨刀的声音。|칼날 가는 소리가 들렸다.|刃を研ぐ音が聞こえた。
+You hear loud snoring.|你聽到響亮的鼾聲。|你听到响亮的鼾声。|요란한 코 고는 소리가 들렸다.|大きないびきが聞こえた。
+You hear dice being thrown.|你聽到擲骰子的聲音。|你听到掷骰子的声音。|주사위 던지는 소리가 들렸다.|サイコロを振る音が聞こえた。
+You hear General MacArthur!|你聽到麥克阿瑟將軍的聲音！|你听到麦克阿瑟将军的声音！|맥아더 장군의 목소리가 들렸다!|マッカーサー将軍の声が聞こえた！
+blades being honed.|磨刀的聲音。|磨刀的声音。|칼날 가는 소리.|刃を研ぐ音。
+loud snoring.|響亮的鼾聲。|响亮的鼾声。|요란한 코 고는 소리.|大きないびき。
+dice being thrown.|擲骰子的聲音。|掷骰子的声音。|주사위 던지는 소리.|サイコロを振る音。
+General MacArthur!|麥克阿瑟將軍！|麦克阿瑟将军！|맥아더 장군!|マッカーサー将軍！
+You hear someone cursing shoplifters.|你聽到有人在咒罵扒手。|你听到有人在咒骂扒手。|누군가 좀도둑을 욕하는 소리가 들렸다.|誰かが万引き犯をののしる声が聞こえた。
+You hear the chime of a cash register.|你聽到收銀機的叮噹聲。|你听到收银机的叮当声。|금전 등록기 소리가 들렸다.|レジの音が聞こえた。
+You hear Neiman and Marcus arguing!|你聽到尼曼和馬可斯在吵架！|你听到尼曼和马可斯在吵架！|니먼과 마커스가 다투는 소리가 들렸다!|ニーマンとマーカスが言い争うのが聞こえた！
+someone cursing shoplifters.|有人在咒罵扒手。|有人在咒骂扒手。|누군가 좀도둑을 욕하는 소리.|誰かが万引き犯をののしる声。
+the chime of a cash register.|收銀機的叮噹聲。|收银机的叮当声。|금전 등록기 소리.|レジの音。
+Neiman and Marcus arguing!|尼曼和馬可斯在吵架！|尼曼和马可斯在吵架！|니먼과 마커스가 다투는 소리!|ニーマンとマーカスの言い争い！
+
+# --- sounds.c: what monsters say and do when you #chat ---
+{1:t} asks for a potion of healing.|{1}要一瓶治療藥水。|{1}要一瓶治疗药水。|{1}이(가) 치유 물약을 달라고 한다.|{1}は治癒の水薬をねだった。
+{1:t} barks.|{1}吠叫。|{1}吠叫。|{1}이(가) 짖는다.|{1}は吠えた。
+{1:t} bellows!|{1}咆哮！|{1}咆哮！|{1}이(가) 울부짖는다!|{1}はうなり声を上げた！
+{1:t} burbles.|{1}咕嚕作響。|{1}咕噜作响。|{1}이(가) 부글거린다.|{1}はゴボゴボいった。
+{1:t} cajoles you.|{1}哄騙你。|{1}哄骗你。|{1}이(가) 당신을 구슬린다.|{1}はあなたを言いくるめようとした。
+{1:t} chirps.|{1}啾啾叫。|{1}啾啾叫。|{1}이(가) 짹짹거린다.|{1}はチュンチュン鳴いた。
+{1:t} comes on to you.|{1}對你示好。|{1}对你示好。|{1}이(가) 당신에게 수작을 건다.|{1}はあなたに言い寄った。
+{1:t} complains about a diet of mutton.|{1}抱怨天天吃羊肉。|{1}抱怨天天吃羊肉。|{1}이(가) 양고기만 먹는다고 불평한다.|{1}は羊肉ばかりの食事に文句を言った。
+{1:t} curses orcs.|{1}咒罵獸人。|{1}咒骂兽人。|{1}이(가) 오크를 저주한다.|{1}はオークをののしった。
+{1:t} discusses dungeon exploration.|{1}談論地城探險。|{1}谈论地城探险。|{1}이(가) 던전 탐험에 대해 이야기한다.|{1}はダンジョン探検について語った。
+{1:t} discusses hunting.|{1}談論狩獵。|{1}谈论狩猎。|{1}이(가) 사냥에 대해 이야기한다.|{1}は狩りについて語った。
+{1:t} groans.|{1}呻吟。|{1}呻吟。|{1}이(가) 신음한다.|{1}はうめいた。
+{1:t} growls.|{1}低吼。|{1}低吼。|{1}이(가) 으르렁거린다.|{1}はうなった。
+{1:t} growls!|{1}低吼！|{1}低吼！|{1}이(가) 으르렁거린다!|{1}はうなった！
+{1:t} grunts.|{1}哼了一聲。|{1}哼了一声。|{1}이(가) 끙 소리를 낸다.|{1}はうなり声を出した。
+{1:t} gurgles.|{1}咕嚕咕嚕地響。|{1}咕噜咕噜地响。|{1}이(가) 꾸르륵거린다.|{1}はゴロゴロ鳴った。
+{1:t} hisses!|{1}嘶嘶作響！|{1}嘶嘶作响！|{1}이(가) 쉭쉭거린다!|{1}はシューッと威嚇した！
+{1:t} howls.|{1}嚎叫。|{1}嚎叫。|{1}이(가) 울부짖는다.|{1}は遠吠えした。
+{1:t} imitates you.|{1}模仿你。|{1}模仿你。|{1}이(가) 당신을 흉내 낸다.|{1}はあなたの真似をした。
+{1:t} is busy reading a copy of Sandman #8.|{1}正忙著讀《睡魔》第 8 期。|{1}正忙着读《睡魔》第 8 期。|{1}은(는) 샌드맨 8호를 읽느라 바쁘다.|{1}は『サンドマン』第 8 号を読むのに夢中だ。
+{1:t} meows.|{1}喵喵叫。|{1}喵喵叫。|{1}이(가) 야옹거린다.|{1}はニャーと鳴いた。
+{1:t} mews.|{1}咪咪叫。|{1}咪咪叫。|{1}이(가) 야옹 하고 운다.|{1}はミャーと鳴いた。
+{1:t} moans.|{1}哀嚎。|{1}哀嚎。|{1}이(가) 신음 소리를 낸다.|{1}はうめいた。
+{1:t} moos.|{1}哞哞叫。|{1}哞哞叫。|{1}이(가) 음매 하고 운다.|{1}はモーと鳴いた。
+{1:t} mumbles incomprehensibly.|{1}含糊不清地喃喃自語。|{1}含糊不清地喃喃自语。|{1}이(가) 알아들을 수 없게 중얼거린다.|{1}は訳の分からないことをつぶやいた。
+{1:t} neighs.|{1}嘶鳴。|{1}嘶鸣。|{1}이(가) 히힝 하고 운다.|{1}はいなないた。
+{1:t} purrs.|{1}發出呼嚕聲。|{1}发出呼噜声。|{1}이(가) 가르랑거린다.|{1}はのどを鳴らした。
+{1:t} seems to mutter a cantrip.|{1}似乎在低聲唸咒。|{1}似乎在低声念咒。|{1}이(가) 주문을 중얼거리는 것 같다.|{1}は呪文をつぶやいているようだ。
+{1:t} squawks.|{1}嘎嘎叫。|{1}嘎嘎叫。|{1}이(가) 꽥꽥거린다.|{1}はギャーギャー鳴いた。
+{1:t} squeaks.|{1}吱吱叫。|{1}吱吱叫。|{1}이(가) 찍찍거린다.|{1}はチューチュー鳴いた。
+{1:t} talks about mining.|{1}談論採礦。|{1}谈论采矿。|{1}이(가) 채굴에 대해 이야기한다.|{1}は採掘について語った。
+{1:t} talks about spellcraft.|{1}談論法術。|{1}谈论法术。|{1}이(가) 마법에 대해 이야기한다.|{1}は魔術について語った。
+{1:t} threatens you.|{1}威脅你。|{1}威胁你。|{1}이(가) 당신을 위협한다.|{1}はあなたを脅した。
+{1:t} trumpets!|{1}發出號角般的叫聲！|{1}发出号角般的叫声！|{1}이(가) 나팔 같은 소리를 낸다!|{1}はラッパのような声を上げた！
+{1:t} wails mournfully.|{1}悲傷地哀號。|{1}悲伤地哀号。|{1}이(가) 구슬프게 운다.|{1}は悲しげに泣き叫んだ。
+{1:t} wants nothing to do with you.|{1}不想跟你有任何瓜葛。|{1}不想跟你有任何瓜葛。|{1}은(는) 당신과 엮이고 싶어 하지 않는다.|{1}はあなたと関わりたくないようだ。
+{1:t} whickers.|{1}輕聲嘶鳴。|{1}轻声嘶鸣。|{1}이(가) 낮게 히힝거린다.|{1}は小さくいなないた。
+{1:t} whines.|{1}嗚咽。|{1}呜咽。|{1}이(가) 낑낑거린다.|{1}はクンクン鳴いた。
+{1:t} whinnies.|{1}嘶鳴。|{1}嘶鸣。|{1}이(가) 히힝 하고 운다.|{1}はいなないた。
+{1:t} yips.|{1}汪汪叫。|{1}汪汪叫。|{1}이(가) 캥캥거린다.|{1}はキャンキャン鳴いた。
+{1:t} yowls.|{1}號叫。|{1}号叫。|{1}이(가) 울부짖는다.|{1}はギャーと鳴いた。
+{1:t} laughs.|{1}笑了。|{1}笑了。|{1}이(가) 웃는다.|{1}は笑った。
+{1:t} giggles.|{1}咯咯地笑。|{1}咯咯地笑。|{1}이(가) 킥킥거린다.|{1}はくすくす笑った。
+{1:t} snickers.|{1}竊笑。|{1}窃笑。|{1}이(가) 키득거린다.|{1}はくすくす笑った。
+{1:t} snarls.|{1}齜牙咆哮。|{1}龇牙咆哮。|{1}이(가) 이를 드러내며 으르렁거린다.|{1}は牙をむいてうなった。
+{1:t} roars!|{1}怒吼！|{1}怒吼！|{1}이(가) 포효한다!|{1}は吠え猛った！
+{1:t} drones.|{1}嗡嗡作響。|{1}嗡嗡作响。|{1}이(가) 윙윙거린다.|{1}はブーンとうなった。
+{1:t} buzzes angrily.|{1}憤怒地嗡嗡作響。|{1}愤怒地嗡嗡作响。|{1}이(가) 성난 듯 윙윙거린다.|{1}は怒ってブンブンうなった。
+{1:t} guffaws merrily!|{1}快活地哈哈大笑！|{1}快活地哈哈大笑！|{1}이(가) 즐겁게 껄껄 웃는다!|{1}は陽気に高笑いした！
+{1:t} tells you a funny joke!|{1}跟你說了個好笑的笑話！|{1}跟你说了个好笑的笑话！|{1}이(가) 재미있는 농담을 들려준다!|{1}は面白い冗談を言った！
+{1:t} insults your heritage!|{1}侮辱你的出身！|{1}侮辱你的出身！|{1}이(가) 당신의 혈통을 모욕한다!|{1}はあなたの血筋を侮辱した！
+{1:t} deprecates your exploration efforts.|{1}貶低你的探險成果。|{1}贬低你的探险成果。|{1}이(가) 당신의 탐험 노력을 깎아내린다.|{1}はあなたの探検の努力をけなした。
+{1:t} describes a recent article in "Spelunker Today" magazine.|{1}講述《今日洞穴探險》雜誌最近的一篇文章。|{1}讲述《今日洞穴探险》杂志最近的一篇文章。|{1}이(가) "오늘의 동굴 탐험" 잡지의 최근 기사를 이야기한다.|{1}は「スペランカー・トゥデイ」誌の最近の記事について話した。
+{1:t} complains about unpleasant dungeon conditions.|{1}抱怨地城環境惡劣。|{1}抱怨地城环境恶劣。|{1}이(가) 던전 환경이 열악하다고 불평한다.|{1}はダンジョンの劣悪な環境に文句を言った。
+{1:t} gripes about its job.|{1}抱怨自己的工作。|{1}抱怨自己的工作。|{1}이(가) 자기 일에 대해 투덜거린다.|{1}は仕事の愚痴をこぼした。
+{1:t} asks you about the One Ring.|{1}問你關於至尊魔戒的事。|{1}问你关于至尊魔戒的事。|{1}이(가) 절대반지에 대해 묻는다.|{1}は一つの指輪について尋ねた。
+{1:t} suggests a stint of rehab...|{1}建議你去勒戒一陣子……|{1}建议你去戒断一阵子……|{1}이(가) 재활 치료를 권한다...|{1}はしばらく更生施設に行くよう勧めた……
+{1:t} whispers inaudibly. All you can make out is "moon".|{1}低聲細語，聽不清楚。你只聽得出「月亮」這個詞。|{1}低声细语，听不清楚。你只听得出“月亮”这个词。|{1}이(가) 들리지 않게 속삭인다. 알아들을 수 있는 건 "달"뿐이다.|{1}は聞き取れない声でささやいた。わかったのは「月」だけだ。
+{1:t} shouts "Fee Fie Foe Foo!" and guffaws.|{1}大喊：「Fee Fie Foe Foo！」接著哈哈大笑。|{1}大喊：“Fee Fie Foe Foo！”接着哈哈大笑。|{1}이(가) "피 파이 포 푸!" 하고 외치며 껄껄 웃는다.|{1}は「フィー・ファイ・フォー・フー！」と叫んで高笑いした。
+{1:t} doesn't seem to be interested.|{1}似乎不感興趣。|{1}似乎不感兴趣。|{1}은(는) 관심이 없는 것 같다.|{1}は興味がないようだ。
+That creature is ignoring you!|那隻生物無視你！|那只生物无视你！|그 생물이 당신을 무시한다!|その生き物はあなたを無視している！
+That {1}creature is ignoring you!|那隻{1}生物無視你！|那只{1}生物无视你！|그 {1}생물이 당신을 무시한다!|その{1}生き物はあなたを無視している！
+There's no one there.|那裡沒有人。|那里没有人。|그곳에는 아무도 없다.|そこには誰もいない。
+They won't hear you up there.|他們在上面聽不到你。|他们在上面听不到你。|위에서는 당신의 말이 들리지 않는다.|上にいる者にはあなたの声は届かない。
+They won't hear you down there.|他們在下面聽不到你。|他们在下面听不到你。|아래에서는 당신의 말이 들리지 않는다.|下にいる者にはあなたの声は届かない。
+"Aloha."|「阿囉哈。」|“阿啰哈。”|"알로하."|「アロハ。」
+"Anything you say can be used against you."|「你所說的一切都可能成為呈堂證供。」|“你所说的一切都可能成为呈堂证供。”|"당신이 하는 모든 말은 불리하게 사용될 수 있다."|「あなたの発言はすべて不利な証拠として使われうる。」
+"Eh?"|「呃？」|“呃？”|"응?"|「え？」
+"Huh?"|「蛤？」|“啊？”|"엥?"|「は？」
+"What?"|「什麼？」|“什么？”|"뭐라고?"|「何だって？」
+"Get me out of here."|「讓我離開這裡。」|“让我离开这里。”|"여기서 꺼내 줘."|「ここから出してくれ。」
+"Hello, sailor."|「嗨，水手。」|“嗨，水手。”|"안녕, 선원 양반."|「こんにちは、船乗りさん。」
+"I beg you, help me satisfy this growing craving!"|「求求你，幫我滿足這越來越強烈的渴望！」|“求求你，帮我满足这越来越强烈的渴望！”|"부탁이야, 점점 커지는 이 갈망을 채우게 도와줘!"|「お願い、募るこの渇きを満たすのを手伝って！」
+"I can stand this craving no longer!"|「我再也受不了這種渴望了！」|“我再也受不了这种渴望了！”|"이 갈망을 더는 참을 수 없어!"|「もうこの渇きには耐えられない！」
+"I can't see!"|「我看不見！」|“我看不见！”|"앞이 안 보여!"|「見えない！」
+"I find myself growing a little weary."|「我覺得自己有點累了。」|“我觉得自己有点累了。”|"조금 지쳐 가는 것 같군."|「少し疲れてきたようだ。」
+"I hate this job!"|「我討厭這份工作！」|“我讨厌这份工作！”|"이 일 정말 싫어!"|「この仕事は大嫌いだ！」
+"I only drink... potions."|「我只喝……藥水。」|“我只喝……药水。”|"나는... 물약만 마시지."|「私が飲むのは……水薬だけだ。」
+"I'm free!"|「我自由了！」|“我自由了！”|"자유다!"|「自由だ！」
+"I'm trapped!"|「我被困住了！」|“我被困住了！”|"갇혔어!"|「閉じ込められた！」
+"It's not too late."|「現在還不算太晚。」|“现在还不算太晚。”|"아직 늦지 않았다."|「まだ遅くはない。」
+"We're all doomed."|「我們都完蛋了。」|“我们都完蛋了。”|"우린 모두 끝장이야."|「我々はみな破滅だ。」
+"Many enter the dungeon, and few return to the sunlit lands."|「許多人進入地城，卻很少有人回到陽光普照的大地。」|“许多人进入地城，却很少有人回到阳光普照的大地。”|"많은 이가 던전에 들어가지만, 햇빛 비치는 땅으로 돌아오는 이는 드물다."|「多くの者がダンジョンに入るが、陽の当たる地に戻る者はわずかだ。」
+"My feet hurt, I've been on them all day!"|「我的腳好痛，我站了一整天！」|“我的脚好痛，我站了一整天！”|"하루 종일 서 있었더니 발이 아파!"|「一日中立ちっぱなしで足が痛い！」
+"Nevermore!"|「永不再！」|“永不再！”|"이제는 결코!"|「二度とない！」
+"Oh my!"|「天哪！」|“天哪！”|"어머나!"|「あらまあ！」
+"Gasp!"|「啊！」|“啊！”|"헉!"|「はっ！」
+"Uh-oh."|「糟了。」|“糟了。”|"이런."|「あらら。」
+"Why?"|「為什麼？」|“为什么？”|"왜?"|「なぜ？」
+"Phase one, collect underpants."|「第一階段，收集內褲。」|“第一阶段，收集内裤。”|"1단계, 팬티를 모은다."|「第一段階、パンツを集める。」
+"Phase three, profit!"|「第三階段，獲利！」|“第三阶段，获利！”|"3단계, 이익!"|「第三段階、利益！」
+"Please undress so I can examine you."|「請脫下衣服讓我檢查。」|“请脱下衣服让我检查。”|"진찰할 수 있게 옷을 벗어 주세요."|「診察しますので服を脱いでください。」
+"Put that weapon away before you hurt someone!"|「把武器收起來，免得傷到人！」|“把武器收起来，免得伤到人！”|"누가 다치기 전에 그 무기를 치우시오!"|「誰かを傷つける前にその武器をしまいなさい！」
+"Relax, this won't hurt a bit."|「放輕鬆，一點都不會痛。」|“放轻松，一点都不会痛。”|"긴장 풀어요, 하나도 안 아파요."|「楽にして、ちっとも痛くないから。」
+"Take off your shirt, please."|「請脫下你的襯衫。」|“请脱下你的衬衫。”|"셔츠를 벗어 주세요."|「シャツを脱いでください。」
+"Resistance is useless!"|「抵抗是沒用的！」|“抵抗是没用的！”|"저항은 소용없다!"|「抵抗は無駄だ！」
+"Surrender!"|「投降吧！」|“投降吧！”|"항복하라!"|「降伏せよ！」
+"You're dog meat!"|「你死定了！」|“你死定了！”|"넌 개밥이다!"|「お前は犬の餌だ！」
+"Sorry, I'm all out of wishes."|「抱歉，我的願望已經用完了。」|“抱歉，我的愿望已经用完了。”|"미안, 소원이 다 떨어졌어."|「悪いが、願いはもう品切れだ。」
+"Stop in the name of the Law!"|「以法律之名，站住！」|“以法律之名，站住！”|"법의 이름으로 멈춰라!"|「法の名において止まれ！」
+"You're under arrest!"|「你被捕了！」|“你被捕了！”|"당신을 체포한다!"|「逮捕する！」
+"The food's not fit for Orcs!"|「這食物連獸人都不吃！」|“这食物连兽人都不吃！”|"이 음식은 오크도 안 먹겠다!"|「この飯はオークも食わん！」
+"What lousy pay we're getting here!"|「這裡的薪水真是爛透了！」|“这里的薪水真是烂透了！”|"여기 급료는 정말 형편없군!"|「ここの給料はひどいもんだ！」
+"This is my hunting ground that you dare to prowl!"|「這是我的獵場，你竟敢在此遊蕩！」|“这是我的猎场，你竟敢在此游荡！”|"감히 내 사냥터를 어슬렁거리다니!"|「ここは俺の狩り場だぞ、よくもうろつけたな！」
+"This will teach you not to disturb me!"|「這會教你別來打擾我！」|“这会教你别来打扰我！”|"나를 방해하면 어떻게 되는지 알려 주마!"|「邪魔をするとどうなるか思い知らせてやる！」
+"Who do you think you are, War?"|「你以為你是誰，戰爭嗎？」|“你以为你是谁，战争吗？”|"네가 뭐라도 되는 줄 아느냐, 전쟁이라도 되느냐?"|「何様のつもりだ、戦争か？」
+"Child of the night, I vant to suck your blood!"|「夜之子，我要吸你的血！」|“夜之子，我要吸你的血！”|"밤의 아이여, 네 피를 빨고 싶구나!"|「夜の子よ、お前の血を吸いたい！」
+"How nice to hear you, child of the night!"|「真高興聽到你的聲音，夜之子！」|“真高兴听到你的声音，夜之子！”|"반갑구나, 밤의 아이여!"|「夜の子よ、声が聞けて嬉しいぞ！」
+"Just the facts, {1}."|「只要事實，{1}。」|“只要事实，{1}。”|"사실만 말하시오, {1}."|「事実だけを、{1}。」
+You briefly doff your {1:t}.|你短暫地脫下你的{1}致意。|你短暂地脱下你的{1}致意。|잠시 {1}을(를) 벗어 인사했다.|一瞬{1}を脱いで挨拶した。
+{1:t} boasts about her gem collection.|{1}炫耀她的寶石收藏。|{1}炫耀她的宝石收藏。|{1}이(가) 자기 보석 수집품을 자랑한다.|{1}は自分の宝石コレクションを自慢した。
+{1:t} boasts about his gem collection.|{1}炫耀他的寶石收藏。|{1}炫耀他的宝石收藏。|{1}이(가) 자기 보석 수집품을 자랑한다.|{1}は自分の宝石コレクションを自慢した。
+{1:t} boasts about its gem collection.|{1}炫耀牠的寶石收藏。|{1}炫耀它的宝石收藏。|{1}이(가) 자기 보석 수집품을 자랑한다.|{1}は自分の宝石コレクションを自慢した。
+
+# --- trap.c: squeaky boards ---
+A board beneath you squeaks {1:t}.|你腳下的木板發出{1}的吱嘎聲。|你脚下的木板发出{1}的吱嘎声。|발밑의 판자가 {1}(으)로 삐걱거렸다.|足元の板が{1}できしんだ。
+A board beneath you vibrates.|你腳下的木板在震動。|你脚下的木板在震动。|발밑의 판자가 진동했다.|足元の板が振動した。
+A board beneath {1:t} squeaks {2:t} loudly.|{1}腳下的木板大聲發出{2}的吱嘎聲。|{1}脚下的木板大声发出{2}的吱嘎声。|{1}의 발밑 판자가 {2}(으)로 요란하게 삐걱거렸다.|{1}の足元の板が{2}で大きくきしんだ。
+You hear {1:t} squeak nearby.|你聽到附近有{1}的吱嘎聲。|你听到附近有{1}的吱嘎声。|가까이에서 {1}의 삐걱 소리가 들렸다.|近くで{1}のきしむ音が聞こえた。
+You hear {1:t} squeak in the distance.|你聽到遠處有{1}的吱嘎聲。|你听到远处有{1}的吱嘎声。|멀리서 {1}의 삐걱 소리가 들렸다.|遠くで{1}のきしむ音が聞こえた。
+a C note|C 音|C 音|C음|ハの音
+a D flat|降 D 音|降 D 音|D♭음|変ニの音
+a D note|D 音|D 音|D음|ニの音
+an E flat|降 E 音|降 E 音|E♭음|変ホの音
+an E note|E 音|E 音|E음|ホの音
+an F note|F 音|F 音|F음|ヘの音
+an F sharp|升 F 音|升 F 音|F♯음|嬰ヘの音
+a G note|G 音|G 音|G음|トの音
+a G sharp|升 G 音|升 G 音|G♯음|嬰トの音
+an A note|A 音|A 音|A음|イの音
+a B flat|降 B 音|降 B 音|B♭음|変ロの音
+a B note|B 音|B 音|B음|ロの音
+
+# --- trap.c: land mines and rolling boulders ---
+There is a trigger in a pile of soil below you.|你下方的土堆裡有一個引信。|你下方的土堆里有一个引信。|발아래 흙더미 속에 기폭 장치가 있다.|足元の土の山に起爆装置がある。
+There is the trigger of your mine in a pile of soil below you.|你下方的土堆裡有你的地雷引信。|你下方的土堆里有你的地雷引信。|발아래 흙더미 속에 당신이 묻은 지뢰의 기폭 장치가 있다.|足元の土の山にあなたの地雷の起爆装置がある。
+You discover a trigger in a pile of soil below you.|你在下方的土堆裡發現了一個引信。|你在下方的土堆里发现了一个引信。|발아래 흙더미 속에서 기폭 장치를 발견했다.|足元の土の山に起爆装置を見つけた。
+You discover the trigger of your mine in a pile of soil below you.|你在下方的土堆裡發現了你的地雷引信。|你在下方的土堆里发现了你的地雷引信。|발아래 흙더미 속에서 당신이 묻은 지뢰의 기폭 장치를 발견했다.|足元の土の山にあなたの地雷の起爆装置を見つけた。
+KAABLAMM!!! Your inept attempt sets it off!|轟隆！！！你笨拙的嘗試引爆了它！|轰隆！！！你笨拙的尝试引爆了它！|콰광!!! 서투른 시도로 그것을 터뜨리고 말았다!|ドカーン！！！不器用な試みで爆発させてしまった！
+KAABLAMM!!! Your inept attempt sets a land mine off!|轟隆！！！你笨拙的嘗試引爆了一顆地雷！|轰隆！！！你笨拙的尝试引爆了一颗地雷！|콰광!!! 서투른 시도로 지뢰를 터뜨리고 말았다!|ドカーン！！！不器用な試みで地雷を爆発させてしまった！
+KAABLAMM!!! Your inept attempt sets your land mine off!|轟隆！！！你笨拙的嘗試引爆了你的地雷！|轰隆！！！你笨拙的尝试引爆了你的地雷！|콰광!!! 서투른 시도로 당신의 지뢰를 터뜨리고 말았다!|ドカーン！！！不器用な試みで自分の地雷を爆発させてしまった！
+KAABLAMM!!! The air currents set it off!|轟隆！！！氣流引爆了它！|轰隆！！！气流引爆了它！|콰광!!! 기류가 그것을 터뜨렸다!|ドカーン！！！気流がそれを爆発させた！
+KAABLAMM!!! The air currents set a land mine off!|轟隆！！！氣流引爆了一顆地雷！|轰隆！！！气流引爆了一颗地雷！|콰광!!! 기류가 지뢰를 터뜨렸다!|ドカーン！！！気流が地雷を爆発させた！
+KAABLAMM!!! The air currents set your land mine off!|轟隆！！！氣流引爆了你的地雷！|轰隆！！！气流引爆了你的地雷！|콰광!!! 기류가 당신의 지뢰를 터뜨렸다!|ドカーン！！！気流があなたの地雷を爆発させた！
+KAABLAMM!!! {1:t} triggers a land mine!|轟隆！！！{1}觸發了一顆地雷！|轰隆！！！{1}触发了一颗地雷！|콰광!!! {1}이(가) 지뢰를 밟았다!|ドカーン！！！{1}が地雷を踏んだ！
+KAABLAMM!!! {1:t} triggers your land mine!|轟隆！！！{1}觸發了你的地雷！|轰隆！！！{1}触发了你的地雷！|콰광!!! {1}이(가) 당신의 지뢰를 밟았다!|ドカーン！！！{1}があなたの地雷を踏んだ！
+{1:t} triggers a land mine!|{1}觸發了一顆地雷！|{1}触发了一颗地雷！|{1}이(가) 지뢰를 밟았다!|{1}が地雷を踏んだ！
+{1:t} triggers your land mine!|{1}觸發了你的地雷！|{1}触发了你的地雷！|{1}이(가) 당신의 지뢰를 밟았다!|{1}があなたの地雷を踏んだ！
+Kaablamm! You hear an explosion in the distance!|轟隆！你聽到遠處傳來爆炸聲！|轰隆！你听到远处传来爆炸声！|콰광! 멀리서 폭발 소리가 들렸다!|ドカーン！遠くで爆発音が聞こえた！
+Click! {1:t} triggers a rolling boulder trap.|喀嚓！{1}觸發了滾石陷阱。|咔嚓！{1}触发了滚石陷阱。|딸깍! {1}이(가) 굴러오는 바위 함정을 작동시켰다.|カチッ！{1}が転がる岩の罠を作動させた。
+Click! {1:t} triggers something.|喀嚓！{1}觸發了某個東西。|咔嚓！{1}触发了某个东西。|딸깍! {1}이(가) 무언가를 작동시켰다.|カチッ！{1}が何かを作動させた。
+{1:t} triggers a rolling boulder trap.|{1}觸發了滾石陷阱。|{1}触发了滚石陷阱。|{1}이(가) 굴러오는 바위 함정을 작동시켰다.|{1}が転がる岩の罠を作動させた。
+{1:t} triggers something.|{1}觸發了某個東西。|{1}触发了某个东西。|{1}이(가) 무언가를 작동시켰다.|{1}が何かを作動させた。
+The rolling boulder triggers a land mine.|滾動的巨石觸發了一顆地雷。|滚动的巨石触发了一颗地雷。|굴러가던 바위가 지뢰를 작동시켰다.|転がる岩が地雷を作動させた。
+You see the ground vibrate nearby.|你看到附近的地面在震動。|你看到附近的地面在震动。|근처의 땅이 진동하는 것이 보였다.|近くの地面が振動するのが見えた。
+You see the ground vibrate in the distance.|你看到遠處的地面在震動。|你看到远处的地面在震动。|멀리서 땅이 진동하는 것이 보였다.|遠くの地面が振動するのが見えた。
+You hear rumbling nearby.|你聽到附近傳來隆隆聲。|你听到附近传来隆隆声。|근처에서 우르릉거리는 소리가 들렸다.|近くでゴロゴロという音が聞こえた。
+You hear rumbling in the distance.|你聽到遠處傳來隆隆聲。|你听到远处传来隆隆声。|멀리서 우르릉거리는 소리가 들렸다.|遠くでゴロゴロという音が聞こえた。
+You hear a loud crash!|你聽到一聲巨響！|你听到一声巨响！|요란한 충돌음이 들렸다!|大きな衝突音が聞こえた！
+You hear a loud crash as one boulder sets another in motion!|你聽到一聲巨響，一塊巨石撞動了另一塊！|你听到一声巨响，一块巨石撞动了另一块！|바위 하나가 다른 바위를 밀어내며 요란한 충돌음이 들렸다!|岩が別の岩を押し出す大きな衝突音が聞こえた！
+You hear a loud crash as one boulder hits another!|你聽到一聲巨響，一塊巨石撞上了另一塊！|你听到一声巨响，一块巨石撞上了另一块！|바위끼리 부딪치는 요란한 충돌음이 들렸다!|岩同士がぶつかる大きな衝突音が聞こえた！
+
+# --- trap.c: pits, holes and air currents ---
+Air currents pull you down into a pit!|氣流把你拉進了一個坑裡！|气流把你拉进了一个坑里！|기류가 당신을 구덩이 속으로 끌어내렸다!|気流に引きずられて落とし穴に落ちた！
+Air currents pull you down into your pit!|氣流把你拉進了你的坑裡！|气流把你拉进了你的坑里！|기류가 당신을 당신의 구덩이 속으로 끌어내렸다!|気流に引きずられて自分の落とし穴に落ちた！
+Air currents pull you down into a spiked pit!|氣流把你拉進了一個尖刺坑裡！|气流把你拉进了一个尖刺坑里！|기류가 당신을 가시 구덩이 속으로 끌어내렸다!|気流に引きずられて棘の落とし穴に落ちた！
+Air currents pull you down into your spiked pit!|氣流把你拉進了你的尖刺坑裡！|气流把你拉进了你的尖刺坑里！|기류가 당신을 당신의 가시 구덩이 속으로 끌어내렸다!|気流に引きずられて自分の棘の落とし穴に落ちた！
+Air currents pull you down into a hole!|氣流把你拉進了一個洞裡！|气流把你拉进了一个洞里！|기류가 당신을 구멍 속으로 끌어내렸다!|気流に引きずられて穴に落ちた！
+Air currents pull you down into your hole!|氣流把你拉進了你的洞裡！|气流把你拉进了你的洞里！|기류가 당신을 당신의 구멍 속으로 끌어내렸다!|気流に引きずられて自分の穴に落ちた！
+Air currents pull you down into a trap door!|氣流把你拉進了一扇活板門！|气流把你拉进了一扇活板门！|기류가 당신을 함정문 속으로 끌어내렸다!|気流に引きずられて落とし戸に落ちた！
+Air currents pull you down into your trap door!|氣流把你拉進了你的活板門！|气流把你拉进了你的活板门！|기류가 당신을 당신의 함정문 속으로 끌어내렸다!|気流に引きずられて自分の落とし戸に落ちた！
+You step over a {1:t}.|你跨過了一個{1}。|你跨过了一个{1}。|{1}을(를) 넘어갔다.|{1}をまたいだ。
+You step over an {1:t}.|你跨過了一個{1}。|你跨过了一个{1}。|{1}을(를) 넘어갔다.|{1}をまたいだ。
+You step over your {1:t}.|你跨過了你的{1}。|你跨过了你的{1}。|당신의 {1}을(를) 넘어갔다.|自分の{1}をまたいだ。
+You escape a {1:t}.|你避開了一個{1}。|你避开了一个{1}。|{1}을(를) 피했다.|{1}を逃れた。
+You escape an {1:t}.|你避開了一個{1}。|你避开了一个{1}。|{1}을(를) 피했다.|{1}を逃れた。
+You escape your {1:t}.|你避開了你的{1}。|你避开了你的{1}。|당신의 {1}을(를) 피했다.|自分の{1}を逃れた。
+You see a pit below you.|你看到下方有一個坑。|你看到下方有一个坑。|발아래에 구덩이가 보인다.|足元に落とし穴が見える。
+You see a spiked pit below you.|你看到下方有一個尖刺坑。|你看到下方有一个尖刺坑。|발아래에 가시 구덩이가 보인다.|足元に棘の落とし穴が見える。
+You see your pit below you.|你看到下方是你的坑。|你看到下方是你的坑。|발아래에 당신의 구덩이가 보인다.|足元に自分の落とし穴が見える。
+You see your spiked pit below you.|你看到下方是你的尖刺坑。|你看到下方是你的尖刺坑。|발아래에 당신의 가시 구덩이가 보인다.|足元に自分の棘の落とし穴が見える。
+A pit opens up under you!|你腳下裂開了一個坑！|你脚下裂开了一个坑！|발밑에 구덩이가 열렸다!|足元に落とし穴が開いた！
+A pit full of spikes opens up under you!|你腳下裂開了一個滿是尖刺的坑！|你脚下裂开了一个满是尖刺的坑！|발밑에 가시로 가득한 구덩이가 열렸다!|足元に棘だらけの落とし穴が開いた！
+Your pit opens up under you!|你的坑在你腳下裂開了！|你的坑在你脚下裂开了！|발밑에 당신의 구덩이가 열렸다!|足元に自分の落とし穴が開いた！
+Your pit full of spikes opens up under you!|你那滿是尖刺的坑在你腳下裂開了！|你那满是尖刺的坑在你脚下裂开了！|발밑에 가시로 가득한 당신의 구덩이가 열렸다!|足元に自分の棘だらけの落とし穴が開いた！
+You fall into a pit!|你掉進了一個坑裡！|你掉进了一个坑里！|구덩이에 빠졌다!|落とし穴に落ちた！
+You fall into your pit!|你掉進了你的坑裡！|你掉进了你的坑里！|당신의 구덩이에 빠졌다!|自分の落とし穴に落ちた！
+You plunge into a pit!|你一頭栽進了一個坑裡！|你一头栽进了一个坑里！|구덩이 속으로 뛰어들었다!|落とし穴に飛び込んだ！
+You plunge into your pit!|你一頭栽進了你的坑裡！|你一头栽进了你的坑里！|당신의 구덩이 속으로 뛰어들었다!|自分の落とし穴に飛び込んだ！
+You dive into a pit!|你俯衝進了一個坑裡！|你俯冲进了一个坑里！|구덩이 속으로 급강하했다!|落とし穴に急降下した！
+You dive into your pit!|你俯衝進了你的坑裡！|你俯冲进了你的坑里！|당신의 구덩이 속으로 급강하했다!|自分の落とし穴に急降下した！
+You carefully lower yourself into the pit.|你小心翼翼地下到坑裡。|你小心翼翼地下到坑里。|조심스럽게 구덩이 안으로 내려갔다.|慎重に落とし穴の中へ降りた。
+You stumble over debris.|你被碎石絆了一下。|你被碎石绊了一下。|잔해에 걸려 비틀거렸다.|がれきにつまずいた。
+You stumble over debris between the pits.|你被坑與坑之間的碎石絆了一下。|你被坑与坑之间的碎石绊了一下。|구덩이 사이의 잔해에 걸려 비틀거렸다.|落とし穴の間のがれきにつまずいた。
+{1:t} falls into a pit!|{1}掉進了一個坑裡！|{1}掉进了一个坑里！|{1}이(가) 구덩이에 빠졌다!|{1}は落とし穴に落ちた！
+{1:t} falls into your pit!|{1}掉進了你的坑裡！|{1}掉进了你的坑里！|{1}이(가) 당신의 구덩이에 빠졌다!|{1}はあなたの落とし穴に落ちた！
+{1:t} is dragged into a pit!|{1}被拖進了一個坑裡！|{1}被拖进了一个坑里！|{1}이(가) 구덩이 속으로 끌려 들어갔다!|{1}は落とし穴に引きずり込まれた！
+{1:t} is dragged into your pit!|{1}被拖進了你的坑裡！|{1}被拖进了你的坑里！|{1}이(가) 당신의 구덩이 속으로 끌려 들어갔다!|{1}はあなたの落とし穴に引きずり込まれた！
+{1:t} climbs out of the pit.|{1}爬出了坑。|{1}爬出了坑。|{1}이(가) 구덩이에서 기어 나왔다.|{1}は落とし穴から這い出た。
+{1:t} climbs easily out of the pit.|{1}輕鬆地爬出了坑。|{1}轻松地爬出了坑。|{1}이(가) 구덩이에서 쉽게 기어 나왔다.|{1}は落とし穴から楽々と這い出た。
+You fall down a shaft!|你掉進了一條豎井！|你掉进了一条竖井！|수직 갱도 아래로 떨어졌다!|縦穴を落ちていった！
+You fall down a deep shaft!|你掉進了一條深深的豎井！|你掉进了一条深深的竖井！|깊은 수직 갱도 아래로 떨어졌다!|深い縦穴を落ちていった！
+You fall down a very deep shaft!|你掉進了一條非常深的豎井！|你掉进了一条非常深的竖井！|아주 깊은 수직 갱도 아래로 떨어졌다!|とても深い縦穴を落ちていった！
+You fly down a shaft!|你飛下了一條豎井！|你飞下了一条竖井！|수직 갱도 아래로 날아 내려갔다!|縦穴を飛び降りていった！
+You fly down a deep shaft!|你飛下了一條深深的豎井！|你飞下了一条深深的竖井！|깊은 수직 갱도 아래로 날아 내려갔다!|深い縦穴を飛び降りていった！
+You fly down a very deep shaft!|你飛下了一條非常深的豎井！|你飞下了一条非常深的竖井！|아주 깊은 수직 갱도 아래로 날아 내려갔다!|とても深い縦穴を飛び降りていった！
+The hole in the {1:t} above you closes up.|你頭頂{1}上的洞合上了。|你头顶{1}上的洞合上了。|머리 위 {1}의 구멍이 닫혔다.|頭上の{1}の穴がふさがった。
+The floor opens up under you!|你腳下的地板裂開了！|你脚下的地板裂开了！|발밑의 바닥이 갈라졌다!|足元の床が開いた！
+The ground opens up under you!|你腳下的地面裂開了！|你脚下的地面裂开了！|발밑의 땅이 갈라졌다!|足元の地面が開いた！
+The hole fills with water!|洞裡灌滿了水！|洞里灌满了水！|구멍이 물로 가득 찼다!|穴が水で満たされた！
+The hole fills with lava!|洞裡灌滿了熔岩！|洞里灌满了熔岩！|구멍이 용암으로 가득 찼다!|穴が溶岩で満たされた！
+You ascend from the pit.|你從坑裡升了上來。|你从坑里升了上来。|구덩이에서 올라왔다.|落とし穴から上がった。
+Fortunately, you don't move into it.|幸好你沒有走進去。|幸好你没有走进去。|다행히 그 안으로 들어가지는 않았다.|幸い、中には入らなかった。
+Fortunately, you don't move onto it.|幸好你沒有踩上去。|幸好你没有踩上去。|다행히 그 위로 올라서지는 않았다.|幸い、上には乗らなかった。
+
+# --- trap.c: webs ---
+You stumble into a spider web!|你跌進了一張蜘蛛網！|你跌进了一张蜘蛛网！|거미줄 속으로 비틀거리며 들어갔다!|クモの巣に突っ込んだ！
+You stumble into your spider web!|你跌進了你的蜘蛛網！|你跌进了你的蜘蛛网！|당신의 거미줄 속으로 비틀거리며 들어갔다!|自分のクモの巣に突っ込んだ！
+You are caught by a spider web!|你被一張蜘蛛網纏住了！|你被一张蜘蛛网缠住了！|거미줄에 걸렸다!|クモの巣に捕まった！
+You are caught by your spider web!|你被你的蜘蛛網纏住了！|你被你的蜘蛛网缠住了！|당신의 거미줄에 걸렸다!|自分のクモの巣に捕まった！
+You burn a spider web!|你燒掉了一張蜘蛛網！|你烧掉了一张蜘蛛网！|거미줄을 태워 버렸다!|クモの巣を焼き払った！
+You burn your spider web!|你燒掉了你的蜘蛛網！|你烧掉了你的蜘蛛网！|당신의 거미줄을 태워 버렸다!|自分のクモの巣を焼き払った！
+You dissolve a spider web!|你溶解了一張蜘蛛網！|你溶解了一张蜘蛛网！|거미줄을 녹여 버렸다!|クモの巣を溶かした！
+You dissolve your spider web!|你溶解了你的蜘蛛網！|你溶解了你的蜘蛛网！|당신의 거미줄을 녹여 버렸다!|自分のクモの巣を溶かした！
+{1:t} burns a spider web!|{1}燒掉了一張蜘蛛網！|{1}烧掉了一张蜘蛛网！|{1}이(가) 거미줄을 태워 버렸다!|{1}はクモの巣を焼き払った！
+{1:t} burns your spider web!|{1}燒掉了你的蜘蛛網！|{1}烧掉了你的蜘蛛网！|{1}이(가) 당신의 거미줄을 태워 버렸다!|{1}はあなたのクモの巣を焼き払った！
+{1:t} dissolves a spider web!|{1}溶解了一張蜘蛛網！|{1}溶解了一张蜘蛛网！|{1}이(가) 거미줄을 녹여 버렸다!|{1}はクモの巣を溶かした！
+{1:t} dissolves your spider web!|{1}溶解了你的蜘蛛網！|{1}溶解了你的蜘蛛网！|{1}이(가) 당신의 거미줄을 녹여 버렸다!|{1}はあなたのクモの巣を溶かした！
+
+# --- trap.c: water, lava and erosion ---
+A gush of water hits you on the {1:t}!|一股水柱打中你的{1}！|一股水柱打中你的{1}！|물줄기가 당신의 {1}에 맞았다!|水が噴き出してあなたの{1}に当たった！
+A gush of water hits your left {1:t}!|一股水柱打中你的左{1}！|一股水柱打中你的左{1}！|물줄기가 당신의 왼쪽 {1}에 맞았다!|水が噴き出してあなたの左{1}に当たった！
+A gush of water hits your right {1:t}!|一股水柱打中你的右{1}！|一股水柱打中你的右{1}！|물줄기가 당신의 오른쪽 {1}에 맞았다!|水が噴き出してあなたの右{1}に当たった！
+A gush of water hits {1:t}'s left {2:t}!|一股水柱打中{1}的左{2}！|一股水柱打中{1}的左{2}！|물줄기가 {1}의 왼쪽 {2}에 맞았다!|水が噴き出して{1}の左{2}に当たった！
+A gush of water hits {1:t}'s right {2:t}!|一股水柱打中{1}的右{2}！|一股水柱打中{1}的右{2}！|물줄기가 {1}의 오른쪽 {2}에 맞았다!|水が噴き出して{1}の右{2}に当たった！
+A gush of water hits {1:t} on the {2:t}!|一股水柱打中{1}的{2}！|一股水柱打中{1}的{2}！|물줄기가 {1}의 {2}에 맞았다!|水が噴き出して{1}の{2}に当たった！
+Some water gets into your {1:t}!|有些水滲進了你的{1}！|有些水渗进了你的{1}！|물이 당신의 {1} 안으로 스며들었다!|水があなたの{1}に入り込んだ！
+The water cannot get into your {1:t}.|水滲不進你的{1}。|水渗不进你的{1}。|물이 당신의 {1} 안으로 들어가지 못했다.|水はあなたの{1}に入り込めなかった。
+Your {1:t} dilutes further.|你的{1}被進一步稀釋了。|你的{1}被进一步稀释了。|당신의 {1}이(가) 더 묽어졌다.|あなたの{1}はさらに薄まった。
+Your {1:t} dilute further.|你的{1}被進一步稀釋了。|你的{1}被进一步稀释了。|당신의 {1}이(가) 더 묽어졌다.|あなたの{1}はさらに薄まった。
+The lava here burns you!|這裡的熔岩燙傷了你！|这里的熔岩烫伤了你！|이곳의 용암에 화상을 입었다!|ここの溶岩で火傷した！
+You sink into the lava, but it only burns slightly!|你陷進了熔岩，但只是稍微燙傷！|你陷进了熔岩，但只是稍微烫伤！|용암 속으로 가라앉았지만 살짝 데었을 뿐이다!|溶岩に沈んだが、少し火傷しただけだ！
+You sink into the lava and are about to be immolated!|你陷進了熔岩，眼看就要被燒成灰燼！|你陷进了熔岩，眼看就要被烧成灰烬！|용암 속으로 가라앉아 곧 불타 버릴 지경이다!|溶岩に沈み、今にも焼き尽くされそうだ！
+You sink deeper into the lava.|你在熔岩裡越陷越深。|你在熔岩里越陷越深。|용암 속으로 더 깊이 가라앉았다.|溶岩の中にさらに深く沈んだ。
+You sink like a rock.|你像石頭一樣沉了下去。|你像石头一样沉了下去。|돌덩이처럼 가라앉았다.|石のように沈んだ。
+You sink like the Titanic.|你像鐵達尼號一樣沉了下去。|你像泰坦尼克号一样沉了下去。|타이타닉호처럼 가라앉았다.|タイタニック号のように沈んだ。
+You try to crawl out of the water.|你試著從水裡爬出來。|你试着从水里爬出来。|물 밖으로 기어 나가려 했다.|水から這い上がろうとした。
+The leash slips loose.|狗鍊鬆脫了。|狗链松脱了。|가죽끈이 풀렸다.|引き綱が外れた。
+The leashes slip loose.|狗鍊都鬆脫了。|狗链都松脱了。|가죽끈들이 풀렸다.|引き綱が外れた。
+An item in your inventory has been destroyed.|你身上有一件物品被毀了。|你身上有一件物品被毁了。|소지품 중 하나가 파괴되었다.|持ち物がひとつ壊れた。
+Some items in your inventory have been destroyed.|你身上有些物品被毀了。|你身上有些物品被毁了。|소지품 몇 개가 파괴되었다.|持ち物がいくつか壊れた。
+Another item in your inventory has been destroyed.|你身上又有一件物品被毀了。|你身上又有一件物品被毁了。|소지품 하나가 더 파괴되었다.|持ち物がもうひとつ壊れた。
+Other items in your inventory have been destroyed.|你身上還有其他物品被毀了。|你身上还有其他物品被毁了。|다른 소지품들도 파괴되었다.|ほかの持ち物も壊れた。
+{1:t} is hit by {2:t} but is not harmed.|{1}被{2}擊中了，但毫髮無傷。|{1}被{2}击中了，但毫发无伤。|{1}이(가) {2}에 맞았지만 다치지 않았다.|{1}に{2}が当たったが、無傷だった。
+A tower of flame erupts from the {1:t} under {2:t}!|一道火柱從{2}腳下的{1}噴發而出！|一道火柱从{2}脚下的{1}喷发而出！|{2}의 발밑 {1}에서 불기둥이 솟아올랐다!|{2}の足元の{1}から火柱が噴き上がった！
+You see a tower of flame erupt from the {1:t}!|你看到一道火柱從{1}噴發而出！|你看到一道火柱从{1}喷发而出！|{1}에서 불기둥이 솟아오르는 것이 보였다!|{1}から火柱が噴き上がるのが見えた！
+
+# --- trap.c: floating and landing ---
+You float up, out of the pit!|你飄了起來，離開了坑！|你飘了起来，离开了坑！|떠올라서 구덩이를 빠져나왔다!|浮かび上がって落とし穴から出た！
+You float up slightly, but you are still stuck in the {1:t}.|你稍微飄了起來，但仍然被困在{1}裡。|你稍微飘了起来，但仍然被困在{1}里。|살짝 떠올랐지만 여전히 {1}에 갇혀 있다.|少し浮かび上がったが、まだ{1}に捕らわれている。
+You float up slightly, but your {1:t} is still stuck.|你稍微飄了起來，但你的{1}仍然被卡住。|你稍微飘了起来，但你的{1}仍然被卡住。|살짝 떠올랐지만 {1}은(는) 여전히 끼어 있다.|少し浮かび上がったが、{1}はまだ挟まっている。
+Your body pulls upward, but your {1:t} are still stuck.|你的身體往上拉，但你的{1}仍然被卡住。|你的身体往上拉，但你的{1}仍然被卡住。|몸이 위로 끌려 올라갔지만 {1}은(는) 여전히 끼어 있다.|体は上に引っ張られたが、{1}はまだ挟まっている。
+You float away from the {1:t}.|你飄離了{1}。|你飘离了{1}。|{1}에서 떠올랐다.|{1}から浮かび上がった。
+You are no longer trying to float up from the trap's jaws.|你不再試著從陷阱的鋼牙中飄起來。|你不再试着从陷阱的钢牙中飘起来。|더 이상 덫의 이빨에서 떠오르려 하지 않는다.|もう罠の顎から浮かび上がろうとはしていない。
+You are no longer trying to float up from the web.|你不再試著從蜘蛛網中飄起來。|你不再试着从蜘蛛网中飘起来。|더 이상 거미줄에서 떠오르려 하지 않는다.|もうクモの巣から浮かび上がろうとはしていない。
+You are no longer trying to float up from the chain.|你不再試著從鎖鏈中飄起來。|你不再试着从锁链中飘起来。|더 이상 사슬에서 떠오르려 하지 않는다.|もう鎖から浮かび上がろうとはしていない。
+You are no longer trying to float up from the lava.|你不再試著從熔岩中飄起來。|你不再试着从熔岩中飘起来。|더 이상 용암에서 떠오르려 하지 않는다.|もう溶岩から浮かび上がろうとはしていない。
+You are no longer trying to float up from the ground.|你不再試著從地面飄起來。|你不再试着从地面飘起来。|더 이상 땅에서 떠오르려 하지 않는다.|もう地面から浮かび上がろうとはしていない。
+You float down, but you are still swallowed.|你降了下來，但仍然被吞在肚子裡。|你降了下来，但仍然被吞在肚子里。|내려왔지만 여전히 삼켜진 상태다.|降りたが、まだ飲み込まれたままだ。
+You float down, but you are still engulfed.|你降了下來，但仍然被包覆著。|你降了下来，但仍然被包覆着。|내려왔지만 여전히 휩싸인 상태다.|降りたが、まだ包み込まれたままだ。
+Bummer! You've splashed down.|糟糕！你濺落水中了。|糟糕！你溅落水中了。|이런! 물에 첨벙 떨어졌다.|しまった！水に落ちた。
+Bummer! You've hit the ground.|糟糕！你摔到地上了。|糟糕！你摔到地上了。|이런! 땅에 떨어졌다.|しまった！地面に落ちた。
+You float gently to the {1:t}.|你輕輕地降落到{1}上。|你轻轻地降落到{1}上。|{1}(으)로 부드럽게 내려앉았다.|{1}にふわりと降りた。
+You are unable to reach the {1:t}!|你搆不到{1}！|你够不到{1}！|{1}에 손이 닿지 않는다!|{1}に手が届かない！
+
+# --- trap.c: disarming and getting free ---
+This {1:t} is difficult to disarm.|這個{1}很難解除。|这个{1}很难解除。|이 {1}은(는) 해제하기 어렵다.|この{1}を解除するのは難しい。
+That {1:t} is difficult to disarm.|那個{1}很難解除。|那个{1}很难解除。|저 {1}은(는) 해제하기 어렵다.|あの{1}を解除するのは難しい。
+Your {1:t} is difficult to disarm.|你的{1}很難解除。|你的{1}很难解除。|당신의 {1}은(는) 해제하기 어렵다.|自分の{1}を解除するのは難しい。
+This {1:t} is difficult to remove.|這個{1}很難清除。|这个{1}很难清除。|이 {1}은(는) 제거하기 어렵다.|この{1}を取り除くのは難しい。
+That {1:t} is difficult to remove.|那個{1}很難清除。|那个{1}很难清除。|저 {1}은(는) 제거하기 어렵다.|あの{1}を取り除くのは難しい。
+Your {1:t} is difficult to remove.|你的{1}很難清除。|你的{1}很难清除。|당신의 {1}은(는) 제거하기 어렵다.|自分の{1}を取り除くのは難しい。
+You cannot deal with {1:t} while trapped!|被困住時你無法處理{1}！|被困住时你无法处理{1}！|갇힌 상태로는 {1}을(를) 처리할 수 없다!|捕らわれたままでは{1}に対処できない！
+You cannot deal with {1:t} while trapped in it!|被困在{1}裡時你無法處理它！|被困在{1}里时你无法处理它！|{1}에 갇힌 상태로는 그것을 처리할 수 없다!|{1}に捕らわれたままではそれに対処できない！
+You can't do much about {1:t} that you're stuck in.|你被困在{1}裡，對它無能為力。|你被困在{1}里，对它无能为力。|갇혀 있는 {1}에 대해서는 할 수 있는 게 별로 없다.|はまっている{1}にはどうしようもない。
+You can't do much about {1:t} while standing on the edge of it.|站在{1}邊緣時，你對它無能為力。|站在{1}边缘时，你对它无能为力。|{1}의 가장자리에 서서는 할 수 있는 게 별로 없다.|{1}の縁に立ったままではどうしようもない。
+There is a container and {1:t} here. Disarm {2:t}?|這裡有一個容器和{1}。要解除{2}嗎？|这里有一个容器和{1}。要解除{2}吗？|이곳에 용기와 {1}이(가) 있다. {2}을(를) 해제할까?|ここに容器と{1}がある。{2}を解除しますか？
+There is a container and {1:t} here. Remove {2:t}?|這裡有一個容器和{1}。要清除{2}嗎？|这里有一个容器和{1}。要清除{2}吗？|이곳에 용기와 {1}이(가) 있다. {2}을(를) 제거할까?|ここに容器と{1}がある。{2}を取り除きますか？
+There are containers and {1:t} here. Disarm {2:t}?|這裡有幾個容器和{1}。要解除{2}嗎？|这里有几个容器和{1}。要解除{2}吗？|이곳에 용기들과 {1}이(가) 있다. {2}을(를) 해제할까?|ここに容器がいくつかと{1}がある。{2}を解除しますか？
+There are containers and {1:t} here. Remove {2:t}?|這裡有幾個容器和{1}。要清除{2}嗎？|这里有几个容器和{1}。要清除{2}吗？|이곳에 용기들과 {1}이(가) 있다. {2}을(를) 제거할까?|ここに容器がいくつかと{1}がある。{2}を取り除きますか？
+{1:t} is too heavy for you to lift.|{1}太重了，你抬不起來。|{1}太重了，你抬不起来。|{1}은(는) 너무 무거워서 들어 올릴 수 없다.|{1}は重すぎて持ち上げられない。
+{1:t} is carrying too much for you to lift.|{1}身上帶的東西太多了，你抬不起來。|{1}身上带的东西太多了，你抬不起来。|{1}은(는) 짐이 너무 많아서 들어 올릴 수 없다.|{1}は荷物が多すぎて持ち上げられない。
+You are released from {1:t}.|你從{1}中脫身了。|你从{1}中脱身了。|{1}에서 풀려났다.|{1}から解放された。
+You and {1:t} are released from {2:t}.|你和{1}從{2}中脫身了。|你和{1}从{2}中脱身了。|당신과 {1}은(는) {2}에서 풀려났다.|あなたと{1}は{2}から解放された。
+{1:t} is released from {2:t}.|{1}從{2}中脫身了。|{1}从{2}中脱身了。|{1}이(가) {2}에서 풀려났다.|{1}は{2}から解放された。
+The bear trap opens.|捕熊陷阱張開了。|捕熊陷阱张开了。|곰덫이 열렸다.|熊の罠が開いた。
+Your bear trap opens.|你的捕熊陷阱張開了。|你的捕熊陷阱张开了。|당신의 곰덫이 열렸다.|あなたの熊の罠が開いた。
+A bear trap opens.|一個捕熊陷阱張開了。|一个捕熊陷阱张开了。|곰덫이 열렸다.|熊の罠が開いた。
+You step onto a polymorph trap!|你踩上了一個變形陷阱！|你踩上了一个变形陷阱！|변신 함정을 밟았다!|変化の罠を踏んだ！
+
+# --- trap.c: statues, magic traps and petrification ---
+Instead of shattering, {1:t} suddenly comes to life!|{1}沒有碎裂，反而突然活了過來！|{1}没有碎裂，反而突然活了过来！|{1}이(가) 부서지는 대신 갑자기 살아났다!|{1}は砕ける代わりに突然動き出した！
+The {1:t} suddenly seems more animated.|{1}突然顯得更有活力了。|{1}突然显得更有活力了。|{1}이(가) 갑자기 더 생기 있어 보인다.|{1}が急に生き生きとしてきた。
+You feel guilty that the historic statue is now gone.|歷史雕像就這樣沒了，你感到很內疚。|历史雕像就这样没了，你感到很内疚。|역사적인 조각상이 사라져 죄책감을 느꼈다.|歴史的な像がなくなってしまい、罪悪感を覚えた。
+You feel regret that the historic statue is now gone.|歷史雕像就這樣沒了，你感到很遺憾。|历史雕像就这样没了，你感到很遗憾。|역사적인 조각상이 사라져 후회스럽다.|歴史的な像がなくなってしまい、後悔した。
+You feel a little more obvious now.|你覺得自己現在比較顯眼了。|你觉得自己现在比较显眼了。|이제 조금 더 눈에 띄는 것 같다.|少し目立つようになった気がする。
+You feel a little more hidden now.|你覺得自己現在比較隱蔽了。|你觉得自己现在比较隐蔽了。|이제 조금 더 숨겨진 것 같다.|少し隠れたような気がする。
+You feel like the prodigal son.|你覺得自己像個浪子回頭。|你觉得自己像个浪子回头。|돌아온 탕자가 된 기분이다.|放蕩息子になった気分だ。
+You feel oddly like the prodigal son.|你莫名覺得自己像個浪子回頭。|你莫名觉得自己像个浪子回头。|묘하게도 돌아온 탕자가 된 기분이다.|妙に放蕩息子になった気分だ。
+Falling, you touch the {1:t} corpse.|你在跌落時碰到了{1}的屍體。|你在跌落时碰到了{1}的尸体。|떨어지면서 {1}의 시체를 만졌다.|落ちながら{1}の死体に触れた。
+As you fall, you touch the {1:t} corpse.|你摔倒時碰到了{1}的屍體。|你摔倒时碰到了{1}的尸体。|넘어지면서 {1}의 시체를 만졌다.|倒れたときに{1}の死体に触れた。
+You touch the {1:t} corpse.|你碰到了{1}的屍體。|你碰到了{1}的尸体。|{1}의 시체를 만졌다.|{1}の死体に触れた。
+After losing your gloves, you touch the {1:t} corpse.|手套掉了之後，你碰到了{1}的屍體。|手套掉了之后，你碰到了{1}的尸体。|장갑을 잃은 뒤 {1}의 시체를 만졌다.|手袋を失ったあと、{1}の死体に触れた。
+Falling, {1:t} touches {2:t}.|{1}在跌落時碰到了{2}。|{1}在跌落时碰到了{2}。|떨어지면서 {1}이(가) {2}을(를) 만졌다.|落ちながら{1}は{2}に触れた。
+
+# --- options.c: the options menu and its help ---
+'m' prefix necessary to deliberately walk into lava or water|需要 'm' 前綴才能故意走進熔岩或水中|需要 'm' 前缀才能故意走进熔岩或水中|용암이나 물에 일부러 들어가려면 'm' 접두가 필요|溶岩や水に故意に入るには 'm' 接頭辞が必要
+'single' for first two, then 'full']|前兩次用 'single'，之後用 'full']|前两次用 'single'，之后用 'full']|처음 두 번은 'single', 그다음은 'full']|最初の 2 回は 'single'、その後は 'full']
+('perm_invent' is Off)|（'perm_invent' 已關閉）|（'perm_invent' 已关闭）|('perm_invent' 꺼짐)|（'perm_invent' はオフ）
+(chests/boxes only)|（僅限箱子）|（仅限箱子）|(상자 전용)|（箱のみ）
+(doors only)|（僅限門）|（仅限门）|(문 전용)|（扉のみ）
+(for autopickup)|（用於自動拾取）|（用于自动拾取）|(자동 줍기용)|（自動拾い用）
+(might fail)|（可能會失敗）|（可能会失败）|(실패할 수 있음)|（失敗する場合あり）
+(not applicable)|（不適用）|（不适用）|(해당 없음)|（該当なし）
+(not available)|（無法使用）|（无法使用）|(사용할 수 없음)|（利用不可）
+(see "status highlight rules" below)|（見下方的「狀態醒目規則」）|（见下方的“状态高亮规则”）|(아래 "상태 강조 규칙" 참고)|（下の「ステータス強調ルール」を参照）
+(to be done)|（尚未實作）|（尚未实现）|(구현 예정)|（未実装）
+(via alias: {1})|（經由別名：{1}）|（经由别名：{1}）|(별칭: {1})|（別名経由：{1}）
+({1:d} currently set)|（目前已設定 {1} 項）|（当前已设置 {1} 项）|(현재 {1}개 설정됨)|（現在 {1} 件設定済み）
+, with one exception|，有一個例外|，有一个例外|, 예외 하나 있음|、例外ひとつあり
+, with some exceptions|，有一些例外|，有一些例外|, 예외 몇 개 있음|、例外いくつかあり
+-1 (off, 'z' to move upper-left, 'y' to zap wands)|-1（關閉，'z' 往左上移動，'y' 揮動魔杖）|-1（关闭，'z' 往左上移动，'y' 挥动魔杖）|-1 (끄기, 'z'는 왼쪽 위로 이동, 'y'는 지팡이 휘두르기)|-1（オフ、'z' で左上へ移動、'y' で杖を振る）
+-1=off, y & z swapped|-1=關閉，y 與 z 互換|-1=关闭，y 与 z 互换|-1=끄기, y와 z 바꿈|-1=オフ、y と z を入れ替え
+0 (off)|0（關閉）|0（关闭）|0 (끄기)|0（オフ）
+0 (off: don't highlight status fields)|0（關閉：不醒目顯示狀態欄位）|0（关闭：不高亮显示状态栏位）|0 (끄기: 상태 칸 강조 안 함)|0（オフ：ステータス欄を強調しない）
+0=off|0=關閉|0=关闭|0=끄기|0=オフ
+1 (on)|1（開啟）|1（开启）|1 (켜기)|1（オン）
+1=on|1=開啟|1=开启|1=켜기|1=オン
+2 (on, MSDOS compatible)|2（開啟，相容 MSDOS）|2（开启，兼容 MSDOS）|2 (켜기, MSDOS 호환)|2（オン、MSDOS 互換）
+2=on, MSDOS compatible|2=開啟，相容 MSDOS|2=开启，兼容 MSDOS|2=켜기, MSDOS 호환|2=オン、MSDOS 互換
+3 (on, phone-style digit layout)|3（開啟，電話式數字排列）|3（开启，电话式数字排列）|3 (켜기, 전화기식 숫자 배열)|3（オン、電話式の数字配列）
+3=on, except off for perm_invent|3=開啟，perm_invent 除外|3=开启，perm_invent 除外|3=켜기, perm_invent는 끄기|3=オン、perm_invent はオフ
+3=on, phone-style layout|3=開啟，電話式排列|3=开启，电话式排列|3=켜기, 전화기식 배열|3=オン、電話式配列
+4 (on, phone-style layout, MSDOS compatible)|4（開啟，電話式排列，相容 MSDOS）|4（开启，电话式排列，兼容 MSDOS）|4 (켜기, 전화기식 배열, MSDOS 호환)|4（オン、電話式配列、MSDOS 互換）
+4=auto, except off for perm_invent|4=自動，perm_invent 除外|4=自动，perm_invent 除外|4=자동, perm_invent는 끄기|4=自動、perm_invent はオフ
+4=on, phone layout, MSDOS compatible|4=開啟，電話式排列，相容 MSDOS|4=开启，电话式排列，兼容 MSDOS|4=켜기, 전화기식 배열, MSDOS 호환|4=オン、電話式配列、MSDOS 互換
+Accept current choice(s) and dismiss menu|接受目前的選擇並關閉選單|接受当前的选择并关闭菜单|현재 선택을 확정하고 메뉴 닫기|現在の選択を確定してメニューを閉じる
+Advanced|進階|高级|고급|上級
+Always disclose, pick sort order from menu|一律揭露，從選單選擇排序方式|一律揭示，从菜单选择排序方式|항상 공개, 메뉴에서 정렬 순서 선택|常に表示、並び順はメニューで選ぶ
+Always disclose, without prompting|一律揭露，不詢問|一律揭示，不询问|항상 공개, 묻지 않음|常に表示、確認しない
+Auto, except forced off for perm_invent|自動，perm_invent 強制關閉|自动，perm_invent 强制关闭|자동, perm_invent는 강제로 끄기|自動、perm_invent は強制オフ
+Auto, on if display is at least (24+2)x(80+2)|自動，螢幕至少 (24+2)x(80+2) 時開啟|自动，屏幕至少 (24+2)x(80+2) 时开启|자동, 화면이 (24+2)x(80+2) 이상이면 켜기|自動、画面が (24+2)x(80+2) 以上ならオン
+Autopickup what?|自動拾取什麼？|自动拾取什么？|무엇을 자동으로 주울까?|何を自動で拾いますか？
+Autopickup: {1}.|自動拾取：{1}。|自动拾取：{1}。|자동 줍기: {1}.|自動拾い：{1}。
+Cancel menu without making any choice(s)|不做任何選擇並取消選單|不做任何选择并取消菜单|아무것도 선택하지 않고 메뉴 취소|何も選ばずにメニューを取り消す
+Disclosure options for {1}:|{1}的揭露選項：|{1}的揭示选项：|{1}의 공개 옵션:|{1}の表示オプション：
+Do not repeat the message|不重複顯示此訊息|不重复显示此消息|메시지를 반복하지 않음|メッセージを繰り返さない
+Exter a target string and invert all matching entries|輸入目標字串並反轉所有符合的項目|输入目标字符串并反转所有匹配的项目|대상 문자열을 입력하고 일치하는 항목을 모두 반전|対象文字列を入力し、一致する項目をすべて反転
+First page|第一頁|第一页|첫 페이지|最初のページ
+Go to|前往|前往|이동|移動
+Go to first page|前往第一頁|前往第一页|첫 페이지로 이동|最初のページへ
+Go to last page|前往最後一頁|前往最后一页|마지막 페이지로 이동|最後のページへ
+Go to next page|前往下一頁|前往下一页|다음 페이지로 이동|次のページへ
+Go to previous page|前往上一頁|前往上一页|이전 페이지로 이동|前のページへ
+Hide message|隱藏訊息|隐藏消息|메시지 숨기기|メッセージを隠す
+How to highlight menu headings:|選單標題的醒目方式：|菜单标题的高亮方式：|메뉴 제목 강조 방식:|メニュー見出しの強調方法：
+If not on last page, advance one page;|若不在最後一頁，前進一頁；|若不在最后一页，前进一页；|마지막 페이지가 아니면 한 페이지 넘김;|最後のページでなければ 1 ページ進む；
+Invert current page's selections|反轉本頁的選擇|反转本页的选择|현재 페이지의 선택 반전|現在のページの選択を反転
+Invert selection for all items|反轉所有項目的選擇|反转所有项目的选择|모든 항목의 선택 반전|全項目の選択を反転
+Last page|最後一頁|最后一页|마지막 페이지|最後のページ
+Never disclose, without prompting|一律不揭露，不詢問|一律不揭示，不询问|공개하지 않음, 묻지 않음|表示しない、確認しない
+Next page|下一頁|下一页|다음 페이지|次のページ
+Off, never show borders|關閉，永不顯示邊框|关闭，永不显示边框|끄기, 테두리 표시 안 함|オフ、枠を表示しない
+On, always show borders|開啟，一律顯示邊框|开启，一律显示边框|켜기, 항상 테두리 표시|オン、常に枠を表示
+On, except forced off for perm_invent|開啟，perm_invent 強制關閉|开启，perm_invent 强制关闭|켜기, perm_invent는 강제로 끄기|オン、perm_invent は強制オフ
+Pan current page to left (perm_invent only)|將本頁向左捲動（僅限 perm_invent）|将本页向左滚动（仅限 perm_invent）|현재 페이지를 왼쪽으로 이동 (perm_invent 전용)|現在のページを左へスクロール（perm_invent のみ）
+Pan current page to right (perm_invent only)|將本頁向右捲動（僅限 perm_invent）|将本页向右滚动（仅限 perm_invent）|현재 페이지를 오른쪽으로 이동 (perm_invent 전용)|現在のページを右へスクロール（perm_invent のみ）
+Pan view|捲動檢視|滚动视图|보기 이동|表示をスクロール
+Previous page|上一頁|上一页|이전 페이지|前のページ
+Prompt for more after the message|訊息後提示「更多」|消息后提示“更多”|메시지 뒤에 더 보기 확인|メッセージの後に続きを確認
+Prompt, with default answer of "Ask" to request sort menu|詢問，預設回答「Ask」以要求排序選單|询问，默认回答“Ask”以请求排序菜单|묻기, 기본 응답은 정렬 메뉴를 요청하는 "Ask"|確認する、既定の答えは並び替えメニューを求める "Ask"
+Prompt, with default answer of "No"|詢問，預設回答「No」|询问，默认回答“No”|묻기, 기본 응답 "No"|確認する、既定の答えは "No"
+Prompt, with default answer of "Yes"|詢問，預設回答「Yes」|询问，默认回答“Yes”|묻기, 기본 응답 "Yes"|確認する、既定の答えは "Yes"
+Remove which|移除哪一個|移除哪一个|무엇을 제거할까|どれを削除
+Right (perm_invent only)|右（僅限 perm_invent）|右（仅限 perm_invent）|오른쪽 (perm_invent 전용)|右（perm_invent のみ）
+Same as Return|與 Return 相同|与 Return 相同|Return과 같음|Return と同じ
+Search and invert matching items|搜尋並反轉符合的項目|搜索并反转匹配的项目|검색해서 일치하는 항목 반전|検索して一致する項目を反転
+Select '{1}' actions:|選擇 '{1}' 的動作：|选择 '{1}' 的动作：|'{1}' 동작 선택:|'{1}' の動作を選択：
+Select all items in entire menu|選取整個選單的所有項目|选取整个菜单的所有项目|메뉴 전체의 모든 항목 선택|メニュー全体の全項目を選択
+Select all items on current page|選取本頁的所有項目|选取本页的所有项目|현재 페이지의 모든 항목 선택|現在のページの全項目を選択
+Select pet highlight attribute|選擇寵物的醒目屬性|选择宠物的高亮属性|애완동물 강조 속성 선택|ペットの強調属性を選択
+Select {1} window placement relative to the map:|選擇{1}視窗相對於地圖的位置：|选择{1}窗口相对于地图的位置：|지도를 기준으로 {1} 창의 위치 선택:|マップに対する{1}ウィンドウの位置を選択：
+Set {1} to what?|要把{1}設定成什麼？|要把{1}设置成什么？|{1}을(를) 무엇으로 설정할까?|{1}を何に設定しますか？
+Show message normally|正常顯示訊息|正常显示消息|메시지를 평소대로 표시|メッセージを通常どおり表示
+Status highlighting not supported for {1} interface.|{1}介面不支援狀態醒目顯示。|{1}界面不支持状态高亮显示。|{1} 인터페이스는 상태 강조를 지원하지 않는다.|{1}インターフェースはステータス強調に対応していない。
+Unselect all items in entire menu|取消選取整個選單的所有項目|取消选取整个菜单的所有项目|메뉴 전체의 모든 항목 선택 해제|メニュー全体の全項目の選択を解除
+Unselect all items on current page|取消選取本頁的所有項目|取消选取本页的所有项目|현재 페이지의 모든 항목 선택 해제|現在のページの全項目の選択を解除
+Use command '#optionsfull' to get the complete options list.|使用指令 '#optionsfull' 取得完整的選項清單。|使用命令 '#optionsfull' 获取完整的选项列表。|전체 옵션 목록은 '#optionsfull' 명령으로 볼 수 있다.|全オプション一覧は '#optionsfull' コマンドで表示できる。
+You can't disable new feature alerts for future versions.|你無法停用未來版本的新功能提醒。|你无法停用未来版本的新功能提醒。|앞으로 나올 버전의 새 기능 알림은 끌 수 없다.|将来のバージョンの新機能通知は無効にできない。
+[for consecutive ^P requests, use|［連續按 ^P 時，使用|［连续按 ^P 时，使用|[^P를 연달아 누를 때 사용|［^P を続けて押したときに使う
+[prompt for object class(es), then|［先詢問物品類別，然後|［先询问物品类别，然后|[물건 종류를 먼저 묻고,|［物の種類を尋ねてから、
+[show all available messages,|［顯示所有可用的訊息，|［显示所有可用的消息，|[볼 수 있는 메시지를 모두 표시,|［表示できるメッセージをすべて表示、
+[show one old message at a time,|［一次顯示一則舊訊息，|［一次显示一条旧消息，|[지난 메시지를 하나씩 표시,|［過去のメッセージを 1 件ずつ表示、
+[skip class filtering; always|［略過類別篩選；一律|［跳过类别筛选；一律|[종류 필터링을 건너뛰고 항상|［種類の絞り込みを省略し、常に
+[use menu to choose class(es), then|［用選單選擇類別，然後|［用菜单选择类别，然后|[메뉴로 종류를 고른 다음|［メニューで種類を選んでから、
+add new {1}|新增{1}|新增{1}|새 {1} 추가|{1}を追加
+all except gold, plus unused letters|金幣以外的全部，加上未使用的字母|金币以外的全部，加上未使用的字母|금화를 제외한 전부와 사용하지 않은 글자|金貨以外のすべてと未使用の文字
+all inventory except for gold|金幣以外的所有物品|金币以外的所有物品|금화를 제외한 모든 소지품|金貨以外の全持ち物
+always pick from inventory for Remove and Takeoff|卸下與脫下時一律從物品清單中選取|卸下与脱下时一律从物品列表中选取|벗기와 빼기는 항상 소지품에서 고름|外す・脱ぐときは常に持ち物から選ぶ
+ask y/n for each item in those classes]|逐一詢問這些類別中的每件物品]|逐一询问这些类别中的每件物品]|해당 종류의 물건마다 y/n으로 묻기]|その種類の物ごとに y/n で確認する]
+autopickup exception|自動拾取例外|自动拾取例外|자동 줍기 예외|自動拾いの例外
+compass ('east' or '3s' or '2n,4w')|方位（'east' 或 '3s' 或 '2n,4w'）|方位（'east' 或 '3s' 或 '2n,4w'）|방위 ('east' 또는 '3s' 또는 '2n,4w')|方角（'east'、'3s'、'2n,4w' など）
+don't show object symbols in menus|選單中不顯示物品符號|菜单中不显示物品符号|메뉴에 물건 기호를 표시하지 않음|メニューに物の記号を表示しない
+exit this menu|離開此選單|退出此菜单|이 메뉴 나가기|このメニューを閉じる
+for "yes" confirmations, require "no" to reject|需要輸入 "yes" 確認時，要輸入 "no" 才能拒絕|需要输入 "yes" 确认时，要输入 "no" 才能拒绝|"yes" 확인에서 거절하려면 "no"를 입력해야 함|"yes" 確認のとき、拒否には "no" が必要
+full|完整|完整|전체|完全
+full compass|完整方位|完整方位|전체 방위|完全な方角
+full compass ('east' or '3south' or '2north,4west')|完整方位（'east' 或 '3south' 或 '2north,4west'）|完整方位（'east' 或 '3south' 或 '2north,4west'）|전체 방위 ('east' 또는 '3south' 또는 '2north,4west')|完全な方角（'east'、'3south'、'2north,4west' など）
+full inventory including gold|包含金幣的所有物品|包含金币的所有物品|금화를 포함한 모든 소지품|金貨を含む全持ち物
+full inventory, plus unused letters|所有物品，加上未使用的字母|所有物品，加上未使用的字母|모든 소지품과 사용하지 않은 글자|全持ち物と未使用の文字
+hide help|隱藏說明|隐藏说明|도움말 숨기기|ヘルプを隠す
+in same area|在同一區域|在同一区域|같은 구역 안|同じ区域内
+in view only|僅限視野內|仅限视野内|시야 안만|視界内のみ
+most recent first]|最新的在前]|最新的在前]|최근 것부터]|新しい順]
+no filtering|不篩選|不筛选|필터링 안 함|絞り込みなし
+no permanent inventory window|沒有常駐物品視窗|没有常驻物品窗口|고정 소지품 창 없음|常時持ち物ウィンドウなし
+none (no coordinates displayed)|無（不顯示座標）|无（不显示坐标）|없음 (좌표 표시 안 함)|なし（座標を表示しない）
+oldest first and most recent last]|最舊的在前，最新的在後]|最旧的在前，最新的在后]|오래된 것부터, 최근 것은 마지막]|古い順、新しいものは最後]
+show object symbols in headers and menu entries|在標題與選單項目中顯示物品符號|在标题与菜单项目中显示物品符号|제목과 메뉴 항목에 물건 기호 표시|見出しとメニュー項目に物の記号を表示
+show object symbols in individual menu entries|在個別選單項目中顯示物品符號|在单个菜单项目中显示物品符号|각 메뉴 항목에 물건 기호 표시|各メニュー項目に物の記号を表示
+show object symbols in menu header lines|在選單標題列中顯示物品符號|在菜单标题行中显示物品符号|메뉴 제목 줄에 물건 기호 표시|メニューの見出し行に物の記号を表示
+show objsyms in entries if no headers are shown|沒有標題時在項目中顯示物品符號|没有标题时在项目中显示物品符号|제목이 없으면 항목에 물건 기호 표시|見出しがなければ項目に物の記号を表示
+show objsyms in header, in entries if no header|在標題中顯示物品符號，沒有標題時顯示在項目中|在标题中显示物品符号，没有标题时显示在项目中|제목에 물건 기호 표시, 제목이 없으면 항목에|見出しに物の記号を表示、見出しがなければ項目に
+status hilite rules|狀態醒目規則|状态高亮规则|상태 강조 규칙|ステータス強調ルール
+subset: items currently in use|子集：目前使用中的物品|子集：当前使用中的物品|일부: 지금 사용 중인 물건|一部：使用中の物
+use another menu for items in those]|再用另一個選單選擇這些類別中的物品]|再用另一个菜单选择这些类别中的物品]|해당 종류의 물건을 다른 메뉴로 고르기]|その種類の物を別のメニューで選ぶ]
+use menu for items in those classes]|用選單選擇這些類別中的物品]|用菜单选择这些类别中的物品]|해당 종류의 물건을 메뉴로 고르기]|その種類の物をメニューで選ぶ]
+use menu of all available items]|使用列出所有可用物品的選單]|使用列出所有可用物品的菜单]|가능한 모든 물건의 메뉴 사용]|使える全物品のメニューを使う]
+y required to enter known trap unless considered harmless|走進已知陷阱需要按 y，除非被視為無害|走进已知陷阱需要按 y，除非被视为无害|알려진 함정에 들어가려면 y 필요 (무해한 것 제외)|既知の罠に入るには y が必要（無害なものを除く）
+y required to pick filter choice 'A' for menustyle:Full|menustyle:Full 下選篩選項 'A' 需要按 y|menustyle:Full 下选筛选项 'A' 需要按 y|menustyle:Full에서 필터 'A'를 고르려면 y 필요|menustyle:Full で絞り込み 'A' を選ぶには y が必要
+y required to pray (supersedes old "prayconfirm" option)|祈禱需要按 y（取代舊的 "prayconfirm" 選項）|祈祷需要按 y（取代旧的 "prayconfirm" 选项）|기도하려면 y 필요 (예전 "prayconfirm" 옵션 대체)|祈るには y が必要（旧 "prayconfirm" オプションの代わり）
+yes vs y to attack a peaceful monster|攻擊友善怪物需輸入 yes 而非 y|攻击友善怪物需输入 yes 而非 y|우호적인 괴물을 공격하려면 y 대신 yes|友好的な怪物を攻撃するには y でなく yes
+yes vs y to break a wand via (a)pply|用 (a)pply 折斷魔杖需輸入 yes 而非 y|用 (a)pply 折断魔杖需输入 yes 而非 y|(a)pply로 지팡이를 부수려면 y 대신 yes|(a)pply で杖を折るには y でなく yes
+yes vs y to change form when lycanthropy is controllable|可控制獸化時變身需輸入 yes 而非 y|可控制兽化时变身需输入 yes 而非 y|수인화를 조절할 수 있을 때 변신하려면 y 대신 yes|獣化を制御できるとき変身するには y でなく yes
+yes vs y to continue eating after first bite when satiated|吃飽時咬第一口後繼續吃需輸入 yes 而非 y|吃饱时咬第一口后继续吃需输入 yes 而非 y|배부를 때 첫입 뒤 계속 먹으려면 y 대신 yes|満腹時に一口目の後も食べ続けるには y でなく yes
+yes vs y to die (explore mode or debug mode)|死亡需輸入 yes 而非 y（探索模式或除錯模式）|死亡需输入 yes 而非 y（探索模式或调试模式）|죽으려면 y 대신 yes (탐험 모드나 디버그 모드)|死ぬには y でなく yes（探検モードかデバッグモード）
+yes vs y to quit or to enter explore mode|離開遊戲或進入探索模式需輸入 yes 而非 y|退出游戏或进入探索模式需输入 yes 而非 y|그만두거나 탐험 모드에 들어가려면 y 대신 yes|ゲームをやめるか探検モードに入るには y でなく yes
+yes vs y to save bones data when dying in debug mode|除錯模式死亡時儲存骸骨資料需輸入 yes 而非 y|调试模式死亡时保存骸骨数据需输入 yes 而非 y|디버그 모드에서 죽을 때 뼈 데이터를 저장하려면 y 대신 yes|デバッグモードで死んだとき骨データを保存するには y でなく yes
+your configuration file|你的設定檔|你的配置文件|당신의 설정 파일|あなたの設定ファイル
+{1:d} (on: highlight status for {2:d} turns)|{1}（開啟：醒目顯示狀態 {2} 回合）|{1}（开启：高亮显示状态 {2} 回合）|{1} (켜기: {2}턴 동안 상태 강조)|{1}（オン：{2} ターンの間ステータスを強調）
+{1} autopickup exceptions|{1} 個自動拾取例外|{1} 个自动拾取例外|자동 줍기 예외 {1}개|自動拾いの例外 {1} 件
+{1} menu colors|{1} 個選單顏色|{1} 个菜单颜色|메뉴 색상 {1}개|メニューの色 {1} 件
+{1} message types|{1} 個訊息類型|{1} 个消息类型|메시지 유형 {1}개|メッセージの種類 {1} 件
+{1} can be set only from NETHACKOPTIONS or {2}.|{1}只能從 NETHACKOPTIONS 或{2}設定。|{1}只能从 NETHACKOPTIONS 或{2}设置。|{1}은(는) NETHACKOPTIONS나 {2}에서만 설정할 수 있다.|{1}は NETHACKOPTIONS か{2}でしか設定できない。
+"{1}" settable only from {2}.|「{1}」只能從{2}設定。|“{1}”只能从{2}设置。|"{1}"은(는) {2}에서만 설정할 수 있다.|「{1}」は{2}でしか設定できない。
+'{1}' option is not supported for '{2}'.|'{2}' 不支援 '{1}' 選項。|'{2}' 不支持 '{1}' 选项。|'{2}'에서는 '{1}' 옵션을 지원하지 않는다.|'{2}' では '{1}' オプションに対応していない。
+'{1}' option toggled on.|'{1}' 選項已開啟。|'{1}' 选项已开启。|'{1}' 옵션을 켰다.|'{1}' オプションをオンにした。
+'{1}' option toggled off.|'{1}' 選項已關閉。|'{1}' 选项已关闭。|'{1}' 옵션을 껐다.|'{1}' オプションをオフにした。
+Feature change alerts disabled for NetHack {1} features and prior.|已停用 NetHack {1} 及更早版本功能的變更提醒。|已停用 NetHack {1} 及更早版本功能的变更提醒。|NetHack {1} 및 이전 기능의 변경 알림을 껐다.|NetHack {1} 以前の機能の変更通知を無効にした。
+There is no underlying support for 'idlecheckpoint' compiled in.|編譯時未包含 'idlecheckpoint' 的底層支援。|编译时未包含 'idlecheckpoint' 的底层支持。|'idlecheckpoint'의 기반 지원이 포함되어 컴파일되지 않았다.|'idlecheckpoint' の基盤機能が組み込まれていない。
+
+# --- topten.c: end-of-game score list ---
+You made the top ten list!|你登上了前十名排行榜！|你登上了前十名排行榜！|상위 10위 목록에 올랐다!|トップテン入りした！
+You reached the {1:d}st place on the top {2:d} list.|你在前 {2} 名榜上排第 {1} 名。|你在前 {2} 名榜上排第 {1} 名。|상위 {2}위 목록에서 {1}위를 차지했다.|上位 {2} 位の一覧で {1} 位になった。
+You reached the {1:d}nd place on the top {2:d} list.|你在前 {2} 名榜上排第 {1} 名。|你在前 {2} 名榜上排第 {1} 名。|상위 {2}위 목록에서 {1}위를 차지했다.|上位 {2} 位の一覧で {1} 位になった。
+You reached the {1:d}rd place on the top {2:d} list.|你在前 {2} 名榜上排第 {1} 名。|你在前 {2} 名榜上排第 {1} 名。|상위 {2}위 목록에서 {1}위를 차지했다.|上位 {2} 位の一覧で {1} 位になった。
+You reached the {1:d}th place on the top {2:d} list.|你在前 {2} 名榜上排第 {1} 名。|你在前 {2} 名榜上排第 {1} 名。|상위 {2}위 목록에서 {1}위를 차지했다.|上位 {2} 位の一覧で {1} 位になった。
+You didn't beat your previous score of {1:d} points.|你沒有超越你之前的 {1} 分紀錄。|你没有超越你之前的 {1} 分纪录。|이전 점수 {1}점을 넘지 못했다.|前回の {1} 点を超えられなかった。
+Since you were in discover mode, the score list will not be checked.|由於你處於探索模式，不會檢查排行榜。|由于你处于探索模式，不会检查排行榜。|탐험 모드였으므로 점수 목록을 확인하지 않는다.|探検モードだったので、スコア一覧は確認されない。
+starved to death|餓死了|饿死了|굶어 죽었다|餓死した
+was crushed to death|被壓死了|被压死了|깔려 죽었다|押しつぶされて死んだ
+was poisoned|中毒了|中毒了|중독되었다|毒にやられた
+
+# --- vault.c: the vault guard when the hero is deaf or blind ---
+
+# --- priest.c, sit.c, spell.c ---
+
+# --- shk.c: chatting with a shopkeeper ---
+{1:t} mentions how much he dislikes rude customers.|{1}提到他有多討厭無禮的客人。|{1}提到他有多讨厌无礼的客人。|{1}이(가) 무례한 손님을 얼마나 싫어하는지 말한다.|{1}は無礼な客がどれほど嫌いかを口にした。
+{1:t} mentions how much she dislikes rude customers.|{1}提到她有多討厭無禮的客人。|{1}提到她有多讨厌无礼的客人。|{1}이(가) 무례한 손님을 얼마나 싫어하는지 말한다.|{1}は無礼な客がどれほど嫌いかを口にした。
+{1:t} mentions how much he dislikes non-paying customers.|{1}提到他有多討厭不付錢的客人。|{1}提到他有多讨厌不付钱的客人。|{1}이(가) 돈을 안 내는 손님을 얼마나 싫어하는지 말한다.|{1}は金を払わない客がどれほど嫌いかを口にした。
+{1:t} mentions how much she dislikes non-paying customers.|{1}提到她有多討厭不付錢的客人。|{1}提到她有多讨厌不付钱的客人。|{1}이(가) 돈을 안 내는 손님을 얼마나 싫어하는지 말한다.|{1}は金を払わない客がどれほど嫌いかを口にした。
+{1:t} indicates how much he dislikes rude customers.|{1}表示他有多討厭無禮的客人。|{1}表示他有多讨厌无礼的客人。|{1}이(가) 무례한 손님을 얼마나 싫어하는지 내비친다.|{1}は無礼な客がどれほど嫌いかを示した。
+{1:t} indicates how much she dislikes rude customers.|{1}表示她有多討厭無禮的客人。|{1}表示她有多讨厌无礼的客人。|{1}이(가) 무례한 손님을 얼마나 싫어하는지 내비친다.|{1}は無礼な客がどれほど嫌いかを示した。
+{1:t} indicates how much he dislikes non-paying customers.|{1}表示他有多討厭不付錢的客人。|{1}表示他有多讨厌不付钱的客人。|{1}이(가) 돈을 안 내는 손님을 얼마나 싫어하는지 내비친다.|{1}は金を払わない客がどれほど嫌いかを示した。
+{1:t} indicates how much she dislikes non-paying customers.|{1}表示她有多討厭不付錢的客人。|{1}表示她有多讨厌不付钱的客人。|{1}이(가) 돈을 안 내는 손님을 얼마나 싫어하는지 내비친다.|{1}は金を払わない客がどれほど嫌いかを示した。
+{1:t} says that your bill comes to {2:d} zorkmids.|{1}說你的帳單總共是 {2} 佐克幣。|{1}说你的账单总共是 {2} 佐克币。|{1}이(가) 계산서가 {2}조크미드라고 말한다.|{1}は勘定が {2} ゾークミドになると言った。
+{1:t} says that your bill comes to {2:d} zorkmid.|{1}說你的帳單總共是 {2} 佐克幣。|{1}说你的账单总共是 {2} 佐克币。|{1}이(가) 계산서가 {2}조크미드라고 말한다.|{1}は勘定が {2} ゾークミドになると言った。
+{1:t} indicates that your bill comes to {2:d} zorkmids.|{1}示意你的帳單總共是 {2} 佐克幣。|{1}示意你的账单总共是 {2} 佐克币。|{1}이(가) 계산서가 {2}조크미드라고 내비친다.|{1}は勘定が {2} ゾークミドになると示した。
+{1:t} indicates that your bill comes to {2:d} zorkmid.|{1}示意你的帳單總共是 {2} 佐克幣。|{1}示意你的账单总共是 {2} 佐克币。|{1}이(가) 계산서가 {2}조크미드라고 내비친다.|{1}は勘定が {2} ゾークミドになると示した。
+{1:t} reminds you that you owe him {2:d} zorkmids.|{1}提醒你欠他 {2} 佐克幣。|{1}提醒你欠他 {2} 佐克币。|{1}이(가) 당신이 {2}조크미드를 빚졌다고 상기시킨다.|{1}はあなたが {2} ゾークミドの借りがあると念を押した。
+{1:t} reminds you that you owe her {2:d} zorkmids.|{1}提醒你欠她 {2} 佐克幣。|{1}提醒你欠她 {2} 佐克币。|{1}이(가) 당신이 {2}조크미드를 빚졌다고 상기시킨다.|{1}はあなたが {2} ゾークミドの借りがあると念を押した。
+{1:t} reminds you that you owe him {2:d} zorkmid.|{1}提醒你欠他 {2} 佐克幣。|{1}提醒你欠他 {2} 佐克币。|{1}이(가) 당신이 {2}조크미드를 빚졌다고 상기시킨다.|{1}はあなたが {2} ゾークミドの借りがあると念を押した。
+{1:t} reminds you that you owe her {2:d} zorkmid.|{1}提醒你欠她 {2} 佐克幣。|{1}提醒你欠她 {2} 佐克币。|{1}이(가) 당신이 {2}조크미드를 빚졌다고 상기시킨다.|{1}はあなたが {2} ゾークミドの借りがあると念を押した。
+{1:t} indicates that you owe him {2:d} zorkmids.|{1}示意你欠他 {2} 佐克幣。|{1}示意你欠他 {2} 佐克币。|{1}이(가) 당신이 {2}조크미드를 빚졌다고 내비친다.|{1}はあなたが {2} ゾークミドの借りがあると示した。
+{1:t} indicates that you owe her {2:d} zorkmids.|{1}示意你欠她 {2} 佐克幣。|{1}示意你欠她 {2} 佐克币。|{1}이(가) 당신이 {2}조크미드를 빚졌다고 내비친다.|{1}はあなたが {2} ゾークミドの借りがあると示した。
+{1:t} encourages you to use your {2:d} zorkmids of credit.|{1}鼓勵你使用你的 {2} 佐克幣額度。|{1}鼓励你使用你的 {2} 佐克币额度。|{1}이(가) {2}조크미드의 외상 잔액을 쓰라고 권한다.|{1}は {2} ゾークミドの預かり分を使うよう勧めた。
+{1:t} encourages you to use your {2:d} zorkmid of credit.|{1}鼓勵你使用你的 {2} 佐克幣額度。|{1}鼓励你使用你的 {2} 佐克币额度。|{1}이(가) {2}조크미드의 외상 잔액을 쓰라고 권한다.|{1}は {2} ゾークミドの預かり分を使うよう勧めた。
+{1:t} complains about a recent robbery.|{1}抱怨最近遭竊的事。|{1}抱怨最近遭窃的事。|{1}이(가) 최근의 도난 사건에 대해 불평한다.|{1}は最近の盗難について愚痴をこぼした。
+{1:t} indicates concern about a recent robbery.|{1}對最近遭竊的事表示憂心。|{1}对最近遭窃的事表示忧心。|{1}이(가) 최근의 도난 사건을 걱정하는 기색이다.|{1}は最近の盗難を気にしている様子だ。
+{1:t} warns you that he is watching you carefully.|{1}警告你他正在仔細盯著你。|{1}警告你他正在仔细盯着你。|{1}이(가) 당신을 주의 깊게 지켜보고 있다고 경고한다.|{1}はあなたをしっかり見張っていると警告した。
+{1:t} warns you that she is watching you carefully.|{1}警告你她正在仔細盯著你。|{1}警告你她正在仔细盯着你。|{1}이(가) 당신을 주의 깊게 지켜보고 있다고 경고한다.|{1}はあなたをしっかり見張っていると警告した。
+{1:t} indicates that he is watching you carefully.|{1}示意他正在仔細盯著你。|{1}示意他正在仔细盯着你。|{1}이(가) 당신을 주의 깊게 지켜보고 있음을 내비친다.|{1}はあなたをしっかり見張っていると示した。
+{1:t} indicates that she is watching you carefully.|{1}示意她正在仔細盯著你。|{1}示意她正在仔细盯着你。|{1}이(가) 당신을 주의 깊게 지켜보고 있음을 내비친다.|{1}はあなたをしっかり見張っていると示した。
+{1:t} complains that business is bad.|{1}抱怨生意不好。|{1}抱怨生意不好。|{1}이(가) 장사가 안된다고 불평한다.|{1}は商売がうまくいかないとこぼした。
+{1:t} indicates that business is bad.|{1}示意生意不好。|{1}示意生意不好。|{1}이(가) 장사가 안된다고 내비친다.|{1}は商売がうまくいかないと示した。
+{1:t} says that business is good.|{1}說生意很好。|{1}说生意很好。|{1}이(가) 장사가 잘된다고 말한다.|{1}は商売繁盛だと言った。
+{1:t} indicates that business is good.|{1}示意生意很好。|{1}示意生意很好。|{1}이(가) 장사가 잘된다고 내비친다.|{1}は商売繁盛だと示した。
+{1:t} asks whether you've seen any untended shops recently.|{1}問你最近有沒有看到沒人看管的店。|{1}问你最近有没有看到没人看管的店。|{1}이(가) 최근에 주인 없는 가게를 본 적 있는지 묻는다.|{1}は最近無人の店を見かけなかったかと尋ねた。
+{1:t} taps you on the {2:t}.|{1}拍了拍你的{2}。|{1}拍了拍你的{2}。|{1}이(가) 당신의 {2}을(를) 톡톡 두드린다.|{1}はあなたの{2}を軽くたたいた。
+
+# --- shk.c: paying, leaving and the shop door ---
+{1:t} points out that you need to pay before leaving.|{1}指出你離開前必須付帳。|{1}指出你离开前必须付账。|{1}이(가) 떠나기 전에 값을 치러야 한다고 지적한다.|{1}は出る前に支払いが必要だと指摘した。
+{1:t} makes it clear that you need to pay before leaving!|{1}明白表示你離開前必須付帳！|{1}明白表示你离开前必须付账！|{1}이(가) 떠나기 전에 값을 치러야 한다고 분명히 한다!|{1}は出る前に支払えとはっきり示した！
+{1:t} senses your motion and blocks your way!|{1}察覺到你的動靜，擋住了你的去路！|{1}察觉到你的动静，挡住了你的去路！|{1}이(가) 당신의 움직임을 감지하고 앞을 가로막았다!|{1}はあなたの動きに気づいて行く手をふさいだ！
+{1:t} is hesitant to let you in with your pick-axe.|{1}對讓你帶著鶴嘴鋤進來有些猶豫。|{1}对让你带着鹤嘴锄进来有些犹豫。|{1}이(가) 곡괭이를 든 당신을 들여보내기를 망설인다.|{1}はつるはしを持ったあなたを入れるのをためらった。
+{1:t} is hesitant to let you in with your pick-axes.|{1}對讓你帶著鶴嘴鋤進來有些猶豫。|{1}对让你带着鹤嘴锄进来有些犹豫。|{1}이(가) 곡괭이들을 든 당신을 들여보내기를 망설인다.|{1}はつるはしを持ったあなたを入れるのをためらった。
+{1:t} refuses to let you in with your pick-axe.|{1}拒絕讓你帶著鶴嘴鋤進來。|{1}拒绝让你带着鹤嘴锄进来。|{1}이(가) 곡괭이를 든 당신을 들여보내지 않는다.|{1}はつるはしを持ったあなたを入れようとしない。
+{1:t} refuses to let you in with your pick-axes.|{1}拒絕讓你帶著鶴嘴鋤進來。|{1}拒绝让你带着鹤嘴锄进来。|{1}이(가) 곡괭이들을 든 당신을 들여보내지 않는다.|{1}はつるはしを持ったあなたを入れようとしない。
+{1:t} is hesitant to let you in with your dwarvish mattock.|{1}對讓你帶著矮人鶴嘴斧進來有些猶豫。|{1}对让你带着矮人鹤嘴斧进来有些犹豫。|{1}이(가) 드워프 곡괭이를 든 당신을 들여보내기를 망설인다.|{1}はドワーフのつるはしを持ったあなたを入れるのをためらった。
+{1:t} refuses to let you in with your dwarvish mattock.|{1}拒絕讓你帶著矮人鶴嘴斧進來。|{1}拒绝让你带着矮人鹤嘴斧进来。|{1}이(가) 드워프 곡괭이를 든 당신을 들여보내지 않는다.|{1}はドワーフのつるはしを持ったあなたを入れようとしない。
+"Will you please leave your pick-axes outside?"|「可以請你把鶴嘴鋤留在外面嗎？」|“可以请你把鹤嘴锄留在外面吗？”|"곡괭이들은 밖에 두고 오시겠소?"|「つるはしは外に置いてきてもらえますか？」
+"Leave the pick-axes outside."|「把鶴嘴鋤留在外面。」|“把鹤嘴锄留在外面。”|"곡괭이들은 밖에 두시오."|「つるはしは外に置いてこい。」
+"Leave the dwarvish mattock outside."|「把矮人鶴嘴斧留在外面。」|“把矮人鹤嘴斧留在外面。”|"드워프 곡괭이는 밖에 두시오."|「ドワーフのつるはしは外に置いてこい。」
+{1:t} seems uninterested in the rest.|{1}似乎對其餘的東西不感興趣。|{1}似乎对其余的东西不感兴趣。|{1}은(는) 나머지에는 관심이 없어 보인다.|{1}は残りには興味がなさそうだ。
+Moreover, you have no gold.|而且，你沒有金幣。|而且，你没有金币。|게다가 금화도 없다.|しかも、金貨がない。
+
+# --- round r2: composed lines replacing fallback patterns ---
+There is another message on this scroll.|這張卷軸上還有另一則訊息。|这张卷轴上还有另一则消息。|이 두루마리에 메시지가 하나 더 있다.|この巻物にはもうひとつメッセージがある。
+You float off of {1:t}!|你從{1}上飄了下來！|你从{1}上飘了下来！|{1}에서 떠내려왔다!|{1}から浮かび離れた！
+You fly off of {1:t}!|你從{1}上飛了下來！|你从{1}上飞了下来！|{1}에서 날아 내려왔다!|{1}から飛び降りた！
+As you read the book, it radiates explosive energy in your {1:t}!|當你閱讀這本書時，它在你的{1}前迸發出爆炸性的能量！|当你阅读这本书时，它在你的{1}前迸发出爆炸性的能量！|책을 읽자 책이 당신의 {1} 앞에서 폭발적인 에너지를 내뿜었다!|本を読むと、あなたの{1}の前で爆発的なエネルギーを放った！
+"Sir, do not damage the floor here!"|「先生，不准破壞這裡的地板！」|“先生，不准破坏这里的地板！”|"나리, 여기 바닥을 망가뜨리지 마시오!"|「旦那、ここの床を傷つけるんじゃない！」
+"Madam, do not damage the floor here!"|「女士，不准破壞這裡的地板！」|“女士，不准破坏这里的地板！”|"마님, 여기 바닥을 망가뜨리지 마시오!"|「奥さん、ここの床を傷つけるんじゃない！」
+
+# --- round r2: lines whose " [..]" suffix the matcher strips ---
+No Points Name Hp|名次 分數 名字 HP|名次 分数 名字 HP|순위 점수 이름 HP|順位 得点 名前 HP
+screen|螢幕|屏幕|화면|画面
+
+# --- round r2: shk.c usage fees and itemized paying ---
+"Usage fee, {1:d} zorkmids."|「使用費，{1} 佐克幣。」|“使用费，{1} 佐克币。”|"사용료, {1}조크미드."|「使用料、{1} ゾークミド。」
+"Usage fee, {1:d} zorkmid."|「使用費，{1} 佐克幣。」|“使用费，{1} 佐克币。”|"사용료, {1}조크미드."|「使用料、{1} ゾークミド。」
+"Hey! Usage fee, {1:d} zorkmids."|「喂！使用費，{1} 佐克幣。」|“喂！使用费，{1} 佐克币。”|"이봐! 사용료, {1}조크미드."|「おい！使用料、{1} ゾークミド。」
+"Hey! Usage fee, {1:d} zorkmid."|「喂！使用費，{1} 佐克幣。」|“喂！使用费，{1} 佐克币。”|"이봐! 사용료, {1}조크미드."|「おい！使用料、{1} ゾークミド。」
+"Ahem. Usage fee, {1:d} zorkmids."|「咳咳。使用費，{1} 佐克幣。」|“咳咳。使用费，{1} 佐克币。”|"에헴. 사용료, {1}조크미드."|「ゴホン。使用料、{1} ゾークミド。」
+"Ahem. Usage fee, {1:d} zorkmid."|「咳咳。使用費，{1} 佐克幣。」|“咳咳。使用费，{1} 佐克币。”|"에헴. 사용료, {1}조크미드."|「ゴホン。使用料、{1} ゾークミド。」
+"Hey! Ahem. Usage fee, {1:d} zorkmids."|「喂！咳咳。使用費，{1} 佐克幣。」|“喂！咳咳。使用费，{1} 佐克币。”|"이봐! 에헴. 사용료, {1}조크미드."|「おい！ゴホン。使用料、{1} ゾークミド。」
+"Hey! Ahem. Usage fee, {1:d} zorkmid."|「喂！咳咳。使用費，{1} 佐克幣。」|“喂！咳咳。使用费，{1} 佐克币。”|"이봐! 에헴. 사용료, {1}조크미드."|「おい！ゴホン。使用料、{1} ゾークミド。」
+"Emptying that will cost you {1:d} zorkmids."|「把那個清空要花你 {1} 佐克幣。」|“把那个清空要花你 {1} 佐克币。”|"그걸 비우면 {1}조크미드요."|「それを空にするなら {1} ゾークミドだ。」
+"Emptying that will cost you {1:d} zorkmid."|「把那個清空要花你 {1} 佐克幣。」|“把那个清空要花你 {1} 佐克币。”|"그걸 비우면 {1}조크미드요."|「それを空にするなら {1} ゾークミドだ。」
+"Whoa! Emptying that will cost you {1:d} zorkmids."|「哇！把那個清空要花你 {1} 佐克幣。」|“哇！把那个清空要花你 {1} 佐克币。”|"워! 그걸 비우면 {1}조크미드요."|「おっと！それを空にするなら {1} ゾークミドだ。」
+"Whoa! Emptying that will cost you {1:d} zorkmid."|「哇！把那個清空要花你 {1} 佐克幣。」|“哇！把那个清空要花你 {1} 佐克币。”|"워! 그걸 비우면 {1}조크미드요."|「おっと！それを空にするなら {1} ゾークミドだ。」
+"Watch it! Emptying that will cost you {1:d} zorkmids."|「小心點！把那個清空要花你 {1} 佐克幣。」|“小心点！把那个清空要花你 {1} 佐克币。”|"조심하시오! 그걸 비우면 {1}조크미드요."|「気をつけな！それを空にするなら {1} ゾークミドだ。」
+"Watch it! Emptying that will cost you {1:d} zorkmid."|「小心點！把那個清空要花你 {1} 佐克幣。」|“小心点！把那个清空要花你 {1} 佐克币。”|"조심하시오! 그걸 비우면 {1}조크미드요."|「気をつけな！それを空にするなら {1} ゾークミドだ。」
+"That will cost you {1:d} zorkmids (Yendorian Fuel Tax)."|「這要花你 {1} 佐克幣（Yendor 燃料稅）。」|“这要花你 {1} 佐克币（Yendor 燃料税）。”|"{1}조크미드요 (옌더 연료세)."|「{1} ゾークミドいただく（イェンダー燃料税）。」
+"That will cost you {1:d} zorkmid (Yendorian Fuel Tax)."|「這要花你 {1} 佐克幣（Yendor 燃料稅）。」|“这要花你 {1} 佐克币（Yendor 燃料税）。”|"{1}조크미드요 (옌더 연료세)."|「{1} ゾークミドいただく（イェンダー燃料税）。」
+{1:t} for {2:d} zorkmids. Pay?|{1}，{2} 佐克幣。要付嗎？|{1}，{2} 佐克币。要付吗？|{1}, {2}조크미드. 지불할까?|{1}、{2} ゾークミド。払いますか？
+{1:t} for {2:d} zorkmid. Pay?|{1}，{2} 佐克幣。要付嗎？|{1}，{2} 佐克币。要付吗？|{1}, {2}조크미드. 지불할까?|{1}、{2} ゾークミド。払いますか？
+
+# --- round r3: every value the deleted fallbacks could carry ---
+You ooze onto a level teleport trap!|你緩緩流到了一個層傳送陷阱上！|你缓缓流到了一个层传送陷阱上！|층 순간이동 함정 위로 스며들었다!|階層テレポートの罠の上ににじり寄った！
+You wiggle onto a level teleport trap!|你扭動著到了一個層傳送陷阱上！|你扭动着到了一个层传送陷阱上！|층 순간이동 함정 위로 꿈틀거리며 올라갔다!|階層テレポートの罠の上にくねくねと乗った！
+You trigger a level teleport trap!|你觸發了一個層傳送陷阱！|你触发了一个层传送陷阱！|층 순간이동 함정을 작동시켰다!|階層テレポートの罠を作動させた！
+You slither onto the teleportation trap.|你滑行到了傳送陷阱上。|你滑行到了传送陷阱上。|순간이동 함정 위로 미끄러져 갔다.|テレポートの罠の上に這い進んだ。
+You ooze onto the teleportation trap.|你緩緩流到了傳送陷阱上。|你缓缓流到了传送陷阱上。|순간이동 함정 위로 스며들었다.|テレポートの罠の上ににじり寄った。
+You wiggle onto the teleportation trap.|你扭動著到了傳送陷阱上。|你扭动着到了传送陷阱上。|순간이동 함정 위로 꿈틀거리며 올라갔다.|テレポートの罠の上にくねくねと乗った。
+You crawl onto the teleportation trap.|你爬到了傳送陷阱上。|你爬到了传送陷阱上。|순간이동 함정 위로 기어갔다.|テレポートの罠の上に這って乗った。
+You slither off of {1:t}!|你從{1}上滑了下來！|你从{1}上滑了下来！|{1}에서 미끄러져 내려왔다!|{1}から滑り落ちた！
+You ooze off of {1:t}!|你從{1}上流了下來！|你从{1}上流了下来！|{1}에서 흘러내렸다!|{1}からずり落ちた！
+You wiggle off of {1:t}!|你從{1}上扭動著掉了下來！|你从{1}上扭动着掉了下来！|{1}에서 꿈틀거리며 떨어졌다!|{1}からくねくねと落ちた！
+You crawl off of {1:t}!|你從{1}上爬了下來！|你从{1}上爬了下来！|{1}에서 기어 내려왔다!|{1}から這い降りた！
+That is a silly thing to adjust.|調整那個東西太蠢了。|调整那个东西太蠢了。|그걸 조정하다니 어리석은 짓이다.|それを調整するなんて馬鹿げている。
+That is a silly thing to call.|給那個東西取名太蠢了。|给那个东西取名太蠢了。|그걸 부르다니 어리석은 짓이다.|それに呼び名を付けるなんて馬鹿げている。
+That is a silly thing to charge.|給那個東西充能太蠢了。|给那个东西充能太蠢了。|그걸 충전하다니 어리석은 짓이다.|それを充填するなんて馬鹿げている。
+That is a silly thing to destroy.|破壞那個東西太蠢了。|破坏那个东西太蠢了。|그걸 파괴하다니 어리석은 짓이다.|それを破壊するなんて馬鹿げている。
+That is a silly thing to drop.|丟下那個東西太蠢了。|丢下那个东西太蠢了。|그걸 내려놓다니 어리석은 짓이다.|それを置くなんて馬鹿げている。
+That is a silly thing to grease.|給那個東西上油太蠢了。|给那个东西上油太蠢了。|그걸 기름칠하다니 어리석은 짓이다.|それに油を塗るなんて馬鹿げている。
+That is a silly thing to identify.|鑑定那個東西太蠢了。|鉴定那个东西太蠢了。|그걸 감정하다니 어리석은 짓이다.|それを識別するなんて馬鹿げている。
+That is a silly thing to name.|給那個東西命名太蠢了。|给那个东西命名太蠢了。|그것에 이름을 붙이다니 어리석은 짓이다.|それに名前を付けるなんて馬鹿げている。
+That is a silly thing to open.|打開那個東西太蠢了。|打开那个东西太蠢了。|그걸 열다니 어리석은 짓이다.|それを開けるなんて馬鹿げている。
+That is a silly thing to rub the royal jelly on.|把蜂王漿塗在那個東西上太蠢了。|把蜂王浆涂在那个东西上太蠢了。|거기에 로열 젤리를 바르다니 어리석은 짓이다.|それにローヤルゼリーを塗るなんて馬鹿げている。
+That is a silly thing to rub on the stone.|把那個東西在石頭上摩擦太蠢了。|把那个东西在石头上摩擦太蠢了。|그걸 돌에 문지르다니 어리석은 짓이다.|それを石にこすりつけるなんて馬鹿げている。
+That is a silly thing to rub on the stones.|把那個東西在石頭上摩擦太蠢了。|把那个东西在石头上摩擦太蠢了。|그걸 돌에 문지르다니 어리석은 짓이다.|それを石にこすりつけるなんて馬鹿げている。
+That is a silly thing to split.|分開那個東西太蠢了。|分开那个东西太蠢了。|그걸 나누다니 어리석은 짓이다.|それを分けるなんて馬鹿げている。
+That is a silly thing to stash.|藏起那個東西太蠢了。|藏起那个东西太蠢了。|그걸 넣어 두다니 어리석은 짓이다.|それをしまい込むなんて馬鹿げている。
+That is a silly thing to tip.|傾倒那個東西太蠢了。|倾倒那个东西太蠢了。|그걸 기울이다니 어리석은 짓이다.|それを傾けるなんて馬鹿げている。
+That is a silly thing to untrap with.|用那個東西解除陷阱太蠢了。|用那个东西解除陷阱太蠢了。|그걸로 함정을 해제하다니 어리석은 짓이다.|それで罠を解除するなんて馬鹿げている。
+That is a silly thing to write on.|在那個東西上寫字太蠢了。|在那个东西上写字太蠢了。|거기에 글을 쓰다니 어리석은 짓이다.|それに書き込むなんて馬鹿げている。
+That is a silly thing to write with.|用那個東西寫字太蠢了。|用那个东西写字太蠢了。|그걸로 글을 쓰다니 어리석은 짓이다.|それで書くなんて馬鹿げている。
+
+# end remaining m–z
+
 # --- status line -------------------------------------------------------------
 Dlvl:{1}|地下 {1} 層|地下 {1} 层|지하 {1}층|地下 {1} 階
 Home {1}|家 {1}|家 {1}|홈 {1}|ホーム {1}
@@ -356,8 +2405,6 @@ Your bear trap closes on {1:t}'s {2:t}!|你的捕熊陷阱夾住了{1}的{2}！|
 "You set it, you buy it!"|「你設的，你買單！」|“你设的，你买单！”|"설치했으면 사 가시오!"|「仕掛けたなら買ってもらうぞ！」
 "{1}! Don't you leave without paying!"|「{1}！不准不付錢就走！」|“{1}！不准不付钱就走！”|"{1}! 돈을 내지 않고 나가지 마시오!"|「{1}！ 金を払わずに出て行くな！」
 "{1}! Please pay before leaving."|「{1}！請先付款再離開。」|“{1}！请先付款再离开。”|"{1}! 나가기 전에 계산해 주시오."|「{1}！ お帰りの前にお支払いを。」
-"{1}, do not damage the floor here!"|「{1}，不准破壞這裡的地板！」|“{1}，不准破坏这里的地板！”|"{1}, 여기 바닥을 망가뜨리지 마시오!"|「{1}、ここの床を傷つけるんじゃない！」
-"{1:t}, {2}! Didn't you forget to pay?"|「{1}，{2}！你是不是忘了付錢？」|“{1}，{2}！你是不是忘了付钱？”|"{1}, {2}! 계산하는 걸 잊지 않았소?"|「{1}、{2}！ 支払いを忘れていないかね？」
 "{1:t}, {2}! I was looking for {3:t}."|「{1}，{2}！我正在找{3}呢。」|“{1}，{2}！我正在找{3}呢。”|"{1}, {2}! {3}을(를) 찾고 있었소."|「{1}、{2}！ {3}を探していたところだ。」
 "{1:t}, {2}! Welcome to {3}'s {4:t}!"|「{1}，{2}！歡迎光臨{3}的{4}！」|“{1}，{2}！欢迎光临{3}的{4}！”|"{1}, {2}! {3}의 {4}에 오신 것을 환영하오!"|「{1}、{2}！ {3}の{4}へようこそ！」
 "{1:t}, {2}! Welcome again to {3}'s {4:t}!"|「{1}，{2}！歡迎再次光臨{3}的{4}！」|“{1}，{2}！欢迎再次光临{3}的{4}！”|"{1}, {2}! {3}의 {4}에 다시 오신 것을 환영하오!"|「{1}、{2}！ {3}の{4}へまたようこそ！」

@@ -84,6 +84,20 @@ real	zh_CN	There doesn't seem to be any object there.	那里似乎没有任何�
 real	zh_TW	a foo	a foo
 real	ko	The foo resists the attempt.	The foo resists the attempt.
 real	zh_TW	an oil lamp (lit)	油燈（點燃中）
+real	ja	KAABLAMM!!!  You triggered a land mine!	ドカーン！！！ 地雷を踏んだ！
+real	ko	A board beneath you squeaks a C note.	발밑의 판자가 C음으로 삐걱거렸다.
+real	zh_CN	You hear a loud crash as one boulder hits another!	你听到一声巨响，一块巨石撞上了另一块！
+real	zh_TW	"Aloha."	「阿囉哈。」
+real	ja	You reached the 12th place on the top 100 list.	上位 100 位の一覧で 12 位になった。
+real	zh_TW	The jackal barks.	豺狼吠叫。
+real	ko	You hear someone praising Anhur.	누군가 안후르를 찬양하는 소리가 들렸다.
+real	zh_TW	The altar glows puce.	祭壇發出紫褐色光芒。
+real	zh_TW	You feel appropriately tubular.	You feel appropriately tubular.
+real	ja	 No  Points     Name                                                   Hp [max]	 順位 得点 名前 HP [max]
+real	zh_TW	"Hey!  Ahem.  Usage fee, 10 zorkmids."	「喂！咳咳。使用費，10 佐克幣。」
+real	zh_TW	An uncursed potion of healing for 20 zorkmids.  Pay? [yn] (n)	未受詛咒的治療藥水，20 佐克幣。要付嗎？ [yn] (n)
+real	zh_TW	You are not on an altar.	你不在祭壇上。
+real	ja	You are not over an altar.	祭壇の上空にいない。
 real	zh_TW	You swap places with your kitten.	你和你的小貓交換了位置。
 real	zh_TW	In what direction do you want to dig? [yuhjklbn<>]	你要往哪個方向挖？ [yuhjklbn<>]
 real	zh_TW	You write in the dust with your fingertip.	你用指尖在塵土上寫字。
