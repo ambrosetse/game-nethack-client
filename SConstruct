@@ -84,6 +84,70 @@ else:
     core_env.Append(CFLAGS=["-include", force, "-w"])
 
 core_src = sorted(glob.glob(NH + "/src/*.c"))
+
+# Core sources the port changes.  Each is compiled from a copy under
+# build/nhsrc/ with these replacements made; the build stops when one no
+# longer occurs exactly once, so a change upstream is looked at rather than
+# compiled past.
+NH_PATCHES = {
+    "questpgr.c": [
+        # quest text in the game language: native/port/nhgodot_quest.c
+        # translates each substituted name and applies its modifier
+        ('#define QTEXT_FILE "quest.lua"\n',
+         '#define QTEXT_FILE "quest.lua"\n'
+         "extern boolean nhgodot_quest_arg(char **, char *, const char *);\n"
+         "extern void nhgodot_quest_english(int);\n"),
+        ("                convert_arg(*(++c));\n",
+         "                convert_arg(*(++c));\n"
+         "                if (nhgodot_quest_arg(&c, cc, &out_line[BUFSZ - 1])) {\n"
+         "                    cc += strlen(cc);\n"
+         "                    continue; /* for */\n"
+         "                }\n"),
+        # the nemesis' gas cloud is decided by words in its English death
+        # message, so read that one from the English quest.lua
+        ('    (void) com_pager_core(gu.urole.filecode, "killed_nemesis", FALSE, &mesg);\n',
+         "    nhgodot_quest_english(TRUE);\n"
+         '    (void) com_pager_core(gu.urole.filecode, "killed_nemesis", FALSE, &mesg);\n'
+         "    nhgodot_quest_english(FALSE);\n"),
+    ],
+    "engrave.c": [
+        # native/port/nhgodot_engrave.c's wipeout_text() wears whole UTF-8
+        # characters and calls the original under this name
+        ("\nwipeout_text(\n", "\nnhgodot_wipeout_bytes(\n"),
+        # wear a quarter of a random engraving's characters, not its bytes
+        ("wipeout_text(outbuf, (int) (strlen(outbuf) / 4), 0);",
+         "wipeout_text(outbuf, (int) (nhgodot_utf8_len(outbuf) / 4), 0);"),
+    ],
+}
+
+
+def patch_source(target, source, env):
+    name = os.path.basename(str(source[0]))
+    with open(str(source[0]), encoding="latin-1", newline="") as f:
+        text = f.read().replace("\r\n", "\n")  # a Windows checkout may have CRLF
+    for old, new in NH_PATCHES[name]:
+        if text.count(old) != 1:
+            print("ERROR: %s: %r occurs %d times, expected once (NH_PATCHES in SConstruct)"
+                  % (source[0], old, text.count(old)))
+            return 1
+        text = text.replace(old, new)
+    with open(str(target[0]), "w", encoding="latin-1", newline="") as f:
+        f.write('#line 1 "%s"\n' % str(source[0]).replace("\\", "/") + text)
+    return None
+
+
+for name in sorted(NH_PATCHES):
+    upstream = NH + "/src/" + name
+    patched = env.Command(
+        "build/nhsrc/" + name, upstream,
+        Action(patch_source, "Patching %s for the port" % upstream))
+    env.Depends(patched, env.Value(repr(NH_PATCHES[name])))
+    # glob gives Windows separators there, so compare by file name
+    found = [i for i, f in enumerate(core_src) if os.path.basename(f) == name]
+    if len(found) != 1:
+        print("ERROR: NH_PATCHES: %s is not one of the core sources" % upstream)
+        Exit(1)
+    core_src[found[0]] = str(patched[0])
 # cfgfiles.c gets NHGODOT_CFGFILES so nhgodot_force.h can make its sysconf
 # check look in the game directory (see that header).
 cfg_src = [f for f in core_src if os.path.basename(f) == "cfgfiles.c"]
@@ -174,8 +238,10 @@ if env["tests"]:
     test_main = test_env.Object(
         "%s/test/native_test" % obj_dir, "native/test/native_test.cpp"
     )
+    # rip_check.c reaches the core's globals, so it is C built like the core
+    test_rip = test_env.Object("%s/test/rip_check" % obj_dir, "native/test/rip_check.c")
     test_prog = test_env.Program(
-        "build/%s/nethack_native_test" % platform, [test_main] + core_objs
+        "build/%s/nethack_native_test" % platform, [test_main, test_rip] + core_objs
     )
     Default(test_prog)
 

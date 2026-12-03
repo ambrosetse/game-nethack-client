@@ -135,6 +135,15 @@ msgstr "經典（NetHack 圖塊）"
 msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "插畫"
 
+msgid "OPTIONS_ISO_TILESET"
+msgstr "等角圖塊"
+
+msgid "OPTIONS_ISO_TILESET_GOTHIC"
+msgstr "哥德式（火炬照明）"
+
+msgid "OPTIONS_ISO_TILESET_BRIGHT"
+msgstr "明亮"
+
 msgid "OPTIONS_HINT"
 msgstr "遊戲中按 F2 依序切換 2D／等角／3D。移動按鍵於下一局生效。"
 
@@ -221,6 +230,42 @@ msgstr "輸入以篩選…"
 
 msgid "DIALOG_TOMBSTONE"
 msgstr "安息吧"
+
+msgid "DIALOG_FILE_HELP"
+msgstr "遊戲與指令說明"
+
+msgid "DIALOG_FILE_HH"
+msgstr "遊戲指令一覽"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "各按鍵的作用"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "按鍵指令說明"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "NetHack 簡史"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "遊戲選項說明"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "使用選項指令"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "命令列"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "巫師模式指令"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "此版本的說明"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "NetHack 授權條款"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "致敬"
 
 msgid "ROLE_ARC"
 msgstr "考古學家"
@@ -380,3 +425,231 @@ msgstr "腿傷"
 
 msgid "COND_HOLDING"
 msgstr "抓住"
+
+msgid "ACT_SEARCH"
+msgstr "搜索"
+
+msgid "ACT_WAIT"
+msgstr "休息"
+
+msgid "ACT_PICKUP"
+msgstr "撿起"
+
+msgid "ACT_INVENTORY"
+msgstr "物品欄"
+
+msgid "ACT_LOOK"
+msgstr "查看這裡"
+
+msgid "ACT_APPLY"
+msgstr "使用"
+
+msgid "ACT_EAT"
+msgstr "吃"
+
+msgid "ACT_QUAFF"
+msgstr "喝"
+
+msgid "ACT_READ"
+msgstr "閱讀"
+
+msgid "ACT_WIELD"
+msgstr "手持"
+
+msgid "ACT_WEAR"
+msgstr "穿上"
+
+msgid "ACT_TAKEOFF"
+msgstr "脫下"
+
+msgid "ACT_PUTON"
+msgstr "戴上"
+
+msgid "ACT_REMOVE"
+msgstr "取下"
+
+msgid "ACT_THROW"
+msgstr "投擲"
+
+msgid "ACT_FIRE"
+msgstr "發射"
+
+msgid "ACT_ZAP"
+msgstr "揮動魔杖"
+
+msgid "ACT_CAST"
+msgstr "施法"
+
+msgid "ACT_PRAY"
+msgstr "祈禱"
+
+msgid "ACT_OPEN"
+msgstr "開門"
+
+msgid "ACT_CLOSE"
+msgstr "關門"
+
+msgid "ACT_KICK"
+msgstr "踢"
+
+msgid "ACT_UP"
+msgstr "上樓"
+
+msgid "ACT_DOWN"
+msgstr "下樓"
+
+msgid "ACT_TRAVEL"
+msgstr "前往"
+
+msgid "ACT_ALL_COMMANDS"
+msgstr "所有指令"
+
+msgid "FKEY_HELP"
+msgstr "說明"
+
+msgid "FKEY_HELP_HINT"
+msgstr "說明與指令一覽（F1）"
+
+msgid "FKEY_VIEW"
+msgstr "視角"
+
+msgid "FKEY_VIEW_HINT"
+msgstr "切換 2D／等角／3D（F2）"
+
+msgid "FKEY_CAMERA"
+msgstr "鏡頭"
+
+msgid "FKEY_CAMERA_HINT"
+msgstr "切換 3D 鏡頭（F3）"
+
+msgid "FKEY_INVENTORY"
+msgstr "物品"
+
+msgid "FKEY_INVENTORY_HINT"
+msgstr "顯示或隱藏物品欄（F4）"
+
+msgid "FKEY_MENU"
+msgstr "選單"
+
+msgid "FKEY_MENU_HINT"
+msgstr "遊戲選單：選項、說明、存檔並離開（Esc）"
+
+msgid "HUD_INVENTORY_HINT"
+msgstr "點選物品以查看可用動作"
+
+msgid "ITEM_QUIVER"
+msgstr "放入箭袋"
+
+msgid "ITEM_DIP"
+msgstr "浸入"
+
+msgid "ITEM_ENGRAVE"
+msgstr "刻字"
+
+msgid "ITEM_RUB"
+msgstr "擦"
+
+msgid "ITEM_DROP"
+msgstr "丟下"
+
+msgid "ITEM_ADJUST"
+msgstr "調整字母"
+
+msgid "CMD_PANEL_TITLE"
+msgstr "所有指令"
+
+msgid "CMD_CAT_MOVE"
+msgstr "移動"
+
+msgid "CMD_CAT_ACT"
+msgstr "動作"
+
+msgid "CMD_CAT_ITEMS"
+msgstr "物品"
+
+msgid "CMD_CAT_WEAR"
+msgstr "武器與護甲"
+
+msgid "CMD_CAT_INFO"
+msgstr "查看與資訊"
+
+msgid "CMD_CAT_GAME"
+msgstr "遊戲與選項"
+
+msgid "CMD_CAT_OTHER"
+msgstr "其他"
+
+msgid "CMD_COUNT"
+msgstr "次數"
+
+msgid "CMD_COUNT_HINT"
+msgstr "下一個指令重複此次數（如同輸入 n20s）"
+
+msgid "CMD_COUNT_CLEAR"
+msgstr "清除"
+
+msgid "DIALOG_COUNT"
+msgstr "數量"
+
+msgid "DIALOG_COUNT_OK"
+msgstr "使用數量"
+
+msgid "DIALOG_PAGE_UP"
+msgstr "上一頁"
+
+msgid "DIALOG_PAGE_DOWN"
+msgstr "下一頁"
+
+msgid "DIALOG_SELECT_ALL"
+msgstr "全選"
+
+msgid "DIALOG_SELECT_NONE"
+msgstr "全不選"
+
+msgid "DIR_NW"
+msgstr "西北"
+
+msgid "DIR_N"
+msgstr "北"
+
+msgid "DIR_NE"
+msgstr "東北"
+
+msgid "DIR_W"
+msgstr "西"
+
+msgid "DIR_SELF"
+msgstr "此處（自己）"
+
+msgid "DIR_E"
+msgstr "東"
+
+msgid "DIR_SW"
+msgstr "西南"
+
+msgid "DIR_S"
+msgstr "南"
+
+msgid "DIR_SE"
+msgstr "東南"
+
+msgid "DIR_UP"
+msgstr "上"
+
+msgid "DIR_DOWN"
+msgstr "下"
+
+msgid "PROMPT_GETPOS"
+msgstr "點選地圖以選擇位置，或移動游標後按「選擇」"
+
+msgid "PROMPT_PICK"
+msgstr "選擇"
+
+msgid "PROMPT_DIRECTION"
+msgstr "往哪個方向？"
+
+msgid "PROMPT_KEY"
+msgstr "遊戲正在等待按鍵"
+
+msgid "PROMPT_CONTINUE"
+msgstr "繼續"

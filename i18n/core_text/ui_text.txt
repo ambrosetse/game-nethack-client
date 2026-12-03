@@ -1,0 +1,844 @@
+# Core-text catalogue: ui_text  (english|zh_TW|zh_CN|ko|ja)
+#
+# Text the core shows outside its messages: the character-selection menus,
+# help and command menus, the option and key lists, ^X attributes, the
+# end-of-game disclosure and the status line's rank titles.  Searched after
+# the message files and before names.txt.  Format, placeholders and areas:
+# i18n/README.md.  After editing run
+#   python3 tools/build_core_text.py
+
+# --- character selection menus --------------------------------------------
+<role>|<職業>|<职业>|<직업>|<職業>
+<race>|<種族>|<种族>|<종족>|<種族>
+<gender>|<性別>|<性别>|<성별>|<性別>
+<alignment>|<陣營>|<阵营>|<성향>|<属性>
+<role> <race> <gender> <alignment>|<職業> <種族> <性別> <陣營>|<职业> <种族> <性别> <阵营>|<직업> <종족> <성별> <성향>|<職業> <種族> <性別> <属性>
+{1:t} <alignment>|{1} <陣營>|{1} <阵营>|{1} <성향>|{1} <属性>
+{1} the lawful {2:t}|{1}，守序的{2}|{1}，守序的{2}|{1}, 질서 성향의 {2}|{1}、秩序の{2}
+{1} the neutral {2:t}|{1}，中立的{2}|{1}，中立的{2}|{1}, 중립 성향의 {2}|{1}、中立の{2}
+{1} the chaotic {2:t}|{1}，混沌的{2}|{1}，混沌的{2}|{1}, 혼돈 성향의 {2}|{1}、混沌の{2}
+Caveman/Cavewoman|穴居人|穴居人|원시인|洞窟人
+Priest/Priestess|祭司|祭司|사제|僧侶
+Pick role first|請先選擇職業|请先选择职业|직업을 먼저 고르세요|先に職業を選んでください
+Pick race first|請先選擇種族|请先选择种族|종족을 먼저 고르세요|先に種族を選んでください
+Pick gender first|請先選擇性別|请先选择性别|성별을 먼저 고르세요|先に性別を選んでください
+Pick alignment first|請先選擇陣營|请先选择阵营|성향을 먼저 고르세요|先に属性を選んでください
+Pick another role first|請先選擇其他職業|请先选择其他职业|다른 직업을 먼저 고르세요|先に別の職業を選んでください
+Pick another race first|請先選擇其他種族|请先选择其他种族|다른 종족을 먼저 고르세요|先に別の種族を選んでください
+Pick another gender first|請先選擇其他性別|请先选择其他性别|다른 성별을 먼저 고르세요|先に別の性別を選んでください
+Pick another alignment first|請先選擇其他陣營|请先选择其他阵营|다른 성향을 먼저 고르세요|先に別の属性を選んでください
+Set role/race/&c filtering|設定職業／種族等篩選|设置职业/种族等筛选|직업/종족 등 필터 설정|職業／種族などの絞り込みを設定
+Reset role/race/&c filtering|重設職業／種族等篩選|重置职业/种族等筛选|직업/종족 등 필터 초기화|職業／種族などの絞り込みを解除
+role forces female|職業限定為女性|职业限定为女性|직업상 여성으로 고정|職業により女性に固定
+role forces male|職業限定為男性|职业限定为男性|직업상 남성으로 고정|職業により男性に固定
+role forces lawful|職業限定為守序|职业限定为守序|직업상 질서 성향으로 고정|職業により秩序に固定
+role forces neutral|職業限定為中立|职业限定为中立|직업상 중립 성향으로 고정|職業により中立に固定
+role forces chaotic|職業限定為混沌|职业限定为混沌|직업상 혼돈 성향으로 고정|職業により混沌に固定
+role forces human|職業限定為人類|职业限定为人类|직업상 인간으로 고정|職業により人間に固定
+race forces lawful|種族限定為守序|种族限定为守序|종족상 질서 성향으로 고정|種族により秩序に固定
+race forces neutral|種族限定為中立|种族限定为中立|종족상 중립 성향으로 고정|種族により中立に固定
+race forces chaotic|種族限定為混沌|种族限定为混沌|종족상 혼돈 성향으로 고정|種族により混沌に固定
+
+# --- the tutorial query ----------------------------------------------------
+Yes, do a tutorial|是，進行教學|是，进行教学|예, 튜토리얼을 합니다|はい、チュートリアルをプレイする
+No, just start play|否，直接開始遊戲|否，直接开始游戏|아니요, 바로 게임을 시작합니다|いいえ、すぐにプレイを始める
+Put "OPTIONS=!tutorial" in {1} to skip this query.|在 {1} 中加入「OPTIONS=!tutorial」即可略過此詢問。|在 {1} 中加入“OPTIONS=!tutorial”即可跳过此询问。|{1}에 "OPTIONS=!tutorial"을 넣으면 이 질문을 건너뜁니다.|{1} に「OPTIONS=!tutorial」と書くとこの質問を省略できます。
+
+# --- the help menu ('?') ---------------------------------------------------
+About NetHack (version information).|關於 NetHack（版本資訊）。|关于 NetHack（版本信息）。|NetHack 정보 (버전 정보).|NetHack について（バージョン情報）。
+Long description of the game and commands.|遊戲與指令的詳細說明。|游戏与命令的详细说明。|게임과 명령어에 대한 자세한 설명.|ゲームとコマンドの詳しい説明。
+List of game commands.|遊戲指令一覽。|游戏命令一览。|게임 명령어 목록.|ゲームコマンドの一覧。
+Concise history of NetHack.|NetHack 簡史。|NetHack 简史。|NetHack의 간략한 역사.|NetHack の簡単な歴史。
+Info on a character in the game display.|說明遊戲畫面上的字元。|说明游戏画面上的字符。|게임 화면에 보이는 문자에 대한 정보.|ゲーム画面上の文字の説明。
+Info on what a given key does.|說明某個按鍵的作用。|说明某个按键的作用。|특정 키의 기능에 대한 정보.|キーの働きの説明。
+List of game options.|遊戲選項一覽。|游戏选项一览。|게임 옵션 목록.|ゲームオプションの一覧。
+Longer explanation of game options.|遊戲選項的詳細說明。|游戏选项的详细说明。|게임 옵션에 대한 자세한 설명.|ゲームオプションの詳しい説明。
+Using the {1} command to set options.|使用 {1} 指令設定選項。|使用 {1} 命令设置选项。|{1} 명령으로 옵션을 설정하는 방법.|{1} コマンドでオプションを設定する方法。
+Full list of keyboard commands.|全部鍵盤指令一覽。|全部键盘命令一览。|전체 키보드 명령어 목록.|キーボードコマンドの全一覧。
+List of extended commands.|擴充指令一覽。|扩展命令一览。|확장 명령어 목록.|拡張コマンドの一覧。
+List menu control keys.|選單操作按鍵一覽。|菜单操作按键一览。|메뉴 조작 키 목록.|メニュー操作キーの一覧。
+Description of NetHack's command line.|NetHack 命令列的說明。|NetHack 命令行的说明。|NetHack 명령줄 설명.|NetHack のコマンドラインの説明。
+The NetHack license.|NetHack 授權條款。|NetHack 许可协议。|NetHack 라이선스.|NetHack のライセンス。
+Support information.|支援資訊。|支持信息。|지원 정보.|サポート情報。
+{1}-specific help and commands.|{1} 專屬的說明與指令。|{1} 专属的说明与命令。|{1} 전용 도움말과 명령어.|{1} 固有のヘルプとコマンド。
+List of wizard-mode commands.|巫師模式指令一覽。|巫师模式命令一览。|마법사 모드 명령어 목록.|ウィザードモードのコマンド一覧。
+Options compiled into this edition:|此版本編譯時加入的功能：|此版本编译时加入的功能：|이 판에 컴파일된 기능:|この版に組み込まれた機能：
+Supported windowing system:|支援的視窗系統：|支持的窗口系统：|지원하는 창 시스템:|対応ウィンドウシステム：
+Supported windowing systems:|支援的視窗系統：|支持的窗口系统：|지원하는 창 시스템:|対応ウィンドウシステム：
+Supported soundlib:|支援的音效程式庫：|支持的音效库：|지원하는 사운드 라이브러리:|対応サウンドライブラリ：
+Supported soundlibs:|支援的音效程式庫：|支持的音效库：|지원하는 사운드 라이브러리:|対応サウンドライブラリ：
+NetHack 5.0.* uses the 'Lua' interpreter to process some data:|NetHack 5.0.* 使用「Lua」直譯器處理部分資料：|NetHack 5.0.* 使用“Lua”解释器处理部分数据：|NetHack 5.0.*은(는) 일부 데이터 처리에 'Lua' 인터프리터를 사용합니다:|NetHack 5.0.* は一部のデータの処理に「Lua」インタプリタを使います：
+see the 'Contact' form on our website or email <devteam@nethack.org>.|請使用我們網站上的「聯絡」表單，或寄電子郵件至 <devteam@nethack.org>。|请使用我们网站上的“联系”表单，或发送电子邮件至 <devteam@nethack.org>。|웹사이트의 'Contact' 양식을 이용하거나 <devteam@nethack.org>로 이메일을 보내세요.|ウェブサイトの「Contact」フォームか、<devteam@nethack.org> へのメールでどうぞ。
+visit our website "https://www.nethack.org/".|請造訪我們的網站「https://www.nethack.org/」。|请访问我们的网站“https://www.nethack.org/”。|웹사이트 "https://www.nethack.org/"을(를) 방문하세요.|ウェブサイト「https://www.nethack.org/」をご覧ください。
+
+# --- look (':'), farlook (';') and what is ('/') ---------------------------
+There is a staircase up out of the dungeon here.|這裡有一道通往地城外的向上樓梯。|这里有一道通往地城外的向上楼梯。|여기에 던전 밖으로 나가는 올라가는 계단이 있다.|ここにはダンジョンの外へ出る上り階段がある。
+There is a staircase up here.|這裡有一道向上的樓梯。|这里有一道向上的楼梯。|여기에 올라가는 계단이 있다.|ここには上り階段がある。
+There is a staircase down here.|這裡有一道向下的樓梯。|这里有一道向下的楼梯。|여기에 내려가는 계단이 있다.|ここには下り階段がある。
+Tip: Farlooking or selecting a map location|提示：遠觀或選擇地圖位置|提示：远观或选择地图位置|팁: 멀리 보기 또는 지도 위치 고르기|ヒント：遠くを見る、または地図上の位置を選ぶ
+You are now in a "farlook" mode - the movement keys move the cursor,|你現在處於「遠觀」模式——移動鍵移動的是游標，|你现在处于“远观”模式——移动键移动的是光标，|지금은 '멀리 보기' 모드입니다. 이동 키는 캐릭터가 아니라|今は「遠見」モードです。移動キーで動くのはキャラクターではなく
+not your character. Game time does not advance. This mode is used|而不是你的角色。遊戲時間不會前進。此模式用來|而不是你的角色。游戏时间不会前进。此模式用来|커서를 움직입니다. 게임 시간은 흐르지 않습니다. 이 모드는|カーソルです。ゲーム内の時間は進みません。このモードは
+to look around the map, or to select a location on it.|環顧地圖，或在地圖上選擇位置。|环顾地图，或在地图上选择位置。|지도를 둘러보거나 지도 위의 위치를 고를 때 씁니다.|地図を見回したり、地図上の位置を選んだりするのに使います。
+When in this mode, you can press ESC to return to normal game mode,|在此模式下，按 ESC 可回到一般遊戲模式，|在此模式下，按 ESC 可回到一般游戏模式，|이 모드에서 ESC를 누르면 일반 게임 모드로 돌아가고,|このモードでは ESC で通常のゲームモードに戻り、
+and pressing ? will show the key help.|按 ? 會顯示按鍵說明。|按 ? 会显示按键说明。|?를 누르면 키 도움말이 나옵니다.|? でキーのヘルプを表示します。
+{1} a human or elf ({2:t} called {3})|{1} 人類或精靈（名叫 {3} 的{2}）|{1} 人类或精灵（名叫 {3} 的{2}）|{1} 인간 또는 엘프 ({3}(이)라는 이름의 {2})|{1} 人間またはエルフ（{3}という名の{2}）
+something on the map|地圖上的東西|地图上的东西|지도 위의 무언가|地図上のもの
+something you're carrying|你身上攜帶的東西|你身上携带的东西|당신이 가지고 있는 무언가|持っているもの
+something else (by symbol or name)|其他東西（依符號或名稱）|其他东西（按符号或名称）|그 밖의 것 (기호나 이름으로)|その他のもの（記号か名前で）
+nearby monsters|附近的怪物|附近的怪物|근처의 괴물|近くの怪物
+all monsters shown on map|地圖上顯示的所有怪物|地图上显示的所有怪物|지도에 보이는 모든 괴물|地図上に見えるすべての怪物
+nearby objects|附近的物品|附近的物品|근처의 물건|近くの物体
+all objects shown on map|地圖上顯示的所有物品|地图上显示的所有物品|지도에 보이는 모든 물건|地図上に見えるすべての物体
+nearby traps|附近的陷阱|附近的陷阱|근처의 함정|近くの罠
+all seen or remembered traps|所有看到或記得的陷阱|所有看到或记得的陷阱|보았거나 기억하는 모든 함정|見た、または覚えているすべての罠
+nearby engravings|附近的刻字|附近的刻字|근처의 새겨진 글|近くの彫り文字
+all seen or remembered engravings|所有看到或記得的刻字|所有看到或记得的刻字|보았거나 기억하는 모든 새겨진 글|見た、または覚えているすべての彫り文字
+Ask about '&' or '?' to get more info.|詢問「&」或「?」可取得更多資訊。|询问“&”或“?”可获得更多信息。|'&'나 '?'에 대해 물으면 더 많은 정보를 얻을 수 있습니다.|「&」か「?」について尋ねると詳しい情報が得られます。
+<esc> cancel current prompt or pending prefix.|<esc> 取消目前的提示或尚未完成的前綴。|<esc> 取消当前的提示或尚未完成的前缀。|<esc> 현재 질문이나 입력 중인 접두 키를 취소.|<esc> 今の入力要求か入力途中の前置キーを取り消す。
+
+# --- inventory -------------------------------------------------------------
+Coins|金幣|金币|금화|金貨
+Amulets|護身符|护身符|부적|魔除け
+Weapons|武器|武器|무기|武器
+Armor|防具|防具|방어구|防具
+Comestibles|食物|食物|음식|食料
+Scrolls|卷軸|卷轴|두루마리|巻物
+Spellbooks|魔法書|魔法书|마법서|魔法書
+Potions|藥水|药水|물약|薬
+Rings|戒指|戒指|반지|指輪
+Wands|魔杖|魔杖|지팡이|杖
+Tools|工具|工具|도구|道具
+Gems/Stones|寶石／石頭|宝石/石头|보석/돌|宝石／石
+Boulders/Statues|巨石／雕像|巨石/雕像|바위/조각상|大岩／彫像
+Chains|鎖鏈|锁链|사슬|鎖
+Venoms|毒液|毒液|독액|毒液
+{1} - {2:t}.|{1} - {2}。|{1} - {2}。|{1} - {2}.|{1} - {2}。
+
+# --- status line: "<name> the <rank>" for every role's rank titles ------
+{1} the Digger|挖掘者 {1}|挖掘者 {1}|발굴꾼 {1}|発掘者 {1}
+{1} the Field Worker|田野工作者 {1}|田野工作者 {1}|현장 연구원 {1}|野外調査員 {1}
+{1} the Investigator|調查員 {1}|调查员 {1}|조사관 {1}|調査員 {1}
+{1} the Exhumer|掘墓者 {1}|掘墓者 {1}|발굴자 {1}|発掘家 {1}
+{1} the Excavator|發掘者 {1}|发掘者 {1}|굴착자 {1}|掘削者 {1}
+{1} the Spelunker|洞穴探險者 {1}|洞穴探险者 {1}|동굴 탐험가 {1}|洞窟探検家 {1}
+{1} the Speleologist|洞穴學家 {1}|洞穴学家 {1}|동굴학자 {1}|洞窟学者 {1}
+{1} the Collector|收藏家 {1}|收藏家 {1}|수집가 {1}|収集家 {1}
+{1} the Curator|館長 {1}|馆长 {1}|큐레이터 {1}|学芸員 {1}
+{1} the Plunderer|掠奪者 {1}|掠夺者 {1}|약탈자 {1}|略奪者 {1}
+{1} the Plunderess|女掠奪者 {1}|女掠夺者 {1}|약탈자 {1}|略奪者 {1}
+{1} the Pillager|劫掠者 {1}|劫掠者 {1}|노략자 {1}|強奪者 {1}
+{1} the Bandit|山賊 {1}|山贼 {1}|산적 {1}|山賊 {1}
+{1} the Brigand|強盜 {1}|强盗 {1}|강도 {1}|野盗 {1}
+{1} the Raider|襲擊者 {1}|袭击者 {1}|습격자 {1}|襲撃者 {1}
+{1} the Reaver|劫掠者 {1}|劫掠者 {1}|약탈자 {1}|侵略者 {1}
+{1} the Slayer|殺戮者 {1}|杀戮者 {1}|학살자 {1}|殺戮者 {1}
+{1} the Chieftain|酋長 {1}|酋长 {1}|족장 {1}|族長 {1}
+{1} the Chieftainess|女酋長 {1}|女酋长 {1}|여족장 {1}|女族長 {1}
+{1} the Conqueror|征服者 {1}|征服者 {1}|정복자 {1}|征服者 {1}
+{1} the Conqueress|女征服者 {1}|女征服者 {1}|정복자 {1}|女征服者 {1}
+{1} the Troglodyte|穴居者 {1}|穴居者 {1}|혈거인 {1}|穴居者 {1}
+{1} the Aborigine|原住民 {1}|原住民 {1}|원주민 {1}|原住民 {1}
+{1} the Wanderer|流浪者 {1}|流浪者 {1}|방랑자 {1}|放浪者 {1}
+{1} the Vagrant|遊民 {1}|游民 {1}|부랑자 {1}|浮浪者 {1}
+{1} the Wayfarer|旅人 {1}|旅人 {1}|나그네 {1}|旅人 {1}
+{1} the Roamer|漫遊者 {1}|漫游者 {1}|떠돌이 {1}|漂泊者 {1}
+{1} the Nomad|遊牧者 {1}|游牧者 {1}|유목민 {1}|遊牧民 {1}
+{1} the Rover|徘徊者 {1}|徘徊者 {1}|유랑자 {1}|流浪者 {1}
+{1} the Pioneer|拓荒者 {1}|拓荒者 {1}|개척자 {1}|開拓者 {1}
+{1} the Rhizotomist|採藥人 {1}|采药人 {1}|약초꾼 {1}|薬草採り {1}
+{1} the Empiric|經驗醫師 {1}|经验医师 {1}|경험의 {1}|経験医 {1}
+{1} the Embalmer|防腐師 {1}|防腐师 {1}|방부처리사 {1}|防腐処理師 {1}
+{1} the Dresser|包紮員 {1}|包扎员 {1}|붕대사 {1}|包帯係 {1}
+{1} the Medicus ossium|接骨師 {1}|接骨师 {1}|접골사 {1}|接骨医 {1}
+{1} the Medica ossium|女接骨師 {1}|女接骨师 {1}|접골사 {1}|接骨医 {1}
+{1} the Herbalist|草藥師 {1}|草药师 {1}|약초학자 {1}|薬草師 {1}
+{1} the Magister|醫學士 {1}|医学士 {1}|마기스테르 {1}|医学士 {1}
+{1} the Magistra|女醫學士 {1}|女医学士 {1}|마기스트라 {1}|女医学士 {1}
+{1} the Physician|內科醫師 {1}|内科医师 {1}|내과의 {1}|内科医 {1}
+{1} the Chirurgeon|外科醫師 {1}|外科医师 {1}|외과의 {1}|外科医 {1}
+{1} the Gallant|見習騎士 {1}|见习骑士 {1}|기사 견습 {1}|若武者 {1}
+{1} the Esquire|侍衛 {1}|侍卫 {1}|종자 {1}|騎士見習い {1}
+{1} the Bachelor|下級騎士 {1}|下级骑士 {1}|하급 기사 {1}|下級騎士 {1}
+{1} the Sergeant|軍士 {1}|军士 {1}|하사관 {1}|軍曹 {1}
+{1} the Banneret|旗騎士 {1}|旗骑士 {1}|기수 기사 {1}|旗騎士 {1}
+{1} the Chevalier|騎士 {1}|骑士 {1}|슈발리에 {1}|シュヴァリエ {1}
+{1} the Chevaliere|女騎士 {1}|女骑士 {1}|슈발리에 {1}|女騎士 {1}
+{1} the Seignieur|領主 {1}|领主 {1}|영주 {1}|領主 {1}
+{1} the Dame|夫人 {1}|夫人 {1}|귀부인 {1}|貴婦人 {1}
+{1} the Paladin|聖騎士 {1}|圣骑士 {1}|성기사 {1}|聖騎士 {1}
+{1} the Candidate|候選者 {1}|候选者 {1}|후보자 {1}|志願者 {1}
+{1} the Novice|見習生 {1}|见习生 {1}|수련생 {1}|修練者 {1}
+{1} the Initiate|入門者 {1}|入门者 {1}|입문자 {1}|入門者 {1}
+{1} the Student of Stones|石之學徒 {1}|石之学徒 {1}|돌의 수련생 {1}|石の門下生 {1}
+{1} the Student of Waters|水之學徒 {1}|水之学徒 {1}|물의 수련생 {1}|水の門下生 {1}
+{1} the Student of Metals|金之學徒 {1}|金之学徒 {1}|금속의 수련생 {1}|金の門下生 {1}
+{1} the Student of Winds|風之學徒 {1}|风之学徒 {1}|바람의 수련생 {1}|風の門下生 {1}
+{1} the Student of Fire|火之學徒 {1}|火之学徒 {1}|불의 수련생 {1}|火の門下生 {1}
+{1} the Master|大師 {1}|大师 {1}|마스터 {1}|師範 {1}
+{1} the Aspirant|志願者 {1}|志愿者 {1}|지원자 {1}|求道者 {1}
+{1} the Acolyte|侍僧 {1}|侍僧 {1}|시종 {1}|侍祭 {1}
+{1} the Adept|行者 {1}|行者 {1}|숙련자 {1}|達人 {1}
+{1} the Curate|副牧師 {1}|副牧师 {1}|보좌 신부 {1}|助任司祭 {1}
+{1} the Canon|司鐸 {1}|司铎 {1}|참사 {1}|司教座聖堂参事 {1}
+{1} the Canoness|女司鐸 {1}|女司铎 {1}|참사 {1}|女性参事 {1}
+{1} the Lama|喇嘛 {1}|喇嘛 {1}|라마 {1}|ラマ僧 {1}
+{1} the Patriarch|宗主教 {1}|宗主教 {1}|총대주교 {1}|総主教 {1}
+{1} the Matriarch|女宗主教 {1}|女宗主教 {1}|여총대주교 {1}|女総主教 {1}
+{1} the High Priest|大祭司 {1}|大祭司 {1}|대사제 {1}|大司祭 {1}
+{1} the High Priestess|女大祭司 {1}|女大祭司 {1}|여대사제 {1}|女大司祭 {1}
+{1} the Footpad|攔路賊 {1}|拦路贼 {1}|노상강도 {1}|追い剥ぎ {1}
+{1} the Cutpurse|扒手 {1}|扒手 {1}|소매치기 {1}|すり {1}
+{1} the Pilferer|小偷 {1}|小偷 {1}|좀도둑 {1}|こそ泥 {1}
+{1} the Robber|搶劫犯 {1}|抢劫犯 {1}|강도 {1}|強盗 {1}
+{1} the Burglar|竊賊 {1}|窃贼 {1}|빈집털이 {1}|夜盗 {1}
+{1} the Filcher|順手牽羊者 {1}|顺手牵羊者 {1}|날치기 {1}|ひったくり {1}
+{1} the Magsman|騙子 {1}|骗子 {1}|사기꾼 {1}|詐欺師 {1}
+{1} the Magswoman|女騙子 {1}|女骗子 {1}|사기꾼 {1}|女詐欺師 {1}
+{1} the Thief|大盜 {1}|大盗 {1}|대도 {1}|大泥棒 {1}
+{1} the Edhel|艾西爾 {1}|艾西尔 {1}|에델 {1}|エゼル {1}
+{1} the Elleth|艾蕾絲 {1}|艾蕾丝 {1}|엘레스 {1}|エレス {1}
+{1} the Ohtar|歐塔 {1}|欧塔 {1}|오타르 {1}|オタール {1}
+{1} the Ohtie|歐蒂 {1}|欧蒂 {1}|오티에 {1}|オティエ {1}
+{1} the Kano|卡諾 {1}|卡诺 {1}|카노 {1}|カノ {1}
+{1} the Kanie|卡妮 {1}|卡妮 {1}|카니에 {1}|カニエ {1}
+{1} the Arandur|阿蘭杜爾 {1}|阿兰杜尔 {1}|아란두르 {1}|アランドゥア {1}
+{1} the Aranduriel|阿蘭杜瑞爾 {1}|阿兰杜瑞尔 {1}|아란두리엘 {1}|アランドゥリエル {1}
+{1} the Hir|希爾 {1}|希尔 {1}|히르 {1}|ヒア {1}
+{1} the Hiril|希瑞爾 {1}|希瑞尔 {1}|히릴 {1}|ヒリル {1}
+{1} the Aredhel|雅瑞希爾 {1}|雅瑞希尔 {1}|아레델 {1}|アレゼル {1}
+{1} the Arwen|亞玟 {1}|亚玟 {1}|아르웬 {1}|アルウェン {1}
+{1} the Ernil|艾爾尼爾 {1}|艾尔尼尔 {1}|에르닐 {1}|エルニル {1}
+{1} the Elentariel|艾倫塔瑞爾 {1}|艾伦塔瑞尔 {1}|엘렌타리엘 {1}|エレンタリエル {1}
+{1} the Elentar|艾倫塔 {1}|艾伦塔 {1}|엘렌타르 {1}|エレンタール {1}
+{1} the Elentari|艾倫塔麗 {1}|艾伦塔丽 {1}|엘렌타리 {1}|エレンターリ {1}
+{1} the Tenderfoot|新手 {1}|新手 {1}|풋내기 {1}|新米 {1}
+{1} the Lookout|哨兵 {1}|哨兵 {1}|감시병 {1}|見張り {1}
+{1} the Trailblazer|開路者 {1}|开路者 {1}|길잡이 {1}|先導者 {1}
+{1} the Reconnoiterer|偵察者 {1}|侦察者 {1}|정찰병 {1}|偵察兵 {1}
+{1} the Reconnoiteress|女偵察者 {1}|女侦察者 {1}|정찰병 {1}|女偵察兵 {1}
+{1} the Scout|斥候 {1}|斥候 {1}|척후병 {1}|斥候 {1}
+{1} the Arbalester|弩手 {1}|弩手 {1}|석궁병 {1}|弩兵 {1}
+{1} the Archer|弓箭手 {1}|弓箭手 {1}|궁수 {1}|射手 {1}
+{1} the Sharpshooter|神射手 {1}|神射手 {1}|명사수 {1}|狙撃手 {1}
+{1} the Marksman|射手 {1}|射手 {1}|사수 {1}|名射手 {1}
+{1} the Markswoman|女射手 {1}|女射手 {1}|사수 {1}|女名射手 {1}
+{1} the Hatamoto|旗本 {1}|旗本 {1}|하타모토 {1}|旗本 {1}
+{1} the Ronin|浪人 {1}|浪人 {1}|낭인 {1}|浪人 {1}
+{1} the Ninja|忍者 {1}|忍者 {1}|닌자 {1}|忍者 {1}
+{1} the Kunoichi|女忍者 {1}|女忍者 {1}|구노이치 {1}|くノ一 {1}
+{1} the Joshu|城主 {1}|城主 {1}|조슈 {1}|城主 {1}
+{1} the Ryoshu|領主 {1}|领主 {1}|료슈 {1}|領主 {1}
+{1} the Kokushu|國主 {1}|国主 {1}|고쿠슈 {1}|国主 {1}
+{1} the Daimyo|大名 {1}|大名 {1}|다이묘 {1}|大名 {1}
+{1} the Kuge|公家 {1}|公家 {1}|구게 {1}|公家 {1}
+{1} the Shogun|將軍 {1}|将军 {1}|쇼군 {1}|将軍 {1}
+{1} the Rambler|漫步者 {1}|漫步者 {1}|산책자 {1}|散策者 {1}
+{1} the Sightseer|觀光者 {1}|观光者 {1}|관광객 {1}|観光客 {1}
+{1} the Excursionist|遠足者 {1}|远足者 {1}|소풍객 {1}|遠足者 {1}
+{1} the Peregrinator|遊歷者 {1}|游历者 {1}|순례자 {1}|遍歴者 {1}
+{1} the Peregrinatrix|女遊歷者 {1}|女游历者 {1}|순례자 {1}|女遍歴者 {1}
+{1} the Traveler|旅行者 {1}|旅行者 {1}|여행자 {1}|旅行者 {1}
+{1} the Journeyer|行旅者 {1}|行旅者 {1}|여행가 {1}|旅路の者 {1}
+{1} the Voyager|航行者 {1}|航行者 {1}|항해자 {1}|航海者 {1}
+{1} the Explorer|探險家 {1}|探险家 {1}|탐험가 {1}|探検家 {1}
+{1} the Adventurer|冒險家 {1}|冒险家 {1}|모험가 {1}|冒険者 {1}
+{1} the Stripling|毛頭小子 {1}|毛头小子 {1}|애송이 {1}|若輩 {1}
+{1} the Skirmisher|散兵 {1}|散兵 {1}|척후병 {1}|散兵 {1}
+{1} the Fighter|鬥士 {1}|斗士 {1}|투사 {1}|闘士 {1}
+{1} the Man-at-arms|重裝兵 {1}|重装兵 {1}|중무장병 {1}|重装兵 {1}
+{1} the Woman-at-arms|女重裝兵 {1}|女重装兵 {1}|중무장병 {1}|女重装兵 {1}
+{1} the Warrior|戰士 {1}|战士 {1}|전사 {1}|戦士 {1}
+{1} the Swashbuckler|劍客 {1}|剑客 {1}|검객 {1}|剣客 {1}
+{1} the Hero|英雄 {1}|英雄 {1}|영웅 {1}|英雄 {1}
+{1} the Heroine|女英雄 {1}|女英雄 {1}|여걸 {1}|女傑 {1}
+{1} the Champion|勇者 {1}|勇者 {1}|챔피언 {1}|勇者 {1}
+{1} the Lord|領主 {1}|领主 {1}|군주 {1}|君主 {1}
+{1} the Lady|女領主 {1}|女领主 {1}|여군주 {1}|女君主 {1}
+{1} the Evoker|喚術師 {1}|唤术师 {1}|환술사 {1}|喚起術師 {1}
+{1} the Conjurer|咒法師 {1}|咒法师 {1}|소환술사 {1}|召喚術師 {1}
+{1} the Thaumaturge|奇術師 {1}|奇术师 {1}|기적술사 {1}|奇跡術師 {1}
+{1} the Magician|魔術師 {1}|魔术师 {1}|마술사 {1}|魔術師 {1}
+{1} the Enchanter|附魔師 {1}|附魔师 {1}|마법부여사 {1}|付呪師 {1}
+{1} the Enchantress|女附魔師 {1}|女附魔师 {1}|마법부여사 {1}|女付呪師 {1}
+{1} the Sorcerer|術士 {1}|术士 {1}|소서러 {1}|魔術士 {1}
+{1} the Sorceress|女術士 {1}|女术士 {1}|소서리스 {1}|女魔術士 {1}
+{1} the Necromancer|死靈法師 {1}|死灵法师 {1}|강령술사 {1}|死霊術師 {1}
+{1} the Mage|法師 {1}|法师 {1}|메이지 {1}|魔導師 {1}
+
+# --- quest synopsis after the intro, for every god ------------------------
+[Quetzalcoatl has chosen you to recover the Amulet of Yendor for Him.]|[魁札爾科亞特爾選中了你，要你為祂奪回彥多護身符。]|[魁札尔科亚特尔选中了你，要你为祂夺回彦多护身符。]|[케찰코아틀께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ケツァルコアトルはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Camaxtli has chosen you to recover the Amulet of Yendor for Him.]|[卡馬希特利選中了你，要你為祂奪回彥多護身符。]|[卡马希特利选中了你，要你为祂夺回彦多护身符。]|[카막스틀리께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[カマシュトリはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Huhetotl has chosen you to recover the Amulet of Yendor for Him.]|[胡赫托特爾選中了你，要你為祂奪回彥多護身符。]|[胡赫托特尔选中了你，要你为祂夺回彦多护身符。]|[후헤토틀께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[フフェトトルはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Mitra has chosen you to recover the Amulet of Yendor for Him.]|[密特拉選中了你，要你為祂奪回彥多護身符。]|[密特拉选中了你，要你为祂夺回彦多护身符。]|[미트라께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ミトラはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Crom has chosen you to recover the Amulet of Yendor for Him.]|[克羅姆選中了你，要你為祂奪回彥多護身符。]|[克罗姆选中了你，要你为祂夺回彦多护身符。]|[크롬께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[クロムはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Set has chosen you to recover the Amulet of Yendor for Him.]|[賽特選中了你，要你為祂奪回彥多護身符。]|[赛特选中了你，要你为祂夺回彦多护身符。]|[세트께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[セトはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Anu has chosen you to recover the Amulet of Yendor for Him.]|[安努選中了你，要你為祂奪回彥多護身符。]|[安努选中了你，要你为祂夺回彦多护身符。]|[아누께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[アヌはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Ishtar has chosen you to recover the Amulet of Yendor for Her.]|[伊什塔爾選中了你，要你為她奪回彥多護身符。]|[伊什塔尔选中了你，要你为她夺回彦多护身符。]|[이슈타르께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[イシュタルはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Anshar has chosen you to recover the Amulet of Yendor for Him.]|[安沙爾選中了你，要你為祂奪回彥多護身符。]|[安沙尔选中了你，要你为祂夺回彦多护身符。]|[안샤르께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[アンシャルはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Athena has chosen you to recover the Amulet of Yendor for Her.]|[雅典娜選中了你，要你為她奪回彥多護身符。]|[雅典娜选中了你，要你为她夺回彦多护身符。]|[아테나께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[アテナはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Hermes has chosen you to recover the Amulet of Yendor for Him.]|[荷米斯選中了你，要你為祂奪回彥多護身符。]|[赫尔墨斯选中了你，要你为祂夺回彦多护身符。]|[헤르메스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ヘルメスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Poseidon has chosen you to recover the Amulet of Yendor for Him.]|[波賽頓選中了你，要你為祂奪回彥多護身符。]|[波塞冬选中了你，要你为祂夺回彦多护身符。]|[포세이돈께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ポセイドンはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Lugh has chosen you to recover the Amulet of Yendor for Him.]|[盧訶選中了你，要你為祂奪回彥多護身符。]|[卢赫选中了你，要你为祂夺回彦多护身符。]|[루그께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ルーはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Brigit has chosen you to recover the Amulet of Yendor for Her.]|[布麗姬選中了你，要你為她奪回彥多護身符。]|[布丽姬选中了你，要你为她夺回彦多护身符。]|[브리짓께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ブリギッドはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Manannan Mac Lir has chosen you to recover the Amulet of Yendor for Him.]|[馬納南·麥克李爾選中了你，要你為祂奪回彥多護身符。]|[马纳南·麦克李尔选中了你，要你为祂夺回彦多护身符。]|[마나난 막 리르께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[マナナン・マクリルはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Shan Lai Ching has chosen you to recover the Amulet of Yendor for Him.]|[山來經選中了你，要你為祂奪回彥多護身符。]|[山来经选中了你，要你为祂夺回彦多护身符。]|[산 라이 칭께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[シャン・ライ・チンはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Chih Sung-tzu has chosen you to recover the Amulet of Yendor for Him.]|[赤松子選中了你，要你為祂奪回彥多護身符。]|[赤松子选中了你，要你为祂夺回彦多护身符。]|[적송자께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[赤松子はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Huan Ti has chosen you to recover the Amulet of Yendor for Him.]|[黃帝選中了你，要你為祂奪回彥多護身符。]|[黄帝选中了你，要你为祂夺回彦多护身符。]|[황제께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[黄帝はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Issek has chosen you to recover the Amulet of Yendor for Him.]|[伊塞克選中了你，要你為祂奪回彥多護身符。]|[伊塞克选中了你，要你为祂夺回彦多护身符。]|[이섹께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[イセクはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Mog has chosen you to recover the Amulet of Yendor for Him.]|[莫格選中了你，要你為祂奪回彥多護身符。]|[莫格选中了你，要你为祂夺回彦多护身符。]|[모그께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[モグはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Kos has chosen you to recover the Amulet of Yendor for Him.]|[科斯選中了你，要你為祂奪回彥多護身符。]|[科斯选中了你，要你为祂夺回彦多护身符。]|[코스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[コスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Mercury has chosen you to recover the Amulet of Yendor for Him.]|[墨丘利選中了你，要你為祂奪回彥多護身符。]|[墨丘利选中了你，要你为祂夺回彦多护身符。]|[메르쿠리우스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[メルクリウスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Venus has chosen you to recover the Amulet of Yendor for Her.]|[維納斯選中了你，要你為她奪回彥多護身符。]|[维纳斯选中了你，要你为她夺回彦多护身符。]|[비너스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ヴィーナスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Mars has chosen you to recover the Amulet of Yendor for Him.]|[瑪爾斯選中了你，要你為祂奪回彥多護身符。]|[玛尔斯选中了你，要你为祂夺回彦多护身符。]|[마르스께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[マルスはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Amaterasu Omikami has chosen you to recover the Amulet of Yendor for Her.]|[天照大御神選中了你，要你為她奪回彥多護身符。]|[天照大御神选中了你，要你为她夺回彦多护身符。]|[아마테라스 오미카미께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[天照大御神はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Raijin has chosen you to recover the Amulet of Yendor for Him.]|[雷神選中了你，要你為祂奪回彥多護身符。]|[雷神选中了你，要你为祂夺回彦多护身符。]|[라이진께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[雷神はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Susanowo has chosen you to recover the Amulet of Yendor for Him.]|[須佐之男選中了你，要你為祂奪回彥多護身符。]|[须佐之男选中了你，要你为祂夺回彦多护身符。]|[스사노오께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[須佐之男はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Blind Io has chosen you to recover the Amulet of Yendor for Him.]|[盲眼伊奧選中了你，要你為祂奪回彥多護身符。]|[盲眼伊奥选中了你，要你为祂夺回彦多护身符。]|[눈먼 이오께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[盲目のイオはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[The Lady has chosen you to recover the Amulet of Yendor for Her.]|[女士選中了你，要你為她奪回彥多護身符。]|[女士选中了你，要你为她夺回彦多护身符。]|[숙녀께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[淑女はイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Offler has chosen you to recover the Amulet of Yendor for Him.]|[奧夫勒選中了你，要你為祂奪回彥多護身符。]|[奥夫勒选中了你，要你为祂夺回彦多护身符。]|[오플러께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[オフラーはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Tyr has chosen you to recover the Amulet of Yendor for Him.]|[提爾選中了你，要你為祂奪回彥多護身符。]|[提尔选中了你，要你为祂夺回彦多护身符。]|[티르께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[テュールはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Odin has chosen you to recover the Amulet of Yendor for Him.]|[奧丁選中了你，要你為祂奪回彥多護身符。]|[奥丁选中了你，要你为祂夺回彦多护身符。]|[오딘께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[オーディンはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Loki has chosen you to recover the Amulet of Yendor for Him.]|[洛基選中了你，要你為祂奪回彥多護身符。]|[洛基选中了你，要你为祂夺回彦多护身符。]|[로키께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[ロキはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Ptah has chosen you to recover the Amulet of Yendor for Him.]|[普塔選中了你，要你為祂奪回彥多護身符。]|[普塔选中了你，要你为祂夺回彦多护身符。]|[프타께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[プタハはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Thoth has chosen you to recover the Amulet of Yendor for Him.]|[托特選中了你，要你為祂奪回彥多護身符。]|[托特选中了你，要你为祂夺回彦多护身符。]|[토트께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[トートはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+[Anhur has chosen you to recover the Amulet of Yendor for Him.]|[安胡爾選中了你，要你為祂奪回彥多護身符。]|[安胡尔选中了你，要你为祂夺回彦多护身符。]|[안후르께서 옌더의 부적을 되찾아 올 자로 당신을 택하셨다.]|[アンフルはイェンダーの魔除けを取り戻す者としてあなたを選んだ。]
+
+# --- option help ('?' -> List of game options) -----------------------------
+# The intro and the closing notes are one paragraph each, matched whole.
+NetHack Options Help:|NetHack 選項說明：|NetHack 选项说明：|NetHack 옵션 도움말:|NetHack オプションのヘルプ：
+Set options as OPTIONS=<options> in {1} or use `NETHACKOPTIONS="<options>"' in your environment (<options> is a list of options separated by commas) or press "O" while playing and use the menu.|在 {1} 中以 OPTIONS=<選項> 設定選項，或在環境變數中使用 `NETHACKOPTIONS="<選項>"'（<選項> 是以逗號分隔的選項清單），或在遊戲中按「O」使用選單。|在 {1} 中以 OPTIONS=<选项> 设置选项，或在环境变量中使用 `NETHACKOPTIONS="<选项>"'（<选项> 是以逗号分隔的选项列表），或在游戏中按“O”使用菜单。|{1}에 OPTIONS=<옵션> 형식으로 옵션을 설정하거나, 환경 변수에 `NETHACKOPTIONS="<옵션>"'을 쓰거나 (<옵션>은 쉼표로 구분한 옵션 목록), 게임 중에 "O"를 눌러 메뉴를 쓰세요.|{1} に OPTIONS=<オプション> と書いて設定するか、環境変数で `NETHACKOPTIONS="<オプション>"' を使うか（<オプション> はカンマ区切りのオプションの並び）、プレイ中に「O」を押してメニューを使ってください。
+Boolean options (which can be negated by prefixing them with '!' or "no"):|布林選項（在前面加上「!」或「no」即可取消）：|布尔选项（在前面加上“!”或“no”即可取消）：|불린 옵션 (앞에 '!'나 "no"를 붙이면 끌 수 있음):|真偽オプション（前に「!」か「no」を付けると打ち消せます）：
+Some of the options can only be set before the game is started; those items will not be selectable in the 'O' command's menu. Some options are stored in a game's save file, and will keep saved values when restoring that game even if you have updated your config- uration file to change them. Such changes will matter for new games. The "other settings" can be set with 'O', but when set within the configuration file they use their own directives rather than OPTIONS. See NetHack's "Guidebook" for details.|有些選項只能在遊戲開始前設定；這些項目在「O」指令的選單中無法選取。有些選項會存在遊戲的存檔中，即使你已修改設定檔，讀取該存檔時仍會保留存檔時的值；這類修改只對新遊戲有效。「其他設定」可以用「O」設定，但在設定檔中設定時，它們使用各自的指令，而不是 OPTIONS。詳情請見 NetHack 的「Guidebook」。|有些选项只能在游戏开始前设置；这些项目在“O”命令的菜单中无法选取。有些选项会保存在游戏的存档中，即使你已修改配置文件，读取该存档时仍会保留存档时的值；这类修改只对新游戏有效。“其他设置”可以用“O”设置，但在配置文件中设置时，它们使用各自的指令，而不是 OPTIONS。详情请见 NetHack 的“Guidebook”。|일부 옵션은 게임을 시작하기 전에만 설정할 수 있으며, 그런 항목은 'O' 명령의 메뉴에서 고를 수 없습니다. 일부 옵션은 게임의 저장 파일에 기록되므로, 설정 파일을 바꾸었더라도 그 게임을 불러오면 저장된 값이 유지됩니다. 그런 변경은 새 게임에 적용됩니다. "기타 설정"은 'O'로 설정할 수 있지만, 설정 파일에서는 OPTIONS 대신 각자의 지시어를 씁니다. 자세한 내용은 NetHack의 "Guidebook"을 보세요.|一部のオプションはゲーム開始前にしか設定できず、それらの項目は「O」コマンドのメニューでは選べません。一部のオプションはゲームのセーブファイルに保存されるため、設定ファイルを変更しても、そのゲームを再開すると保存時の値が使われます。そうした変更は新しいゲームから反映されます。「その他の設定」は「O」で設定できますが、設定ファイルでは OPTIONS ではなくそれぞれ専用の指示を使います。詳しくは NetHack の「Guidebook」を参照してください。
+autocompletions|自動補全|自动补全|자동 완성|自動補完
+autopickup exceptions|自動拾取例外|自动拾取例外|자동 줍기 예외|自動拾得の例外
+bind keys|按鍵綁定|按键绑定|키 지정|キー割り当て
+menu colors|選單顏色|菜单颜色|메뉴 색상|メニューの色
+message types|訊息類型|消息类型|메시지 종류|メッセージの種類
+status condition fields|狀態條件欄位|状态条件栏位|상태 조건 항목|状態異常の欄
+status highlight rules|狀態醒目規則|状态醒目规则|상태 강조 규칙|ステータス強調の規則
+`windowtype' - windowing system to use (should be specified first),|`windowtype' - 要使用的視窗系統（應最先指定），|`windowtype' - 要使用的窗口系统（应最先指定），|`windowtype' - 사용할 창 시스템 (맨 먼저 지정해야 함),|`windowtype' - 使うウィンドウシステム（最初に指定すること）、
+`playmode' - normal play, non-scoring explore mode, or debug mode,|`playmode' - 一般遊戲、不計分的探索模式或除錯模式，|`playmode' - 一般游戏、不计分的探索模式或调试模式，|`playmode' - 일반 플레이, 점수 없는 탐험 모드, 디버그 모드 중 하나,|`playmode' - 通常プレイ、スコアなしの探索モード、デバッグモードのいずれか、
+`name' - your character's name (e.g., name:Merlin-W),|`name' - 你的角色名稱（例如 name:Merlin-W），|`name' - 你的角色名称（例如 name:Merlin-W），|`name' - 캐릭터 이름 (예: name:Merlin-W),|`name' - キャラクターの名前（例：name:Merlin-W）、
+`role' - your starting role (e.g., Barbarian, Valkyrie),|`role' - 起始職業（例如 Barbarian、Valkyrie），|`role' - 起始职业（例如 Barbarian、Valkyrie），|`role' - 시작 직업 (예: Barbarian, Valkyrie),|`role' - 開始時の職業（例：Barbarian、Valkyrie）、
+`race' - your starting race (e.g., Human, Elf),|`race' - 起始種族（例如 Human、Elf），|`race' - 起始种族（例如 Human、Elf），|`race' - 시작 종족 (예: Human, Elf),|`race' - 開始時の種族（例：Human、Elf）、
+`gender' - your starting gender (male or female),|`gender' - 起始性別（male 或 female），|`gender' - 起始性别（male 或 female），|`gender' - 시작 성별 (male 또는 female),|`gender' - 開始時の性別（male か female）、
+`alignment' - your starting alignment (lawful, neutral, or chaotic),|`alignment' - 起始陣營（lawful、neutral 或 chaotic），|`alignment' - 起始阵营（lawful、neutral 或 chaotic），|`alignment' - 시작 성향 (lawful, neutral, chaotic 중 하나),|`alignment' - 開始時の属性（lawful、neutral、chaotic のいずれか）、
+`altkeyhandling' - (not applicable),|`altkeyhandling' - （不適用），|`altkeyhandling' - （不适用），|`altkeyhandling' - (해당 없음),|`altkeyhandling' - （該当なし）、
+`autounlock' - action to take when encountering locked door or chest,|`autounlock' - 遇到上鎖的門或箱子時要採取的動作，|`autounlock' - 遇到上锁的门或箱子时要采取的动作，|`autounlock' - 잠긴 문이나 상자를 만났을 때 할 행동,|`autounlock' - 鍵のかかった扉や箱に出会ったときの行動、
+`boulder' - deprecated (use S_boulder in sym file instead),|`boulder' - 已淘汰（請改在 sym 檔中使用 S_boulder），|`boulder' - 已弃用（请改在 sym 文件中使用 S_boulder），|`boulder' - 더 이상 쓰지 않음 (대신 sym 파일에서 S_boulder 사용),|`boulder' - 廃止（代わりに sym ファイルで S_boulder を使う）、
+`catname' - name of your starting pet if it is a kitten,|`catname' - 起始寵物為小貓時的名字，|`catname' - 起始宠物为小猫时的名字，|`catname' - 시작 애완동물이 새끼 고양이일 때의 이름,|`catname' - 最初のペットが子猫のときの名前、
+`DECgraphics' - load DECGraphics display symbols into symset,|`DECgraphics' - 將 DECGraphics 顯示符號載入 symset，|`DECgraphics' - 将 DECGraphics 显示符号载入 symset，|`DECgraphics' - DECGraphics 표시 기호를 symset으로 불러옴,|`DECgraphics' - DECGraphics の表示記号を symset に読み込む、
+`disclose' - the kinds of information to disclose at end of game,|`disclose' - 遊戲結束時要揭露的資訊種類，|`disclose' - 游戏结束时要揭示的信息种类，|`disclose' - 게임이 끝날 때 공개할 정보의 종류,|`disclose' - ゲーム終了時に明かす情報の種類、
+`dogname' - name of your starting pet if it is a little dog,|`dogname' - 起始寵物為小狗時的名字，|`dogname' - 起始宠物为小狗时的名字，|`dogname' - 시작 애완동물이 작은 개일 때의 이름,|`dogname' - 最初のペットが子犬のときの名前、
+`dungeon' - list of symbols to use in drawing the dungeon map,|`dungeon' - 繪製地城地圖時使用的符號清單，|`dungeon' - 绘制地城地图时使用的符号列表，|`dungeon' - 던전 지도를 그릴 때 쓸 기호 목록,|`dungeon' - ダンジョンの地図を描くときの記号の並び、
+`effects' - list of symbols to use in drawing special effects,|`effects' - 繪製特殊效果時使用的符號清單，|`effects' - 绘制特殊效果时使用的符号列表，|`effects' - 특수 효과를 그릴 때 쓸 기호 목록,|`effects' - 特殊効果を描くときの記号の並び、
+`fruit' - name of a fruit you enjoy eating,|`fruit' - 你喜歡吃的水果名稱，|`fruit' - 你喜欢吃的水果名称，|`fruit' - 즐겨 먹는 과일의 이름,|`fruit' - 好きな果物の名前、
+`glyph' - set representation of a glyph to a unicode value and color,|`glyph' - 將某個圖形的顯示設為 Unicode 字元與顏色，|`glyph' - 将某个图形的显示设为 Unicode 字符与颜色，|`glyph' - 글리프의 표시를 유니코드 값과 색으로 설정,|`glyph' - グリフの表示を Unicode の値と色に設定する、
+`hilite_status' - a status highlighting rule (can occur multiple times),|`hilite_status' - 一條狀態醒目規則（可出現多次），|`hilite_status' - 一条状态醒目规则（可出现多次），|`hilite_status' - 상태 강조 규칙 (여러 번 쓸 수 있음),|`hilite_status' - ステータス強調の規則（複数回指定可）、
+`horsename' - name of your starting pet if it is a pony,|`horsename' - 起始寵物為小馬時的名字，|`horsename' - 起始宠物为小马时的名字，|`horsename' - 시작 애완동물이 조랑말일 때의 이름,|`horsename' - 最初のペットが子馬のときの名前、
+`IBMgraphics' - load IBMGraphics display symbols into symset,|`IBMgraphics' - 將 IBMGraphics 顯示符號載入 symset，|`IBMgraphics' - 将 IBMGraphics 显示符号载入 symset，|`IBMgraphics' - IBMGraphics 표시 기호를 symset으로 불러옴,|`IBMgraphics' - IBMGraphics の表示記号を symset に読み込む、
+`menu_deselect_all' - deselect all items in a menu,|`menu_deselect_all' - 取消選取選單中的所有項目，|`menu_deselect_all' - 取消选取菜单中的所有项目，|`menu_deselect_all' - 메뉴의 모든 항목 선택 해제,|`menu_deselect_all' - メニューの全項目の選択を解除、
+`menu_deselect_page' - deselect all items on this page of a menu,|`menu_deselect_page' - 取消選取選單本頁的所有項目，|`menu_deselect_page' - 取消选取菜单本页的所有项目，|`menu_deselect_page' - 메뉴 이 페이지의 모든 항목 선택 해제,|`menu_deselect_page' - メニューのこのページの全項目の選択を解除、
+`menu_first_page' - jump to the first page in a menu,|`menu_first_page' - 跳到選單的第一頁，|`menu_first_page' - 跳到菜单的第一页，|`menu_first_page' - 메뉴의 첫 페이지로 이동,|`menu_first_page' - メニューの最初のページへ移る、
+`menu_headings' - display style for menu headings,|`menu_headings' - 選單標題的顯示樣式，|`menu_headings' - 菜单标题的显示样式，|`menu_headings' - 메뉴 제목의 표시 방식,|`menu_headings' - メニュー見出しの表示スタイル、
+`menu_invert_all' - invert all items in a menu,|`menu_invert_all' - 反轉選單中所有項目的選取，|`menu_invert_all' - 反转菜单中所有项目的选取，|`menu_invert_all' - 메뉴의 모든 항목 선택 반전,|`menu_invert_all' - メニューの全項目の選択を反転、
+`menu_invert_page' - invert all items on this page of a menu,|`menu_invert_page' - 反轉選單本頁所有項目的選取，|`menu_invert_page' - 反转菜单本页所有项目的选取，|`menu_invert_page' - 메뉴 이 페이지의 모든 항목 선택 반전,|`menu_invert_page' - メニューのこのページの全項目の選択を反転、
+`menu_last_page' - jump to the last page in a menu,|`menu_last_page' - 跳到選單的最後一頁，|`menu_last_page' - 跳到菜单的最后一页，|`menu_last_page' - 메뉴의 마지막 페이지로 이동,|`menu_last_page' - メニューの最後のページへ移る、
+`menu_next_page' - go to the next menu page,|`menu_next_page' - 前往選單的下一頁，|`menu_next_page' - 前往菜单的下一页，|`menu_next_page' - 메뉴의 다음 페이지로 이동,|`menu_next_page' - メニューの次のページへ、
+`menu_objsyms' - show object symbols in menus,|`menu_objsyms' - 在選單中顯示物品符號，|`menu_objsyms' - 在菜单中显示物品符号，|`menu_objsyms' - 메뉴에 물건 기호 표시,|`menu_objsyms' - メニューに物体の記号を表示する、
+`menu_previous_page' - go to the previous menu page,|`menu_previous_page' - 前往選單的上一頁，|`menu_previous_page' - 前往菜单的上一页，|`menu_previous_page' - 메뉴의 이전 페이지로 이동,|`menu_previous_page' - メニューの前のページへ、
+`menu_search' - search for a menu item,|`menu_search' - 搜尋選單項目，|`menu_search' - 搜索菜单项目，|`menu_search' - 메뉴 항목 검색,|`menu_search' - メニュー項目を検索する、
+`menu_select_all' - select all items in a menu,|`menu_select_all' - 選取選單中的所有項目，|`menu_select_all' - 选取菜单中的所有项目，|`menu_select_all' - 메뉴의 모든 항목 선택,|`menu_select_all' - メニューの全項目を選択、
+`menu_select_page' - select all items on this page of a menu,|`menu_select_page' - 選取選單本頁的所有項目，|`menu_select_page' - 选取菜单本页的所有项目，|`menu_select_page' - 메뉴 이 페이지의 모든 항목 선택,|`menu_select_page' - メニューのこのページの全項目を選択、
+`menu_shift_left' - pan current menu page left,|`menu_shift_left' - 將目前選單頁面向左捲動，|`menu_shift_left' - 将当前菜单页面向左滚动，|`menu_shift_left' - 현재 메뉴 페이지를 왼쪽으로 이동,|`menu_shift_left' - 今のメニューページを左へずらす、
+`menu_shift_right' - pan current menu page right,|`menu_shift_right' - 將目前選單頁面向右捲動，|`menu_shift_right' - 将当前菜单页面向右滚动，|`menu_shift_right' - 현재 메뉴 페이지를 오른쪽으로 이동,|`menu_shift_right' - 今のメニューページを右へずらす、
+`menuinvertmode' - experimental behavior of menu inverts,|`menuinvertmode' - 選單反轉的實驗性行為，|`menuinvertmode' - 菜单反转的实验性行为，|`menuinvertmode' - 메뉴 반전의 실험적 동작,|`menuinvertmode' - メニュー反転の実験的な動作、
+`menustyle' - user interface for object selection,|`menustyle' - 選擇物品時的使用者介面，|`menustyle' - 选择物品时的用户界面，|`menustyle' - 물건을 고를 때의 사용자 인터페이스,|`menustyle' - 物体を選ぶときのユーザーインターフェース、
+`monsters' - list of symbols to use for monsters,|`monsters' - 怪物使用的符號清單，|`monsters' - 怪物使用的符号列表，|`monsters' - 괴물에 쓸 기호 목록,|`monsters' - 怪物に使う記号の並び、
+`mouse_support' - game receives click info from mouse,|`mouse_support' - 遊戲接收滑鼠點擊資訊，|`mouse_support' - 游戏接收鼠标点击信息，|`mouse_support' - 게임이 마우스 클릭 정보를 받음,|`mouse_support' - ゲームがマウスのクリック情報を受け取る、
+`msg_window' - (not applicable),|`msg_window' - （不適用），|`msg_window' - （不适用），|`msg_window' - (해당 없음),|`msg_window' - （該当なし）、
+`msghistory' - number of top line messages to save,|`msghistory' - 要保留的頂行訊息數量，|`msghistory' - 要保留的顶行消息数量，|`msghistory' - 저장할 상단 메시지의 수,|`msghistory' - 保存する最上行メッセージの数、
+`number_pad' - use the number pad for movement,|`number_pad' - 使用數字鍵盤移動，|`number_pad' - 使用数字键盘移动，|`number_pad' - 숫자 키패드로 이동,|`number_pad' - テンキーで移動する、
+`objects' - list of symbols to use for objects,|`objects' - 物品使用的符號清單，|`objects' - 物品使用的符号列表，|`objects' - 물건에 쓸 기호 목록,|`objects' - 物体に使う記号の並び、
+`packorder' - the inventory order of the items in your pack,|`packorder' - 背包中物品在物品欄的排列順序，|`packorder' - 背包中物品在物品栏的排列顺序，|`packorder' - 배낭 안 물건의 소지품 순서,|`packorder' - 荷物の中の物体の並び順、
+`paranoid_confirmation' - extra prompting in certain situations,|`paranoid_confirmation' - 在特定情況下額外確認，|`paranoid_confirmation' - 在特定情况下额外确认，|`paranoid_confirmation' - 특정 상황에서 추가로 확인,|`paranoid_confirmation' - 特定の状況で追加の確認をする、
+`perminv_mode' - what to show in persistent inventory window,|`perminv_mode' - 常駐物品欄視窗要顯示的內容，|`perminv_mode' - 常驻物品栏窗口要显示的内容，|`perminv_mode' - 고정 소지품 창에 보여 줄 내용,|`perminv_mode' - 常時表示の持ち物ウィンドウに表示する内容、
+`pettype' - your preferred initial pet type,|`pettype' - 你偏好的起始寵物種類，|`pettype' - 你偏好的起始宠物种类，|`pettype' - 선호하는 시작 애완동물 종류,|`pettype' - 最初のペットの好みの種類、
+`pickup_burden' - maximum burden picked up before prompt,|`pickup_burden' - 拾取時不先詢問的最大負重，|`pickup_burden' - 拾取时不先询问的最大负重，|`pickup_burden' - 묻지 않고 주울 수 있는 최대 짐 무게,|`pickup_burden' - 確認なしで拾う最大の重荷、
+`pickup_types' - types of objects to pick up automatically,|`pickup_types' - 自動拾取的物品種類，|`pickup_types' - 自动拾取的物品种类，|`pickup_types' - 자동으로 주울 물건의 종류,|`pickup_types' - 自動で拾う物体の種類、
+`pile_limit' - threshold for "there are many objects here",|`pile_limit' - 「這裡有很多東西」的門檻，|`pile_limit' - “这里有很多东西”的门槛，|`pile_limit' - "여기에 물건이 많이 있다"의 기준,|`pile_limit' - 「ここにはたくさんの物がある」の閾値、
+`roguesymset' - load a set of rogue display symbols from symbols file,|`roguesymset' - 從符號檔載入一組 rogue 顯示符號，|`roguesymset' - 从符号文件载入一组 rogue 显示符号，|`roguesymset' - 기호 파일에서 rogue 표시 기호 세트를 불러옴,|`roguesymset' - 記号ファイルから rogue の表示記号セットを読み込む、
+`runmode' - display frequency when `running' or `travelling',|`runmode' - 「奔跑」或「移動」時的畫面更新頻率，|`runmode' - “奔跑”或“移动”时的画面更新频率，|`runmode' - '달리기'나 '이동' 중의 화면 갱신 빈도,|`runmode' - 「走る」「移動する」ときの表示の頻度、
+`scores' - the parts of the score list you wish to see,|`scores' - 你想查看的排行榜部分，|`scores' - 你想查看的排行榜部分，|`scores' - 보고 싶은 점수 목록 부분,|`scores' - 見たいスコア一覧の部分、
+`sortdiscoveries' - preferred order when displaying discovered objects,|`sortdiscoveries' - 顯示已發現物品時偏好的順序，|`sortdiscoveries' - 显示已发现物品时偏好的顺序，|`sortdiscoveries' - 발견한 물건을 보여 줄 때의 순서,|`sortdiscoveries' - 発見した物体を表示するときの順序、
+`sortloot' - sort object selection lists by description,|`sortloot' - 依描述排序物品選擇清單，|`sortloot' - 按描述排序物品选择列表，|`sortloot' - 물건 선택 목록을 설명순으로 정렬,|`sortloot' - 物体の選択一覧を説明順に並べる、
+`sortvanquished' - preferred order when displaying vanquished monsters,|`sortvanquished' - 顯示擊敗的怪物時偏好的順序，|`sortvanquished' - 显示击败的怪物时偏好的顺序，|`sortvanquished' - 처치한 괴물을 보여 줄 때의 순서,|`sortvanquished' - 倒した怪物を表示するときの順序、
+`soundlib' - soundlib interface to use (if any),|`soundlib' - 要使用的音效程式庫介面（如果有），|`soundlib' - 要使用的音效库接口（如果有），|`soundlib' - 사용할 사운드 라이브러리 인터페이스 (있다면),|`soundlib' - 使うサウンドライブラリ（あれば）、
+`statushilites' - 0=no status highlighting, N=show highlights for N turns,|`statushilites' - 0=不醒目顯示狀態，N=醒目顯示 N 回合，|`statushilites' - 0=不醒目显示状态，N=醒目显示 N 回合，|`statushilites' - 0=상태 강조 없음, N=N턴 동안 강조,|`statushilites' - 0=ステータス強調なし、N=N ターンの間強調、
+`statuslines' - 2 or 3 lines for status display,|`statuslines' - 狀態顯示使用 2 或 3 行，|`statuslines' - 状态显示使用 2 或 3 行，|`statuslines' - 상태 표시에 쓸 줄 수 (2 또는 3),|`statuslines' - ステータス表示の行数（2 か 3）、
+`suppress_alert' - suppress alerts about version-specific features,|`suppress_alert' - 不顯示特定版本功能的提醒，|`suppress_alert' - 不显示特定版本功能的提醒，|`suppress_alert' - 특정 버전 기능에 대한 알림 숨기기,|`suppress_alert' - バージョン固有の機能についての通知を抑える、
+`symset' - load a set of display symbols from symbols file,|`symset' - 從符號檔載入一組顯示符號，|`symset' - 从符号文件载入一组显示符号，|`symset' - 기호 파일에서 표시 기호 세트를 불러옴,|`symset' - 記号ファイルから表示記号セットを読み込む、
+`traps' - list of symbols to use in drawing traps,|`traps' - 繪製陷阱時使用的符號清單，|`traps' - 绘制陷阱时使用的符号列表，|`traps' - 함정을 그릴 때 쓸 기호 목록,|`traps' - 罠を描くときの記号の並び、
+`versinfo' - extra information for 'showvers',|`versinfo' - 「showvers」的額外資訊，|`versinfo' - “showvers”的额外信息，|`versinfo' - 'showvers'의 추가 정보,|`versinfo' - 「showvers」の追加情報、
+`warnings' - display characters for warnings,|`warnings' - 警告使用的顯示字元，|`warnings' - 警告使用的显示字符，|`warnings' - 경고에 쓸 표시 문자,|`warnings' - 警告の表示文字、
+`whatis_coord' - show coordinates when auto-describing cursor position,|`whatis_coord' - 自動描述游標位置時顯示座標，|`whatis_coord' - 自动描述光标位置时显示坐标，|`whatis_coord' - 커서 위치를 자동 설명할 때 좌표 표시,|`whatis_coord' - カーソル位置の自動説明で座標を表示する、
+`whatis_filter' - filter coordinate locations when targeting next or previous,|`whatis_filter' - 選擇下一個或上一個目標時篩選座標位置，|`whatis_filter' - 选择下一个或上一个目标时筛选坐标位置，|`whatis_filter' - 다음이나 이전 대상을 고를 때 좌표 위치 필터,|`whatis_filter' - 次／前の目標を選ぶときに座標位置を絞り込む、
+`cond_' - prefix for cond_ options,|`cond_' - cond_ 選項的前綴，|`cond_' - cond_ 选项的前缀，|`cond_' - cond_ 옵션의 접두어,|`cond_' - cond_ オプションの接頭辞、
+`font' - prefix for font options.|`font' - 字型選項的前綴。|`font' - 字体选项的前缀。|`font' - 글꼴 옵션의 접두어.|`font' - フォントオプションの接頭辞。
+
+# --- key list ('?' -> Full list of keyboard commands) ----------------------
+(also commands with no key assignment)|（另有未指定按鍵的指令）|（另有未指定按键的命令）|(키가 지정되지 않은 명령도 있음)|（キーの割り当てのないコマンドもある）
+interesting is seen.|有趣的東西為止。|有趣的东西为止。|지정한 방향으로 달립니다.|面白いものが見えるまで。
+Shift+<direction> will run in specified direction until you encounter|Shift+<方向> 會朝指定方向奔跑，直到遇上|Shift+<方向> 会朝指定方向奔跑，直到遇上|Shift+<방향>은 장애물을 만날 때까지|Shift+<方向> で指定した方向へ走り続けます。
+an obstacle.|障礙物為止。|障碍物为止。|지정한 방향으로 달립니다.|障害物に出会うまで。
+<esc> cancel current prompt or pending prefix|<esc> 取消目前的提示或尚未完成的前綴|<esc> 取消当前的提示或尚未完成的前缀|<esc> 현재 질문이나 입력 중인 접두 키를 취소|<esc> 今の入力要求か入力途中の前置キーを取り消す
+^C interrupt: break out of NetHack (SIGINT)|^C 中斷：跳出 NetHack（SIGINT）|^C 中断：跳出 NetHack（SIGINT）|^C 인터럽트: NetHack에서 빠져나감 (SIGINT)|^C 割り込み：NetHack から抜ける（SIGINT）
+{1} Prefix: for digits when preceding a command with a count|{1} 前綴：在指令前加上次數時用於數字|{1} 前缀：在命令前加上次数时用于数字|{1} 접두: 명령 앞에 횟수를 붙일 때 숫자용|{1} 前置キー：コマンドの前に回数を付けるときの数字用
+
+# --- menu control keys ('?' -> List menu control keys) ---------------------
+{1} Go to next page|{1} 前往下一頁|{1} 前往下一页|{1} 다음 페이지로|{1} 次のページへ
+{1} Go to previous page|{1} 前往上一頁|{1} 前往上一页|{1} 이전 페이지로|{1} 前のページへ
+{1} Go to first page|{1} 前往第一頁|{1} 前往第一页|{1} 첫 페이지로|{1} 最初のページへ
+{1} Go to last page|{1} 前往最後一頁|{1} 前往最后一页|{1} 마지막 페이지로|{1} 最後のページへ
+{1} Select all items in entire menu|{1} 選取整個選單的所有項目|{1} 选取整个菜单的所有项目|{1} 메뉴 전체의 모든 항목 선택|{1} メニュー全体の全項目を選択
+{1} Invert selection for all items|{1} 反轉所有項目的選取|{1} 反转所有项目的选取|{1} 모든 항목의 선택 반전|{1} 全項目の選択を反転
+{1} Unselect all items in entire menu|{1} 取消選取整個選單的所有項目|{1} 取消选取整个菜单的所有项目|{1} 메뉴 전체의 모든 항목 선택 해제|{1} メニュー全体の全項目の選択を解除
+{1} Select all items on current page|{1} 選取本頁的所有項目|{1} 选取本页的所有项目|{1} 현재 페이지의 모든 항목 선택|{1} 今のページの全項目を選択
+{1} Invert current page's selections|{1} 反轉本頁的選取|{1} 反转本页的选取|{1} 현재 페이지의 선택 반전|{1} 今のページの選択を反転
+{1} Unselect all items on current page|{1} 取消選取本頁的所有項目|{1} 取消选取本页的所有项目|{1} 현재 페이지의 모든 항목 선택 해제|{1} 今のページの全項目の選択を解除
+{1} Search and invert matching items|{1} 搜尋並反轉符合的項目|{1} 搜索并反转符合的项目|{1} 검색하여 일치하는 항목 반전|{1} 検索して一致する項目を反転
+Return Accept current choice(s) and dismiss menu|Return 確認目前的選擇並關閉選單|Return 确认当前的选择并关闭菜单|Return 현재 선택을 확정하고 메뉴 닫기|Return 今の選択で決定してメニューを閉じる
+Enter Same as Return|Enter 與 Return 相同|Enter 与 Return 相同|Enter Return과 같음|Enter Return と同じ
+Space If not on last page, advance one page;|Space 若不在最後一頁，前進一頁；|Space 若不在最后一页，前进一页；|Space 마지막 페이지가 아니면 한 페이지 넘김;|Space 最後のページでなければ 1 ページ進む；
+when on last page, treat like Return|在最後一頁時視同 Return|在最后一页时视同 Return|마지막 페이지에서는 Return과 같음|最後のページでは Return と同じ
+Escape Cancel menu without making any choice(s)|Escape 不做任何選擇並取消選單|Escape 不做任何选择并取消菜单|Escape 아무것도 고르지 않고 메뉴 취소|Escape 何も選ばずにメニューを取り消す
+Whole Current|整個 本頁|整个 本页|전체 현재|全体 今の
+Menu Page|選單 頁面|菜单 页面|메뉴 페이지|メニュー ページ
+Select . ,|選取 . ,|选取 . ,|선택 . ,|選択 . ,
+Invert @ ~|反轉 @ ~|反转 @ ~|반전 @ ~|反転 @ ~
+Deselect - \|取消選取 - \|取消选取 - \|선택 해제 - \|選択解除 - \
+Go to > Next page|前往 > 下一頁|前往 > 下一页|이동 > 다음 페이지|移動 > 次のページ
+< Previous page|< 上一頁|< 上一页|< 이전 페이지|< 前のページ
+^ First page|^ 第一頁|^ 第一页|^ 첫 페이지|^ 最初のページ
+{1} Last page|{1} 最後一頁|{1} 最后一页|{1} 마지막 페이지|{1} 最後のページ
+Search : Exter a target string and invert all matching entries|搜尋 : 輸入目標字串並反轉所有符合的項目|搜索 : 输入目标字符串并反转所有符合的项目|검색 : 찾을 문자열을 입력하고 일치하는 모든 항목 반전|検索 : 文字列を入力し、一致する項目をすべて反転
+Other Return Accept current choice(s) and dismiss menu|其他 Return 確認目前的選擇並關閉選單|其他 Return 确认当前的选择并关闭菜单|기타 Return 현재 선택을 확정하고 메뉴 닫기|その他 Return 今の選択で決定してメニューを閉じる
+
+# --- extended command list ('#' '?') ----------------------------------------
+Switch to excluding commands that don't autocomplete|切換為排除無法自動補全的指令|切换为排除无法自动补全的命令|자동 완성되지 않는 명령 제외로 전환|自動補完しないコマンドを除外する表示に切り替え
+Switch to including commands that don't autocomplete|切換為包含無法自動補全的指令|切换为包含无法自动补全的命令|자동 완성되지 않는 명령 포함으로 전환|自動補完しないコマンドも含める表示に切り替え
+[m] Command accepts '{1}' prefix|[m] 指令可接受「{1}」前綴|[m] 命令可接受“{1}”前缀|[m] '{1}' 접두 키를 받는 명령|[m] 「{1}」前置キーを受け付けるコマンド
+teleport around the level|在本層內傳送|在本层内传送|이 층 안에서 순간이동|この階の中でテレポートする
+
+# --- command descriptions: "<key> <command> <description>" in the key list
+# and "<command> [flags] <description>" in the extended command list; the
+# key, the command name and the flags stay as they are.
+{1} enter and perform an extended command|{1} 輸入並執行擴充指令|{1} 输入并执行扩展命令|{1} 확장 명령을 입력해 실행|{1} 拡張コマンドを入力して実行
+{1} list all extended commands|{1} 列出所有擴充指令|{1} 列出所有扩展命令|{1} 모든 확장 명령 목록|{1} 拡張コマンドをすべて表示
+{1} adjust inventory letters|{1} 調整物品欄字母|{1} 调整物品栏字母|{1} 소지품 문자 조정|{1} 持ち物の文字を並べ替える
+{1} name current level|{1} 為目前樓層命名|{1} 为当前楼层命名|{1} 현재 층에 이름 붙이기|{1} 今の階に名前を付ける
+{1} apply (use) a tool (pick-axe, key, lamp...)|{1} 使用工具（十字鎬、鑰匙、燈……）|{1} 使用工具（十字镐、钥匙、灯……）|{1} 도구 사용 (곡괭이, 열쇠, 램프...)|{1} 道具を使う（つるはし、鍵、ランプ……）
+{1} show your attributes|{1} 顯示你的屬性|{1} 显示你的属性|{1} 당신의 속성 보기|{1} 自分の属性を表示
+{1} toggle the 'autopickup' option on/off|{1} 開啟／關閉「autopickup」選項|{1} 开启/关闭“autopickup”选项|{1} 'autopickup' 옵션 켜기/끄기|{1} 「autopickup」オプションの切り替え
+{1} file a bug report|{1} 回報錯誤|{1} 报告错误|{1} 버그 신고|{1} バグを報告
+{1} name a monster, specific object, or type of object|{1} 為怪物、特定物品或物品種類命名|{1} 为怪物、特定物品或物品种类命名|{1} 괴물, 특정 물건, 물건 종류에 이름 붙이기|{1} 怪物、特定の物体、物体の種類に名前を付ける
+{1} zap (cast) a spell|{1} 施放法術|{1} 施放法术|{1} 주문 시전|{1} 呪文を唱える
+{1} talk to someone|{1} 與人交談|{1} 与人交谈|{1} 누군가와 대화|{1} 誰かと話す
+{1} show journal of major events|{1} 顯示重大事件日誌|{1} 显示重大事件日志|{1} 주요 사건 일지 보기|{1} 主な出来事の記録を表示
+{1} close a door|{1} 關門|{1} 关门|{1} 문 닫기|{1} 扉を閉める
+{1} list voluntary challenges you have maintained|{1} 列出你一直遵守的自我挑戰|{1} 列出你一直遵守的自我挑战|{1} 지켜 온 자발적 도전 목록|{1} 守り続けている自主的な縛りを表示
+{1} dip an object into something|{1} 把物品浸入某物中|{1} 把物品浸入某物中|{1} 물건을 무언가에 담그기|{1} 物体を何かに浸す
+{1} go down a staircase|{1} 走下樓梯|{1} 走下楼梯|{1} 계단 내려가기|{1} 階段を下りる
+{1} drop an item|{1} 丟下物品|{1} 丢下物品|{1} 물건 내려놓기|{1} 物を置く
+{1} drop specific item types|{1} 丟下特定種類的物品|{1} 丢下特定种类的物品|{1} 특정 종류의 물건 내려놓기|{1} 特定の種類の物を置く
+{1} eat something|{1} 吃東西|{1} 吃东西|{1} 무언가 먹기|{1} 何かを食べる
+{1} engrave writing on the floor|{1} 在地上刻字|{1} 在地上刻字|{1} 바닥에 글 새기기|{1} 床に文字を刻む
+{1} advance or check weapon and spell skills|{1} 提升或查看武器與法術技能|{1} 提升或查看武器与法术技能|{1} 무기와 주문 기술 향상 또는 확인|{1} 武器と呪文の技能を上げる、または確認する
+{1} enter explore (discovery) mode|{1} 進入探索（發現）模式|{1} 进入探索（发现）模式|{1} 탐험 (발견) 모드로 전환|{1} 探索（発見）モードに入る
+{1} prefix: force fight even if you don't see a monster|{1} 前綴：即使沒看到怪物也強制攻擊|{1} 前缀：即使没看到怪物也强制攻击|{1} 접두: 괴물이 보이지 않아도 강제로 공격|{1} 前置キー：怪物が見えなくても強制的に戦う
+{1} fire ammunition from quiver|{1} 發射箭袋中的彈藥|{1} 发射箭袋中的弹药|{1} 화살통의 탄약 발사|{1} 矢筒の矢弾を放つ
+{1} force a lock|{1} 撬鎖|{1} 撬锁|{1} 자물쇠 억지로 열기|{1} 鍵をこじ開ける
+{1} list monsters that have been genocided or become extinct|{1} 列出已滅絕或絕種的怪物|{1} 列出已灭绝或绝种的怪物|{1} 학살되었거나 멸종한 괴물 목록|{1} 虐殺された、または絶滅した怪物を表示
+{1} list monsters that have been genocided|{1} 列出已滅絕的怪物|{1} 列出已灭绝的怪物|{1} 학살된 괴물 목록|{1} 虐殺された怪物を表示
+{1} show what type of thing a map symbol corresponds to|{1} 顯示地圖符號代表哪種東西|{1} 显示地图符号代表哪种东西|{1} 지도 기호가 무엇인지 보기|{1} 地図の記号が何に当たるかを表示
+{1} give a help message|{1} 顯示說明|{1} 显示帮助|{1} 도움말 보기|{1} ヘルプを表示
+{1} show menu of commands you can do here|{1} 顯示在這裡可用的指令選單|{1} 显示在这里可用的命令菜单|{1} 여기서 할 수 있는 명령 메뉴 보기|{1} ここでできるコマンドのメニューを表示
+{1} show a summary of the game's development|{1} 顯示遊戲開發的概要|{1} 显示游戏开发的概要|{1} 게임 개발 과정 요약 보기|{1} ゲームの開発の歩みを表示
+{1} show your inventory|{1} 顯示你的物品欄|{1} 显示你的物品栏|{1} 소지품 보기|{1} 持ち物を表示
+{1} show inventory of one specific item class|{1} 顯示某一類物品|{1} 显示某一类物品|{1} 특정 종류의 소지품 보기|{1} 特定の種類の持ち物を表示
+{1} invoke an object's special powers|{1} 發動物品的特殊力量|{1} 发动物品的特殊力量|{1} 물건의 특수 능력 발동|{1} 物体の特殊な力を発動する
+{1} jump to another location|{1} 跳到別的位置|{1} 跳到别的位置|{1} 다른 곳으로 뛰기|{1} 別の場所へ跳ぶ
+{1} kick something|{1} 踢東西|{1} 踢东西|{1} 무언가 걷어차기|{1} 何かを蹴る
+{1} show what object types have been discovered|{1} 顯示已發現的物品種類|{1} 显示已发现的物品种类|{1} 발견한 물건 종류 보기|{1} 判明した物体の種類を表示
+{1} show discovered types for one class of objects|{1} 顯示某一類物品中已發現的種類|{1} 显示某一类物品中已发现的种类|{1} 특정 종류의 물건 중 발견한 것 보기|{1} 特定の種類の物体で判明したものを表示
+{1} look at what is here|{1} 查看這裡有什麼|{1} 查看这里有什么|{1} 여기 있는 것 보기|{1} ここにある物を見る
+{1} describe what you can see|{1} 描述你看得到的東西|{1} 描述你看得到的东西|{1} 보이는 것 설명|{1} 見えている物を説明する
+{1} loot a box on the floor|{1} 搜刮地上的箱子|{1} 搜刮地上的箱子|{1} 바닥의 상자 뒤지기|{1} 床の箱をあさる
+{1} use monster's special ability|{1} 使用怪物的特殊能力|{1} 使用怪物的特殊能力|{1} 괴물의 특수 능력 사용|{1} 怪物の特殊能力を使う
+{1} same as call; name a monster or object or object type|{1} 與 call 相同；為怪物、物品或物品種類命名|{1} 与 call 相同；为怪物、物品或物品种类命名|{1} call과 같음; 괴물, 물건, 물건 종류에 이름 붙이기|{1} call と同じ。怪物、物体、物体の種類に名前を付ける
+{1} offer a sacrifice to the gods|{1} 向神獻祭|{1} 向神献祭|{1} 신에게 제물 바치기|{1} 神に生贄を捧げる
+{1} open a door|{1} 開門|{1} 开门|{1} 문 열기|{1} 扉を開ける
+{1} show option settings|{1} 顯示選項設定|{1} 显示选项设置|{1} 옵션 설정 보기|{1} オプション設定を表示
+{1} show all option settings, possibly change them|{1} 顯示所有選項設定，並可修改|{1} 显示所有选项设置，并可修改|{1} 모든 옵션 설정 보기 (변경 가능)|{1} すべてのオプション設定を表示し、変更もできる
+{1} show a summary of the explored dungeon|{1} 顯示已探索地城的概要|{1} 显示已探索地城的概要|{1} 탐험한 던전 요약 보기|{1} 探索済みのダンジョンの概要を表示
+{1} pay your shopping bill|{1} 付清購物帳單|{1} 付清购物账单|{1} 쇼핑 계산서 지불|{1} 買い物の代金を払う
+{1} scroll persistent inventory display|{1} 捲動常駐物品欄|{1} 滚动常驻物品栏|{1} 고정 소지품 창 스크롤|{1} 常時表示の持ち物をスクロール
+{1} pray to the gods for help|{1} 向神祈求幫助|{1} 向神祈求帮助|{1} 신에게 도움을 기도|{1} 神に助けを祈る
+{1} view recent game messages|{1} 查看最近的遊戲訊息|{1} 查看最近的游戏消息|{1} 최근 게임 메시지 보기|{1} 最近のゲームメッセージを見る
+{1} put on an accessory (ring, amulet, etc)|{1} 戴上飾品（戒指、護身符等）|{1} 戴上饰品（戒指、护身符等）|{1} 장신구 착용 (반지, 부적 등)|{1} 装身具を着ける（指輪、魔除けなど）
+{1} quaff (drink) something|{1} 喝東西|{1} 喝东西|{1} 무언가 마시기|{1} 何かを飲む
+{1} exit without saving current game|{1} 不存檔並離開目前的遊戲|{1} 不存档并退出当前的游戏|{1} 현재 게임을 저장하지 않고 종료|{1} 今のゲームをセーブせずに終える
+{1} select ammunition for quiver|{1} 選擇放入箭袋的彈藥|{1} 选择放入箭袋的弹药|{1} 화살통에 넣을 탄약 고르기|{1} 矢筒に入れる矢弾を選ぶ
+{1} read a scroll or spellbook|{1} 閱讀卷軸或魔法書|{1} 阅读卷轴或魔法书|{1} 두루마리나 마법서 읽기|{1} 巻物か魔法書を読む
+{1} redraw screen|{1} 重繪畫面|{1} 重绘画面|{1} 화면 다시 그리기|{1} 画面を再描画
+{1} remove an accessory (ring, amulet, etc)|{1} 取下飾品（戒指、護身符等）|{1} 取下饰品（戒指、护身符等）|{1} 장신구 빼기 (반지, 부적 등)|{1} 装身具を外す（指輪、魔除けなど）
+{1} repeat a previous command|{1} 重複上一個指令|{1} 重复上一个命令|{1} 이전 명령 반복|{1} 前のコマンドを繰り返す
+{1} prefix: request menu or modify command|{1} 前綴：要求選單或修改指令|{1} 前缀：要求菜单或修改命令|{1} 접두: 메뉴를 요청하거나 명령을 바꿈|{1} 前置キー：メニューを要求、またはコマンドを変更
+{1} travel to previously selected travel location|{1} 移動到先前選定的目的地|{1} 移动到先前选定的目的地|{1} 이전에 고른 목적지로 이동|{1} 前に選んだ目的地へ移動
+{1} mount or dismount a saddled steed|{1} 騎上或跳下裝了鞍的坐騎|{1} 骑上或跳下装了鞍的坐骑|{1} 안장을 얹은 탈것에 타거나 내리기|{1} 鞍を着けた乗騎に乗る、または降りる
+{1} rub a lamp or a stone|{1} 摩擦燈或石頭|{1} 摩擦灯或石头|{1} 램프나 돌 문지르기|{1} ランプか石をこする
+{1} prefix: run until something interesting is seen|{1} 前綴：奔跑直到看見有趣的東西|{1} 前缀：奔跑直到看见有趣的东西|{1} 접두: 흥미로운 것이 보일 때까지 달리기|{1} 前置キー：面白いものが見えるまで走る
+{1} prefix: rush until something interesting is seen|{1} 前綴：衝刺直到看見有趣的東西|{1} 前缀：冲刺直到看见有趣的东西|{1} 접두: 흥미로운 것이 보일 때까지 돌진|{1} 前置キー：面白いものが見えるまで突進する
+{1} save the game and exit|{1} 存檔並離開|{1} 存档并退出|{1} 게임을 저장하고 종료|{1} セーブして終了
+{1} save the game configuration|{1} 儲存遊戲設定|{1} 保存游戏设置|{1} 게임 설정 저장|{1} ゲーム設定を保存
+{1} search for traps and secret doors|{1} 搜尋陷阱與暗門|{1} 搜索陷阱与暗门|{1} 함정과 비밀 문 찾기|{1} 罠と隠し扉を探す
+{1} show all equipment in use|{1} 顯示所有使用中的裝備|{1} 显示所有使用中的装备|{1} 사용 중인 모든 장비 보기|{1} 使用中の装備をすべて表示
+{1} show the amulet currently worn|{1} 顯示目前配戴的護身符|{1} 显示当前佩戴的护身符|{1} 착용 중인 부적 보기|{1} 着けている魔除けを表示
+{1} show the armor currently worn|{1} 顯示目前穿著的防具|{1} 显示当前穿着的防具|{1} 착용 중인 방어구 보기|{1} 着ている防具を表示
+{1} show the ring(s) currently worn|{1} 顯示目前戴著的戒指|{1} 显示当前戴着的戒指|{1} 끼고 있는 반지 보기|{1} はめている指輪を表示
+{1} show the tools currently in use|{1} 顯示目前使用中的工具|{1} 显示当前使用中的工具|{1} 사용 중인 도구 보기|{1} 使用中の道具を表示
+{1} show the weapon currently wielded|{1} 顯示目前揮舞的武器|{1} 显示当前挥舞的武器|{1} 장비 중인 무기 보기|{1} 装備中の武器を表示
+{1} leave game to enter a sub-shell ('exit' to come back)|{1} 離開遊戲進入子 shell（輸入「exit」返回）|{1} 离开游戏进入子 shell（输入“exit”返回）|{1} 게임을 떠나 하위 셸로 ('exit'로 돌아옴)|{1} ゲームを離れてサブシェルへ（「exit」で戻る）
+{1} show gold, possibly shop credit or debt|{1} 顯示金幣，以及可能的商店存款或欠款|{1} 显示金币，以及可能的商店存款或欠款|{1} 금화와 상점 외상이나 빚 보기|{1} 金貨と、店の預かり金や借金を表示
+{1} list and reorder known spells|{1} 列出並重新排列已知法術|{1} 列出并重新排列已知法术|{1} 알고 있는 주문 목록과 순서 변경|{1} 覚えた呪文の一覧と並べ替え
+{1} describe an adjacent, discovered trap|{1} 描述相鄰且已發現的陷阱|{1} 描述相邻且已发现的陷阱|{1} 인접한, 발견한 함정 설명|{1} 隣にある判明済みの罠を説明する
+{1} sit down|{1} 坐下|{1} 坐下|{1} 앉기|{1} 座る
+{1} push game to background ('fg' to come back)|{1} 將遊戲移到背景（輸入「fg」返回）|{1} 将游戏移到后台（输入“fg”返回）|{1} 게임을 백그라운드로 ('fg'로 돌아옴)|{1} ゲームをバックグラウンドへ（「fg」で戻る）
+{1} swap wielded and secondary weapons|{1} 交換手持武器與備用武器|{1} 交换手持武器与备用武器|{1} 장비한 무기와 예비 무기 교체|{1} 装備中の武器と予備の武器を入れ替える
+{1} take off one piece of armor|{1} 脫下一件防具|{1} 脱下一件防具|{1} 방어구 하나 벗기|{1} 防具を 1 つ脱ぐ
+{1} remove all armor|{1} 脫下所有防具|{1} 脱下所有防具|{1} 방어구 모두 벗기|{1} 防具をすべて脱ぐ
+{1} teleport around the level|{1} 在本層內傳送|{1} 在本层内传送|{1} 층 안에서 순간이동|{1} この階の中でテレポートする
+{1} view map without monsters or objects obstructing it|{1} 查看不被怪物或物品遮擋的地圖|{1} 查看不被怪物或物品遮挡的地图|{1} 괴물이나 물건에 가리지 않은 지도 보기|{1} 怪物や物体に遮られない地図を見る
+{1} menu of commands you can do from here to adjacent spot|{1} 從這裡可對相鄰位置使用的指令選單|{1} 从这里可对相邻位置使用的命令菜单|{1} 여기서 인접한 곳에 할 수 있는 명령 메뉴|{1} ここから隣の場所にできるコマンドのメニュー
+{1} throw something|{1} 投擲東西|{1} 投掷东西|{1} 무언가 던지기|{1} 何かを投げる
+{1} empty a container|{1} 倒空容器|{1} 倒空容器|{1} 용기 비우기|{1} 容器を空にする
+{1} toggle boolean option|{1} 切換布林選項|{1} 切换布尔选项|{1} 불린 옵션 전환|{1} 真偽オプションを切り替える
+{1} travel to a specific location on the map|{1} 移動到地圖上的指定位置|{1} 移动到地图上的指定位置|{1} 지도의 특정 위치로 이동|{1} 地図上の指定した場所へ移動
+{1} turn undead away|{1} 驅散不死生物|{1} 驱散不死生物|{1} 언데드 퇴치|{1} アンデッドを退散させる
+{1} toggle two-weapon combat|{1} 切換雙武器戰鬥|{1} 切换双武器战斗|{1} 쌍수 전투 전환|{1} 二刀流を切り替える
+{1} untrap something|{1} 解除陷阱|{1} 解除陷阱|{1} 함정 해제|{1} 罠を外す
+{1} go up a staircase|{1} 走上樓梯|{1} 走上楼梯|{1} 계단 올라가기|{1} 階段を上る
+{1} list vanquished monsters|{1} 列出擊敗的怪物|{1} 列出击败的怪物|{1} 처치한 괴물 목록|{1} 倒した怪物を表示
+{1} list compile time options for this version of NetHack|{1} 列出此版本 NetHack 編譯時的選項|{1} 列出此版本 NetHack 编译时的选项|{1} 이 버전 NetHack의 컴파일 옵션 목록|{1} この版の NetHack のコンパイル時オプションを表示
+{1} show version and date+time program was built|{1} 顯示版本與程式建置的日期時間|{1} 显示版本与程序构建的日期时间|{1} 버전과 프로그램 빌드 날짜, 시간 보기|{1} バージョンとプログラムのビルド日時を表示
+{1} rest one move while doing nothing|{1} 休息一回合，什麼也不做|{1} 休息一回合，什么也不做|{1} 아무것도 하지 않고 한 턴 쉬기|{1} 何もせずに 1 手休む
+{1} wear a piece of armor|{1} 穿上一件防具|{1} 穿上一件防具|{1} 방어구 하나 입기|{1} 防具を 1 つ着る
+{1} tell what a command does|{1} 說明某個指令的作用|{1} 说明某个命令的作用|{1} 명령의 기능 알려 주기|{1} コマンドの働きを教える
+{1} show what type of thing a symbol corresponds to|{1} 顯示某個符號代表哪種東西|{1} 显示某个符号代表哪种东西|{1} 기호가 무엇인지 보기|{1} 記号が何に当たるかを表示
+{1} wield (put in use) a weapon|{1} 揮舞（使用）武器|{1} 挥舞（使用）武器|{1} 무기 장비 (사용)|{1} 武器を装備する（使う）
+{1} wipe off your face|{1} 擦臉|{1} 擦脸|{1} 얼굴 닦기|{1} 顔をぬぐう
+{1} zap a wand|{1} 揮動魔杖|{1} 挥动魔杖|{1} 지팡이 휘두르기|{1} 杖を振る
+{1} move west (screen left)|{1} 向西移動（畫面左）|{1} 向西移动（画面左）|{1} 서쪽으로 이동 (화면 왼쪽)|{1} 西へ移動（画面の左）
+{1} move northwest (screen upper left)|{1} 向西北移動（畫面左上）|{1} 向西北移动（画面左上）|{1} 북서쪽으로 이동 (화면 왼쪽 위)|{1} 北西へ移動（画面の左上）
+{1} move north (screen up)|{1} 向北移動（畫面上）|{1} 向北移动（画面上）|{1} 북쪽으로 이동 (화면 위)|{1} 北へ移動（画面の上）
+{1} move northeast (screen upper right)|{1} 向東北移動（畫面右上）|{1} 向东北移动（画面右上）|{1} 북동쪽으로 이동 (화면 오른쪽 위)|{1} 北東へ移動（画面の右上）
+{1} move east (screen right)|{1} 向東移動（畫面右）|{1} 向东移动（画面右）|{1} 동쪽으로 이동 (화면 오른쪽)|{1} 東へ移動（画面の右）
+{1} move southeast (screen lower right)|{1} 向東南移動（畫面右下）|{1} 向东南移动（画面右下）|{1} 남동쪽으로 이동 (화면 오른쪽 아래)|{1} 南東へ移動（画面の右下）
+{1} move south (screen down)|{1} 向南移動（畫面下）|{1} 向南移动（画面下）|{1} 남쪽으로 이동 (화면 아래)|{1} 南へ移動（画面の下）
+{1} move southwest (screen lower left)|{1} 向西南移動（畫面左下）|{1} 向西南移动（画面左下）|{1} 남서쪽으로 이동 (화면 왼쪽 아래)|{1} 南西へ移動（画面の左下）
+{1} rush west (screen left)|{1} 向西衝刺（畫面左）|{1} 向西冲刺（画面左）|{1} 서쪽으로 돌진 (화면 왼쪽)|{1} 西へ突進（画面の左）
+{1} rush northwest (screen upper left)|{1} 向西北衝刺（畫面左上）|{1} 向西北冲刺（画面左上）|{1} 북서쪽으로 돌진 (화면 왼쪽 위)|{1} 北西へ突進（画面の左上）
+{1} rush north (screen up)|{1} 向北衝刺（畫面上）|{1} 向北冲刺（画面上）|{1} 북쪽으로 돌진 (화면 위)|{1} 北へ突進（画面の上）
+{1} rush northeast (screen upper right)|{1} 向東北衝刺（畫面右上）|{1} 向东北冲刺（画面右上）|{1} 북동쪽으로 돌진 (화면 오른쪽 위)|{1} 北東へ突進（画面の右上）
+{1} rush east (screen right)|{1} 向東衝刺（畫面右）|{1} 向东冲刺（画面右）|{1} 동쪽으로 돌진 (화면 오른쪽)|{1} 東へ突進（画面の右）
+{1} rush southeast (screen lower right)|{1} 向東南衝刺（畫面右下）|{1} 向东南冲刺（画面右下）|{1} 남동쪽으로 돌진 (화면 오른쪽 아래)|{1} 南東へ突進（画面の右下）
+{1} rush south (screen down)|{1} 向南衝刺（畫面下）|{1} 向南冲刺（画面下）|{1} 남쪽으로 돌진 (화면 아래)|{1} 南へ突進（画面の下）
+{1} rush southwest (screen lower left)|{1} 向西南衝刺（畫面左下）|{1} 向西南冲刺（画面左下）|{1} 남서쪽으로 돌진 (화면 왼쪽 아래)|{1} 南西へ突進（画面の左下）
+{1} run west (screen left)|{1} 向西奔跑（畫面左）|{1} 向西奔跑（画面左）|{1} 서쪽으로 달리기 (화면 왼쪽)|{1} 西へ走る（画面の左）
+{1} run northwest (screen upper left)|{1} 向西北奔跑（畫面左上）|{1} 向西北奔跑（画面左上）|{1} 북서쪽으로 달리기 (화면 왼쪽 위)|{1} 北西へ走る（画面の左上）
+{1} run north (screen up)|{1} 向北奔跑（畫面上）|{1} 向北奔跑（画面上）|{1} 북쪽으로 달리기 (화면 위)|{1} 北へ走る（画面の上）
+{1} run northeast (screen upper right)|{1} 向東北奔跑（畫面右上）|{1} 向东北奔跑（画面右上）|{1} 북동쪽으로 달리기 (화면 오른쪽 위)|{1} 北東へ走る（画面の右上）
+{1} run east (screen right)|{1} 向東奔跑（畫面右）|{1} 向东奔跑（画面右）|{1} 동쪽으로 달리기 (화면 오른쪽)|{1} 東へ走る（画面の右）
+{1} run southeast (screen lower right)|{1} 向東南奔跑（畫面右下）|{1} 向东南奔跑（画面右下）|{1} 남동쪽으로 달리기 (화면 오른쪽 아래)|{1} 南東へ走る（画面の右下）
+{1} run south (screen down)|{1} 向南奔跑（畫面下）|{1} 向南奔跑（画面下）|{1} 남쪽으로 달리기 (화면 아래)|{1} 南へ走る（画面の下）
+{1} run southwest (screen lower left)|{1} 向西南奔跑（畫面左下）|{1} 向西南奔跑（画面左下）|{1} 남서쪽으로 달리기 (화면 왼쪽 아래)|{1} 南西へ走る（画面の左下）
+
+# --- dungeon branches -----------------------------------------------------
+Dungeons of Doom|末日地城|末日地城|운명의 던전|運命の地下迷宮
+The Dungeons of Doom|末日地城|末日地城|운명의 던전|運命の地下迷宮
+Gnomish Mines|侏儒礦坑|侏儒矿坑|노움 광산|ノームの鉱山
+The Gnomish Mines|侏儒礦坑|侏儒矿坑|노움 광산|ノームの鉱山
+Sokoban|倉庫番|仓库番|소코반|倉庫番
+Gehennom|葛汗諾姆|葛汗诺姆|게헨놈|ゲヘナ
+The Quest|任務地城|任务地城|퀘스트|クエスト
+Fort Ludios|路迪奧斯要塞|路迪奥斯要塞|루디오스 요새|ルーディオス砦
+Vlad's Tower|弗拉德之塔|弗拉德之塔|블라드의 탑|ヴラドの塔
+Elemental Planes|元素位面|元素位面|원소계|精霊界
+The Elemental Planes|元素位面|元素位面|원소계|精霊界
+The Tutorial|教學關卡|教学关卡|튜토리얼|チュートリアル
+The Dungeons of Doom:|末日地城：|末日地城：|운명의 던전:|運命の地下迷宮：
+The Gnomish Mines:|侏儒礦坑：|侏儒矿坑：|노움 광산:|ノームの鉱山：
+Sokoban:|倉庫番：|仓库番：|소코반:|倉庫番：
+The Quest:|任務地城：|任务地城：|퀘스트:|クエスト：
+Gehennom:|葛汗諾姆：|葛汗诺姆：|게헨놈:|ゲヘナ：
+Level {1:d}: <- You were here.|第 {1} 層：<- 你在這裡。|第 {1} 层：<- 你在这里。|{1}층: <- 당신이 있던 곳.|地下{1}階： <- あなたはここにいた。
+Level {1:d}: <- You are here.|第 {1} 層：<- 你在這裡。|第 {1} 层：<- 你在这里。|{1}층: <- 당신이 있는 곳.|地下{1}階： <- あなたはここにいる。
+Level {1:d}:|第 {1} 層：|第 {1} 层：|{1}층:|地下{1}階：
+
+# --- ^X attributes and the end-of-game disclosure -------------------------
+{1} the {2:t}'s attributes:|{2}{1}的屬性：|{2}{1}的属性：|{2} {1}의 속성:|{2}{1}の属性：
+Background:|背景：|背景：|배경:|経歴：
+Basics:|基本：|基本：|기본:|基本：
+Characteristics:|能力值：|能力值：|능력치:|能力値：
+Final Characteristics:|最終能力值：|最终能力值：|최종 능력치:|最終能力値：
+Status:|狀態：|状态：|상태:|状態：
+Final Status:|最終狀態：|最终状态：|최종 상태:|最終状態：
+Attributes:|特性：|特性：|특성:|特性：
+Final Attributes:|最終特性：|最终特性：|최종 특성:|最終特性：
+Miscellaneous:|其他：|其他：|기타:|その他：
+You are a {1:t}, a level {2:d} {3:t} {4:t}.|你是{1}，{2} 級的{3}{4}。|你是{1}，{2} 级的{3}{4}。|당신은 {1}, {2}레벨 {3} {4}이다.|あなたは{1}、レベル{2}の{3}の{4}だ。
+You are an {1:t}, a level {2:d} {3:t} {4:t}.|你是{1}，{2} 級的{3}{4}。|你是{1}，{2} 级的{3}{4}。|당신은 {1}, {2}레벨 {3} {4}이다.|あなたは{1}、レベル{2}の{3}の{4}だ。
+You were a {1:t}, a level {2:d} {3:t} {4:t}.|你曾是{1}，{2} 級的{3}{4}。|你曾是{1}，{2} 级的{3}{4}。|당신은 {1}, {2}레벨 {3} {4}였다.|あなたは{1}、レベル{2}の{3}の{4}だった。
+You were an {1:t}, a level {2:d} {3:t} {4:t}.|你曾是{1}，{2} 級的{3}{4}。|你曾是{1}，{2} 级的{3}{4}。|당신은 {1}, {2}레벨 {3} {4}였다.|あなたは{1}、レベル{2}の{3}の{4}だった。
+You are {1:t}, on a mission for {2:t}|你屬於{1}陣營，為{2}執行使命，|你属于{1}阵营，为{2}执行使命，|당신은 {1} 성향이며, {2}의 사명을 받들고 있다.|あなたは{1}で、{2}の使命を帯びている。
+You were {1:t}, on a mission for {2:t}|你屬於{1}陣營，為{2}執行使命，|你属于{1}阵营，为{2}执行使命，|당신은 {1} 성향이었으며, {2}의 사명을 받들고 있었다.|あなたは{1}で、{2}の使命を帯びていた。
+who is opposed by {1:t} ({2:t}) and {3:t} ({4:t}).|祂的對手是{1}（{2}）與{3}（{4}）。|祂的对手是{1}（{2}）与{3}（{4}）。|그 신의 적은 {1}({2})와(과) {3}({4})이다.|その神に敵対するのは{1}（{2}）と{3}（{4}）だ。
+who was opposed by {1:t} ({2:t}) and {3:t} ({4:t}).|祂的對手是{1}（{2}）與{3}（{4}）。|祂的对手是{1}（{2}）与{3}（{4}）。|그 신의 적은 {1}({2})와(과) {3}({4})였다.|その神に敵対していたのは{1}（{2}）と{3}（{4}）だ。
+You are right-handed.|你是右撇子。|你是右撇子。|당신은 오른손잡이다.|あなたは右利きだ。
+You are left-handed.|你是左撇子。|你是左撇子。|당신은 왼손잡이다.|あなたは左利きだ。
+You were right-handed.|你是右撇子。|你是右撇子。|당신은 오른손잡이였다.|あなたは右利きだった。
+You were left-handed.|你是左撇子。|你是左撇子。|당신은 왼손잡이였다.|あなたは左利きだった。
+You are in the {1:t}, on level {2:d}.|你在{1}的第 {2} 層。|你在{1}的第 {2} 层。|당신은 {1}의 {2}층에 있다.|あなたは{1}の地下{2}階にいる。
+You were in the {1:t}, on level {2:d}.|你當時在{1}的第 {2} 層。|你当时在{1}的第 {2} 层。|당신은 {1}의 {2}층에 있었다.|あなたは{1}の地下{2}階にいた。
+You are in {1:t}, on level {2:d}.|你在{1}的第 {2} 層。|你在{1}的第 {2} 层。|당신은 {1}의 {2}층에 있다.|あなたは{1}の地下{2}階にいる。
+You were in {1:t}, on level {2:d}.|你當時在{1}的第 {2} 層。|你当时在{1}的第 {2} 层。|당신은 {1}의 {2}층에 있었다.|あなたは{1}の地下{2}階にいた。
+You have just started your adventure.|你的冒險才剛開始。|你的冒险才刚开始。|당신의 모험은 이제 막 시작되었다.|あなたの冒険は始まったばかりだ。
+You had just started your adventure.|你的冒險才剛開始。|你的冒险才刚开始。|당신의 모험은 막 시작된 참이었다.|あなたの冒険は始まったばかりだった。
+You have {1:d} experience points.|你有 {1} 點經驗值。|你有 {1} 点经验值。|경험치가 {1} 있다.|経験値は{1}ポイントだ。
+You have {1:d} experience point.|你有 {1} 點經驗值。|你有 {1} 点经验值。|경험치가 {1} 있다.|経験値は{1}ポイントだ。
+You had {1:d} experience points.|你有 {1} 點經驗值。|你有 {1} 点经验值。|경험치가 {1} 있었다.|経験値は{1}ポイントだった。
+You have {1:d} experience points, {2:d} more needed to attain level {3:d}.|你有 {1} 點經驗值，還需要 {2} 點才能升到 {3} 級。|你有 {1} 点经验值，还需要 {2} 点才能升到 {3} 级。|경험치가 {1} 있으며, {3}레벨이 되려면 {2} 더 필요하다.|経験値は{1}ポイントで、レベル{3}まであと{2}ポイント必要だ。
+You had {1:d} experience points, {2:d} more were needed to attain level {3:d}.|你有 {1} 點經驗值，還需要 {2} 點才能升到 {3} 級。|你有 {1} 点经验值，还需要 {2} 点才能升到 {3} 级。|경험치가 {1} 있었으며, {3}레벨이 되려면 {2} 더 필요했다.|経験値は{1}ポイントで、レベル{3}まであと{2}ポイント必要だった。
+You had {1:d} experience points, {2:d} were needed to attain level {3:d}.|你有 {1} 點經驗值，需要 {2} 點才能升到 {3} 級。|你有 {1} 点经验值，需要 {2} 点才能升到 {3} 级。|경험치가 {1} 있었으며, {3}레벨이 되려면 {2}이(가) 필요했다.|経験値は{1}ポイントで、レベル{3}には{2}ポイント必要だった。
+You have {1:d} experience points, {2:d} were needed to attain level {3:d}.|你有 {1} 點經驗值，需要 {2} 點才能升到 {3} 級。|你有 {1} 点经验值，需要 {2} 点才能升到 {3} 级。|경험치가 {1} 있으며, {3}레벨이 되려면 {2}이(가) 필요하다.|経験値は{1}ポイントで、レベル{3}には{2}ポイント必要だ。
+You have all {1:d} hit points.|你的 {1} 點生命值全滿。|你的 {1} 点生命值全满。|체력 {1}이(가) 가득 차 있다.|HPは{1}全部ある。
+You had all {1:d} hit points.|你的 {1} 點生命值全滿。|你的 {1} 点生命值全满。|체력 {1}이(가) 가득 차 있었다.|HPは{1}全部あった。
+You have {1:d} out of {2:d} hit points.|你有 {1}/{2} 點生命值。|你有 {1}/{2} 点生命值。|체력이 {2} 중 {1} 있다.|HPは{2}中{1}だ。
+You had {1:d} out of {2:d} hit points.|你有 {1}/{2} 點生命值。|你有 {1}/{2} 点生命值。|체력이 {2} 중 {1} 있었다.|HPは{2}中{1}だった。
+You have both energy points (spell power).|你有 2 點魔力（法術能量），全滿。|你有 2 点魔力（法术能量），全满。|마력(주문력) 2가 가득 차 있다.|魔力（呪文力）は2全部ある。
+You had both energy points (spell power).|你有 2 點魔力（法術能量），全滿。|你有 2 点魔力（法术能量），全满。|마력(주문력) 2가 가득 차 있었다.|魔力（呪文力）は2全部あった。
+You have all {1:d} energy points (spell power).|你的 {1} 點魔力（法術能量）全滿。|你的 {1} 点魔力（法术能量）全满。|마력(주문력) {1}이(가) 가득 차 있다.|魔力（呪文力）は{1}全部ある。
+You had all {1:d} energy points (spell power).|你的 {1} 點魔力（法術能量）全滿。|你的 {1} 点魔力（法术能量）全满。|마력(주문력) {1}이(가) 가득 차 있었다.|魔力（呪文力）は{1}全部あった。
+You have {1:d} out of {2:d} energy points (spell power).|你有 {1}/{2} 點魔力（法術能量）。|你有 {1}/{2} 点魔力（法术能量）。|마력(주문력)이 {2} 중 {1} 있다.|魔力（呪文力）は{2}中{1}だ。
+You had {1:d} out of {2:d} energy points (spell power).|你有 {1}/{2} 點魔力（法術能量）。|你有 {1}/{2} 点魔力（法术能量）。|마력(주문력)이 {2} 중 {1} 있었다.|魔力（呪文力）は{2}中{1}だった。
+Your armor class is {1}.|你的防禦等級是 {1}。|你的防御等级是 {1}。|방어도는 {1}이다.|アーマークラスは{1}だ。
+Your armor class was {1}.|你的防禦等級是 {1}。|你的防御等级是 {1}。|방어도는 {1}이었다.|アーマークラスは{1}だった。
+Your wallet was empty.|你的錢包是空的。|你的钱包是空的。|지갑이 비어 있었다.|財布は空だった。
+Autopickup is off.|自動拾取已關閉。|自动拾取已关闭。|자동 줍기가 꺼져 있다.|自動拾いはオフだ。
+Autopickup was off.|自動拾取已關閉。|自动拾取已关闭。|자동 줍기가 꺼져 있었다.|自動拾いはオフだった。
+Autopickup is on for '{1}'.|自動拾取已開啟，對象為 '{1}'。|自动拾取已开启，对象为 '{1}'。|'{1}'에 대해 자동 줍기가 켜져 있다.|'{1}' の自動拾いがオンだ。
+Autopickup was on for '{1}'.|自動拾取已開啟，對象為 '{1}'。|自动拾取已开启，对象为 '{1}'。|'{1}'에 대해 자동 줍기가 켜져 있었다.|'{1}' の自動拾いがオンだった。
+Your strength is {1}.|你的力量是 {1}。|你的力量是 {1}。|힘은 {1}이다.|筋力は{1}だ。
+Your dexterity is {1}.|你的敏捷是 {1}。|你的敏捷是 {1}。|민첩은 {1}이다.|器用さは{1}だ。
+Your constitution is {1}.|你的體質是 {1}。|你的体质是 {1}。|건강은 {1}이다.|耐久力は{1}だ。
+Your intelligence is {1}.|你的智力是 {1}。|你的智力是 {1}。|지능은 {1}이다.|知力は{1}だ。
+Your wisdom is {1}.|你的感知是 {1}。|你的感知是 {1}。|지혜는 {1}이다.|賢さは{1}だ。
+Your charisma is {1}.|你的魅力是 {1}。|你的魅力是 {1}。|매력은 {1}이다.|魅力は{1}だ。
+Your strength was {1} (limit:{2}).|你的力量是 {1}（上限 {2}）。|你的力量是 {1}（上限 {2}）。|힘은 {1}이었다 (한계: {2}).|筋力は{1}だった（上限{2}）。
+Your dexterity was {1} (limit:{2}).|你的敏捷是 {1}（上限 {2}）。|你的敏捷是 {1}（上限 {2}）。|민첩은 {1}이었다 (한계: {2}).|器用さは{1}だった（上限{2}）。
+Your constitution was {1} (limit:{2}).|你的體質是 {1}（上限 {2}）。|你的体质是 {1}（上限 {2}）。|건강은 {1}이었다 (한계: {2}).|耐久力は{1}だった（上限{2}）。
+Your intelligence was {1} (limit:{2}).|你的智力是 {1}（上限 {2}）。|你的智力是 {1}（上限 {2}）。|지능은 {1}이었다 (한계: {2}).|知力は{1}だった（上限{2}）。
+Your wisdom was {1} (limit:{2}).|你的感知是 {1}（上限 {2}）。|你的感知是 {1}（上限 {2}）。|지혜는 {1}이었다 (한계: {2}).|賢さは{1}だった（上限{2}）。
+Your charisma was {1} (limit:{2}).|你的魅力是 {1}（上限 {2}）。|你的魅力是 {1}（上限 {2}）。|매력은 {1}이었다 (한계: {2}).|魅力は{1}だった（上限{2}）。
+You aren't hungry.|你不餓。|你不饿。|배고프지 않다.|空腹ではない。
+You weren't hungry <{1}>.|你不餓 <{1}>。|你不饿 <{1}>。|배고프지 않았다 <{1}>.|空腹ではなかった <{1}>。
+You are unencumbered.|你沒有負重。|你没有负重。|짐이 무겁지 않다.|荷物は重くない。
+You were unencumbered <{1}>.|你沒有負重 <{1}>。|你没有负重 <{1}>。|짐이 무겁지 않았다 <{1}>.|荷物は重くなかった <{1}>。
+You are wielding {1:t}.|你正揮舞著{1}。|你正挥舞着{1}。|{1}을(를) 장비하고 있다.|{1}を装備している。
+You were wielding {1:t}.|你當時揮舞著{1}。|你当时挥舞着{1}。|{1}을(를) 장비하고 있었다.|{1}を装備していた。
+You are empty handed.|你空著手。|你空着手。|맨손이다.|素手だ。
+You were empty handed.|你空著手。|你空着手。|맨손이었다.|素手だった。
+You have basic skill with {1:t}.|你的{1}技能為基礎級。|你的{1}技能为基础级。|{1} 기술이 기초 수준이다.|{1}の技能は初級だ。
+You had basic skill with {1:t}.|你的{1}技能為基礎級。|你的{1}技能为基础级。|{1} 기술이 기초 수준이었다.|{1}の技能は初級だった。
+You have skilled skill with {1:t}.|你的{1}技能為熟練級。|你的{1}技能为熟练级。|{1} 기술이 숙련 수준이다.|{1}の技能は熟練だ。
+You had skilled skill with {1:t}.|你的{1}技能為熟練級。|你的{1}技能为熟练级。|{1} 기술이 숙련 수준이었다.|{1}の技能は熟練だった。
+You were nominally aligned.|你的陣營傾向只是名義上的。|你的阵营倾向只是名义上的。|당신은 명목상으로만 성향을 따랐다.|あなたは名目上だけ属性に従っていた。
+Your alignment was {1}.|你的陣營值是 {1}。|你的阵营值是 {1}。|성향 수치는 {1}이었다.|属性値は{1}だった。
+You were cold resistant innately.|你天生具有寒冷抗性。|你天生具有寒冷抗性。|당신은 선천적으로 냉기 저항이 있었다.|あなたは生まれつき冷気耐性があった。
+Your luck was zero.|你的運氣是零。|你的运气是零。|운은 0이었다.|運はゼロだった。
+You are dead.|你已經死了。|你已经死了。|당신은 죽었다.|あなたは死んでいる。
+
+# --- conduct and the rest of the disclosure -------------------------------
+You were running in debug mode.|你當時在除錯模式下遊玩。|你当时在调试模式下游玩。|디버그 모드로 플레이하고 있었다.|デバッグモードで遊んでいた。
+You are running in debug mode.|你正在除錯模式下遊玩。|你正在调试模式下游玩。|디버그 모드로 플레이하고 있다.|デバッグモードで遊んでいる。
+You didn't encounter any bones levels.|你沒有遇到任何遺骨關卡。|你没有遇到任何遗骨关卡。|유골 층을 하나도 만나지 않았다.|骨ファイルの階には一度も出会わなかった。
+You haven't encountered any bones levels.|你還沒有遇到任何遺骨關卡。|你还没有遇到任何遗骨关卡。|아직 유골 층을 하나도 만나지 않았다.|骨ファイルの階にはまだ出会っていない。
+Total elapsed playing time is none.|總遊玩時間：無。|总游玩时间：无。|총 플레이 시간: 없음.|総プレイ時間：なし。
+Total elapsed playing time was none.|總遊玩時間：無。|总游玩时间：无。|총 플레이 시간: 없음.|総プレイ時間：なし。
+Total elapsed playing time is {1}.|總遊玩時間：{1}。|总游玩时间：{1}。|총 플레이 시간: {1}.|総プレイ時間：{1}。
+Total elapsed playing time was {1}.|總遊玩時間：{1}。|总游玩时间：{1}。|총 플레이 시간: {1}.|総プレイ時間：{1}。
+Character rerolling was not enabled.|未啟用角色重擲。|未启用角色重掷。|캐릭터 다시 굴리기가 켜져 있지 않았다.|キャラクターの振り直しは有効ではなかった。
+Character rerolling is not enabled.|未啟用角色重擲。|未启用角色重掷。|캐릭터 다시 굴리기가 켜져 있지 않다.|キャラクターの振り直しは有効ではない。
+You went without food.|你從未進食。|你从未进食。|음식을 먹지 않고 지냈다.|食べ物なしで過ごした。
+You have gone without food.|你從未進食。|你从未进食。|음식을 먹지 않고 지내고 있다.|食べ物なしで過ごしている。
+You were an atheist.|你是無神論者。|你是无神论者。|당신은 무신론자였다.|あなたは無神論者だった。
+You have been an atheist.|你一直是無神論者。|你一直是无神论者。|당신은 지금까지 무신론자였다.|あなたはずっと無神論者だ。
+You never hit with a wielded weapon.|你從未用揮舞的武器擊中過。|你从未用挥舞的武器击中过。|장비한 무기로 한 번도 때리지 않았다.|装備した武器で一度も攻撃を当てなかった。
+You have never hit with a wielded weapon.|你從未用揮舞的武器擊中過。|你从未用挥舞的武器击中过。|장비한 무기로 한 번도 때린 적이 없다.|装備した武器で一度も攻撃を当てていない。
+You were a pacifist.|你是和平主義者。|你是和平主义者。|당신은 평화주의자였다.|あなたは平和主義者だった。
+You have been a pacifist.|你一直是和平主義者。|你一直是和平主义者。|당신은 지금까지 평화주의자였다.|あなたはずっと平和主義者だ。
+You were illiterate.|你是文盲。|你是文盲。|당신은 글을 읽지 않았다.|あなたは読み書きをしなかった。
+You have been illiterate.|你一直是文盲。|你一直是文盲。|당신은 지금까지 글을 읽지 않았다.|あなたはずっと読み書きをしていない。
+You never had a pet.|你從未有過寵物。|你从未有过宠物。|애완동물을 가진 적이 없었다.|ペットを持たなかった。
+You have never had a pet.|你從未有過寵物。|你从未有过宠物。|애완동물을 가진 적이 없다.|ペットを持ったことがない。
+You never genocided any monsters.|你從未滅絕任何怪物。|你从未灭绝任何怪物。|어떤 괴물도 학살하지 않았다.|どの怪物も虐殺しなかった。
+You have never genocided any monsters.|你從未滅絕任何怪物。|你从未灭绝任何怪物。|어떤 괴물도 학살한 적이 없다.|どの怪物も虐殺していない。
+You never polymorphed an object.|你從未變化過物品。|你从未变化过物品。|물건을 변이시킨 적이 없었다.|物を変化させなかった。
+You have never polymorphed an object.|你從未變化過物品。|你从未变化过物品。|물건을 변이시킨 적이 없다.|物を変化させたことがない。
+You never changed form.|你從未變身。|你从未变身。|변신한 적이 없었다.|姿を変えなかった。
+You have never changed form.|你從未變身。|你从未变身。|변신한 적이 없다.|姿を変えたことがない。
+You used {1:d} wish.|你用了 {1} 個願望。|你用了 {1} 个愿望。|소원을 {1}번 사용했다.|願いを{1}回使った。
+You used {1:d} wishes.|你用了 {1} 個願望。|你用了 {1} 个愿望。|소원을 {1}번 사용했다.|願いを{1}回使った。
+You have used {1:d} wish.|你用了 {1} 個願望。|你用了 {1} 个愿望。|소원을 {1}번 사용했다.|願いを{1}回使った。
+You have used {1:d} wishes.|你用了 {1} 個願望。|你用了 {1} 个愿望。|소원을 {1}번 사용했다.|願いを{1}回使った。
+You did not wish for any artifacts.|你沒有許願要任何神器。|你没有许愿要任何神器。|아티팩트를 소원으로 빌지 않았다.|アーティファクトを願わなかった。
+You have not wished for any artifacts.|你沒有許願要任何神器。|你没有许愿要任何神器。|아티팩트를 소원으로 빈 적이 없다.|アーティファクトを願っていない。
+Final resting place for|安息之地：|安息之地：|이곳에 잠든 자:|最後の安息の地：
+you, {1:t}.|你，{1}。|你，{1}。|당신, {1}.|あなた、{1}。
+shot yourself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+Goodbye {1} the {2:t}...|再見了，{2}{1}……|再见了，{2}{1}……|잘 가라, {2} {1}...|さようなら、{2}{1}……
+Farvel {1} the {2:t}...|永別了，{2}{1}……|永别了，{2}{1}……|잘 가라, {2} {1}...|さらば、{2}{1}……
+Sayonara {1} the {2:t}...|再會了，{2}{1}……|再会了，{2}{1}……|사요나라, {2} {1}...|さらば、{2}{1}……
+Aloha {1} the {2:t}...|再見了，{2}{1}……|再见了，{2}{1}……|알로하, {2} {1}...|アロハ、{2}{1}……
+Fare thee well {1} the {2:t}...|願你安好，{2}{1}……|愿你安好，{2}{1}……|잘 가시오, {2} {1}...|さらばだ、{2}{1}……
+You died in {1:t} on dungeon level {2:d} with {3:d} points,|你死於{1}的第 {2} 層，得分 {3}，|你死于{1}的第 {2} 层，得分 {3}，|당신은 {1}의 {2}층에서 {3}점으로 죽었다,|あなたは{1}の地下{2}階で死んだ。得点は{3}点、
+You quit in {1:t} on dungeon level {2:d} with {3:d} points,|你在{1}的第 {2} 層放棄，得分 {3}，|你在{1}的第 {2} 层放弃，得分 {3}，|당신은 {1}의 {2}층에서 {3}점으로 그만두었다,|あなたは{1}の地下{2}階でやめた。得点は{3}点、
+and {1:d} pieces of gold, after {2:d} move.|持有 {1} 枚金幣，共行動 {2} 步。|持有 {1} 枚金币，共行动 {2} 步。|금화 {1}개, {2}턴 후였다.|金貨{1}枚、{2}手の後だった。
+and {1:d} pieces of gold, after {2:d} moves.|持有 {1} 枚金幣，共行動 {2} 步。|持有 {1} 枚金币，共行动 {2} 步。|금화 {1}개, {2}턴 후였다.|金貨{1}枚、{2}手の後だった。
+and {1:d} piece of gold, after {2:d} move.|持有 {1} 枚金幣，共行動 {2} 步。|持有 {1} 枚金币，共行动 {2} 步。|금화 {1}개, {2}턴 후였다.|金貨{1}枚、{2}手の後だった。
+and {1:d} piece of gold, after {2:d} moves.|持有 {1} 枚金幣，共行動 {2} 步。|持有 {1} 枚金币，共行动 {2} 步。|금화 {1}개, {2}턴 후였다.|金貨{1}枚、{2}手の後だった。
+You were level {1:d} with a maximum of {2:d} hit points when you died.|你死時為 {1} 級，最大生命值 {2}。|你死时为 {1} 级，最大生命值 {2}。|죽었을 때 레벨 {1}, 최대 체력 {2}였다.|死んだときはレベル{1}、最大HP{2}だった。
+You were level {1:d} with a maximum of {2:d} hit point when you died.|你死時為 {1} 級，最大生命值 {2}。|你死时为 {1} 级，最大生命值 {2}。|죽었을 때 레벨 {1}, 최대 체력 {2}였다.|死んだときはレベル{1}、最大HP{2}だった。
+Since you were in wizard mode, the score list will not be checked.|由於你在巫師模式中，不會檢查計分榜。|由于你在巫师模式中，不会检查计分榜。|위저드 모드였으므로 점수표는 확인하지 않는다.|ウィザードモードだったので、スコア表は確認されない。
+Do not pass Go. Do not collect 200 zorkmids.|不得經過起點。不得領取 200 佐克幣。|不得经过起点。不得领取 200 佐克币。|출발점을 지나지 마라. 200 조크미드를 받지 마라.|スタートを通過するな。200ゾークミドを受け取るな。
+
+# --- discoveries ----------------------------------------------------------
+Discoveries, by order of discovery within each class|已發現物品，依各類別內的發現順序排列|已发现物品，按各类别内的发现顺序排列|발견한 물건 (분류별 발견 순서)|発見済みの物（種類ごとの発見順）
+* {1:t} ({2:t})|* {1}（{2}）|* {1}（{2}）|* {1} ({2})|* {1}（{2}）
+
+# --- messages the sweep reached -------------------------------------------
+You write in the dust with your fingertip.|你用指尖在塵土上寫字。|你用指尖在尘土上写字。|손가락 끝으로 먼지 위에 글을 쓴다.|指先で埃に字を書いた。
+What do you want to write in the dust here?|你想在這裡的塵土上寫什麼？|你想在这里的尘土上写什么？|이곳 먼지 위에 무엇을 쓰겠는가?|ここの埃に何と書く？
+You are bare handed.|你空著手。|你空着手。|맨손이다.|素手だ。
+The 'F' prefix should be followed by a movement command.|'F' 前綴後面應接一個移動指令。|'F' 前缀后面应接一个移动指令。|'F' 접두사 뒤에는 이동 명령이 와야 한다.|'F' の後には移動コマンドを続けること。
+
+# --- the 'O' options menu -------------------------------------------------
+show help|顯示說明|显示说明|도움말 보기|ヘルプを表示
+view help for options menu|查看選項選單的說明|查看选项菜单的说明|옵션 메뉴 도움말 보기|オプションメニューのヘルプを見る
+General|一般|一般|일반|一般
+Behavior|行為|行为|동작|動作
+Map|地圖|地图|지도|地図
+Status|狀態|状态|상태|状態
+Variable playground locations:|可變的遊戲目錄位置：|可变的游戏目录位置：|바뀔 수 있는 게임 디렉터리 위치:|変更できるゲームディレクトリの場所：
+
+# --- command assistance ---------------------------------------------------
+For a brief explanation of how this works, type '?' to select|若要簡短了解運作方式，請輸入 '?' 選擇|若要简短了解运作方式，请输入 '?' 选择|어떻게 동작하는지 간단히 보려면 '?'를 입력해|仕組みの簡単な説明を見るには、'?' を入力して
+the next menu choice, then press <enter> or <return>.|下一個選單項目，然後按 <enter> 或 <return>。|下一个菜单项，然后按 <enter> 或 <return>。|다음 메뉴 항목을 고른 뒤 <enter>나 <return>을 누르세요.|次のメニュー項目を選び、<enter> か <return> を押してください。
+[To suppress this menu help, toggle off the 'cmdassist' option.]|[若不想顯示這段選單說明，請關閉 'cmdassist' 選項。]|[若不想显示这段菜单说明，请关闭 'cmdassist' 选项。]|[이 메뉴 도움말을 숨기려면 'cmdassist' 옵션을 끄세요.]|[このメニューのヘルプを出さないようにするには、'cmdassist' オプションをオフにしてください。]
+{1} pick up things at the current location|{1} 撿起目前位置的東西|{1} 捡起当前位置的东西|{1} 현재 위치의 물건 줍기|{1} 今いる場所の物を拾う
+
+# --- the tombstone: its epitaph and the cause of death (topten.c's
+# formatkiller prefixes, and the killers that name the hero) ---------------
+REST IN PEACE|安息吧|安息吧|고이 잠드소서|安らかに眠れ
+killed by {1:t}|被{1}殺死|被{1}杀死|{1}에게 죽음|{1}に殺された
+choked on {1:t}|被{1}噎死|被{1}噎死|{1}에 목이 막혀 죽음|{1}を喉に詰まらせた
+poisoned by {1:t}|被{1}毒死|被{1}毒死|{1}에 중독되어 죽음|{1}で毒死した
+died of {1:t}|死於{1}|死于{1}|{1}(으)로 죽음|{1}で死んだ
+drowned in {1:t}|淹死在{1}中|淹死在{1}中|{1}에 빠져 죽음|{1}で溺死した
+burned by {1:t}|被{1}燒死|被{1}烧死|{1}에 타 죽음|{1}に焼き殺された
+dissolved in {1:t}|溶解在{1}中|溶解在{1}中|{1}에 녹아 죽음|{1}に溶かされた
+crushed to death by {1:t}|被{1}壓死|被{1}压死|{1}에 깔려 죽음|{1}に押し潰された
+petrified by {1:t}|被{1}石化|被{1}石化|{1}에 의해 석화됨|{1}に石化された
+turned to slime by {1:t}|被{1}變成黏液|被{1}变成黏液|{1}에 의해 슬라임이 됨|{1}にスライムにされた
+starvation|飢餓|饥饿|굶주림|飢え
+quit|放棄|放弃|포기|中断
+shot himself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+shot herself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+shot itself with a death ray|被自己的死亡射線擊中|被自己的死亡射线击中|자신의 죽음의 광선에 맞음|自分の死の光線に撃たれた
+zapped himself with {1:t}|用{1}擊中了自己|用{1}击中了自己|{1}(으)로 자신을 쏨|{1}で自分を撃った
+zapped herself with {1:t}|用{1}擊中了自己|用{1}击中了自己|{1}(으)로 자신을 쏨|{1}で自分を撃った
+zapped itself with {1:t}|用{1}擊中了自己|用{1}击中了自己|{1}(으)로 자신을 쏨|{1}で自分を撃った
+blasted himself with {1:t}|用{1}轟擊了自己|用{1}轰击了自己|{1}(으)로 자신을 날려 버림|{1}で自分を吹き飛ばした
+blasted herself with {1:t}|用{1}轟擊了自己|用{1}轰击了自己|{1}(으)로 자신을 날려 버림|{1}で自分を吹き飛ばした
+blasted itself with {1:t}|用{1}轟擊了自己|用{1}轰击了自己|{1}(으)로 자신을 날려 버림|{1}で自分を吹き飛ばした
+
+# --- ^X and disclosure lines that depend on the role (insight.c: "You
+# are/have/can <attribute><source>.", where the source says why) ----------
+Set|賽特|赛特|세트|セト
+You are {1:t} innately.|你天生{1}。|你天生{1}。|당신은 선천적으로 {1} 상태다.|あなたは生まれつき{1}だ。
+You were {1:t} innately.|你天生{1}。|你天生{1}。|당신은 선천적으로 {1} 상태였다.|あなたは生まれつき{1}だった。
+You have {1:t} innately.|你天生擁有{1}。|你天生拥有{1}。|당신은 선천적으로 {1}을(를) 가지고 있다.|あなたは生まれつき{1}を持っている。
+You had {1:t} innately.|你天生擁有{1}。|你天生拥有{1}。|당신은 선천적으로 {1}을(를) 가지고 있었다.|あなたは生まれつき{1}を持っていた。
+You are {1:t} intrinsically.|你本身{1}。|你本身{1}。|당신은 본래 {1} 상태다.|あなたは体質的に{1}だ。
+You were {1:t} intrinsically.|你本身{1}。|你本身{1}。|당신은 본래 {1} 상태였다.|あなたは体質的に{1}だった。
+You have {1:t} intrinsically.|你本身擁有{1}。|你本身拥有{1}。|당신은 본래 {1}을(를) 가지고 있다.|あなたは体質的に{1}を持っている。
+You had {1:t} intrinsically.|你本身擁有{1}。|你本身拥有{1}。|당신은 본래 {1}을(를) 가지고 있었다.|あなたは体質的に{1}を持っていた。
+You can {1:t} intrinsically.|你本身就能{1}。|你本身就能{1}。|당신은 본래 {1} 수 있다.|あなたは体質的に{1}ことができる。
+You could {1:t} intrinsically.|你本身就能{1}。|你本身就能{1}。|당신은 본래 {1} 수 있었다.|あなたは体質的に{1}ことができた。
+You are {1:t} because of {2:t}.|你因為{2}而{1}。|你因为{2}而{1}。|당신은 {2} 덕분에 {1} 상태다.|あなたは{2}のおかげで{1}だ。
+You were {1:t} because of {2:t}.|你因為{2}而{1}。|你因为{2}而{1}。|당신은 {2} 덕분에 {1} 상태였다.|あなたは{2}のおかげで{1}だった。
+You have {1:t} because of {2:t}.|你因為{2}而擁有{1}。|你因为{2}而拥有{1}。|당신은 {2} 덕분에 {1}을(를) 가지고 있다.|あなたは{2}のおかげで{1}を持っている。
+You had {1:t} because of {2:t}.|你因為{2}而擁有{1}。|你因为{2}而拥有{1}。|당신은 {2} 덕분에 {1}을(를) 가지고 있었다.|あなたは{2}のおかげで{1}を持っていた。
+poison resistant|具有毒素抗性|具有毒素抗性|독 저항|毒耐性
+sleep resistant|具有睡眠抗性|具有睡眠抗性|수면 저항|睡眠耐性
+fire resistant|具有火焰抗性|具有火焰抗性|화염 저항|火炎耐性
+shock resistant|具有電擊抗性|具有电击抗性|전기 저항|電撃耐性
+acid resistant|具有酸抗性|具有酸抗性|산 저항|酸耐性
+disintegration-resistant|具有解離抗性|具有解离抗性|분해 저항|分解耐性
+petrification resistant|具有石化抗性|具有石化抗性|석화 저항|石化耐性
+fast|動作迅速|动作迅速|빠른|俊敏
+very fast|動作非常迅速|动作非常迅速|매우 빠른|非常に俊敏
+stealthy|行動隱密|行动隐密|은밀한|隠密
+displaced|身影錯位|身影错位|위치가 어긋나 보이는|幻影をまとった状態
+magic-protected|受到魔法保護|受到魔法保护|마법의 보호를 받는|魔法に守られた状態
+infravision|紅外線視覺|红外线视觉|적외선 시야|赤外線視覚
+automatic searching|自動搜索|自动搜索|자동 탐색|自動探索
+jump|跳躍|跳跃|점프할|跳躍する
+You can see invisible innately.|你天生能看見隱形之物。|你天生能看见隐形之物。|당신은 선천적으로 투명한 것을 볼 수 있다.|あなたは生まれつき透明なものが見える。
+You saw invisible innately.|你天生能看見隱形之物。|你天生能看见隐形之物。|당신은 선천적으로 투명한 것을 볼 수 있었다.|あなたは生まれつき透明なものが見えた。
+You are warded.|你受到守護。|你受到守护。|당신은 수호받고 있다.|あなたは守護されている。
+You were warded.|你受到守護。|你受到守护。|당신은 수호받고 있었다.|あなたは守護されていた。
+You are guarded.|你受到防護。|你受到防护。|당신은 보호받고 있다.|あなたは防護されている。
+You were guarded.|你受到防護。|你受到防护。|당신은 보호받고 있었다.|あなたは防護されていた。
+Your spell casting is enhanced by wearing a robe.|穿著長袍強化了你的施法。|穿着长袍强化了你的施法。|로브를 입어 주문 시전이 강화된다.|ローブを着ているので呪文の詠唱が強化されている。
+Your spell casting was enhanced by wearing a robe.|穿著長袍強化了你的施法。|穿着长袍强化了你的施法。|로브를 입어 주문 시전이 강화되었다.|ローブを着ていたので呪文の詠唱が強化されていた。
+You were bare handed.|你空著手。|你空着手。|맨손이었다.|素手だった。
+You are unskilled in {1:t}.|你的{1}技能為未熟練。|你的{1}技能为未熟练。|{1}에 미숙하다.|{1}は未熟だ。
+You were unskilled in {1:t}.|你的{1}技能為未熟練。|你的{1}技能为未熟练。|{1}에 미숙했다.|{1}は未熟だった。
+You are lucky ({1}).|你很幸運（{1}）。|你很幸运（{1}）。|당신은 운이 좋다 ({1}).|あなたは幸運だ（{1}）。
+You were lucky ({1}).|你很幸運（{1}）。|你很幸运（{1}）。|당신은 운이 좋았다 ({1}).|あなたは幸運だった（{1}）。
+You are unlucky ({1}).|你很倒楣（{1}）。|你很倒霉（{1}）。|당신은 운이 나쁘다 ({1}).|あなたは不運だ（{1}）。
+You were unlucky ({1}).|你很倒楣（{1}）。|你很倒霉（{1}）。|당신은 운이 나빴다 ({1}).|あなたは不運だった（{1}）。
+Your wallet contained {1:d} {2:t}.|你的錢包裡有 {1} {2}。|你的钱包里有 {1} {2}。|지갑에 {1} {2}이(가) 들어 있었다.|財布には {1} {2}入っていた。
+You are {1:t} aligned.|你{1}忠於自己的陣營。|你{1}忠于自己的阵营。|당신은 {1} 성향을 따른다.|あなたは{1}属性に従っている。
+You were {1:t} aligned.|你{1}忠於自己的陣營。|你{1}忠于自己的阵营。|당신은 {1} 성향을 따랐다.|あなたは{1}属性に従っていた。
+piously|虔誠地|虔诚地|경건하게|敬虔に
+devoutly|篤信地|笃信地|독실하게|篤く
+fervently|熱忱地|热忱地|열렬히|熱心に
+stridently|強烈地|强烈地|강경하게|強硬に
+haltingly|遲疑地|迟疑地|머뭇거리며|ためらいがちに
+
+# --- Hawaiian shirt motifs (read.c), used by ui_fallback.txt's motif row ---
+flamingo|紅鶴|红鹤|플라밍고|フラミンゴ
+parrot|鸚鵡|鹦鹉|앵무새|オウム
+toucan|巨嘴鳥|巨嘴鸟|큰부리새|オオハシ
+bird of paradise|天堂鳥|天堂鸟|극락조|極楽鳥
+sea turtle|海龜|海龟|바다거북|ウミガメ
+tropical fish|熱帶魚|热带鱼|열대어|熱帯魚
+plumeria|雞蛋花|鸡蛋花|플루메리아|プルメリア
+orchid|蘭花|兰花|난초|蘭
+hibiscus flower|扶桑花|扶桑花|히비스커스 꽃|ハイビスカスの花
+palm tree|棕櫚樹|棕榈树|야자수|ヤシの木
+hula dancer|草裙舞者|草裙舞者|훌라 댄서|フラダンサー
+sailboat|帆船|帆船|돛단배|帆船
+ukulele|烏克麗麗|尤克里里|우쿨렐레|ウクレレ

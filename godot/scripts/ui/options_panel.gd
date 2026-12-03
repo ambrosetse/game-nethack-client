@@ -13,6 +13,7 @@ var _lang: OptionButton
 var _renderer: OptionButton
 var _input: OptionButton
 var _tiles: OptionButton
+var _iso_tiles: OptionButton
 
 
 func _ready() -> void:
@@ -59,6 +60,14 @@ func _ready() -> void:
 	_tiles.select(_tileset_index())
 	_tiles.item_selected.connect(func(i): Settings.set_value("tileset", TILESETS[i]))
 
+	_iso_tiles = _row(grid, "OPTIONS_ISO_TILESET")
+	# one item per Settings.ISO_TILESETS entry, in that order
+	_iso_tiles.add_item("OPTIONS_ISO_TILESET_GOTHIC")
+	_iso_tiles.add_item("OPTIONS_ISO_TILESET_BRIGHT")
+	_iso_tiles.select(_iso_tileset_index())
+	_iso_tiles.item_selected.connect(
+			func(i): Settings.set_value("iso_tileset", Settings.ISO_TILESETS[i]))
+
 	var hint := Label.new()
 	hint.text = "OPTIONS_HINT"
 	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -80,6 +89,10 @@ func _tileset_index() -> int:
 	return maxi(TILESETS.find(Settings.tileset), 0)
 
 
+func _iso_tileset_index() -> int:
+	return maxi(Settings.ISO_TILESETS.find(Settings.iso_tileset), 0)
+
+
 func _row(grid: GridContainer, key: String) -> OptionButton:
 	var l := Label.new()
 	l.text = key
@@ -97,6 +110,8 @@ func _on_settings_changed(key: String) -> void:
 			_renderer.select(_renderer_index())
 		"tileset":
 			_tiles.select(_tileset_index())
+		"iso_tileset":
+			_iso_tiles.select(_iso_tileset_index())
 
 
 func _unhandled_key_input(event: InputEvent) -> void:

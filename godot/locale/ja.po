@@ -135,6 +135,15 @@ msgstr "クラシック（NetHack タイル）"
 msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "イラスト"
 
+msgid "OPTIONS_ISO_TILESET"
+msgstr "アイソメトリックタイル"
+
+msgid "OPTIONS_ISO_TILESET_GOTHIC"
+msgstr "ゴシック（たいまつの灯り）"
+
+msgid "OPTIONS_ISO_TILESET_BRIGHT"
+msgstr "明るい色調"
+
 msgid "OPTIONS_HINT"
 msgstr "ゲーム中は F2 で 2D／アイソメトリック／3D を順に切り替えます。移動キーは次のゲームから有効です。"
 
@@ -221,6 +230,42 @@ msgstr "入力して絞り込み…"
 
 msgid "DIALOG_TOMBSTONE"
 msgstr "安らかに眠れ"
+
+msgid "DIALOG_FILE_HELP"
+msgstr "ゲームとコマンドの解説"
+
+msgid "DIALOG_FILE_HH"
+msgstr "ゲームコマンド一覧"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "各キーの働き"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "キーコマンドのヘルプ"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "NetHack の歴史"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "ゲームオプションの解説"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "オプションコマンドの使い方"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "コマンドライン"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "ウィザードモードのコマンド"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "このバージョンのヘルプ"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "NetHack ライセンス"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "トリビュート"
 
 msgid "ROLE_ARC"
 msgstr "考古学者"
@@ -380,3 +425,231 @@ msgstr "脚の負傷"
 
 msgid "COND_HOLDING"
 msgstr "掴んでいる"
+
+msgid "ACT_SEARCH"
+msgstr "探す"
+
+msgid "ACT_WAIT"
+msgstr "休む"
+
+msgid "ACT_PICKUP"
+msgstr "拾う"
+
+msgid "ACT_INVENTORY"
+msgstr "持ち物"
+
+msgid "ACT_LOOK"
+msgstr "ここを見る"
+
+msgid "ACT_APPLY"
+msgstr "使う"
+
+msgid "ACT_EAT"
+msgstr "食べる"
+
+msgid "ACT_QUAFF"
+msgstr "飲む"
+
+msgid "ACT_READ"
+msgstr "読む"
+
+msgid "ACT_WIELD"
+msgstr "持つ"
+
+msgid "ACT_WEAR"
+msgstr "着る"
+
+msgid "ACT_TAKEOFF"
+msgstr "脱ぐ"
+
+msgid "ACT_PUTON"
+msgstr "着ける"
+
+msgid "ACT_REMOVE"
+msgstr "外す"
+
+msgid "ACT_THROW"
+msgstr "投げる"
+
+msgid "ACT_FIRE"
+msgstr "撃つ"
+
+msgid "ACT_ZAP"
+msgstr "杖を振る"
+
+msgid "ACT_CAST"
+msgstr "唱える"
+
+msgid "ACT_PRAY"
+msgstr "祈る"
+
+msgid "ACT_OPEN"
+msgstr "開ける"
+
+msgid "ACT_CLOSE"
+msgstr "閉める"
+
+msgid "ACT_KICK"
+msgstr "蹴る"
+
+msgid "ACT_UP"
+msgstr "上る"
+
+msgid "ACT_DOWN"
+msgstr "下りる"
+
+msgid "ACT_TRAVEL"
+msgstr "移動"
+
+msgid "ACT_ALL_COMMANDS"
+msgstr "全コマンド"
+
+msgid "FKEY_HELP"
+msgstr "ヘルプ"
+
+msgid "FKEY_HELP_HINT"
+msgstr "ヘルプとコマンド一覧（F1）"
+
+msgid "FKEY_VIEW"
+msgstr "視点"
+
+msgid "FKEY_VIEW_HINT"
+msgstr "2D／アイソメトリック／3D を切り替え（F2）"
+
+msgid "FKEY_CAMERA"
+msgstr "カメラ"
+
+msgid "FKEY_CAMERA_HINT"
+msgstr "3D カメラを切り替え（F3）"
+
+msgid "FKEY_INVENTORY"
+msgstr "持ち物"
+
+msgid "FKEY_INVENTORY_HINT"
+msgstr "持ち物欄の表示／非表示（F4）"
+
+msgid "FKEY_MENU"
+msgstr "メニュー"
+
+msgid "FKEY_MENU_HINT"
+msgstr "ゲームメニュー：オプション、ヘルプ、セーブして終了（Esc）"
+
+msgid "HUD_INVENTORY_HINT"
+msgstr "持ち物をクリックするとできることを表示"
+
+msgid "ITEM_QUIVER"
+msgstr "矢筒に入れる"
+
+msgid "ITEM_DIP"
+msgstr "浸す"
+
+msgid "ITEM_ENGRAVE"
+msgstr "刻む"
+
+msgid "ITEM_RUB"
+msgstr "こする"
+
+msgid "ITEM_DROP"
+msgstr "置く"
+
+msgid "ITEM_ADJUST"
+msgstr "文字を変える"
+
+msgid "CMD_PANEL_TITLE"
+msgstr "全コマンド"
+
+msgid "CMD_CAT_MOVE"
+msgstr "移動"
+
+msgid "CMD_CAT_ACT"
+msgstr "行動"
+
+msgid "CMD_CAT_ITEMS"
+msgstr "アイテム"
+
+msgid "CMD_CAT_WEAR"
+msgstr "武器と防具"
+
+msgid "CMD_CAT_INFO"
+msgstr "調べる・情報"
+
+msgid "CMD_CAT_GAME"
+msgstr "ゲームとオプション"
+
+msgid "CMD_CAT_OTHER"
+msgstr "その他"
+
+msgid "CMD_COUNT"
+msgstr "回数"
+
+msgid "CMD_COUNT_HINT"
+msgstr "次のコマンドをこの回数繰り返す（n20s と入力するのと同じ）"
+
+msgid "CMD_COUNT_CLEAR"
+msgstr "クリア"
+
+msgid "DIALOG_COUNT"
+msgstr "いくつ"
+
+msgid "DIALOG_COUNT_OK"
+msgstr "この数で"
+
+msgid "DIALOG_PAGE_UP"
+msgstr "前のページ"
+
+msgid "DIALOG_PAGE_DOWN"
+msgstr "次のページ"
+
+msgid "DIALOG_SELECT_ALL"
+msgstr "すべて選択"
+
+msgid "DIALOG_SELECT_NONE"
+msgstr "すべて解除"
+
+msgid "DIR_NW"
+msgstr "北西"
+
+msgid "DIR_N"
+msgstr "北"
+
+msgid "DIR_NE"
+msgstr "北東"
+
+msgid "DIR_W"
+msgstr "西"
+
+msgid "DIR_SELF"
+msgstr "ここ（自分）"
+
+msgid "DIR_E"
+msgstr "東"
+
+msgid "DIR_SW"
+msgstr "南西"
+
+msgid "DIR_S"
+msgstr "南"
+
+msgid "DIR_SE"
+msgstr "南東"
+
+msgid "DIR_UP"
+msgstr "上"
+
+msgid "DIR_DOWN"
+msgstr "下"
+
+msgid "PROMPT_GETPOS"
+msgstr "地図をクリックして場所を選ぶか、カーソルを動かして「選択」を押す"
+
+msgid "PROMPT_PICK"
+msgstr "選択"
+
+msgid "PROMPT_DIRECTION"
+msgstr "どの方向へ？"
+
+msgid "PROMPT_KEY"
+msgstr "ゲームがキー入力を待っています"
+
+msgid "PROMPT_CONTINUE"
+msgstr "続ける"

@@ -7,13 +7,14 @@ extends SceneTree
 ## 1. translation coverage: every key in en.po has a non-empty entry in every
 ##    other locale, and the project lists every locale file;
 ## 2. CJK font: the bundled font draws every CJK/Hangul/Kana character used
-##    by the translations;
+##    by the translations, and the text windows' mono font falls back to it;
 ## 3. glyph -> tile coverage: when the GDExtension is loaded, every tile atlas
 ##    map every glyph of the core's glyph table to a cell inside the atlas;
 ## 4. player-name cleaning (see _check_player_name);
 ## 5. save-file matching for Continue (see _check_save_names);
 ## 6. core text: the cases shared with the native test, the native and
-##    GDScript translators agreeing on every row, and lookup time at scale;
+##    GDScript translators agreeing on every row, lookup time at scale, and
+##    the miss log recording each still-English line once;
 ## 7. the game scene, with a stand-in for the native game (fake_game.gd):
 ##    dialogs stay centred (within 4px) before and after a window resize,
 ##    the map is visible with its camera current after the first map draw
@@ -27,10 +28,19 @@ extends SceneTree
 ##    "illustrated" once while a later explicit choice is kept;
 ## 10. renderer: isometric is the default, settings saved with "2d" by an
 ##     older build move to "isometric" once, F2 cycles 2D -> isometric -> 3D;
-## 11. isometric view: the atlas loads with its projection fields, screen <->
+##     the isometric tileset is "gothic" by default, settings saved before the
+##     choice existed move to it once, and a later choice of the bright set is
+##     kept;
+## 11. isometric view: both isometric atlases load with their projection
+##     fields (the gothic one by default), screen <->
 ##     cell picking round-trips on every cell and diamond edge, a raised wall
 ##     top picks the wall, cells draw back to front, and in the game scene the
-##     view follows the hero and its clicks step, travel and inspect.
+##     view follows the hero and its clicks step, travel and inspect;
+## 12. mouse controls (see _check_mouse_controls): the action bar, the
+##     frontend buttons, the "All commands" panel against the engine's
+##     command table, the count prefix, the direction pad, the getpos and
+##     key-wait bars, the '#' count, menus, text windows and the inventory
+##     item menu all send what the keyboard would.
 ##
 ## Exit status 0 = pass.
 
@@ -48,6 +58,9 @@ const GAME_ROOT := "res://scripts/game/game_root.gd"
 const SETTINGS := "res://scripts/core/settings.gd"
 const TEST_SETTINGS := "user://test_settings.cfg"
 const MapViewIso = preload("res://scripts/game/map_view_iso.gd")
+const DirectionPad = preload("res://scripts/ui/direction_pad.gd")
+# loaded at run time: it uses the Session autoload
+const MOUSE_TESTS := "res://tests/mouse_tests.gd"
 
 var failures := 0
 
@@ -69,6 +82,7 @@ func _run() -> void:
 	_check_tileset()
 	_check_renderer_settings()
 	_check_isometric()
+	_mouse().check_command_table()
 	await _check_game_scene()
 	print("PASSED" if failures == 0 else "FAILED (%d)" % failures)
 	quit(1 if failures else 0)
@@ -103,6 +117,27 @@ func _check_core_text() -> void:
 	print("core text: %d cases" % n)
 	_check_core_text_native()
 	_check_core_text_speed()
+	_check_core_text_miss_log()
+
+
+## The miss log (NETHACK_I18N_MISSLOG) gets each untranslated line once,
+## normalised, and never a translated or non-English line.
+func _check_core_text_miss_log() -> void:
+	var path := "user://test_misslog.txt"
+	var saved_log = CoreText._miss_log
+	var saved_seen: Dictionary = CoreText._miss_seen
+	CoreText._miss_log = FileAccess.open(path, FileAccess.WRITE)
+	CoreText._miss_seen = {}
+	CoreText.translate("Zyx  untranslated line.\nThis door is locked.", "zh_TW")
+	CoreText.translate("Zyx untranslated line.", "ko")
+	CoreText.translate("한국어 only", "ko")
+	CoreText._miss_log.close()
+	CoreText._miss_log = saved_log
+	CoreText._miss_seen = saved_seen
+	var got := FileAccess.get_file_as_string(path).strip_edges().split("\n")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	if Array(got) != ["Zyx untranslated line."]:
+		_fail("miss log: got %s" % [got])
 
 
 ## Every row's English (placeholders filled in) through both translators.
@@ -376,30 +411,109 @@ func _check_renderer_settings() -> void:
 	chosen.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
 	print("renderer: default isometric, migration from 2d once, F2 order")
+	_check_iso_tileset_settings()
 
 
-## 11. the isometric atlas, picking and draw order (no scene needed).
+## 10. the isometric tileset: "gothic" by default; a file saved before the
+## choice existed moves to it once, and a later choice is kept.
+func _check_iso_tileset_settings() -> void:
+	var SettingsScript := load(SETTINGS) as GDScript
+	var fresh: Node = SettingsScript.new()
+	if fresh.iso_tileset != "gothic":
+		_fail("default isometric tileset is %s, want gothic" % fresh.iso_tileset)
+	fresh.free()
+	# [version, saved iso_tileset or "" for none, iso_tileset after loading]
+	var cases := [
+		[0, "", "gothic"],
+		[3, "", "gothic"],
+		[3, "isometric", "gothic"],
+		[4, "isometric", "isometric"],
+		[4, "gothic", "gothic"],
+		[4, "bogus", "gothic"],
+	]
+	for c in cases:
+		var old := ConfigFile.new()
+		if c[0] > 0:
+			old.set_value("meta", "version", c[0])
+		old.set_value("ui", "renderer", "3d")
+		if c[1] != "":
+			old.set_value("ui", "iso_tileset", c[1])
+		old.save(TEST_SETTINGS)
+		var s: Node = SettingsScript.new()
+		s.path = TEST_SETTINGS
+		s.load_settings()
+		if s.iso_tileset != c[2] or s.renderer != "3d":
+			_fail("settings %s loaded as iso_tileset %s renderer %s, want %s 3d"
+					% [c, s.iso_tileset, s.renderer, c[2]])
+		s.free()
+	# The move was saved; choosing the bright set afterwards is kept.
+	var old := ConfigFile.new()
+	old.set_value("meta", "version", 3)
+	old.save(TEST_SETTINGS)
+	var first: Node = SettingsScript.new()
+	first.path = TEST_SETTINGS
+	first.load_settings()
+	first.free()
+	var saved := ConfigFile.new()
+	saved.load(TEST_SETTINGS)
+	if saved.get_value("ui", "iso_tileset", "") != "gothic":
+		_fail("isometric tileset migration not saved")
+	var again: Node = SettingsScript.new()
+	again.path = TEST_SETTINGS
+	again.load_settings()
+	again.iso_tileset = "isometric"
+	again.save_settings()
+	again.free()
+	var chosen: Node = SettingsScript.new()
+	chosen.path = TEST_SETTINGS
+	chosen.load_settings()
+	if chosen.iso_tileset != "isometric":
+		_fail("explicit 'isometric' tileset not kept (got %s)" % chosen.iso_tileset)
+	chosen.free()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
+	print("isometric tileset: default gothic, migration once, choice kept")
+
+
+## 11. the isometric atlases, picking and draw order (no scene needed).
 func _check_isometric() -> void:
-	var atlas = TileAtlas.load_isometric({})
-	if atlas.source != "isometric":
-		_fail("isometric tileset did not load (got %s)" % atlas.source)
-		return
-	if TileAtlas.ORDER.has("isometric") or TileAtlas.SETS.has("isometric"):
-		_fail("the isometric atlas is a 2D fallback")
+	for set_name in TileAtlas.ISO_ORDER:
+		var each = TileAtlas.load_isometric({}, set_name)
+		if each.source != set_name:
+			_fail("isometric tileset %s did not load (got %s)" % [set_name, each.source])
+			continue
+		if TileAtlas.ORDER.has(set_name) or TileAtlas.SETS.has(set_name):
+			_fail("the %s atlas is a 2D fallback" % set_name)
+		var fields: Dictionary = each.iso
+		var data = JSON.parse_string(FileAccess.get_file_as_string(
+				TileAtlas.DIR + TileAtlas.ISO_SETS[set_name][1]))
+		if fields.anchor != Vector2(data.anchor[0], data.anchor[1]) \
+				or fields.step_x != Vector2(data.step_x[0], data.step_x[1]) \
+				or fields.step_y != Vector2(data.step_y[0], data.step_y[1]) \
+				or each.cell_size != Vector2i(data.cell_size[0], data.cell_size[1]):
+			_fail("%s projection fields differ from the glyph map: %s" % [set_name, fields])
+		if each.size.x != each.columns * each.cell_size.x:
+			_fail("%s atlas is %dpx wide for %d columns of %d"
+					% [set_name, each.size.x, each.columns, each.cell_size.x])
+		# pixels stay on the GPU; picking reads a one-bit mask the atlas's size
+		if each.mask == null or each.mask.get_size() != each.size \
+				or each.texture.get_size() != Vector2(each.size):
+			_fail("%s atlas keeps no picking mask of its size" % set_name)
+		elif "image" in each:
+			_fail("%s atlas keeps a CPU copy of its pixels" % set_name)
+		# the gothic set gives the view a dark backdrop; the bright one none
+		var bg: Color = fields.background
+		if (bg.a > 0) != (set_name == "gothic") or (bg.a > 0 and bg.get_luminance() > 0.1):
+			_fail("%s background is %s" % [set_name, bg])
 	var fallback = TileAtlas.load_preferred("no-such-set", {})
-	if fallback.source == "isometric":
-		_fail("load_preferred fell back to the isometric atlas")
+	if TileAtlas.ISO_SETS.has(fallback.source):
+		_fail("load_preferred fell back to the %s atlas" % fallback.source)
+	if TileAtlas.load_isometric({}, "no-such-set").source != "gothic":
+		_fail("an unknown isometric tileset does not fall back to gothic")
+	var atlas = TileAtlas.load_isometric({})
+	if atlas.source != "gothic":
+		_fail("default isometric tileset is %s, want gothic" % atlas.source)
+		return
 	var iso: Dictionary = atlas.iso
-	var data = JSON.parse_string(FileAccess.get_file_as_string(
-			TileAtlas.DIR + TileAtlas.ISOMETRIC[1]))
-	if iso.anchor != Vector2(data.anchor[0], data.anchor[1]) \
-			or iso.step_x != Vector2(data.step_x[0], data.step_x[1]) \
-			or iso.step_y != Vector2(data.step_y[0], data.step_y[1]) \
-			or atlas.cell_size != Vector2i(data.cell_size[0], data.cell_size[1]):
-		_fail("isometric projection fields differ from the glyph map: %s" % [iso])
-	if atlas.image.get_width() != atlas.columns * atlas.cell_size.x:
-		_fail("isometric atlas is %dpx wide for %d columns of %d"
-				% [atlas.image.get_width(), atlas.columns, atlas.cell_size.x])
 	var w := NhConst.COLNO
 	var h := NhConst.ROWNO
 	var half: Vector2 = iso.footprint_size * 0.5
@@ -517,6 +631,47 @@ func _check_iso_view(gr: Node, session: Node, fake) -> void:
 		_fail("isometric camera not on the hero: %s, want %s" % [view.camera().position, want])
 	if not view._see_through(Vector2i(11, 6), wall):
 		_fail("wall in front of the hero is not see-through")
+	# with the core's glyph table (here a small one: the fake game has none)
+	# a see-through cell has the room floor drawn under it, so the set's dark
+	# backdrop never shows through as a hole, and creatures stay solid
+	var names: Array = JSON.parse_string(FileAccess.get_file_as_string(
+			TileAtlas.DIR + TileAtlas.ISOMETRIC[1])).names
+	var cats := PackedInt32Array()
+	var syms := PackedStringArray()
+	cats.resize(names.size())
+	syms.resize(names.size())
+	var pet := _iso_glyph("tame kitten")
+	cats[wall] = NhConst.Category.CMAP
+	cats[floor_g] = NhConst.Category.CMAP
+	syms[floor_g] = "S_room"
+	cats[pet] = NhConst.Category.PET
+	var kept: Dictionary = view.glyph_table
+	view.set_glyph_table({"category": cats, "symname": syms})
+	if not view._see_through(Vector2i(11, 6), wall):
+		_fail("wall in front of the hero is not see-through with a glyph table")
+	if view._floor_under() != floor_g:
+		_fail("see-through cells get floor %d, want the room floor %d"
+				% [view._floor_under(), floor_g])
+	model.set_glyph(11, 6, pet, 7, floor_g)
+	if view._see_through(Vector2i(11, 6), pet):
+		_fail("a pet in front of the hero is see-through")
+	model.set_glyph(11, 6, wall, 7, wall)
+	view.set_glyph_table(kept)
+	# every set opens at the scale of a 64 px cell, and zooms out to a level
+	var scale: float = MapViewIso.REFERENCE_STEP / iso.step_x.x
+	if absf(view.camera().zoom.x - scale * view.zoom_level()) > 1e-4:
+		_fail("isometric zoom %s is not the set's scale %s" % [view.camera().zoom.x, scale])
+	var level_w: float = MapViewIso.MIN_ZOOM * MapViewIso.REFERENCE_STEP * 2.0 * (80 + 21) * 0.5
+	var level_h: float = MapViewIso.MIN_ZOOM * MapViewIso.REFERENCE_STEP * 0.5 * (80 + 21)
+	if level_w > 1280 - gr.hud.INVENTORY_WIDTH or level_h > 720 - gr.hud.LOG_BOTTOM - 80:
+		_fail("a whole level (%dx%d px at the least zoom) does not fit at 1280x720"
+				% [level_w, level_h])
+	var was: float = view.zoom_level()
+	for i in 40:
+		view.zoom_by(1.0 / 1.1)
+	if absf(view.zoom_level() - MapViewIso.MIN_ZOOM) > 1e-4:
+		_fail("isometric zoom stops at %s, not %s" % [view.zoom_level(), MapViewIso.MIN_ZOOM])
+	view.zoom_by(was / view.zoom_level())
 	if view.cell_at(MapViewIso.ground_point(Vector2(14, 9), iso) - Vector2(0, iso.wall_height)) \
 			!= Vector2i(14, 9):
 		_fail("isometric click on a wall top did not pick the wall")
@@ -605,6 +760,7 @@ func _check_game_scene() -> void:
 	await _check_clicks(gr, session, fake)
 	await _check_iso_view(gr, session, fake)
 	await _check_f2_cycle(gr, settings)
+	await _mouse().check_scene(gr, session, settings, fake)
 	gr.queue_free()
 	await process_frame
 	session.game = saved_game
@@ -891,6 +1047,15 @@ func _check_save_names() -> void:
 		_fail("core_player_name does not cut at PL_NSIZ - 1 bytes")
 
 
+var _mouse_tests
+
+
+func _mouse():
+	if _mouse_tests == null:
+		_mouse_tests = (load(MOUSE_TESTS) as GDScript).new(self)
+	return _mouse_tests
+
+
 func _fail(msg: String) -> void:
 	failures += 1
 	printerr("FAIL: " + msg)
@@ -971,6 +1136,16 @@ func _check_font(translations: Array) -> void:
 	for c in missing:
 		_fail("CJK font has no glyph for U+%04X" % c)
 	print("font: %d CJK characters checked" % checked)
+	# the direction pad's arrows come from the CJK fallback font
+	for i in DirectionPad.ARROWS.length():
+		if not font.has_char(DirectionPad.ARROWS.unicode_at(i)):
+			_fail("CJK font has no glyph for direction arrow U+%04X" % DirectionPad.ARROWS.unicode_at(i))
+	# text windows (help, legacy, tombstone) use dialogs.gd's mono font
+	var Dialogs := load(DIALOGS) as GDScript
+	var mono: Font = Dialogs._mono() if Dialogs else null
+	for ch in ["\u5929", "\ud55c", "\u3042"]:
+		if mono == null or not mono.has_char(ch.unicode_at(0)):
+			_fail("text-window font has no glyph for U+%04X" % ch.unicode_at(0))
 
 
 func _check_glyph_coverage() -> void:
@@ -985,14 +1160,14 @@ func _check_glyph_coverage() -> void:
 	if count <= 0:
 		_fail("empty glyph table")
 		return
-	for set_name in TileAtlas.ORDER + ["isometric"]:
+	for set_name in TileAtlas.ORDER + TileAtlas.ISO_ORDER:
 		var atlas = TileAtlas.new()
-		var loaded: bool = atlas._load_files(set_name, TileAtlas.ISOMETRIC) \
-				if set_name == "isometric" else atlas._load_set(set_name)
+		var loaded: bool = atlas._load_files(set_name, TileAtlas.ISO_SETS[set_name]) \
+				if TileAtlas.ISO_SETS.has(set_name) else atlas._load_set(set_name)
 		if not loaded:
 			_fail("tileset '%s' missing: run tools/make_tileset.py, " % set_name
-					+ "tools/make_illustrated_tileset.py, tools/make_isometric_tileset.py "
-					+ "and tools/convert_share_tiles.py")
+					+ "tools/make_illustrated_tileset.py, tools/make_isometric_tileset.py, "
+					+ "tools/make_gothic_tileset.py and tools/convert_share_tiles.py")
 			continue
 		if atlas.cells.size() < count:
 			_fail("%s: %d cells for %d glyphs" % [set_name, atlas.cells.size(), count])

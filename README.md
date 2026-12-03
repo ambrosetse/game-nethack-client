@@ -111,6 +111,8 @@ into a scratch directory and fails if the committed files differ
 build/<platform>/nethack_native_test --dump-glyphs build/GLYPHS.tsv
 python3 tools/make_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/make_illustrated_tileset.py build/GLYPHS.tsv godot/assets/tiles
+python3 tools/make_isometric_tileset.py build/GLYPHS.tsv godot/assets/tiles
+python3 tools/make_gothic_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/convert_share_tiles.py build/GLYPHS.tsv thirdparty/NetHack/win/share godot/assets/tiles
 ```
 
@@ -180,10 +182,24 @@ The map has three views, cycled with F2 (2D → isometric → 3D) or chosen
 under Options → Renderer. The choice is saved.
 
 - **Isometric**, the default: the map seen from the south-east and above,
-  drawn from its own tileset (`tiles_isometric.png`, made by
-  `tools/make_isometric_tileset.py`). The view takes the projection from that
-  tileset's glyph map: where each cell's diamond sits, how cells step across
-  the screen and the draw order. Walls and doors are raised blocks; raised
+  drawn from one of its own two tilesets, chosen under Options → Isometric
+  tiles:
+  - **Gothic (torch-lit)**, the default: a dark dungeon at 128px cells
+    (`tiles_gothic.png`, made by `tools/make_gothic_tileset.py`) —
+    weathered flagstones, heavy mossy walls, iron-banded doors, torches on
+    the back corners of rooms, warm light on the squares the hero sees and
+    cold blue-black on the rest, figures painted with their own materials
+    (mail, cloth folds, fur, scales, brushed metal, glass) under rim light
+    with cast shadows;
+  - **Bright**: the lighter 64px set (`tiles_isometric.png`, made by
+    `tools/make_isometric_tileset.py`).
+
+  The view takes the projection from the tileset's glyph map: where each
+  cell's diamond sits, how cells step across the screen and the draw order,
+  so both sets draw the same way. Both open at the same map scale (the
+  gothic set's larger cells are drawn scaled down, and show their detail as
+  you zoom in), and the mouse wheel zooms out far enough to show a whole
+  level. Walls and doors are raised blocks; raised
   terrain just in front of the hero turns see-through so the hero stays
   visible.
   Clicking the top of a wall picks the wall, not the floor behind it.
@@ -192,10 +208,11 @@ under Options → Renderer. The choice is saved.
 - **3D**: meshes for walls and floors, with monsters and items as sprites
   from the chosen 2D tileset. F3 switches its camera.
 
-The isometric tileset is used only by the isometric view; the 2D and 3D views
-never fall back to it. Settings saved by a build from before the isometric
-view with the 2D view selected switch to isometric once; choosing 2D again
-afterwards is kept.
+The isometric tilesets are used only by the isometric view; the 2D and 3D
+views never fall back to them. Settings saved by a build from before the
+isometric view with the 2D view selected switch to isometric once; choosing 2D
+again afterwards is kept. Settings saved before the gothic set existed move to
+it once; choosing the bright set afterwards is kept.
 
 ## Controls
 
@@ -208,7 +225,6 @@ afterwards is kept.
 | Left-click a farther cell | Travel there (`_` travel) |
 | Right-click on the map | Inspect that cell (`;` farlook) |
 | Mouse wheel | Zoom |
-| Dialog buttons | A yes/no prompt shows one button per offered answer |
 | F1 | Help |
 | F2 | Cycle the view: 2D → isometric → 3D (also under Options) |
 | F3 | Switch the 3D camera mode |
@@ -220,6 +236,24 @@ All other keys go to NetHack unchanged, so its normal command set works.
 Movement keys and map clicks work whenever NetHack waits for a command. The
 HUD never takes keyboard focus, so keys always reach the game. The map is
 centred on the hero as soon as it is first drawn.
+
+### Playing with the mouse only
+
+Every command and prompt can be answered by clicking. Each button sends the
+same keys the keyboard would.
+
+| Control | What it does |
+|---|---|
+| Action bar (bottom, above the status panel) | Search, rest, pick up, inventory, look here, apply, eat, quaff, read, wield, wear, take off, put on, remove, throw, fire, zap, cast, pray, open, close, kick, go up, go down, travel, and **Commands** |
+| **Commands** panel | Every command in NetHack's command table, by category, including the extended `#` commands. Set **Count** first to repeat the next command (like typing `n20s`) |
+| Help, View, Camera, Items, Menu, History (beside the messages) | F1, F2, F3, F4, Esc and F5 |
+| Click an inventory item | A menu of what you can do with it (eat, quaff, wear, drop …); picking one answers the "What do you want to …?" prompt with that item |
+| Yes/no and other questions | One button per answer, a **How many** field where a count is allowed, and Cancel |
+| "In what direction?" | A direction pad: eight compass buttons, here (`.`), up (`<`) and down (`>`) |
+| Picking a position | Click the map cell; or move the cursor with the keys and press **Pick**; **Cancel** gives up |
+| Menus | Click items to select or deselect; Previous / Next page, Select all, Select none, OK and Cancel |
+| Text entry | OK and Cancel |
+| Help and other text windows (NetHack's `--More--`) | Close, or click anywhere |
 
 ## Languages
 
@@ -275,15 +309,16 @@ a compatible licence and record it in `assets/LICENSES.md`.
 | Extracted engine strings are current | `python3 tools/extract_core_strings.py --check` |
 | Core-text matcher (cases shared with the GDScript tests; time bound on 10,000 rows) | `build/<platform>/nethack_native_test --core-text godot/tests` |
 | Translated data files open for the language | `build/<platform>/nethack_native_test --dat-i18n build/dat-i18n-test` |
+| Worn engravings stay valid UTF-8 | `build/<platform>/nethack_native_test --wipeout` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
-| Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset and view settings, isometric picking and draw order) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
-| Exported build loads the illustrated and isometric tilesets | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
+| Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset and view settings, isometric picking and draw order, mouse controls against the engine's command table) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
+| Exported build loads the illustrated tileset and both isometric tilesets | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
 
 ## Licensing
 
 The combined program links the NetHack core, so it is distributed under the
 NetHack General Public License (`thirdparty/NetHack/dat/license`). godot-cpp
 and Godot are MIT. Every asset, with its source and licence, is listed in
-[`assets/LICENSES.md`](assets/LICENSES.md). The illustrated and original tilesets and the 3D
-materials are CC0. The classic tileset is converted from NetHack's
+[`assets/LICENSES.md`](assets/LICENSES.md). The illustrated, original, isometric and gothic
+tilesets and the 3D materials are CC0. The classic tileset is converted from NetHack's
 `win/share` tiles (NGPL). The CJK font is under the SIL OFL 1.1.

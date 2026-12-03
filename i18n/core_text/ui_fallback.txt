@@ -1,0 +1,16 @@
+# Core-text catalogue: ui_fallback  (english|zh_TW|zh_CN|ko|ja)
+#
+# Generic patterns that would shadow a more specific row in any other file,
+# so they are searched last.  Format: i18n/README.md.  After editing run
+#   python3 tools/build_core_text.py
+
+# A discovered object and its appearance, in the discoveries list
+{1:t} ({2:t})|{1}（{2}）|{1}（{2}）|{1} ({2})|{1}（{2}）
+
+# Tins named by their contents (objnam.c), after names.txt's "tin of {1:t}
+# meat" and "tin of spinach"
+tin of dried {1:t}|乾燥{1}罐頭|干燥{1}罐头|말린 {1} 통조림|{1}の乾燥缶詰
+tin of {1:t}|{1}罐頭|{1}罐头|{1} 통조림|{1}の缶詰
+# A Hawaiian shirt's design (objnam.c: " with %s motif")
+{1:t} with a {2:t} motif|帶有{2}圖案的{1}|带有{2}图案的{1}|{2} 무늬의 {1}|{2}模様の{1}
+{1:t} with an {2:t} motif|帶有{2}圖案的{1}|带有{2}图案的{1}|{2} 무늬의 {1}|{2}模様の{1}

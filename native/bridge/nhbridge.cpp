@@ -30,6 +30,9 @@ int nhgodot_glyph_info(int glyph, int *symidx, int *color, int *ttychar,
                        const char **name);
 int nhgodot_max_symidx(void);
 const char *nhgodot_symbol_name(int symidx);
+/* implemented in port/nhgodot_winprocs.c */
+int nhgodot_command_info(int k, int *key, int *flags, const char **name,
+                         const char **desc);
 /* implemented in port/nhgodot_main.c */
 void nhgodot_configure(const char *game_dir, unsigned long seed);
 }
@@ -157,15 +160,19 @@ bool start(const Config &cfg) {
     append_opt(opts, "race", cfg.race);
     append_opt(opts, "gender", cfg.gender);
     append_opt(opts, "alignment", cfg.align);
+    /* the core sends the inventory at game start (update_inventory) only
+     * with perm_invent, and the frontend's inventory panel needs it then;
+     * the caller's options come after, so "!perm_invent" there still wins */
+    if (!opts.empty())
+        opts += ",";
+    opts += "perm_invent";
     if (!cfg.extra_options.empty()) {
         if (!opts.empty())
             opts += ",";
         opts += cfg.extra_options;
     }
-    /* Never read the player's own ~/.nethackrc: the frontend owns options.
-     * An explicit (possibly empty-ish) option string disables that. */
-    if (opts.empty())
-        opts = "color";
+    /* Never read the player's own ~/.nethackrc: the frontend owns options,
+     * and a set NETHACKOPTIONS disables reading it. */
     g_options_env = opts;
     set_env("NETHACKOPTIONS", g_options_env);
 
@@ -322,6 +329,19 @@ std::vector<std::string> symbol_names() {
     for (int k = 0; k < n; ++k) {
         const char *s = nhgodot_symbol_name(k);
         out.emplace_back(s ? s : "");
+    }
+    return out;
+}
+
+std::vector<CommandInfo> command_table() {
+    std::vector<CommandInfo> out;
+    CommandInfo ci;
+    const char *nm = nullptr, *ds = nullptr;
+    for (int k = 0; nhgodot_command_info(k, &ci.key, &ci.flags, &nm, &ds); ++k) {
+        ci.index = k;
+        ci.name = nm ? nm : "";
+        ci.desc = ds ? ds : "";
+        out.push_back(ci);
     }
     return out;
 }

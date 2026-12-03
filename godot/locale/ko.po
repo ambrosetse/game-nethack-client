@@ -135,6 +135,15 @@ msgstr "클래식 (NetHack 타일)"
 msgid "OPTIONS_TILESET_ILLUSTRATED"
 msgstr "일러스트"
 
+msgid "OPTIONS_ISO_TILESET"
+msgstr "아이소메트릭 타일"
+
+msgid "OPTIONS_ISO_TILESET_GOTHIC"
+msgstr "고딕 (횃불 조명)"
+
+msgid "OPTIONS_ISO_TILESET_BRIGHT"
+msgstr "밝은 색조"
+
 msgid "OPTIONS_HINT"
 msgstr "게임 중 F2로 2D / 아이소메트릭 / 3D를 차례로 전환합니다. 이동 키는 다음 게임부터 적용됩니다."
 
@@ -221,6 +230,42 @@ msgstr "입력하여 필터…"
 
 msgid "DIALOG_TOMBSTONE"
 msgstr "고이 잠드소서"
+
+msgid "DIALOG_FILE_HELP"
+msgstr "게임과 명령어 안내"
+
+msgid "DIALOG_FILE_HH"
+msgstr "게임 명령어 목록"
+
+msgid "DIALOG_FILE_CMDHELP"
+msgstr "각 키의 기능"
+
+msgid "DIALOG_FILE_KEYHELP"
+msgstr "키 명령 도움말"
+
+msgid "DIALOG_FILE_HISTORY"
+msgstr "NetHack의 역사"
+
+msgid "DIALOG_FILE_OPTHELP"
+msgstr "게임 옵션 설명"
+
+msgid "DIALOG_FILE_OPTMENU"
+msgstr "옵션 명령 사용법"
+
+msgid "DIALOG_FILE_USAGEHLP"
+msgstr "명령줄"
+
+msgid "DIALOG_FILE_WIZHELP"
+msgstr "마법사 모드 명령어"
+
+msgid "DIALOG_FILE_PORTHELP"
+msgstr "이 버전의 도움말"
+
+msgid "DIALOG_FILE_LICENSE"
+msgstr "NetHack 라이선스"
+
+msgid "DIALOG_FILE_TRIBUTE"
+msgstr "헌사"
 
 msgid "ROLE_ARC"
 msgstr "고고학자"
@@ -380,3 +425,231 @@ msgstr "다리 부상"
 
 msgid "COND_HOLDING"
 msgstr "붙잡는 중"
+
+msgid "ACT_SEARCH"
+msgstr "탐색"
+
+msgid "ACT_WAIT"
+msgstr "쉬기"
+
+msgid "ACT_PICKUP"
+msgstr "줍기"
+
+msgid "ACT_INVENTORY"
+msgstr "소지품"
+
+msgid "ACT_LOOK"
+msgstr "여기 보기"
+
+msgid "ACT_APPLY"
+msgstr "사용"
+
+msgid "ACT_EAT"
+msgstr "먹기"
+
+msgid "ACT_QUAFF"
+msgstr "마시기"
+
+msgid "ACT_READ"
+msgstr "읽기"
+
+msgid "ACT_WIELD"
+msgstr "들기"
+
+msgid "ACT_WEAR"
+msgstr "입기"
+
+msgid "ACT_TAKEOFF"
+msgstr "벗기"
+
+msgid "ACT_PUTON"
+msgstr "착용"
+
+msgid "ACT_REMOVE"
+msgstr "빼기"
+
+msgid "ACT_THROW"
+msgstr "던지기"
+
+msgid "ACT_FIRE"
+msgstr "발사"
+
+msgid "ACT_ZAP"
+msgstr "지팡이"
+
+msgid "ACT_CAST"
+msgstr "시전"
+
+msgid "ACT_PRAY"
+msgstr "기도"
+
+msgid "ACT_OPEN"
+msgstr "열기"
+
+msgid "ACT_CLOSE"
+msgstr "닫기"
+
+msgid "ACT_KICK"
+msgstr "차기"
+
+msgid "ACT_UP"
+msgstr "올라가기"
+
+msgid "ACT_DOWN"
+msgstr "내려가기"
+
+msgid "ACT_TRAVEL"
+msgstr "이동"
+
+msgid "ACT_ALL_COMMANDS"
+msgstr "모든 명령"
+
+msgid "FKEY_HELP"
+msgstr "도움말"
+
+msgid "FKEY_HELP_HINT"
+msgstr "도움말과 명령 목록 (F1)"
+
+msgid "FKEY_VIEW"
+msgstr "시점"
+
+msgid "FKEY_VIEW_HINT"
+msgstr "2D / 아이소메트릭 / 3D 전환 (F2)"
+
+msgid "FKEY_CAMERA"
+msgstr "카메라"
+
+msgid "FKEY_CAMERA_HINT"
+msgstr "3D 카메라 전환 (F3)"
+
+msgid "FKEY_INVENTORY"
+msgstr "소지품"
+
+msgid "FKEY_INVENTORY_HINT"
+msgstr "소지품 창 보이기/숨기기 (F4)"
+
+msgid "FKEY_MENU"
+msgstr "메뉴"
+
+msgid "FKEY_MENU_HINT"
+msgstr "게임 메뉴: 옵션, 도움말, 저장 후 종료 (Esc)"
+
+msgid "HUD_INVENTORY_HINT"
+msgstr "물건을 누르면 할 수 있는 일이 나옵니다"
+
+msgid "ITEM_QUIVER"
+msgstr "화살통에 넣기"
+
+msgid "ITEM_DIP"
+msgstr "담그기"
+
+msgid "ITEM_ENGRAVE"
+msgstr "새기기"
+
+msgid "ITEM_RUB"
+msgstr "문지르기"
+
+msgid "ITEM_DROP"
+msgstr "내려놓기"
+
+msgid "ITEM_ADJUST"
+msgstr "글자 바꾸기"
+
+msgid "CMD_PANEL_TITLE"
+msgstr "모든 명령"
+
+msgid "CMD_CAT_MOVE"
+msgstr "이동"
+
+msgid "CMD_CAT_ACT"
+msgstr "행동"
+
+msgid "CMD_CAT_ITEMS"
+msgstr "물건"
+
+msgid "CMD_CAT_WEAR"
+msgstr "무기와 갑옷"
+
+msgid "CMD_CAT_INFO"
+msgstr "보기와 정보"
+
+msgid "CMD_CAT_GAME"
+msgstr "게임과 옵션"
+
+msgid "CMD_CAT_OTHER"
+msgstr "기타"
+
+msgid "CMD_COUNT"
+msgstr "횟수"
+
+msgid "CMD_COUNT_HINT"
+msgstr "다음 명령을 이 횟수만큼 반복 (n20s 입력과 같음)"
+
+msgid "CMD_COUNT_CLEAR"
+msgstr "지우기"
+
+msgid "DIALOG_COUNT"
+msgstr "몇 개"
+
+msgid "DIALOG_COUNT_OK"
+msgstr "이 수량으로"
+
+msgid "DIALOG_PAGE_UP"
+msgstr "이전 페이지"
+
+msgid "DIALOG_PAGE_DOWN"
+msgstr "다음 페이지"
+
+msgid "DIALOG_SELECT_ALL"
+msgstr "모두 선택"
+
+msgid "DIALOG_SELECT_NONE"
+msgstr "모두 해제"
+
+msgid "DIR_NW"
+msgstr "북서"
+
+msgid "DIR_N"
+msgstr "북"
+
+msgid "DIR_NE"
+msgstr "북동"
+
+msgid "DIR_W"
+msgstr "서"
+
+msgid "DIR_SELF"
+msgstr "여기 (자신)"
+
+msgid "DIR_E"
+msgstr "동"
+
+msgid "DIR_SW"
+msgstr "남서"
+
+msgid "DIR_S"
+msgstr "남"
+
+msgid "DIR_SE"
+msgstr "남동"
+
+msgid "DIR_UP"
+msgstr "위"
+
+msgid "DIR_DOWN"
+msgstr "아래"
+
+msgid "PROMPT_GETPOS"
+msgstr "지도를 눌러 위치를 고르거나, 커서를 옮긴 뒤 '선택'을 누르세요"
+
+msgid "PROMPT_PICK"
+msgstr "선택"
+
+msgid "PROMPT_DIRECTION"
+msgstr "어느 방향으로?"
+
+msgid "PROMPT_KEY"
+msgstr "게임이 키 입력을 기다립니다"
+
+msgid "PROMPT_CONTINUE"
+msgstr "계속"

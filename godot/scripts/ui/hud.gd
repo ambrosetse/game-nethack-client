@@ -4,7 +4,15 @@ extends Control
 ## Everything is read from the shared GameModel.
 
 const NhConst = preload("res://scripts/core/nh_const.gd")
+const Commands = preload("res://scripts/ui/commands.gd")
 const S = NhConst.Status
+## Bottom edge of the collapsed message log, and the inventory panel's width
+## with its margin: the map is shown between them (game_root.map_rect).
+const LOG_BOTTOM := 112.0
+const INVENTORY_WIDTH := 268.0
+
+## An action picked from an inventory item's menu: command name, item letter.
+signal item_action(command: String, letter: String)
 
 var model
 var atlas
@@ -21,6 +29,12 @@ var _conditions: HFlowContainer
 var _title: Label
 var _inventory_panel: PanelContainer
 var _inventory: ItemList
+var _log_head: HBoxContainer
+var _history_button: Button
+var _item_menu: PopupMenu
+## the actions the open item menu offers: [command name, label] by id
+var _item_menu_actions: Array = []
+var _item_menu_letter := ""
 
 
 func setup(p_model, p_atlas) -> void:
@@ -63,6 +77,7 @@ func _build_log() -> void:
 	_log_panel.add_child(box)
 	var head := HBoxContainer.new()
 	box.add_child(head)
+	_log_head = head
 	var l := Label.new()
 	l.text = "HUD_MESSAGES"
 	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -76,6 +91,7 @@ func _build_log() -> void:
 	more.focus_mode = Control.FOCUS_NONE
 	more.pressed.connect(toggle_history)
 	head.add_child(more)
+	_history_button = more
 	_log = RichTextLabel.new()
 	_log.scroll_following = true
 	_log.selection_enabled = true
@@ -83,6 +99,16 @@ func _build_log() -> void:
 	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_log.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	box.add_child(_log)
+
+
+## Adds a button to the message log's header, before History.
+func add_header_button(b: Button) -> void:
+	_log_head.add_child(b)
+	_log_head.move_child(b, _history_button.get_index())
+
+
+func history_button() -> Button:
+	return _history_button
 
 
 func _on_message(text: String, attr: int) -> void:
@@ -226,7 +252,63 @@ func _build_inventory() -> void:
 	_inventory.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_inventory.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	_inventory.focus_mode = Control.FOCUS_NONE
+	_inventory.tooltip_text = "HUD_INVENTORY_HINT"
+	_inventory.item_clicked.connect(_on_item_clicked)
 	box.add_child(_inventory)
+	_item_menu = PopupMenu.new()
+	_item_menu.id_pressed.connect(_on_item_menu)
+	add_child(_item_menu)
+
+
+## Clicking an item opens the menu of the actions that apply to it.
+func _on_item_clicked(index: int, _at: Vector2, button: int) -> void:
+	if button != MOUSE_BUTTON_LEFT and button != MOUSE_BUTTON_RIGHT:
+		return
+	var it := inventory_item(index)
+	if it.is_empty() or it.header or it.letter == "":
+		return
+	open_item_menu(it, get_global_mouse_position())
+
+
+## The model's inventory row shown at list index `index`, or {}.
+func inventory_item(index: int) -> Dictionary:
+	if index < 0 or index >= model.inventory.size():
+		return {}
+	return model.inventory[index]
+
+
+## The object class symbol of a glyph ("S_potion"), from the core's table.
+static func glyph_symname(glyph: int) -> String:
+	var names = Session.glyph_table.get("symname", PackedStringArray())
+	if glyph < 0 or glyph >= names.size():
+		return ""
+	return names[glyph]
+
+
+func open_item_menu(it: Dictionary, at: Vector2) -> void:
+	_item_menu.clear()
+	_item_menu_letter = it.letter
+	_item_menu_actions = Commands.item_actions(glyph_symname(int(it.glyph)))
+	for i in _item_menu_actions.size():
+		_item_menu.add_item(_item_menu_actions[i][1], i)
+	_item_menu.reset_size()
+	_item_menu.position = Vector2i(at)
+	_item_menu.popup()
+
+
+## The actions the item menu offers (tests): [[command name, label], ...].
+func item_menu_actions() -> Array:
+	return _item_menu_actions
+
+
+func _on_item_menu(id: int) -> void:
+	if id < 0 or id >= _item_menu_actions.size():
+		return
+	item_action.emit(_item_menu_actions[id][0], _item_menu_letter)
+
+
+func inventory_visible() -> bool:
+	return _inventory_panel.visible
 
 
 func toggle_inventory() -> void:
@@ -236,8 +318,10 @@ func toggle_inventory() -> void:
 func _refresh_inventory() -> void:
 	_inventory.clear()
 	for it in model.inventory:
-		var text: String = it.text if it.header else "%s - %s" % [it.letter, it.text]
-		var idx := _inventory.add_item(Session.core_text(text), _icon(it.glyph), not it.header)
+		var text: String = Session.core_text(it.text)
+		if not it.header:
+			text = "%s - %s" % [it.letter, text]
+		var idx := _inventory.add_item(text, _icon(it.glyph), not it.header)
 		if it.header:
 			_inventory.set_item_custom_fg_color(idx, Color(0.95, 0.75, 0.35))
 
