@@ -4963,11 +4963,10 @@ trap*door
 # takes "trapper or lurker above" when specifying 't'
 trapper
 trapper or lurker above
-	The trapper is a creature which has evolved a chameleon-like
-	ability to blend into the dungeon surroundings.  It captures
-	its prey by remaining very still and blending into the
-	surrounding dungeon features, until an unsuspecting creature
-	passes by.  It wraps itself around its prey and digests it.
+	トラッパーは、カメレオンのように迷宮の周囲に溶け込む能力を進化させ
+	た生き物である。じっと動かずに周囲の迷宮の地形と一体になり、何も知
+	らない生き物が通りかかるまで待って獲物を捕らえる。獲物に体を巻きつ
+	け、そのまま消化してしまう。
 tree
 	I think that I shall never see
 	A poem lovely as a tree.
@@ -5012,19 +5011,16 @@ tripe ration
 	waning faggot cast red light over his fangs.
 		[ Three Hearts and Three Lions, by Poul Anderson ]
 *tsurugi of muramasa
-	This most ancient of swords has been passed down through the
-	leadership of the Samurai legions for hundreds of years.  It
-	is said to grant luck to its wielder, but its main power is
-	terrible to behold.  It has the capability to cut in half any
-	creature it is wielded against, instantly killing them.
+	この最も古い剣は、侍の軍団の指導者たちの間で何百年にもわたって受け
+	継がれてきた。持ち主に幸運をもたらすと言われるが、その真の力は見る
+	も恐ろしい。振るった相手がどんな生き物であれ、真っ二つに斬り、即座
+	に命を奪うことができるのだ。
 ~*muramasa
 tsurugi
-	The tsurugi, also known as the long samurai sword, is an
-	extremely sharp, two-handed blade favored by the samurai.
-	It is made of hardened steel, and is manufactured using a
-	special process, causing it to never rust.  The tsurugi is
-	rumored to be so sharp that it can occasionally cut
-	opponents in half!
+	剣は侍の長刀とも呼ばれ、侍が好んで使う極めて鋭い両手持ちの刀であ
+	る。焼き入れした鋼を特別な工程で鍛えて作られており、決して錆びるこ
+	とがない。剣はあまりに鋭いため、時には相手を真っ二つにすることもあ
+	ると噂されている！
 ~*spellbook
 turquoise*
 	TUBAL:  There came divers of Antonio's creditors in my company
@@ -5078,11 +5074,10 @@ tyr
 	handed, and is not called a reconciler of men.
 			[ The Prose Edda, by Snorri Sturluson ]
 *hulk
-	Umber hulks are powerful subterranean predators whose
-	iron-like claws allow them to burrow through solid stone in
-	search of prey.  They are tremendously strong; muscles bulge
-	beneath their thick, scaly hides and their powerful arms and
-	legs all end in great claws.
+	アンバーハルクは強力な地底の捕食者で、鉄のような爪で固い岩を掘り進
+	んで獲物を探す。途方もない怪力の持ち主で、分厚い鱗に覆われた皮の下
+	では筋肉が盛り上がり、たくましい腕と脚の先にはどれも大きな爪が生え
+	ている。
 *unicorn
 unicorn horn
 	Men have always sought the elusive unicorn, for the single
@@ -5112,8 +5107,8 @@ unicorn horn
 	keep me right there."
 		[ Unicorn Variations, by Roger Zelazny ]
 unreconnoitered
-	Area of map which is beyond limited perception range when
-	underwater or engulfed by a monster.
+	水中にいるときや怪物に飲み込まれているときに、限られた知覚範囲を超
+	えている地図の領域。
 uruk*hai shield
 white-handed shield
 	They were armed with short broad-bladed swords, not with the
@@ -5173,27 +5168,24 @@ venus
 	most ill-favoured of gods.
 		[ Bulfinch's Mythology, by Thomas Bulfinch ]
 vlad*
-	Vlad Dracula the Impaler was a 15th-Century monarch of the
-	Birgau region of the Carpathian Mountains, in what is now
-	Romania.  In Romanian history he is best known for two things.
-	One was his skilled handling of the Ottoman Turks, which kept
-	them from making further inroads into Christian Europe.  The
-	other was the ruthless manner in which he ran his fiefdom.
-	He dealt with perceived challengers to his rule by impaling
-	them upright on wooden stakes.  Visiting dignitaries who
-	failed to doff their hats had them nailed to their head.
+	串刺し公ヴラド・ドラキュラは、今のルーマニアにあたるカルパチア山脈
+	のビルガウ地方を治めた十五世紀の君主である。ルーマニアの歴史におい
+	て、彼は二つのことで最もよく知られている。一つはオスマン・トルコを
+	巧みにあしらい、彼らがキリスト教圏のヨーロッパへさらに侵入するのを
+	防いだこと。もう一つは自らの領地を治めた冷酷なやり方である。彼は自
+	分の支配に逆らうとみなした者を、木の杭で直立したまま串刺しにした。
+	帽子を脱がなかった来訪の高官たちは、その帽子を頭に釘で打ちつけられ
+	た。
 *vortex
 vortices
-	Swirling clouds of pure elemental energies, the vortices are
-	thought to be related to the larger elementals.  They are
-	noted for being able to envelop unwary travellers.  The
-	hapless fool thus swallowed by a vortex will soon perish from
-	exposure to the element the vortex is composed of.
+	渦は純粋な元素のエネルギーが渦巻く雲で、より大きな精霊と関係がある
+	と考えられている。不用心な旅人を包み込むことができることで知られ
+	る。こうして渦に飲み込まれた哀れな者は、渦を成す元素にさらされてま
+	もなく命を落とす。
 vrock
-	The vrock is one of the weaker forms of demon.  It resembles
-	a cross between a human being and a vulture and does physical
-	damage by biting and by using the claws on both its arms and
-	feet.  It can also release a cloud of noxious gas to hide in.
+	ヴロックは悪魔の中でも弱い部類に入る。人間とハゲワシを掛け合わせた
+	ような姿をしており、噛みつきや両腕両足の爪で物理的な傷を与える。ま
+	た有毒なガスの雲を放ち、その中に身を隠すこともできる。
 wakizashi
 	A wakizashi was used as a samurai's weapon when the katana
 	was unavailable.  When entering a building, a samurai would

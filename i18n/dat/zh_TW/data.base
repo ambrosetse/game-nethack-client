@@ -4300,11 +4300,9 @@ trap*door
 # takes "trapper or lurker above" when specifying 't'
 trapper
 trapper or lurker above
-	The trapper is a creature which has evolved a chameleon-like
-	ability to blend into the dungeon surroundings.  It captures
-	its prey by remaining very still and blending into the
-	surrounding dungeon features, until an unsuspecting creature
-	passes by.  It wraps itself around its prey and digests it.
+	陷阱怪是一種演化出類似變色龍能力的生物，能融入地城的環境之中。牠捕
+	捉獵物的方式是一動也不動地與周圍的地城景物融為一體，直到有毫無戒心
+	的生物經過。牠會把自己裹住獵物，然後將其消化。
 tree
 	I think that I shall never see
 	A poem lovely as a tree.
@@ -4349,19 +4347,14 @@ tripe ration
 	waning faggot cast red light over his fangs.
 		[ Three Hearts and Three Lions, by Poul Anderson ]
 *tsurugi of muramasa
-	This most ancient of swords has been passed down through the
-	leadership of the Samurai legions for hundreds of years.  It
-	is said to grant luck to its wielder, but its main power is
-	terrible to behold.  It has the capability to cut in half any
-	creature it is wielded against, instantly killing them.
+	這把最古老的劍在武士軍團的領袖之間代代相傳了數百年。據說它能為持有
+	者帶來幸運，但它真正的力量看了令人膽寒：它能把揮向的任何生物一刀兩
+	斷，當場斃命。
 ~*muramasa
 tsurugi
-	The tsurugi, also known as the long samurai sword, is an
-	extremely sharp, two-handed blade favored by the samurai.
-	It is made of hardened steel, and is manufactured using a
-	special process, causing it to never rust.  The tsurugi is
-	rumored to be so sharp that it can occasionally cut
-	opponents in half!
+	劍，又稱武士長刀，是武士所偏愛的一種極為鋒利的雙手刀。它由淬硬的鋼
+	打造，並以特殊的工法製成，因此永不生鏽。傳說劍鋒利到偶爾能把對手砍
+	成兩半！
 ~*spellbook
 turquoise*
 	TUBAL:  There came divers of Antonio's creditors in my company
@@ -4415,11 +4408,9 @@ tyr
 	handed, and is not called a reconciler of men.
 			[ The Prose Edda, by Snorri Sturluson ]
 *hulk
-	Umber hulks are powerful subterranean predators whose
-	iron-like claws allow them to burrow through solid stone in
-	search of prey.  They are tremendously strong; muscles bulge
-	beneath their thick, scaly hides and their powerful arms and
-	legs all end in great claws.
+	土巨怪是強大的地底掠食者，牠們鐵一般的爪子能讓牠們鑽穿堅硬的岩石去
+	尋找獵物。牠們力大無窮，厚實的鱗皮下肌肉隆起，強壯的手臂和腿上都長
+	著巨大的爪子。
 *unicorn
 unicorn horn
 	Men have always sought the elusive unicorn, for the single
@@ -4449,8 +4440,7 @@ unicorn horn
 	keep me right there."
 		[ Unicorn Variations, by Roger Zelazny ]
 unreconnoitered
-	Area of map which is beyond limited perception range when
-	underwater or engulfed by a monster.
+	在水中或被怪物吞沒時，超出有限感知範圍的地圖區域。
 uruk*hai shield
 white-handed shield
 	They were armed with short broad-bladed swords, not with the
@@ -4510,27 +4500,20 @@ venus
 	most ill-favoured of gods.
 		[ Bulfinch's Mythology, by Thomas Bulfinch ]
 vlad*
-	Vlad Dracula the Impaler was a 15th-Century monarch of the
-	Birgau region of the Carpathian Mountains, in what is now
-	Romania.  In Romanian history he is best known for two things.
-	One was his skilled handling of the Ottoman Turks, which kept
-	them from making further inroads into Christian Europe.  The
-	other was the ruthless manner in which he ran his fiefdom.
-	He dealt with perceived challengers to his rule by impaling
-	them upright on wooden stakes.  Visiting dignitaries who
-	failed to doff their hats had them nailed to their head.
+	穿刺公弗拉德·德古拉是十五世紀喀爾巴阡山脈比爾高地區的君主，那裡位
+	於今日的羅馬尼亞。在羅馬尼亞歷史上，他最為人所知的有兩件事。其一是
+	他巧妙地應付鄂圖曼土耳其人，阻止了他們進一步深入基督教歐洲。其二是
+	他統治領地的殘酷手段。對於他認定挑戰其統治的人，他會用木樁把他們直
+	立穿刺。來訪的顯貴若沒有脫帽，他就把帽子釘在他們頭上。
 *vortex
 vortices
-	Swirling clouds of pure elemental energies, the vortices are
-	thought to be related to the larger elementals.  They are
-	noted for being able to envelop unwary travellers.  The
-	hapless fool thus swallowed by a vortex will soon perish from
-	exposure to the element the vortex is composed of.
+	漩渦是純粹元素能量形成的旋轉雲團，一般認為與體型更大的元素有關。牠
+	們以能夠包覆毫無防備的旅人而聞名。被漩渦吞沒的倒楣傢伙，很快就會因
+	暴露於構成漩渦的元素之中而喪命。
 vrock
-	The vrock is one of the weaker forms of demon.  It resembles
-	a cross between a human being and a vulture and does physical
-	damage by biting and by using the claws on both its arms and
-	feet.  It can also release a cloud of noxious gas to hide in.
+	鷲魔是較弱的惡魔之一。牠看起來像是人類與禿鷲的混合體，會用嘴啄咬，
+	並以雙臂和雙腳上的爪子造成物理傷害。牠還能釋放一團有毒的氣體來藏
+	身。
 wakizashi
 	A wakizashi was used as a samurai's weapon when the katana
 	was unavailable.  When entering a building, a samurai would

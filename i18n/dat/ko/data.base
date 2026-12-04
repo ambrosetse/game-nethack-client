@@ -4978,11 +4978,10 @@ trap*door
 # takes "trapper or lurker above" when specifying 't'
 trapper
 trapper or lurker above
-	The trapper is a creature which has evolved a chameleon-like
-	ability to blend into the dungeon surroundings.  It captures
-	its prey by remaining very still and blending into the
-	surrounding dungeon features, until an unsuspecting creature
-	passes by.  It wraps itself around its prey and digests it.
+	트래퍼는 카멜레온 같은 능력을 진화시켜 던전 환경에 녹아드는
+	생물이다. 트래퍼는 꼼짝도 하지 않고 주변의 던전 지형과 하나가 되어
+	있다가, 아무것도 모르는 생물이 지나가면 먹이를 잡는다. 먹이를
+	몸으로 감싼 뒤 소화시킨다.
 tree
 	I think that I shall never see
 	A poem lovely as a tree.
@@ -5027,19 +5026,16 @@ tripe ration
 	waning faggot cast red light over his fangs.
 		[ Three Hearts and Three Lions, by Poul Anderson ]
 *tsurugi of muramasa
-	This most ancient of swords has been passed down through the
-	leadership of the Samurai legions for hundreds of years.  It
-	is said to grant luck to its wielder, but its main power is
-	terrible to behold.  It has the capability to cut in half any
-	creature it is wielded against, instantly killing them.
+	이 가장 오래된 검은 수백 년 동안 사무라이 군단의 지도자들에게
+	대대로 전해져 왔다. 이 검은 든 자에게 행운을 준다고 하지만, 그
+	주된 힘은 보기에도 끔찍하다. 이 검을 휘두르는 상대가 어떤 생물이든
+	반으로 베어 즉사시킬 수 있다.
 ~*muramasa
 tsurugi
-	The tsurugi, also known as the long samurai sword, is an
-	extremely sharp, two-handed blade favored by the samurai.
-	It is made of hardened steel, and is manufactured using a
-	special process, causing it to never rust.  The tsurugi is
-	rumored to be so sharp that it can occasionally cut
-	opponents in half!
+	츠루기는 사무라이 장검이라고도 불리며, 사무라이가 즐겨 쓰는 매우
+	날카로운 양손 검이다. 담금질한 강철로 특별한 공정을 거쳐 만들어
+	결코 녹슬지 않는다. 츠루기는 너무나 날카로워서 가끔 상대를 반으로
+	벨 수도 있다는 소문이 있다!
 ~*spellbook
 turquoise*
 	TUBAL:  There came divers of Antonio's creditors in my company
@@ -5093,11 +5089,10 @@ tyr
 	handed, and is not called a reconciler of men.
 			[ The Prose Edda, by Snorri Sturluson ]
 *hulk
-	Umber hulks are powerful subterranean predators whose
-	iron-like claws allow them to burrow through solid stone in
-	search of prey.  They are tremendously strong; muscles bulge
-	beneath their thick, scaly hides and their powerful arms and
-	legs all end in great claws.
+	엄버 헐크는 강력한 지하 포식자로, 쇠 같은 발톱으로 단단한 바위를
+	파고들며 먹이를 찾는다. 엄청나게 힘이 세며, 두껍고 비늘 덮인 가죽
+	아래로 근육이 불룩 솟아 있고, 강인한 팔다리 끝에는 모두 커다란
+	발톱이 달려 있다.
 *unicorn
 unicorn horn
 	Men have always sought the elusive unicorn, for the single
@@ -5127,8 +5122,8 @@ unicorn horn
 	keep me right there."
 		[ Unicorn Variations, by Roger Zelazny ]
 unreconnoitered
-	Area of map which is beyond limited perception range when
-	underwater or engulfed by a monster.
+	물속에 있거나 괴물에게 삼켜졌을 때, 제한된 감지 범위를 벗어난 지도
+	영역.
 uruk*hai shield
 white-handed shield
 	They were armed with short broad-bladed swords, not with the
@@ -5188,27 +5183,24 @@ venus
 	most ill-favoured of gods.
 		[ Bulfinch's Mythology, by Thomas Bulfinch ]
 vlad*
-	Vlad Dracula the Impaler was a 15th-Century monarch of the
-	Birgau region of the Carpathian Mountains, in what is now
-	Romania.  In Romanian history he is best known for two things.
-	One was his skilled handling of the Ottoman Turks, which kept
-	them from making further inroads into Christian Europe.  The
-	other was the ruthless manner in which he ran his fiefdom.
-	He dealt with perceived challengers to his rule by impaling
-	them upright on wooden stakes.  Visiting dignitaries who
-	failed to doff their hats had them nailed to their head.
+	가시공 블라드 드라큘라는 15세기에 오늘날 루마니아에 속하는
+	카르파티아 산맥 비르가우 지역을 다스린 군주였다. 루마니아 역사에서
+	그는 두 가지로 가장 잘 알려져 있다. 하나는 오스만 튀르크를
+	능숙하게 상대하여 그들이 기독교 유럽으로 더 깊이 들어오지 못하게
+	막은 일이다. 다른 하나는 자신의 영지를 다스린 무자비한 방식이다.
+	그는 자신의 통치에 도전한다고 여긴 자들을 나무 말뚝에 꼿꼿이 꿰어
+	처리했다. 모자를 벗지 않은 방문 고관들은 모자를 머리에 못 박아
+	버렸다.
 *vortex
 vortices
-	Swirling clouds of pure elemental energies, the vortices are
-	thought to be related to the larger elementals.  They are
-	noted for being able to envelop unwary travellers.  The
-	hapless fool thus swallowed by a vortex will soon perish from
-	exposure to the element the vortex is composed of.
+	소용돌이는 순수한 원소 에너지가 휘도는 구름으로, 더 큰 정령들과
+	관련이 있다고 여겨진다. 소용돌이는 방심한 여행자를 감싸 삼킬 수
+	있는 것으로 유명하다. 이렇게 소용돌이에 삼켜진 불운한 자는
+	소용돌이를 이루는 원소에 노출되어 곧 죽고 만다.
 vrock
-	The vrock is one of the weaker forms of demon.  It resembles
-	a cross between a human being and a vulture and does physical
-	damage by biting and by using the claws on both its arms and
-	feet.  It can also release a cloud of noxious gas to hide in.
+	브록은 약한 축에 드는 악마이다. 인간과 독수리를 섞어 놓은 듯한
+	모습으로, 물어뜯거나 양팔과 양발의 발톱으로 물리적인 피해를
+	입힌다. 또한 해로운 가스 구름을 내뿜어 그 속에 숨을 수도 있다.
 wakizashi
 	A wakizashi was used as a samurai's weapon when the katana
 	was unavailable.  When entering a building, a samurai would
