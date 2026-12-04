@@ -138,8 +138,29 @@ msgstr "Illustrated"
 msgid "OPTIONS_ISO_TILESET"
 msgstr "Isometric tiles"
 
+msgid "OPTIONS_ISO_TILESET_DUNGEON"
+msgstr "Dungeon (RLTiles)"
+
 msgid "OPTIONS_ISO_TILESET_GOTHIC"
-msgstr "Gothic (torch-lit)"
+msgstr "AI Theme"
+
+msgid "OPTIONS_ANIMATIONS"
+msgstr "Animations"
+
+msgid "OPTIONS_CREDITS"
+msgstr "Credits"
+
+msgid "CREDITS_DUNGEON"
+msgstr "Dungeon isometric tiles: RLTiles 64x64 isometric tiles from Dungeon Crawl X11, by the RLTiles artists (maintainer Mitsuhiro Itakura; authors at rltiles.sourceforge.net/author.html), CC-BY 3.0."
+
+msgid "CREDITS_CRAWL"
+msgstr "Creatures and items in the Dungeon theme: Dungeon Crawl 32x32 tiles by the Dungeon Crawl Stone Soup developers and artists (maintainer Chris Hamons), CC0 1.0, via opengameart.org."
+
+msgid "CREDITS_OWN"
+msgstr "Other tilesets, including the AI Theme, and the remaining Dungeon tiles: NetHack-Godot contributors, CC0 1.0."
+
+msgid "CREDITS_NETHACK"
+msgstr "NetHack by the NetHack DevTeam, under the NetHack General Public License."
 
 msgid "OPTIONS_ISO_TILESET_BRIGHT"
 msgstr "Bright"

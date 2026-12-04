@@ -13,11 +13,13 @@ const PATH := "user://settings.cfg"
 ##   2: saved the old default renderer "2d" whatever the player chose;
 ##     moved to "isometric".
 ##   3: had no isometric tileset choice; moved to the new default "gothic".
-const VERSION := 4
+##   4: saved the old isometric default "gothic" whatever the player chose;
+##     moved to the new default "rltiles" (Dungeon).
+const VERSION := 5
 ## F2 and Options cycle through these in order.
 const RENDERERS := ["2d", "isometric", "3d"]
 ## The isometric view's tilesets, in Options order (TileAtlas.ISO_SETS).
-const ISO_TILESETS := ["gothic", "isometric"]
+const ISO_TILESETS := ["rltiles", "gothic", "isometric"]
 const LOCALES := ["en", "zh_TW", "zh_CN", "ko", "ja"]
 ## Native names, shown untranslated in the language picker.
 const LOCALE_NAMES := {
@@ -32,7 +34,9 @@ var number_pad := false       # false = vi-keys, true = numpad digits
 ## "illustrated" (default), "original" or "classic" (win/share tiles)
 var tileset := "illustrated"
 ## The isometric view's tileset, one of ISO_TILESETS.
-var iso_tileset := "gothic"
+var iso_tileset := "rltiles"
+## Idle motion of creatures and the hero in the isometric view.
+var animations := true
 var player_name := ""
 var role := "random"
 var race := "random"
@@ -64,9 +68,10 @@ func load_settings() -> void:
 	if not RENDERERS.has(renderer):
 		renderer = "isometric"
 	tileset = _cfg.get_value("ui", "tileset", "illustrated")
-	iso_tileset = _cfg.get_value("ui", "iso_tileset", "gothic")
+	iso_tileset = _cfg.get_value("ui", "iso_tileset", "rltiles")
 	if not ISO_TILESETS.has(iso_tileset):
-		iso_tileset = "gothic"
+		iso_tileset = "rltiles"
+	animations = _cfg.get_value("ui", "animations", true)
 	number_pad = _cfg.get_value("input", "number_pad", false)
 	player_name = _cfg.get_value("player", "name", "")
 	role = _cfg.get_value("player", "role", "random")
@@ -88,8 +93,8 @@ func _migrate(from_version: int) -> void:
 		tileset = "illustrated"
 	if from_version < 3 and renderer == "2d":
 		renderer = "isometric"
-	if from_version < 4:
-		iso_tileset = "gothic"
+	if from_version < 5:
+		iso_tileset = "rltiles"
 
 
 ## The renderer after `current` in the F2 / Options cycle.
@@ -103,6 +108,7 @@ func save_settings() -> void:
 	_cfg.set_value("ui", "renderer", renderer)
 	_cfg.set_value("ui", "tileset", tileset)
 	_cfg.set_value("ui", "iso_tileset", iso_tileset)
+	_cfg.set_value("ui", "animations", animations)
 	_cfg.set_value("input", "number_pad", number_pad)
 	_cfg.set_value("player", "name", player_name)
 	_cfg.set_value("player", "role", role)

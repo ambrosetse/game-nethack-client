@@ -138,8 +138,29 @@ msgstr "イラスト"
 msgid "OPTIONS_ISO_TILESET"
 msgstr "アイソメトリックタイル"
 
+msgid "OPTIONS_ISO_TILESET_DUNGEON"
+msgstr "ダンジョン（RLTiles）"
+
 msgid "OPTIONS_ISO_TILESET_GOTHIC"
-msgstr "ゴシック（たいまつの灯り）"
+msgstr "AI テーマ"
+
+msgid "OPTIONS_ANIMATIONS"
+msgstr "アニメーション"
+
+msgid "OPTIONS_CREDITS"
+msgstr "クレジット"
+
+msgid "CREDITS_DUNGEON"
+msgstr "ダンジョン等角タイル：Dungeon Crawl X11 の RLTiles 64x64 等角タイル。RLTiles のアーティストたちによる作品（メンテナー Mitsuhiro Itakura、作者一覧は rltiles.sourceforge.net/author.html）、CC-BY 3.0。"
+
+msgid "CREDITS_CRAWL"
+msgstr "ダンジョンテーマの生き物とアイテム：Dungeon Crawl Stone Soup の開発者とアーティストによる Dungeon Crawl 32x32 タイル（メンテナー Chris Hamons）、CC0 1.0、opengameart.org より。"
+
+msgid "CREDITS_OWN"
+msgstr "その他のタイルセット（AI テーマを含む）とダンジョンテーマの残りのタイル：NetHack-Godot 貢献者、CC0 1.0。"
+
+msgid "CREDITS_NETHACK"
+msgstr "NetHack は NetHack DevTeam による作品で、NetHack General Public License のもとで配布されています。"
 
 msgid "OPTIONS_ISO_TILESET_BRIGHT"
 msgstr "明るい色調"

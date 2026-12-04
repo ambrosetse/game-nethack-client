@@ -46,7 +46,14 @@ OPTIONS_TILESET_ORIGINAL|Original|原創|原创|오리지널|オリジナル
 OPTIONS_TILESET_CLASSIC|Classic (NetHack tiles)|經典（NetHack 圖塊）|经典（NetHack 图块）|클래식 (NetHack 타일)|クラシック（NetHack タイル）
 OPTIONS_TILESET_ILLUSTRATED|Illustrated|插畫|插画|일러스트|イラスト
 OPTIONS_ISO_TILESET|Isometric tiles|等角圖塊|等角图块|아이소메트릭 타일|アイソメトリックタイル
-OPTIONS_ISO_TILESET_GOTHIC|Gothic (torch-lit)|哥德式（火炬照明）|哥特式（火炬照明）|고딕 (횃불 조명)|ゴシック（たいまつの灯り）
+OPTIONS_ISO_TILESET_DUNGEON|Dungeon (RLTiles)|地城（RLTiles）|地牢（RLTiles）|던전 (RLTiles)|ダンジョン（RLTiles）
+OPTIONS_ISO_TILESET_GOTHIC|AI Theme|AI 主題|AI 主题|AI 테마|AI テーマ
+OPTIONS_ANIMATIONS|Animations|動畫|动画|애니메이션|アニメーション
+OPTIONS_CREDITS|Credits|製作群|制作人员|크레딧|クレジット
+CREDITS_DUNGEON|Dungeon isometric tiles: RLTiles 64x64 isometric tiles from Dungeon Crawl X11, by the RLTiles artists (maintainer Mitsuhiro Itakura; authors at rltiles.sourceforge.net/author.html), CC-BY 3.0.|地城等角圖塊：取自 Dungeon Crawl X11 的 RLTiles 64x64 等角圖塊，RLTiles 美術作者群製作（維護者 Mitsuhiro Itakura；作者名單見 rltiles.sourceforge.net/author.html），CC-BY 3.0 授權。|地牢等角图块：取自 Dungeon Crawl X11 的 RLTiles 64x64 等角图块，由 RLTiles 美术作者们制作（维护者 Mitsuhiro Itakura；作者名单见 rltiles.sourceforge.net/author.html），采用 CC-BY 3.0 许可。|던전 아이소메트릭 타일: Dungeon Crawl X11의 RLTiles 64x64 아이소메트릭 타일, RLTiles 아티스트들 제작 (관리자 Mitsuhiro Itakura, 작가 목록 rltiles.sourceforge.net/author.html), CC-BY 3.0.|ダンジョン等角タイル：Dungeon Crawl X11 の RLTiles 64x64 等角タイル。RLTiles のアーティストたちによる作品（メンテナー Mitsuhiro Itakura、作者一覧は rltiles.sourceforge.net/author.html）、CC-BY 3.0。
+CREDITS_CRAWL|Creatures and items in the Dungeon theme: Dungeon Crawl 32x32 tiles by the Dungeon Crawl Stone Soup developers and artists (maintainer Chris Hamons), CC0 1.0, via opengameart.org.|地城主題中的生物與物品：Dungeon Crawl Stone Soup 開發與美術團隊的 Dungeon Crawl 32x32 圖塊（維護者 Chris Hamons），CC0 1.0，取自 opengameart.org。|地牢主题中的生物与物品：Dungeon Crawl Stone Soup 开发与美术团队的 Dungeon Crawl 32x32 图块（维护者 Chris Hamons），CC0 1.0，取自 opengameart.org。|던전 테마의 생물과 아이템: Dungeon Crawl Stone Soup 개발자와 아티스트들의 Dungeon Crawl 32x32 타일 (관리자 Chris Hamons), CC0 1.0, opengameart.org 제공.|ダンジョンテーマの生き物とアイテム：Dungeon Crawl Stone Soup の開発者とアーティストによる Dungeon Crawl 32x32 タイル（メンテナー Chris Hamons）、CC0 1.0、opengameart.org より。
+CREDITS_OWN|Other tilesets, including the AI Theme, and the remaining Dungeon tiles: NetHack-Godot contributors, CC0 1.0.|其他圖塊集（包括 AI 主題）及地城主題的其餘圖塊：NetHack-Godot 貢獻者，CC0 1.0。|其他图块集（包括 AI 主题）及地牢主题的其余图块：NetHack-Godot 贡献者，CC0 1.0。|기타 타일셋(AI 테마 포함)과 던전 테마의 나머지 타일: NetHack-Godot 기여자, CC0 1.0.|その他のタイルセット（AI テーマを含む）とダンジョンテーマの残りのタイル：NetHack-Godot 貢献者、CC0 1.0。
+CREDITS_NETHACK|NetHack by the NetHack DevTeam, under the NetHack General Public License.|NetHack 由 NetHack DevTeam 製作，依 NetHack 通用公共授權條款發布。|NetHack 由 NetHack DevTeam 制作，依 NetHack 通用公共许可证发布。|NetHack은 NetHack DevTeam이 만들었으며 NetHack 일반 공중 사용 허가서를 따릅니다.|NetHack は NetHack DevTeam による作品で、NetHack General Public License のもとで配布されています。
 OPTIONS_ISO_TILESET_BRIGHT|Bright|明亮|明亮|밝은 색조|明るい色調
 OPTIONS_HINT|F2 cycles 2D / isometric / 3D in game. Movement keys apply to the next game.|遊戲中按 F2 依序切換 2D／等角／3D。移動按鍵於下一局生效。|游戏中按 F2 依次切换 2D／等角／3D。移动按键于下一局生效。|게임 중 F2로 2D / 아이소메트릭 / 3D를 차례로 전환합니다. 이동 키는 다음 게임부터 적용됩니다.|ゲーム中は F2 で 2D／アイソメトリック／3D を順に切り替えます。移動キーは次のゲームから有効です。
 HUD_MESSAGES|Messages|訊息|消息|메시지|メッセージ

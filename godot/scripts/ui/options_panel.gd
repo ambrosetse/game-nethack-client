@@ -6,6 +6,8 @@ extends PanelContainer
 
 signal closed
 
+const Credits = preload("res://scripts/ui/credits.gd")
+
 ## Tileset option order; matches the items added in _ready().
 const TILESETS := ["illustrated", "original", "classic"]
 
@@ -14,6 +16,7 @@ var _renderer: OptionButton
 var _input: OptionButton
 var _tiles: OptionButton
 var _iso_tiles: OptionButton
+var _animations: CheckButton
 
 
 func _ready() -> void:
@@ -62,11 +65,18 @@ func _ready() -> void:
 
 	_iso_tiles = _row(grid, "OPTIONS_ISO_TILESET")
 	# one item per Settings.ISO_TILESETS entry, in that order
+	_iso_tiles.add_item("OPTIONS_ISO_TILESET_DUNGEON")
 	_iso_tiles.add_item("OPTIONS_ISO_TILESET_GOTHIC")
 	_iso_tiles.add_item("OPTIONS_ISO_TILESET_BRIGHT")
 	_iso_tiles.select(_iso_tileset_index())
 	_iso_tiles.item_selected.connect(
 			func(i): Settings.set_value("iso_tileset", Settings.ISO_TILESETS[i]))
+
+	_animations = CheckButton.new()
+	_animations.text = "OPTIONS_ANIMATIONS"
+	_animations.button_pressed = Settings.animations
+	_animations.toggled.connect(func(on): Settings.set_value("animations", on))
+	box.add_child(_animations)
 
 	var hint := Label.new()
 	hint.text = "OPTIONS_HINT"
@@ -74,11 +84,31 @@ func _ready() -> void:
 	hint.modulate = Color(1, 1, 1, 0.7)
 	box.add_child(hint)
 
+	var credits := Button.new()
+	credits.text = "OPTIONS_CREDITS"
+	credits.pressed.connect(_show_credits)
+	box.add_child(credits)
+
 	var close := Button.new()
 	close.text = "UI_CLOSE"
 	close.pressed.connect(func(): closed.emit())
 	box.add_child(close)
 	Settings.changed.connect(_on_settings_changed)
+
+
+func _show_credits() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "OPTIONS_CREDITS"
+	var label := Label.new()
+	label.text = Credits.text()
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(520, 0)
+	label.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	dlg.add_child(label)
+	dlg.confirmed.connect(dlg.queue_free)
+	dlg.canceled.connect(dlg.queue_free)
+	add_child(dlg)
+	dlg.popup_centered()
 
 
 func _renderer_index() -> int:
@@ -112,6 +142,8 @@ func _on_settings_changed(key: String) -> void:
 			_tiles.select(_tileset_index())
 		"iso_tileset":
 			_iso_tiles.select(_iso_tileset_index())
+		"animations":
+			_animations.set_pressed_no_signal(Settings.animations)
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
