@@ -151,7 +151,7 @@ msgid "OPTIONS_CREDITS"
 msgstr "Credits"
 
 msgid "CREDITS_DUNGEON"
-msgstr "Dungeon isometric tiles: RLTiles 64x64 isometric tiles from Dungeon Crawl X11, by the RLTiles artists (maintainer Mitsuhiro Itakura; authors at rltiles.sourceforge.net/author.html), CC-BY 3.0."
+msgstr "Dungeon isometric tiles: RLTiles 64x64 isometric tiles from Dungeon Crawl X11, by the RLTiles artists (maintainer Mitsuhiro Itakura; authors at rltiles.sourceforge.net/author.html), CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
 
 msgid "CREDITS_CRAWL"
 msgstr "Creatures and items in the Dungeon theme: Dungeon Crawl 32x32 tiles by the Dungeon Crawl Stone Soup developers and artists (maintainer Chris Hamons), CC0 1.0, via opengameart.org."

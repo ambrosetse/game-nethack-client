@@ -151,7 +151,7 @@ msgid "OPTIONS_CREDITS"
 msgstr "크레딧"
 
 msgid "CREDITS_DUNGEON"
-msgstr "던전 아이소메트릭 타일: Dungeon Crawl X11의 RLTiles 64x64 아이소메트릭 타일, RLTiles 아티스트들 제작 (관리자 Mitsuhiro Itakura, 작가 목록 rltiles.sourceforge.net/author.html), CC-BY 3.0."
+msgstr "던전 아이소메트릭 타일: Dungeon Crawl X11의 RLTiles 64x64 아이소메트릭 타일, RLTiles 아티스트들 제작 (관리자 Mitsuhiro Itakura, 작가 목록 rltiles.sourceforge.net/author.html), CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
 
 msgid "CREDITS_CRAWL"
 msgstr "던전 테마의 생물과 아이템: Dungeon Crawl Stone Soup 개발자와 아티스트들의 Dungeon Crawl 32x32 타일 (관리자 Chris Hamons), CC0 1.0, opengameart.org 제공."

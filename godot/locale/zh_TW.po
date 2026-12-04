@@ -151,7 +151,7 @@ msgid "OPTIONS_CREDITS"
 msgstr "製作群"
 
 msgid "CREDITS_DUNGEON"
-msgstr "地城等角圖塊：取自 Dungeon Crawl X11 的 RLTiles 64x64 等角圖塊，RLTiles 美術作者群製作（維護者 Mitsuhiro Itakura；作者名單見 rltiles.sourceforge.net/author.html），CC-BY 3.0 授權。"
+msgstr "地城等角圖塊：取自 Dungeon Crawl X11 的 RLTiles 64x64 等角圖塊，RLTiles 美術作者群製作（維護者 Mitsuhiro Itakura；作者名單見 rltiles.sourceforge.net/author.html），CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/） 授權。"
 
 msgid "CREDITS_CRAWL"
 msgstr "地城主題中的生物與物品：Dungeon Crawl Stone Soup 開發與美術團隊的 Dungeon Crawl 32x32 圖塊（維護者 Chris Hamons），CC0 1.0，取自 opengameart.org。"

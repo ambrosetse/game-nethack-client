@@ -151,7 +151,7 @@ msgid "OPTIONS_CREDITS"
 msgstr "クレジット"
 
 msgid "CREDITS_DUNGEON"
-msgstr "ダンジョン等角タイル：Dungeon Crawl X11 の RLTiles 64x64 等角タイル。RLTiles のアーティストたちによる作品（メンテナー Mitsuhiro Itakura、作者一覧は rltiles.sourceforge.net/author.html）、CC-BY 3.0。"
+msgstr "ダンジョン等角タイル：Dungeon Crawl X11 の RLTiles 64x64 等角タイル。RLTiles のアーティストたちによる作品（メンテナー Mitsuhiro Itakura、作者一覧は rltiles.sourceforge.net/author.html）、CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/）。"
 
 msgid "CREDITS_CRAWL"
 msgstr "ダンジョンテーマの生き物とアイテム：Dungeon Crawl Stone Soup の開発者とアーティストによる Dungeon Crawl 32x32 タイル（メンテナー Chris Hamons）、CC0 1.0、opengameart.org より。"
