@@ -6483,9 +6483,9 @@ Nolumus Mori/。リンスウィンドが提案しました」
 %e passage
 # p. 125 (near top, then continued half way down)
 %passage 6
-「いい魔法使いだよ、リンスウィンドは」と不定研究講座主任は言った。「とり
-たてて頭がいいわけではないが、正直なところ、わたしは知性というものをどう
-も好きになれなくてね。過大評価された才能だよ、愚見ながら」
+「いい魔法使いだよ、リンスウィンドは」と不定学主任は言った。「とりたてて
+頭がいいわけではないが、正直なところ、わたしは知性というものをどうも好き
+になれなくてね。過大評価された才能だよ、愚見ながら」
 
 ポンダーの耳が赤くなった。
 
@@ -6645,135 +6645,133 @@ Nolumus Mori/。リンスウィンドが提案しました」
 #        within the book, and a brief quote is shown at the beginning
 #        of each chapter.  This one is from the start of chapter 4.)
 %passage 1
-The important thing about adventures, thought Mr. Bunnsy, was that they
-shouldn't be so long as to make you miss mealtimes.
+冒険で大事なのは、食事の時間を逃すほど長くならないことだ、とバニーさんは
+思った。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 9 (passage starts mid-paragraph)
 %passage 2
-"Stealing from a thief isn't stealing, 'cos it cancels out."
+「泥棒から盗むのは盗みじゃない。差し引きゼロになるからな」
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # pp. 11-12 (rats became intelligent from eating wizards' trash just outside
 #            one of the walls of Unseen University; Maurice insists that he
 #            never did that, implying that he'd eaten some of the rats instead
 #            [never explicitly stated] before he became intelligent himself)
 %passage 3
-They said he was amazing.  The Amazing Maurice, they said.  He'd never
-meant to be amazing.  It just happened.
+みんなは彼を天才だと言った。天才モーリス、と。彼は天才になるつもりなど
+まったくなかった。ただそうなってしまったのだ。
 
-He'd realized something was odd that day, just after lunch, when he'd
-looked into a reflection in a puddle and thought, /that's me/.  He'd never
-been /aware/ of himself before.  Of course it was hard to remember /how/
-he'd thought before becoming amazing.  It seemed to him that his mind had
-been just a kind of soup.
+あの日、昼食のすぐあと、水たまりに映った自分の姿をのぞきこんで、/あれは
+ぼくだ/と思ったとき、彼は何かがおかしいと気づいた。それまで自分自身を/意
+識/したことなど一度もなかった。もちろん、天才になる前に自分が/どうやって
+/考えていたのかを思い出すのは難しかった。以前の頭の中は、ただのスープの
+ようなものだったように思えた。
 
-And then there had been the rats, who lived under the rubbish heap in one
-corner of his territory.  He'd realized there was something educated
-about the rats when he'd jumped on one and it'd said, "Can we talk about
-this?" and part of his amazing new brain had told him you couldn't eat
-someone who could talk.  At least, not until you'd heard what it'd got
-to say.
+それからネズミたちがいた。彼のなわばりの一角にあるごみの山の下に住んでい
+るネズミたちだ。彼がその一匹に飛びかかったとき、そのネズミが「このことに
+ついて話し合えませんか？」と言ったので、彼はネズミたちが何やら教養を身に
+つけていると気づいた。そして彼のすばらしい新しい頭脳の一部が、話ができる
+相手を食べてはいけない、と告げたのだ。少なくとも、相手の言い分を聞き終え
+るまでは。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 32 (Maurice the cat, Keith the human boy, and the intelligent rat clan are
 #        in the town of Bad Blintz; people are queuing up for rationed food)
 %passage 4
-"Shall we line up too?" asked the kid.
+「ぼくたちも並ぶ？」と少年はたずねた。
 
-"I shouldn't think so," said Maurice carefully.
+「やめといたほうがいいと思うね」とモーリスは慎重に言った。
 
-"Why not?"
+「どうして？」
 
-"See those men on the door?  They look like the Watch.  They've got big
-truncheons.  And everyone's showing them a bit of paper as they go past.
-I don't like the look of that," said Maurice.  "That looks like
-/government/ to me."
+「戸口にいるあの男たちが見えるか？ 夜警団みたいだ。でかい警棒を持って
+る。それに、通る人はみんなあいつらに紙切れを見せてる。どうも気に入らない
+ね」とモーリスは言った。「ぼくには/お役所/に見える」
 
-"We haven't done anything wrong," said the kid.  "Not here, anyway."
+「ぼくたち、何も悪いことしてないよ」と少年は言った。「少なくとも、ここで
+はね」
 
-"You never know, with governments," said Maurice.  "Just stay here kid.
-I'll take a look."
+「お役所ってのは何があるかわからないんだ」とモーリスは言った。「ここにい
+ろよ、坊主。ぼくが見てくる」
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 52 (speaker is Darktan, the traps expert; "Number One" platoon seems
 #        like an obvious joke here--missed deliberately or accidentally?)
 %passage 5
-"All right, Number Three platoon, you're on widdling duty," he said.  "Go
-and have a good drink."
+「よし、第三小隊、おまえたちはおしっこ当番だ」と彼は言った。「行って、
+たっぷり水を飲んでおけ」
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 110 (opening quote for chapter 6)
 %passage 6
-There were big adventures and small adventures, Mr. Bunnsy knew.  You
-didn't get told what size they were going to be before you started.
-Sometimes you could have a big adventure even when you were standing
-still.
+冒険には大きな冒険と小さな冒険がある、とバニーさんは知っていた。始める前
+に、それがどれくらいの大きさになるか教えてもらえるわけではない。ときに
+は、じっと立っているだけでも大冒険をすることがあるのだ。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # pp. 127-128 (searching for a secret door...)
 %passage 7
-Malicia leaned against the wall with incredible nonchalance.
+マリシアは信じられないほどさりげなく壁にもたれた。
 
-There was not a click.  A panel in the floor did not slide back.
+カチッという音はしなかった。床の板がすっと開くこともなかった。
 
-"Probably the wrong place," she said.  "I'll just rest my arm innocently
-on this coat hook."
+「たぶん場所が違うのね」と彼女は言った。「この帽子掛けに、何食わぬ顔で腕
+をのせてみるわ」
 
-A sudden door in the wall completely failed to happen.
+壁に突然扉があらわれることは、見事に起こらなかった。
 
-"Of course, it'd help if there was an ornate candlestick," said Malicia.
-"They're always a surefire secret-passage lever.  Every adventurer knows
-that."
+「もちろん、豪華な燭台があれば話は早いんだけど」とマリシアは言った。「あ
+れは秘密の通路のレバーとして絶対確実なの。冒険者ならみんな知ってるわ」
 
-"There isn't a candlestick," said Maurice.
+「燭台はないよ」とモーリスは言った。
 
-"I know.  Some people totally fail to have any /idea/ of how to design a
-proper secret passage," said Malicia.  She leaned against another piece
-of wall, which had no affect whatsoever.
+「わかってる。ちゃんとした秘密の通路をどう設計すべきか、/まるで/わかって
+ない人っているのよね」とマリシアは言った。彼女は別の壁にもたれたが、何の
+効果もなかった。
 
-"I don't think you'll find it that way," said Keith, who was carefully
-examining a trap.
+「そのやり方じゃ見つからないと思うよ」と、罠を念入りに調べていたキースが
+言った。
 
-"Oh?  Won't I?" said Malicia.  "Well at least I'm being /constructive/
-about things!  Where would you look, if you're such an expert?"
+「あら？ 見つからない？」とマリシアは言った。「でも、少なくともわたしは/
+建設的/にやってるわ！ そんなに専門家なら、あなたはどこを探すの？」
 
-"Why is there a rat hole in a rat catcher's shed?" said Keith.  "It smells
-of dead rats and wet dogs and poison.  I wouldn't come near this place,
-if I was a rat."
+「ネズミ捕り屋の小屋に、どうしてネズミの穴があるんだ？」とキースは言っ
+た。「ここは死んだネズミと濡れた犬と毒のにおいがする。ぼくがネズミだった
+ら、こんな場所には近寄らないよ」
 
-Malicia glared at him.  Then her face wrapped itself in an expression of
-acute concentration, as if she was trying out several ideas in her head.
+マリシアは彼をにらみつけた。それから、頭の中でいくつもの考えを試している
+かのように、極度に集中した表情が彼女の顔を包みこんだ。
 
-"Ye-es," she said.  "That usually works, in stories.  It's often the stupid
-person who comes up with the good idea by accident."
+「そ、う、ね」と彼女は言った。「お話の中ではたいていそうなるわ。間抜けな
+人がたまたまいい考えを思いつくことがよくあるのよね」
 
-She crouched down and peered into the hole.
+彼女はしゃがみこんで穴をのぞいた。
 
-"There's a sort of little lever," she said.  "I'll just give it a little
-push...."
+「小さなレバーみたいなのがあるわ」と彼女は言った。「ちょっと押してみるわ
+ね……」
 
-There was a /clonk/ under the floor, part of it swung back, and Keith
-dropped out of sight.
+床下で/ゴトン/と音がして、床の一部が跳ね上がり、キースの姿が見えなくなっ
+た。
 
-"Oh, yes," said Malicia.  "I thought something like that would probably
-happen."
+「ああ、そうそう」とマリシアは言った。「たぶんそういうことが起こると思っ
+てたわ」
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 231 (passage ends mid-paragraph)
 %passage 8
-He had to admit that he was cleverer at plans than at underground
-navigation.  He wasn't exactly lost, because cats never get lost.  He
-merely didn't know where everything else was.
+地下で道を探すより計画を立てるほうが得意だということは、彼も認めざるをえ
+なかった。迷ったわけではない。猫は決して迷わないのだ。ただ、ほかのものが
+みんなどこにあるのかわからないだけだった。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # pp. 298-300 (Keith has challenged the professional rat piper and offered
 #              to rid the town of rats for a much lower price; Sardines is
@@ -6781,148 +6779,150 @@ merely didn't know where everything else was.
 #              "hwun/two/three/four/" is run-together "one /two/ three /four/";
 #              quite a long passage primarily for the 'a bit more grimy' gag)
 %passage 9
-[...]
-"But first I shall need to borrow a pipe," Keith went on.
+[……]
+「でもまず、笛を借りなきゃいけません」とキースは続けた。
 
-"You haven't got one?" asked the mayor.
+「自分のはないのかね？」と町長はたずねた。
 
-"It got broken."
+「壊れちゃったんです」
 
-Corporal Knopf nudged the mayor.  "I've got a trombone from when I was in
-the army," he said.  "It won't take a moment to get it."
+クノップ伍長が町長をひじでつついた。「軍隊にいたころのトロンボーンがあり
+ます」と彼は言った。「すぐに取ってこられます」
 
-The rat piper burst out laughing.
+ネズミ取りの笛吹きが大笑いした。
 
-"Doesn't that count?" asked the mayor, as Corporal Knopf hurried off.
+「それじゃだめなのかね？」クノップ伍長が急いで去っていくと、町長はたずね
+た。
 
-"What?  A trombone for charming rats?  No, no, let him try.  Can't blame
-a kid for trying.  Good with a trombone, are you?"
+「何だって？ トロンボーンでネズミを魅了する？ いや、いや、やらせてやりな
+さいよ。子供が試してみたいってのを責められませんからな。トロンボーンは得
+意なのか？」
 
-"I don't know," said Keith.
+「わかりません」とキースは言った。
 
-"What do you mean, you don't know?"
+「わからないってのはどういうことだ？」
 
-"I meant I've never played one.  I'd be a lot happier with a flute,
-trumpet, piccolo, cornet, or Lancre bagpipe, but I've seen people playing
-the trombone, and it doesn't look too difficult.  It's only an overgrown
-trumpet, really."
+「一度も吹いたことがないってことです。フルートか、トランペットか、ピッコ
+ロか、コルネットか、ランクルのバグパイプならずっといいんですけど、トロン
+ボーンを吹いてる人は見たことがあるし、そんなに難しそうじゃなかった。要す
+るに育ちすぎたトランペットでしょう」
 
-"Hah!" said the piper.  "This I'd like to see--but not hear."
+「はっ！」と笛吹きは言った。「そいつは見てみたいね──聞きたくはないが」
 
-The Watch came running back, rubbing a battered trombone with his sleave
-and therefore making it just a bit more grimy.  Keith took it, wiped the
-mouthpiece, put it to his mouth, moved the slide a few times, and then
-blew one long note.
+夜警が、へこんだトロンボーンを袖でこすりながら駆け戻ってきた。そのせいで
+トロンボーンはかえって少し汚くなった。キースはそれを受け取り、マウスピー
+スをぬぐい、口に当て、スライドを何度か動かしてから、長い音をひとつ吹い
+た。
 
-"Seems to work," he said.  "I expect I can learn as I go along."  He gave
-the rat piper a brief smile.  "Do you want to go first?"
+「使えそうですね」と彼は言った。「吹きながら覚えられると思います」彼はネ
+ズミ取りの笛吹きに軽くほほえんだ。「先にやりますか？」
 
-"You won't charm one rat with that mess, kid," said the piper, "but I'm
-glad I'm here to see you try."
+「坊主、そのがらくたじゃネズミ一匹魅了できやしないよ」と笛吹きは言った。
+「だが、おまえが試すところを見られるのはうれしいね」
 
-Keith gave him a smile again, took a breath, and played.
+キースはもう一度彼にほほえみ、息を吸って、演奏した。
 
-There was a tune there.  The instrument squeaked and wheezed, because
-Corporal Knopf had occasionally used the thing as a hammer, but there was
-a tune, quite fast, almost jaunty.  You could tap your feet to it.
+そこには曲があった。クノップ伍長がときどき金づち代わりに使っていたせい
+で、楽器はキーキー、ゼーゼーいったが、そこには曲があった。かなり速くて、
+ほとんど陽気なくらいの。足でリズムを取れる曲だった。
 
-Someone tapped his feet to it.
+誰かが足でリズムを取った。
 
-Sardines emerged from a crack in a nearby wall, going "hwun/two/three/four/"
-under his breath.  The crowd watched him dance ferociously across the
-cobbles until he disappeared into a drain.  Then they broke into applause.
+イワシが近くの壁の割れ目から出てきて、小声で「ワン/ツー/スリー/フォー/」
+と言っていた。群衆は、彼が石畳の上を猛烈に踊りながら横切り、排水口の中に
+消えていくのを見守った。それから拍手喝采がわき起こった。
 
-The piper looked at Keith.
+笛吹きはキースを見た。
 
-"Did that one have a /hat/ on?" he asked.
+「いまのやつ、/帽子/をかぶってたか？」と彼はたずねた。
 
-"I didn't notice," said Keith.  "Your go."
+「気づきませんでした」とキースは言った。「あなたの番ですよ」
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # pp. 309-310
 %passage 10
-"You really /can/ talk?  You can think?" asked the mayor.
+「本当に話が/できる/のか？ 考えることもできるのか？」と町長はたずねた。
 
-Darktan looked up at him.  It had been a long night.  He didn't want to
-remember any of it.  And now it was going to be a longer, harder day.
-He took a deep breath.
+ダークタンは彼を見上げた。長い夜だった。そのどれも思い出したくなかった。
+そしてこれから、もっと長く、もっとつらい一日になろうとしていた。彼は深く
+息を吸った。
 
-"Here's what I suggest," he said.  "You pretend that rats can think, and
-I'll promise to pretend that humans can think, too."
+「こうしましょう」と彼は言った。「あなたはネズミが考えられるふりをしてく
+ださい。そうすればわたしも、人間が考えられるふりをすると約束します」
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 #
 # 4 new passages added for 5.0
 #
 # p. 19 (passage begins mid-paragraph)
 %passage 11
-If you knew what it was that people really, /really/ wanted, you very
-nearly controlled them.
+人々が本当に、/本当に/欲しがっているものが何かわかれば、その人々をほとん
+ど思いのままにできるのだった。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 78
 %passage 12
-Sardines had pulled his straw hat out of his knapsack and was holding a
-small walking stick.
+イワシはナップザックから麦わら帽子を引っぱり出し、小さなステッキを手にし
+ていた。
 
-It was a /good/ routine, even Maurice had to admit.  Some towns had
-advertised for a rat piper the very first time he'd done it.  People could
-tolerate rats in the cream, and rats in the roof, and rats in the teapot,
-but they drew the line at tap dancing.  If you saw tap dancing-rats, you
-were in big trouble.  Maurice had reckoned that if only the rats could
-play an accordion as well, they could do two towns a day.
+それは/見事な/出し物だった。モーリスでさえ認めざるをえなかった。彼が初め
+てそれをやったとき、すぐさまネズミ取りの笛吹きを募集する広告を出した町も
+あった。人々はクリームの中のネズミも、屋根裏のネズミも、ティーポットの中
+のネズミも我慢できたが、タップダンスとなると話は別だった。タップダンスを
+踊るネズミを見たら、もう大変なことになっているのだ。モーリスの見積もりで
+は、ネズミたちがアコーディオンまで弾けたら、一日に二つの町を回れるはず
+だった。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 113-114 (mentioned earlier, when Malicia's parents punish her, she's
 #             locked out of her bedroom to deny her access to her books)
 %passage 13
-"Luckily I'm prepared for every eventuality," said Malicia, and reached
-into her bag.  There was a sound as of lumps of metal and bottles being
-moved around.
+「幸い、わたしはあらゆる事態に備えてるの」とマリシアは言い、かばんの中に
+手を入れた。金属の塊や瓶があちこち動かされる音がした。
 
-"What have you got in here?" said Maurice.  "Everything?"
+「その中に何が入ってるんだい？」とモーリスは言った。「何もかも？」
 
-"The grapnel and rope ladder take up a lot of room," said Malicia still
-feeling around.  "And then there's the big medicine kit, and the small
-medicine kit, and the knife, and the other knife, and the sewing kit, and
-the mirror for sending signals, and... these."
+「引っかけ錨と縄ばしごがけっこう場所を取るのよ」とマリシアは、まだ中を手
+探りしながら言った。「それから大きい救急箱と、小さい救急箱と、ナイフと、
+もう一本のナイフと、裁縫セットと、信号を送るための鏡と、それから……これ」
 
-She pulled out a small bundle of black cloth.  When she unrolled it,
-Maurice saw the gleam of metal.
+彼女は黒い布の小さな包みを取り出した。彼女がそれを広げると、モーリスは金
+属のきらめきを見た。
 
-"Ah," he said.  "Lock picks, right?  I've seen burglars at work--"
+「ああ」と彼は言った。「錠前破りの道具だろ？ 泥棒が仕事をしてるのを見た
+ことが──」
 
-"Hairpins," said Malicia, selecting one.  "Hairpins always work in the
-books I've read.  You just push one into the keyhole and twiddle.  I have
-a selection of prebent ones."
+「ヘアピンよ」とマリシアは一本を選びながら言った。「わたしが読んだ本で
+は、ヘアピンはいつだってうまくいくの。鍵穴に一本差しこんで、くるくる回す
+だけ。あらかじめ曲げてあるのもいろいろそろってるわ」
 
-Once again Maurice felt a little chill at the back of his head.  They work
-in /stories/, he thought.  Oh dear me.
+モーリスはまたしても後頭部が少しひやりとするのを感じた。/お話/の中ではう
+まくいくんだよな、と彼は思った。ああ、なんてこった。
 
-"And how come you know so much about picking locks?" he said.
+「で、どうしてそんなに錠前破りに詳しいのさ？」と彼は言った。
 
-"I told you, they lock me out of my room to punish me," said Malicia,
-twiddling.
+「言ったでしょ、罰としてわたしを部屋から締め出して鍵をかけるのよ」とマリ
+シアはくるくる回しながら言った。
 
-Maurice /had/ seen thieves at work.  Men breaking into buildings at night
-hated to see dogs, but they didn't mind cats.  Cats never attempted to
-tear their throats out.  And what thieves tended to have, he knew, were
-complicated little tools that were used with great care and precision.
-They didn't use stu--
+モーリスは泥棒が仕事をするところを/確かに/見たことがあった。夜に建物へ押
+し入る男たちは犬を見るのはいやがったが、猫は気にしなかった。猫は決して彼
+らののどを食いちぎろうとはしないからだ。そして彼の知るかぎり、泥棒が持っ
+ているのはたいてい、細心の注意と正確さをもって使われる複雑な小さい道具
+だった。間抜けな──
 
-/Click!/
+/カチッ！/
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 # p. 243
 %passage 14
-Bloodthirsty rats right behind you can give you wings.
+血に飢えたネズミがすぐ後ろにいれば、翼だって生えてくる。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『天才ネコモーリスとその仲間たち』テリー・プラチェット著]
 %e passage
 %e title
 #

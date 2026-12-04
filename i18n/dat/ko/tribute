@@ -6419,9 +6419,9 @@ Mori/. 린스윈드가 제안했습니다."
 %e passage
 # p. 125 (near top, then continued half way down)
 %passage 6
-"좋은 마법사지, 린스윈드는." 불확정 연구 학과장이 말했다. "특별히
-똑똑하진 않지만, 솔직히 난 지능이라는 걸 그다지 탐탁지 않게 여겨 왔거든.
-내 소견으로는 과대평가된 재능이야."
+"좋은 마법사지, 린스윈드는." 불확정 연구 주임이 말했다. "특별히 똑똑하진
+않지만, 솔직히 난 지능이라는 걸 그다지 탐탁지 않게 여겨 왔거든. 내
+소견으로는 과대평가된 재능이야."
 
 폰더의 귀가 빨개졌다.
 
@@ -6575,135 +6575,129 @@ Mori/. 린스윈드가 제안했습니다."
 #        within the book, and a brief quote is shown at the beginning
 #        of each chapter.  This one is from the start of chapter 4.)
 %passage 1
-The important thing about adventures, thought Mr. Bunnsy, was that they
-shouldn't be so long as to make you miss mealtimes.
+버니 씨는 모험에서 중요한 건 밥때를 놓칠 만큼 길어서는 안 된다는
+점이라고 생각했다.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 9 (passage starts mid-paragraph)
 %passage 2
-"Stealing from a thief isn't stealing, 'cos it cancels out."
+"도둑한테서 훔치는 건 훔치는 게 아니야. 서로 상쇄되니까."
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # pp. 11-12 (rats became intelligent from eating wizards' trash just outside
 #            one of the walls of Unseen University; Maurice insists that he
 #            never did that, implying that he'd eaten some of the rats instead
 #            [never explicitly stated] before he became intelligent himself)
 %passage 3
-They said he was amazing.  The Amazing Maurice, they said.  He'd never
-meant to be amazing.  It just happened.
+사람들은 그가 놀랍다고 했다. 놀라운 모리스라고. 그는 놀라운 존재가 될
+생각은 전혀 없었다. 그냥 그렇게 됐을 뿐이다.
 
-He'd realized something was odd that day, just after lunch, when he'd
-looked into a reflection in a puddle and thought, /that's me/.  He'd never
-been /aware/ of himself before.  Of course it was hard to remember /how/
-he'd thought before becoming amazing.  It seemed to him that his mind had
-been just a kind of soup.
+그날 점심 직후, 웅덩이에 비친 자기 모습을 들여다보며 /저게 나야/라고
+생각했을 때, 그는 뭔가 이상하다는 걸 깨달았다. 그는 전에는 자기 자신을
+/의식/해 본 적이 없었다. 물론 놀라운 존재가 되기 전에 자기가 /어떻게/
+생각했는지 기억하기는 어려웠다. 그가 보기에 예전의 그의 머릿속은 그냥
+수프 같은 것이었다.
 
-And then there had been the rats, who lived under the rubbish heap in one
-corner of his territory.  He'd realized there was something educated
-about the rats when he'd jumped on one and it'd said, "Can we talk about
-this?" and part of his amazing new brain had told him you couldn't eat
-someone who could talk.  At least, not until you'd heard what it'd got
-to say.
+그리고 쥐들이 있었다. 그의 영역 한구석 쓰레기 더미 밑에 사는 쥐들. 그가
+그중 한 마리에게 달려들었을 때 그 쥐가 "이 일에 대해 얘기 좀 할 수
+있을까요?"라고 말하자, 그는 그 쥐들에게 뭔가 배운 티가 난다는 걸
+깨달았다. 그리고 그의 놀라운 새 두뇌의 일부가, 말할 줄 아는 상대는 먹을
+수 없다고 말해 주었다. 적어도 그 상대가 하려는 말을 다 듣기 전까지는.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 32 (Maurice the cat, Keith the human boy, and the intelligent rat clan are
 #        in the town of Bad Blintz; people are queuing up for rationed food)
 %passage 4
-"Shall we line up too?" asked the kid.
+"우리도 줄 서야 해?" 아이가 물었다.
 
-"I shouldn't think so," said Maurice carefully.
+"안 그래도 될 것 같은데." 모리스가 조심스럽게 말했다.
 
-"Why not?"
+"왜?"
 
-"See those men on the door?  They look like the Watch.  They've got big
-truncheons.  And everyone's showing them a bit of paper as they go past.
-I don't like the look of that," said Maurice.  "That looks like
-/government/ to me."
+"문 앞에 저 사람들 보여? 경비대 같아. 커다란 곤봉을 들고 있어. 그리고
+다들 지나가면서 종이쪽지를 하나씩 보여 주잖아. 난 저게 마음에 안 들어."
+모리스가 말했다. "내 눈엔 /정부/처럼 보이거든."
 
-"We haven't done anything wrong," said the kid.  "Not here, anyway."
+"우린 아무 잘못도 안 했어." 아이가 말했다. "어쨌든 여기서는."
 
-"You never know, with governments," said Maurice.  "Just stay here kid.
-I'll take a look."
+"정부란 건 모르는 일이야." 모리스가 말했다. "여기 있어, 꼬마야. 내가
+가서 보고 올게."
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 52 (speaker is Darktan, the traps expert; "Number One" platoon seems
 #        like an obvious joke here--missed deliberately or accidentally?)
 %passage 5
-"All right, Number Three platoon, you're on widdling duty," he said.  "Go
-and have a good drink."
+"좋아, 3소대, 너희는 오줌 싸기 담당이다." 그가 말했다. "가서 물 실컷
+마셔 둬."
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 110 (opening quote for chapter 6)
 %passage 6
-There were big adventures and small adventures, Mr. Bunnsy knew.  You
-didn't get told what size they were going to be before you started.
-Sometimes you could have a big adventure even when you were standing
-still.
+버니 씨는 큰 모험도 있고 작은 모험도 있다는 걸 알고 있었다. 시작하기
+전에는 그게 얼마나 큰 모험일지 아무도 말해 주지 않는다. 때로는 가만히 서
+있는데도 큰 모험을 겪을 수 있다.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # pp. 127-128 (searching for a secret door...)
 %passage 7
-Malicia leaned against the wall with incredible nonchalance.
+말리시아는 믿을 수 없을 만큼 태연하게 벽에 기댔다.
 
-There was not a click.  A panel in the floor did not slide back.
+딸깍 소리는 나지 않았다. 바닥의 판자가 스르르 열리지도 않았다.
 
-"Probably the wrong place," she said.  "I'll just rest my arm innocently
-on this coat hook."
+"아마 자리를 잘못 잡았나 봐." 그녀가 말했다. "그냥 이 옷걸이에 순진하게
+팔을 걸쳐 볼게."
 
-A sudden door in the wall completely failed to happen.
+벽에 문이 갑자기 나타나는 일은 완벽하게 일어나지 않았다.
 
-"Of course, it'd help if there was an ornate candlestick," said Malicia.
-"They're always a surefire secret-passage lever.  Every adventurer knows
-that."
+"물론 화려한 촛대가 있으면 도움이 될 텐데." 말리시아가 말했다. "그건
+언제나 확실한 비밀 통로 레버거든. 모험가라면 다 알아."
 
-"There isn't a candlestick," said Maurice.
+"촛대는 없어." 모리스가 말했다.
 
-"I know.  Some people totally fail to have any /idea/ of how to design a
-proper secret passage," said Malicia.  She leaned against another piece
-of wall, which had no affect whatsoever.
+"알아. 어떤 사람들은 제대로 된 비밀 통로를 어떻게 설계해야 하는지 /전혀/
+모른다니까." 말리시아가 말했다. 그녀는 다른 쪽 벽에 기댔지만, 아무
+효과도 없었다.
 
-"I don't think you'll find it that way," said Keith, who was carefully
-examining a trap.
+"그런 식으로는 못 찾을 것 같아." 덫 하나를 꼼꼼히 살펴보던 키스가
+말했다.
 
-"Oh?  Won't I?" said Malicia.  "Well at least I'm being /constructive/
-about things!  Where would you look, if you're such an expert?"
+"오? 그래? 못 찾을 것 같아?" 말리시아가 말했다. "흥, 적어도 난
+/건설적으로/ 하고 있잖아! 그렇게 전문가면 넌 어딜 찾아볼 건데?"
 
-"Why is there a rat hole in a rat catcher's shed?" said Keith.  "It smells
-of dead rats and wet dogs and poison.  I wouldn't come near this place,
-if I was a rat."
+"쥐잡이 오두막에 왜 쥐구멍이 있지?" 키스가 말했다. "여긴 죽은 쥐랑 젖은
+개랑 독약 냄새가 나. 내가 쥐라면 이런 데는 근처에도 안 올 거야."
 
-Malicia glared at him.  Then her face wrapped itself in an expression of
-acute concentration, as if she was trying out several ideas in her head.
+말리시아는 그를 노려보았다. 그러더니 그녀의 얼굴이 고도의 집중 표정으로
+감싸였다. 마치 머릿속에서 여러 가지 생각을 시험해 보는 것처럼.
 
-"Ye-es," she said.  "That usually works, in stories.  It's often the stupid
-person who comes up with the good idea by accident."
+"그래애." 그녀가 말했다. "이야기에서는 보통 그렇게 되지. 바보가 우연히
+좋은 생각을 해내는 경우가 많거든."
 
-She crouched down and peered into the hole.
+그녀는 쪼그리고 앉아 구멍 안을 들여다보았다.
 
-"There's a sort of little lever," she said.  "I'll just give it a little
-push...."
+"작은 레버 같은 게 있어." 그녀가 말했다. "살짝 밀어 볼게...."
 
-There was a /clonk/ under the floor, part of it swung back, and Keith
-dropped out of sight.
+바닥 밑에서 /쿵/ 소리가 나더니 바닥 일부가 젖혀졌고, 키스가 시야에서
+사라졌다.
 
-"Oh, yes," said Malicia.  "I thought something like that would probably
-happen."
+"아, 그렇지." 말리시아가 말했다. "아마 그런 일이 일어날 거라고
+생각했어."
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 231 (passage ends mid-paragraph)
 %passage 8
-He had to admit that he was cleverer at plans than at underground
-navigation.  He wasn't exactly lost, because cats never get lost.  He
-merely didn't know where everything else was.
+그는 자기가 지하에서 길을 찾는 것보다 계획을 짜는 데 더 영리하다는 걸
+인정해야 했다. 길을 잃은 건 아니었다. 고양이는 절대 길을 잃지 않으니까.
+그는 그저 다른 모든 것이 어디 있는지 모를 뿐이었다.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # pp. 298-300 (Keith has challenged the professional rat piper and offered
 #              to rid the town of rats for a much lower price; Sardines is
@@ -6712,147 +6706,142 @@ merely didn't know where everything else was.
 #              quite a long passage primarily for the 'a bit more grimy' gag)
 %passage 9
 [...]
-"But first I shall need to borrow a pipe," Keith went on.
+"하지만 먼저 피리를 하나 빌려야겠어요." 키스가 말을 이었다.
 
-"You haven't got one?" asked the mayor.
+"자네 건 없나?" 시장이 물었다.
 
-"It got broken."
+"부러졌어요."
 
-Corporal Knopf nudged the mayor.  "I've got a trombone from when I was in
-the army," he said.  "It won't take a moment to get it."
+크노프 상병이 시장을 쿡 찔렀다. "제가 군대에 있을 때 쓰던 트롬본이
+있습니다." 그가 말했다. "금방 가져올 수 있습니다."
 
-The rat piper burst out laughing.
+쥐잡이 피리꾼이 웃음을 터뜨렸다.
 
-"Doesn't that count?" asked the mayor, as Corporal Knopf hurried off.
+"그건 안 되나?" 크노프 상병이 서둘러 떠나자 시장이 물었다.
 
-"What?  A trombone for charming rats?  No, no, let him try.  Can't blame
-a kid for trying.  Good with a trombone, are you?"
+"뭐요? 트롬본으로 쥐를 홀린다고? 아니, 아니, 해 보게 두세요. 애가 해
+보겠다는데 탓할 순 없죠. 트롬본 잘 부냐?"
 
-"I don't know," said Keith.
+"모르겠어요." 키스가 말했다.
 
-"What do you mean, you don't know?"
+"모르겠다니 그게 무슨 소리야?"
 
-"I meant I've never played one.  I'd be a lot happier with a flute,
-trumpet, piccolo, cornet, or Lancre bagpipe, but I've seen people playing
-the trombone, and it doesn't look too difficult.  It's only an overgrown
-trumpet, really."
+"한 번도 불어 본 적이 없다는 뜻이에요. 플루트나 트럼펫, 피콜로, 코넷,
+아니면 랭크리 백파이프라면 훨씬 좋겠지만, 사람들이 트롬본 부는 건 봤는데
+그렇게 어려워 보이진 않았어요. 사실 그냥 웃자란 트럼펫이잖아요."
 
-"Hah!" said the piper.  "This I'd like to see--but not hear."
+"하!" 피리꾼이 말했다. "그거 한번 보고 싶군. 듣고 싶진 않지만."
 
-The Watch came running back, rubbing a battered trombone with his sleave
-and therefore making it just a bit more grimy.  Keith took it, wiped the
-mouthpiece, put it to his mouth, moved the slide a few times, and then
-blew one long note.
+경비대원이 찌그러진 트롬본을 소매로 문지르며 달려 돌아왔고, 그 덕에
+트롬본은 조금 더 지저분해졌다. 키스는 그걸 받아 마우스피스를 닦고, 입에
+대고, 슬라이드를 몇 번 움직여 보더니, 긴 음 하나를 불었다.
 
-"Seems to work," he said.  "I expect I can learn as I go along."  He gave
-the rat piper a brief smile.  "Do you want to go first?"
+"되는 것 같네요." 그가 말했다. "하면서 배우면 되겠죠." 그는 쥐잡이
+피리꾼에게 짧게 미소 지었다. "먼저 하실래요?"
 
-"You won't charm one rat with that mess, kid," said the piper, "but I'm
-glad I'm here to see you try."
+"꼬마야, 그 고물로는 쥐 한 마리도 못 홀릴 거다." 피리꾼이 말했다.
+"하지만 네가 해 보는 걸 볼 수 있어서 기쁘구나."
 
-Keith gave him a smile again, took a breath, and played.
+키스는 다시 그에게 미소 짓고, 숨을 들이쉬고, 연주했다.
 
-There was a tune there.  The instrument squeaked and wheezed, because
-Corporal Knopf had occasionally used the thing as a hammer, but there was
-a tune, quite fast, almost jaunty.  You could tap your feet to it.
+거기엔 곡조가 있었다. 크노프 상병이 가끔 망치 대신 쓴 탓에 악기는
+끽끽거리고 쌕쌕거렸지만, 거기엔 곡조가 있었다. 꽤 빠르고, 거의
+경쾌하기까지 했다. 발로 박자를 맞출 수 있었다.
 
-Someone tapped his feet to it.
+누군가가 발로 박자를 맞췄다.
 
-Sardines emerged from a crack in a nearby wall, going "hwun/two/three/four/"
-under his breath.  The crowd watched him dance ferociously across the
-cobbles until he disappeared into a drain.  Then they broke into applause.
+정어리가 근처 벽의 틈새에서 나오며 낮은 소리로 "하나/둘/셋/넷/" 하고
+중얼거렸다. 군중은 그가 자갈길을 가로질러 맹렬하게 춤추다가 배수구
+속으로 사라지는 걸 지켜보았다. 그러고는 박수갈채를 터뜨렸다.
 
-The piper looked at Keith.
+피리꾼이 키스를 보았다.
 
-"Did that one have a /hat/ on?" he asked.
+"방금 그놈 /모자/ 쓰고 있었냐?" 그가 물었다.
 
-"I didn't notice," said Keith.  "Your go."
+"못 봤어요." 키스가 말했다. "아저씨 차례예요."
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # pp. 309-310
 %passage 10
-"You really /can/ talk?  You can think?" asked the mayor.
+"정말 말을 /할 수 있는/ 건가? 생각도 할 수 있고?" 시장이 물었다.
 
-Darktan looked up at him.  It had been a long night.  He didn't want to
-remember any of it.  And now it was going to be a longer, harder day.
-He took a deep breath.
+다크탄은 그를 올려다보았다. 긴 밤이었다. 그 어떤 것도 기억하고 싶지
+않았다. 그리고 이제 더 길고 더 힘든 낮이 될 참이었다. 그는 숨을 깊이
+들이쉬었다.
 
-"Here's what I suggest," he said.  "You pretend that rats can think, and
-I'll promise to pretend that humans can think, too."
+"이렇게 하죠." 그가 말했다. "당신은 쥐가 생각할 수 있는 척하세요. 그러면
+저도 인간이 생각할 수 있는 척하겠다고 약속할게요."
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 #
 # 4 new passages added for 5.0
 #
 # p. 19 (passage begins mid-paragraph)
 %passage 11
-If you knew what it was that people really, /really/ wanted, you very
-nearly controlled them.
+사람들이 정말로, /정말로/ 원하는 게 뭔지 알면, 그들을 거의 손안에 쥔
+것이나 다름없었다.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 78
 %passage 12
-Sardines had pulled his straw hat out of his knapsack and was holding a
-small walking stick.
+정어리는 배낭에서 밀짚모자를 꺼내 쓰고 작은 지팡이를 들고 있었다.
 
-It was a /good/ routine, even Maurice had to admit.  Some towns had
-advertised for a rat piper the very first time he'd done it.  People could
-tolerate rats in the cream, and rats in the roof, and rats in the teapot,
-but they drew the line at tap dancing.  If you saw tap dancing-rats, you
-were in big trouble.  Maurice had reckoned that if only the rats could
-play an accordion as well, they could do two towns a day.
+그건 /훌륭한/ 공연이었다. 모리스조차 인정할 수밖에 없었다. 그가 처음
+그걸 했을 때 몇몇 마을은 그 즉시 쥐잡이 피리꾼을 구한다는 광고를 냈다.
+사람들은 크림 속의 쥐, 지붕 속의 쥐, 찻주전자 속의 쥐는 참을 수
+있었지만, 탭댄스에는 선을 그었다. 탭댄스를 추는 쥐를 봤다면, 큰일 난
+것이다. 모리스는 쥐들이 아코디언까지 연주할 수 있다면 하루에 마을 두
+곳을 돌 수 있을 거라고 계산했다.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 113-114 (mentioned earlier, when Malicia's parents punish her, she's
 #             locked out of her bedroom to deny her access to her books)
 %passage 13
-"Luckily I'm prepared for every eventuality," said Malicia, and reached
-into her bag.  There was a sound as of lumps of metal and bottles being
-moved around.
+"다행히 난 모든 만일의 사태에 대비해 뒀지." 말리시아가 말하며 가방에
+손을 넣었다. 금속 덩어리와 병들이 이리저리 움직이는 소리가 났다.
 
-"What have you got in here?" said Maurice.  "Everything?"
+"여기 뭐가 들어 있는 거야?" 모리스가 말했다. "전부 다?"
 
-"The grapnel and rope ladder take up a lot of room," said Malicia still
-feeling around.  "And then there's the big medicine kit, and the small
-medicine kit, and the knife, and the other knife, and the sewing kit, and
-the mirror for sending signals, and... these."
+"갈고리랑 줄사다리가 자리를 많이 차지해." 여전히 안을 더듬으며
+말리시아가 말했다. "그리고 큰 구급상자, 작은 구급상자, 칼, 다른 칼,
+반짇고리, 신호 보내는 거울, 그리고... 이것들."
 
-She pulled out a small bundle of black cloth.  When she unrolled it,
-Maurice saw the gleam of metal.
+그녀는 검은 천으로 된 작은 꾸러미를 꺼냈다. 그녀가 그걸 펼치자 모리스는
+금속의 번득임을 보았다.
 
-"Ah," he said.  "Lock picks, right?  I've seen burglars at work--"
+"아." 그가 말했다. "자물쇠 따개지? 도둑들이 작업하는 걸 본 적이 있--"
 
-"Hairpins," said Malicia, selecting one.  "Hairpins always work in the
-books I've read.  You just push one into the keyhole and twiddle.  I have
-a selection of prebent ones."
+"머리핀." 말리시아가 하나를 고르며 말했다. "내가 읽은 책에서는 머리핀이
+언제나 통했어. 열쇠 구멍에 하나 밀어 넣고 이리저리 돌리기만 하면 돼.
+미리 구부려 둔 것도 여러 개 있어."
 
-Once again Maurice felt a little chill at the back of his head.  They work
-in /stories/, he thought.  Oh dear me.
+모리스는 다시 한번 뒤통수가 살짝 서늘해지는 걸 느꼈다. /이야기/ 속에서는
+통하지, 그는 생각했다. 아이고 맙소사.
 
-"And how come you know so much about picking locks?" he said.
+"그런데 자물쇠 따는 건 어떻게 그렇게 잘 알아?" 그가 말했다.
 
-"I told you, they lock me out of my room to punish me," said Malicia,
-twiddling.
+"말했잖아, 벌로 나를 방 밖으로 내쫓고 문을 잠근다고." 말리시아가
+이리저리 돌리며 말했다.
 
-Maurice /had/ seen thieves at work.  Men breaking into buildings at night
-hated to see dogs, but they didn't mind cats.  Cats never attempted to
-tear their throats out.  And what thieves tended to have, he knew, were
-complicated little tools that were used with great care and precision.
-They didn't use stu--
+모리스는 도둑들이 일하는 걸 /정말로/ 본 적이 있었다. 밤에 건물에
+침입하는 사람들은 개를 보는 건 질색했지만 고양이는 개의치 않았다.
+고양이는 절대 그들의 목을 물어뜯으려 하지 않으니까. 그리고 그가 알기로
+도둑들이 주로 가지고 다니는 건 아주 조심스럽고 정밀하게 다뤄야 하는
+복잡한 작은 도구들이었다. 그들은 멍청한 걸 쓰지--
 
-/Click!/
+/딸깍!/
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 # p. 243
 %passage 14
-Bloodthirsty rats right behind you can give you wings.
+피에 굶주린 쥐들이 바로 뒤에 있으면 날개라도 돋는 법이다.
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [『놀라운 모리스와 똑똑한 쥐들』, 테리 프래쳇 지음]
 %e passage
 %e title
 #

@@ -5727,7 +5727,7 @@
 %e passage
 # p. 125 (near top, then continued half way down)
 %passage 6
-“灵思风是个好巫师，”不定研究主席说。“不算特别聪明，但老实说，我对智力一
+“灵思风是个好巫师，”不定研究主任说。“不算特别聪明，但老实说，我对智力一
 向不太放心。依我浅见，那是一种被高估的才能。”
 
 庞德的耳朵红了。
@@ -5873,135 +5873,116 @@
 #        within the book, and a brief quote is shown at the beginning
 #        of each chapter.  This one is from the start of chapter 4.)
 %passage 1
-The important thing about adventures, thought Mr. Bunnsy, was that they
-shouldn't be so long as to make you miss mealtimes.
+邦西先生心想，冒险最重要的一点，就是不该长到让你错过吃饭时间。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 9 (passage starts mid-paragraph)
 %passage 2
-"Stealing from a thief isn't stealing, 'cos it cancels out."
+“偷小偷的东西不算偷，因为一来一往就抵销了。”
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # pp. 11-12 (rats became intelligent from eating wizards' trash just outside
 #            one of the walls of Unseen University; Maurice insists that he
 #            never did that, implying that he'd eaten some of the rats instead
 #            [never explicitly stated] before he became intelligent himself)
 %passage 3
-They said he was amazing.  The Amazing Maurice, they said.  He'd never
-meant to be amazing.  It just happened.
+他们说他很了不起。了不起的莫里斯，他们这么叫他。他从来没打算变得了不起。
+事情就这样发生了。
 
-He'd realized something was odd that day, just after lunch, when he'd
-looked into a reflection in a puddle and thought, /that's me/.  He'd never
-been /aware/ of himself before.  Of course it was hard to remember /how/
-he'd thought before becoming amazing.  It seemed to him that his mind had
-been just a kind of soup.
+那天，刚吃完午饭，他在一滩水洼的倒影里看见自己，心想：/那是我/。就在那
+时，他意识到有什么不对劲。他以前从来没有/意识/到自己。当然，要记起变得了
+不起之前自己是/怎么/思考的，实在很难。在他看来，他的脑袋以前就只是一锅
+汤。
 
-And then there had been the rats, who lived under the rubbish heap in one
-corner of his territory.  He'd realized there was something educated
-about the rats when he'd jumped on one and it'd said, "Can we talk about
-this?" and part of his amazing new brain had told him you couldn't eat
-someone who could talk.  At least, not until you'd heard what it'd got
-to say.
+然后就是那些老鼠，牠们住在他地盘一角的垃圾堆底下。他扑到其中一只身上，结
+果那只老鼠说：“我们可以谈谈吗？”他这才意识到这些老鼠受过教育，而他那颗了
+不起的新脑袋有一部分告诉他：你不能吃一个会说话的人。至少，在你听完他要说
+的话之前不能。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 32 (Maurice the cat, Keith the human boy, and the intelligent rat clan are
 #        in the town of Bad Blintz; people are queuing up for rationed food)
 %passage 4
-"Shall we line up too?" asked the kid.
+“我们也要排队吗？”那孩子问。
 
-"I shouldn't think so," said Maurice carefully.
+“我看不必吧，”莫里斯谨慎地说。
 
-"Why not?"
+“为什么？”
 
-"See those men on the door?  They look like the Watch.  They've got big
-truncheons.  And everyone's showing them a bit of paper as they go past.
-I don't like the look of that," said Maurice.  "That looks like
-/government/ to me."
+“看到门口那些人没有？他们看起来像是守卫队。他们拿着大警棍。每个人经过时
+都要给他们看一张纸。我不喜欢那个样子，”莫里斯说。“在我看来那就像是/政府
+/。”
 
-"We haven't done anything wrong," said the kid.  "Not here, anyway."
+“我们又没做错什么事，”那孩子说。“至少在这里没有。”
 
-"You never know, with governments," said Maurice.  "Just stay here kid.
-I'll take a look."
+“跟政府打交道，你永远说不准，”莫里斯说。“待在这里就好，孩子。我去看看。”
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 52 (speaker is Darktan, the traps expert; "Number One" platoon seems
 #        like an obvious joke here--missed deliberately or accidentally?)
 %passage 5
-"All right, Number Three platoon, you're on widdling duty," he said.  "Go
-and have a good drink."
+“好了，第三排，你们负责尿尿任务，”他说。“去好好喝个够。”
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 110 (opening quote for chapter 6)
 %passage 6
-There were big adventures and small adventures, Mr. Bunnsy knew.  You
-didn't get told what size they were going to be before you started.
-Sometimes you could have a big adventure even when you were standing
-still.
+邦西先生知道，冒险有大有小。在开始之前，没人会告诉你这次冒险会有多大。有
+时候，就算你站着不动，也可能遇上一场大冒险。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # pp. 127-128 (searching for a secret door...)
 %passage 7
-Malicia leaned against the wall with incredible nonchalance.
+玛莉西亚以一种不可思议的若无其事靠在墙上。
 
-There was not a click.  A panel in the floor did not slide back.
+没有喀哒一声。地板上也没有哪块板子滑开。
 
-"Probably the wrong place," she said.  "I'll just rest my arm innocently
-on this coat hook."
+“大概是位置不对，”她说。“我就无辜地把手臂搁在这个挂衣钩上好了。”
 
-A sudden door in the wall completely failed to happen.
+墙上一扇突然出现的门，完全没有出现。
 
-"Of course, it'd help if there was an ornate candlestick," said Malicia.
-"They're always a surefire secret-passage lever.  Every adventurer knows
-that."
+“当然啦，要是有个华丽的烛台就好了，”玛莉西亚说。“那种东西保证是秘密通道
+的机关。每个冒险家都知道。”
 
-"There isn't a candlestick," said Maurice.
+“这里没有烛台，”莫里斯说。
 
-"I know.  Some people totally fail to have any /idea/ of how to design a
-proper secret passage," said Malicia.  She leaned against another piece
-of wall, which had no affect whatsoever.
+“我知道。有些人就是完全/不懂/该怎么设计一条像样的秘密通道，”玛莉西亚说。
+她靠向另一段墙壁，结果什么作用也没有。
 
-"I don't think you'll find it that way," said Keith, who was carefully
-examining a trap.
+“我觉得你这样是找不到的，”凯斯说，他正仔细地检查一个捕鼠夹。
 
-"Oh?  Won't I?" said Malicia.  "Well at least I'm being /constructive/
-about things!  Where would you look, if you're such an expert?"
+“喔？是吗？”玛莉西亚说。“哼，至少我是在/建设性地/处理事情！你既然是专
+家，你会去哪里找？”
 
-"Why is there a rat hole in a rat catcher's shed?" said Keith.  "It smells
-of dead rats and wet dogs and poison.  I wouldn't come near this place,
-if I was a rat."
+“为什么捕鼠人的小屋里会有一个老鼠洞？”凯斯说。“这里闻起来全是死老鼠、湿
+狗和毒药的味道。如果我是老鼠，我才不会靠近这种地方。”
 
-Malicia glared at him.  Then her face wrapped itself in an expression of
-acute concentration, as if she was trying out several ideas in her head.
+玛莉西亚瞪着他。接着她的脸上裹上一层极度专注的表情，仿佛正在脑子里试验好
+几个主意。
 
-"Ye-es," she said.  "That usually works, in stories.  It's often the stupid
-person who comes up with the good idea by accident."
+“对——”她说。“故事里通常都是这样。常常是笨蛋不小心想出了好点子。”
 
-She crouched down and peered into the hole.
+她蹲下来，往洞里窥看。
 
-"There's a sort of little lever," she said.  "I'll just give it a little
-push...."
+“里面有个小小的拉杆之类的，”她说。“我只要轻轻推一下……”
 
-There was a /clonk/ under the floor, part of it swung back, and Keith
-dropped out of sight.
+地板底下传来/咚/的一声，有一块地板翻了开来，凯斯掉下去不见了。
 
-"Oh, yes," said Malicia.  "I thought something like that would probably
-happen."
+“喔，对了，”玛莉西亚说。“我就想大概会发生这种事。”
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 231 (passage ends mid-paragraph)
 %passage 8
-He had to admit that he was cleverer at plans than at underground
-navigation.  He wasn't exactly lost, because cats never get lost.  He
-merely didn't know where everything else was.
+他不得不承认，比起在地底下认路，他更擅长的是拟定计划。他并不是迷路了，因
+为猫从来不会迷路。他只是不知道其他所有东西在哪里而已。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # pp. 298-300 (Keith has challenged the professional rat piper and offered
 #              to rid the town of rats for a much lower price; Sardines is
@@ -6009,148 +5990,129 @@ merely didn't know where everything else was.
 #              "hwun/two/three/four/" is run-together "one /two/ three /four/";
 #              quite a long passage primarily for the 'a bit more grimy' gag)
 %passage 9
-[...]
-"But first I shall need to borrow a pipe," Keith went on.
+[……]
+“不过我得先借一支笛子，”凯斯接着说。
 
-"You haven't got one?" asked the mayor.
+“你自己没有？”镇长问。
 
-"It got broken."
+“弄坏了。”
 
-Corporal Knopf nudged the mayor.  "I've got a trombone from when I was in
-the army," he said.  "It won't take a moment to get it."
+克诺夫下士用手肘碰了碰镇长。“我有一支当兵时留下来的长号，”他说。“马上就
+能拿来。”
 
-The rat piper burst out laughing.
+捕鼠笛手放声大笑。
 
-"Doesn't that count?" asked the mayor, as Corporal Knopf hurried off.
+“那不算吗？”克诺夫下士匆匆离开时，镇长问。
 
-"What?  A trombone for charming rats?  No, no, let him try.  Can't blame
-a kid for trying.  Good with a trombone, are you?"
+“什么？用长号来迷惑老鼠？不，不，让他试试吧。孩子想试试，怪不了他。你很
+会吹长号是吧？”
 
-"I don't know," said Keith.
+“我不知道，”凯斯说。
 
-"What do you mean, you don't know?"
+“什么叫你不知道？”
 
-"I meant I've never played one.  I'd be a lot happier with a flute,
-trumpet, piccolo, cornet, or Lancre bagpipe, but I've seen people playing
-the trombone, and it doesn't look too difficult.  It's only an overgrown
-trumpet, really."
+“我是说我从来没吹过。换成长笛、小号、短笛、短号或兰克雷风笛，我会开心得
+多，不过我看过别人吹长号，看起来不太难。说穿了它就是一支长太大的小号。”
 
-"Hah!" said the piper.  "This I'd like to see--but not hear."
+“哈！”笛手说。“这我倒想看看——但不想听。”
 
-The Watch came running back, rubbing a battered trombone with his sleave
-and therefore making it just a bit more grimy.  Keith took it, wiped the
-mouthpiece, put it to his mouth, moved the slide a few times, and then
-blew one long note.
+那位守卫跑了回来，一边用袖子擦着一支坑坑疤疤的长号，结果把它擦得更脏了一
+点。凯斯接过来，擦了擦吹嘴，放到嘴边，把滑管推拉了几下，然后吹出一个长
+音。
 
-"Seems to work," he said.  "I expect I can learn as I go along."  He gave
-the rat piper a brief smile.  "Do you want to go first?"
+“好像能用，”他说。“我想我可以边吹边学。”他朝捕鼠笛手淡淡一笑。“你要先来
+吗？”
 
-"You won't charm one rat with that mess, kid," said the piper, "but I'm
-glad I'm here to see you try."
+“孩子，你用那堆破铜烂铁连一只老鼠也迷不倒，”笛手说，“不过我很高兴能在这
+里看你试试。”
 
-Keith gave him a smile again, took a breath, and played.
+凯斯又朝他笑了笑，吸了一口气，开始吹奏。
 
-There was a tune there.  The instrument squeaked and wheezed, because
-Corporal Knopf had occasionally used the thing as a hammer, but there was
-a tune, quite fast, almost jaunty.  You could tap your feet to it.
+那里面有一段旋律。那件乐器又尖叫又喘气，因为克诺夫下士偶尔会拿它当榔头
+用，但那里面有一段旋律，相当轻快，几乎有点活泼。你可以跟着它踏脚打拍子。
 
-Someone tapped his feet to it.
+有人跟着它踏脚打拍子。
 
-Sardines emerged from a crack in a nearby wall, going "hwun/two/three/four/"
-under his breath.  The crowd watched him dance ferociously across the
-cobbles until he disappeared into a drain.  Then they broke into applause.
+沙丁鱼从附近墙上的一道裂缝里冒出来，嘴里低声念着“一/二/三/四/”。群众看着
+他凶猛地跳着舞横越鹅卵石路面，直到他消失在一个排水沟里。接着他们爆出了掌
+声。
 
-The piper looked at Keith.
+笛手看着凯斯。
 
-"Did that one have a /hat/ on?" he asked.
+“刚刚那只有戴/帽子/吗？”他问。
 
-"I didn't notice," said Keith.  "Your go."
+“我没注意，”凯斯说。“轮到你了。”
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # pp. 309-310
 %passage 10
-"You really /can/ talk?  You can think?" asked the mayor.
+“你真的/会/说话？你会思考？”镇长问。
 
-Darktan looked up at him.  It had been a long night.  He didn't want to
-remember any of it.  And now it was going to be a longer, harder day.
-He took a deep breath.
+暗棕抬头看着他。这是漫长的一夜。他一点也不想回想其中任何一部分。而现在，
+将是更漫长、更艰难的一天。他深深吸了一口气。
 
-"Here's what I suggest," he said.  "You pretend that rats can think, and
-I'll promise to pretend that humans can think, too."
+“我的建议是这样，”他说。“你假装老鼠会思考，而我保证也假装人类会思考。”
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 #
 # 4 new passages added for 5.0
 #
 # p. 19 (passage begins mid-paragraph)
 %passage 11
-If you knew what it was that people really, /really/ wanted, you very
-nearly controlled them.
+如果你知道人们真正、/真正/想要的是什么，你就差不多能控制他们了。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 78
 %passage 12
-Sardines had pulled his straw hat out of his knapsack and was holding a
-small walking stick.
+沙丁鱼从背包里掏出了他的草帽，手里拿着一根小手杖。
 
-It was a /good/ routine, even Maurice had to admit.  Some towns had
-advertised for a rat piper the very first time he'd done it.  People could
-tolerate rats in the cream, and rats in the roof, and rats in the teapot,
-but they drew the line at tap dancing.  If you saw tap dancing-rats, you
-were in big trouble.  Maurice had reckoned that if only the rats could
-play an accordion as well, they could do two towns a day.
+这是一套/好/节目，连莫里斯都不得不承认。他第一次表演的时候，有些镇子当场
+就登广告征求捕鼠笛手了。人们可以容忍奶油里有老鼠、屋顶上有老鼠、茶壶里有
+老鼠，但跳踢踏舞就太超过了。要是你看到会跳踢踏舞的老鼠，你就有大麻烦了。
+莫里斯盘算过，要是这些老鼠还能拉手风琴，他们一天就能做两个镇子的生意。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 113-114 (mentioned earlier, when Malicia's parents punish her, she's
 #             locked out of her bedroom to deny her access to her books)
 %passage 13
-"Luckily I'm prepared for every eventuality," said Malicia, and reached
-into her bag.  There was a sound as of lumps of metal and bottles being
-moved around.
+“幸好我对每一种可能的状况都有准备，”玛莉西亚说着，把手伸进她的包包。里面
+传来一阵金属块和瓶子被翻来翻去的声音。
 
-"What have you got in here?" said Maurice.  "Everything?"
+“你这里面到底装了什么？”莫里斯说。“全部的东西？”
 
-"The grapnel and rope ladder take up a lot of room," said Malicia still
-feeling around.  "And then there's the big medicine kit, and the small
-medicine kit, and the knife, and the other knife, and the sewing kit, and
-the mirror for sending signals, and... these."
+“抓钩和绳梯很占空间，”玛莉西亚一边说，一边还在里面摸索。“然后还有大医药
+箱、小医药箱、刀子、另一把刀子、针线包、发信号用的镜子，还有……这些。”
 
-She pulled out a small bundle of black cloth.  When she unrolled it,
-Maurice saw the gleam of metal.
+她掏出一小捆黑布。她把布摊开时，莫里斯看见金属的闪光。
 
-"Ah," he said.  "Lock picks, right?  I've seen burglars at work--"
+“啊，”他说。“开锁工具，对吧？我看过小偷干活——”
 
-"Hairpins," said Malicia, selecting one.  "Hairpins always work in the
-books I've read.  You just push one into the keyhole and twiddle.  I have
-a selection of prebent ones."
+“发夹，”玛莉西亚说着，挑出一根。“在我读过的书里，发夹总是有用。你只要把
+它插进钥匙孔里转一转就行了。我还有好几根事先弯好的。”
 
-Once again Maurice felt a little chill at the back of his head.  They work
-in /stories/, he thought.  Oh dear me.
+莫里斯又一次感到后脑勺有点发凉。在/故事/里有用，他心想。噢，天哪。
 
-"And how come you know so much about picking locks?" he said.
+“那你怎么会这么懂开锁？”他说。
 
-"I told you, they lock me out of my room to punish me," said Malicia,
-twiddling.
+“我说过了，他们会把我锁在房门外来惩罚我，”玛莉西亚一边转，一边说。
 
-Maurice /had/ seen thieves at work.  Men breaking into buildings at night
-hated to see dogs, but they didn't mind cats.  Cats never attempted to
-tear their throats out.  And what thieves tended to have, he knew, were
-complicated little tools that were used with great care and precision.
-They didn't use stu--
+莫里斯/确实/看过小偷干活。夜里闯进建筑物的人很讨厌看到狗，但他们不在意
+猫。猫从来不会试图撕开他们的喉咙。而他知道，小偷通常带着的，是一些复杂的
+小工具，使用时得非常小心、非常精确。他们不会用蠢——
 
-/Click!/
+/喀哒！/
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 # p. 243
 %passage 14
-Bloodthirsty rats right behind you can give you wings.
+嗜血的老鼠紧跟在你背后时，能让你插上翅膀。
 
-  [The Amazing Maurice and His Educated Rodents, by Terry Pratchett]
+  [《猫和少年魔笛手》，特里·普拉切特 著]
 %e passage
 %e title
 #
