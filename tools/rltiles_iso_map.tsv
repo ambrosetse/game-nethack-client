@@ -878,7 +878,7 @@ obj	477	heavy iron ball	gothic
 obj	478	iron chain	gothic	
 obj	479	splash of venom / splash of blinding venom	dc:UNUSED/other/acid_venom|tint	
 obj	480	splash of venom / splash of acid venom	dc:UNUSED/other/acid_venom	
-cmap	S_stone	stone	blank	
+cmap	S_stone	stone	floor:tunnel|dark	
 cmap	S_vwall	wall	wall:normal:6	
 cmap	S_hwall	wall	wall:normal:9	
 cmap	S_tlcorn	wall	wall:normal:12	
