@@ -5501,14 +5501,12 @@ yeti
 	confused.
 		[ The Encyclopedia of Monsters, by Daniel Cohen ]
 *yugake
-	Japanese leather archery gloves.  Gloves made for use while
-	practicing had thumbs reinforced with horn.  Those worn into
-	battle had thumbs reinforced with a double layer of leather.
+	日本の革製の弓懸（弓を射るための手袋）。稽古用のものは親指が角で補
+	強され、戦場で使うものは親指が二重の革で補強されていた。
 yumi
-	The samurai is highly trained with a special type of bow,
-	the yumi.  Like the ya, the yumi is made of bamboo.  With
-	the yumi-ya, the bow and arrow, the samurai is an extremely
-	accurate and deadly warrior.
+	侍は弓と呼ばれる特別な弓の扱いを厳しく訓練されている。矢と同じく、
+	弓も竹で作られている。弓と矢、すなわち弓矢を手にした侍は、極めて正
+	確で恐るべき戦士となる。
 *zombi*
 	The zombi... is a soulless human corpse, still dead, but
 	taken from the grave and endowed by sorcery with a
@@ -5516,8 +5514,7 @@ yumi
 	made to walk and act and move as if it were alive.
 		[ W.B. Seabrook ]
 zruty
-	The zruty are wild and gigantic beings, living in the
-	wildernesses of the Tatra mountains.
+	ズルティはタトラ山脈の荒野に住む、野生の巨大な存在である。
 ##
 # Rank titles for the various roles.  Some of these keys won't reach here
 # because they'll have matched entries above.  The usual three letter role
@@ -5534,17 +5531,17 @@ spelunker
 speleologist
 collector
 curator
-	Archeologist ranks
-	  title            level
-	Digger            1 to 2
-	Field Worker      3 to 5
-	Investigator      6 to 9
-	Exhumer          10 to 13
-	Excavator        14 to 17
-	Spelunker        18 to 21
-	Speleologist     22 to 25
-	Collector        26 to 29
-	Curator             30
+	考古学者の称号
+	  称号            レベル
+	発掘者            1～2
+	野外調査員        3～5
+	調査員            6～9
+	発掘家            10～13
+	掘削者            14～17
+	洞窟探検家        18～21
+	洞窟学者          22～25
+	収集家            26～29
+	学芸員            30
 bar* ranks
 barbarian
 plunder?*
@@ -5556,20 +5553,17 @@ reaver
 slayer
 chieftain*
 conquer*
-	Barbarian ranks
-	  title            level
-	Plunderer,
-	 Plunderess       1 to 2
-	Pillager          3 to 5
-	Bandit            6 to 9
-	Brigand          10 to 13
-	Raider           14 to 17
-	Reaver           18 to 21
-	Slayer           22 to 25
-	Chieftain,
-	 Chieftainess    26 to 29
-	Conqueror,
-	 Conqueress         30
+	バーバリアンの称号
+	  称号            レベル
+	略奪者            1～2
+	強奪者            3～5
+	山賊              6～9
+	野盗              10～13
+	襲撃者            14～17
+	侵略者            18～21
+	殺戮者            22～25
+	族長／女族長      26～29
+	征服者／女征服者  30
 cav* ranks
 caveman
 cavewoman
@@ -5583,17 +5577,17 @@ roamer
 nomad
 rover
 pioneer
-	Caveman/Cavewoman/Cave Dweller ranks
-	  title            level
-	Troglodyte        1 to 2
-	Aborigine         3 to 5
-	Wanderer          6 to 9
-	Vagrant          10 to 13
-	Wayfarer         14 to 17
-	Roamer           18 to 21
-	Nomad            22 to 25
-	Rover            26 to 29
-	Pioneer             30
+	洞窟人の称号
+	  称号            レベル
+	穴居者            1～2
+	原住民            3～5
+	放浪者            6～9
+	浮浪者            10～13
+	旅人              14～17
+	漂泊者            18～21
+	遊牧民            22～25
+	流浪者            26～29
+	開拓者            30
 hea* ranks
 healer
 rhizotomist
@@ -5606,19 +5600,17 @@ magister
 magistra
 physician
 chirurgeon
-	Healer ranks
-	  title            level
-	Rhizotomist       1 to 2
-	Empiric           3 to 5
-	Embalmer          6 to 9
-	Dresser          10 to 13
-	Medicus ossium,
-	 Medica ossium   14 to 17
-	Herbalist        18 to 21
-	Magister,
-	 Magistra        22 to 25
-	Physician        26 to 29
-	Chirurgeon          30
+	ヒーラーの称号
+	  称号            レベル
+	薬草採り          1～2
+	経験医            3～5
+	防腐処理師        6～9
+	包帯係            10～13
+	接骨医            14～17
+	薬草師            18～21
+	医学士／女医学士  22～25
+	内科医            26～29
+	外科医            30
 kni* ranks
 knight
 gallant
@@ -5631,19 +5623,17 @@ chevalier*
 seignieur
 dame
 paladin
-	Knight ranks
-	  title            level
-	Gallant           1 to 2
-	Esquire           3 to 5
-	Bachelor          6 to 9
-	Sergeant         10 to 13
-	Knight           14 to 17
-	Banneret         18 to 21
-	Chevalier,
-	 Chevaliere      22 to 25
-	Seignieur,
-	 Dame            26 to 29
-	Paladin             30
+	騎士の称号
+	  称号            レベル
+	若武者            1～2
+	騎士見習い        3～5
+	下級騎士          6～9
+	軍曹              10～13
+	騎士              14～17
+	旗騎士            18～21
+	シュヴァリエ／女騎士  22～25
+	領主／貴婦人      26～29
+	聖騎士            30
 mon* ranks
 monk
 candidate
@@ -5655,18 +5645,17 @@ student of metals
 student of winds
 student of fire
 master
-	Monk ranks
-	  title            level
-	Candidate         1 to 2
-	Novice            3 to 5
-	Initiate          6 to 9
-	Student
-	  of Stones      10 to 13
-	  of Waters      14 to 17
-	  of Metals      18 to 21
-	  of Winds       22 to 25
-	  of Fire        26 to 29
-	Master              30
+	モンクの称号
+	  称号            レベル
+	志願者            1～2
+	修練者            3～5
+	入門者            6～9
+	石の門下生        10～13
+	水の門下生        14～17
+	金の門下生        18～21
+	風の門下生        22～25
+	火の門下生        26～29
+	師範              30
 pri* ranks
 priest*
 aspirant
@@ -5678,21 +5667,17 @@ canon*
 lama
 ?atriarch
 high priest*
-	Priest/Priestess/Cleric ranks
-	  title            level
-	Aspirant          1 to 2
-	Acolyte           3 to 5
-	Adept             6 to 9
-	Priest,
-	 Priestess       10 to 13
-	Curate           14 to 17
-	Canon,
-	 Canoness        18 to 21
-	Lama             22 to 25
-	Patriarch,
-	 Matriarch       26 to 29
-	High Priest,
-	 High Priestess     30
+	僧侶／尼僧の称号
+	  称号            レベル
+	求道者            1～2
+	侍祭              3～5
+	達人              6～9
+	僧侶／尼僧        10～13
+	助任司祭          14～17
+	司教座聖堂参事／女性参事  18～21
+	ラマ僧            22～25
+	総主教／女総主教  26～29
+	大司祭／女大司祭  30
 ran* ranks
 ranger
 tenderfoot
@@ -5704,19 +5689,17 @@ arbalester
 archer
 sharpshooter
 marks*man
-	Ranger ranks
-	  title            level
-	Tenderfoot        1 to 2
-	Lookout           3 to 5
-	Trailblazer       6 to 9
-	Reconnoiterer,
-	 Reconnoiteress  10 to 13
-	Scout            14 to 17
-	Arbalester       18 to 21
-	Archer           22 to 25
-	Sharpshooter     26 to 29
-	Marksman,
-	 Markswoman         30
+	レンジャーの称号
+	  称号            レベル
+	新米              1～2
+	見張り            3～5
+	先導者            6～9
+	偵察兵／女偵察兵  10～13
+	斥候              14～17
+	弩兵              18～21
+	射手              22～25
+	狙撃手            26～29
+	名射手／女名射手  30
 rog* ranks
 rogue
 footpad
@@ -5728,18 +5711,17 @@ burglar
 filcher
 mags*man
 thief
-	Rogue ranks
-	  title            level
-	Footpad           1 to 2
-	Cutpurse          3 to 5
-	Rogue             6 to 9
-	Pilferer         10 to 13
-	Robber           14 to 17
-	Burglar          18 to 21
-	Filcher          22 to 25
-	Magsman,
-	 Magswoman       26 to 29
-	Thief               30
+	盗賊の称号
+	  称号            レベル
+	追い剥ぎ          1～2
+	すり              3～5
+	盗賊              6～9
+	こそ泥            10～13
+	強盗              14～17
+	夜盗              18～21
+	ひったくり        22～25
+	詐欺師／女詐欺師  26～29
+	大泥棒            30
 sam* ranks
 samurai
 hatamoto
@@ -5752,18 +5734,17 @@ kokushu
 daimyo
 kuge
 shogun
-	Samurai ranks
-	  title            level
-	Hatamoto          1 to 2
-	Ronin             3 to 5
-	Ninja,
-	 Kunoichi         6 to 9
-	Joshu            10 to 13
-	Ryoshu           14 to 17
-	Kokushu          18 to 21
-	Daimyo           22 to 25
-	Kuge             26 to 29
-	Shogun              30
+	侍の称号
+	  称号            レベル
+	旗本              1～2
+	浪人              3～5
+	忍者／くノ一      6～9
+	城主              10～13
+	領主              14～17
+	国主              18～21
+	大名              22～25
+	公家              26～29
+	将軍              30
 tou* ranks
 tourist
 rambler
@@ -5775,18 +5756,17 @@ journeyer
 voyager
 explorer
 adventurer
-	Tourist ranks
-	  title            level
-	Rambler           1 to 2
-	Sightseer         3 to 5
-	Excursionist      6 to 9
-	Peregrinator,
-	 Peregrinatrix   10 to 13
-	Traveler         14 to 17
-	Journeyer        18 to 21
-	Voyager          22 to 25
-	Explorer         26 to 29
-	Adventurer          30
+	観光客の称号
+	  称号            レベル
+	散策者            1～2
+	観光客            3～5
+	遠足者            6～9
+	遍歴者／女遍歴者  10～13
+	旅行者            14～17
+	旅路の者          18～21
+	航海者            22～25
+	探検家            26～29
+	冒険者            30
 val* ranks
 valkyrie
 stripling
@@ -5800,20 +5780,17 @@ heroine
 champion
 lord
 lady
-	Valkyrie ranks
-	  title            level
-	Stripling         1 to 2
-	Skirmisher        3 to 5
-	Fighter           6 to 9
-	Man-at-arms,
-	 Woman-at-arms   10 to 13
-	Warrior          14 to 17
-	Swashbuckler     18 to 21
-	Hero,
-	 Heroine         22 to 25
-	Champion         26 to 29
-	Lord,
-	 Lady               30
+	ワルキューレの称号
+	  称号            レベル
+	若輩              1～2
+	散兵              3～5
+	闘士              6～9
+	重装兵／女重装兵  10～13
+	戦士              14～17
+	剣客              18～21
+	英雄／女傑        22～25
+	勇者              26～29
+	君主／女君主      30
 wiz* ranks
 wizard
 evoker
@@ -5826,19 +5803,17 @@ sorcerer
 sorceress
 necromancer
 mage
-	Wizard ranks
-	  title            level
-	Evoker            1 to 2
-	Conjurer          3 to 5
-	Thaumaturge       6 to 9
-	Magician         10 to 13
-	Enchanter,
-	 Enchantress     14 to 17
-	Sorcerer,
-	 Sorceress       18 to 21
-	Necromancer      22 to 25
-	Wizard           26 to 29
-	Mage                30
+	魔法使いの称号
+	  称号            レベル
+	喚起術師          1～2
+	召喚術師          3～5
+	奇跡術師          6～9
+	魔術師            10～13
+	付呪師／女付呪師  14～17
+	魔術士／女魔術士  18～21
+	死霊術師          22～25
+	魔法使い          26～29
+	魔導師            30
 ##
 # list the titles for all the Discworld novels (3.6 tribute);
 # the extra leading spaces are intentional--tty displays the whole list
@@ -5848,8 +5823,8 @@ mage
 novel
 paperback book
 discworld novel*
-	  Discworld novel titles
-	    by Sir Terry Pratchett
+	  ディスクワールド・シリーズの小説の題名
+	    テリー・プラチェット卿 著
 	  The Colour of Magic
 	  The Light Fantastic
 	  Equal Rites

@@ -5516,14 +5516,12 @@ yeti
 	confused.
 		[ The Encyclopedia of Monsters, by Daniel Cohen ]
 *yugake
-	Japanese leather archery gloves.  Gloves made for use while
-	practicing had thumbs reinforced with horn.  Those worn into
-	battle had thumbs reinforced with a double layer of leather.
+	일본의 가죽 궁술 장갑. 연습용 장갑은 엄지 부분을 뿔로 보강했고,
+	전투용 장갑은 엄지 부분을 두 겹의 가죽으로 보강했다.
 yumi
-	The samurai is highly trained with a special type of bow,
-	the yumi.  Like the ya, the yumi is made of bamboo.  With
-	the yumi-ya, the bow and arrow, the samurai is an extremely
-	accurate and deadly warrior.
+	사무라이는 유미라는 특별한 활을 다루는 훈련을 철저히 받는다. 야와
+	마찬가지로 유미도 대나무로 만든다. 활과 화살인 유미야를 손에 든
+	사무라이는 대단히 정확하고 치명적인 전사가 된다.
 *zombi*
 	The zombi... is a soulless human corpse, still dead, but
 	taken from the grave and endowed by sorcery with a
@@ -5531,8 +5529,7 @@ yumi
 	made to walk and act and move as if it were alive.
 		[ W.B. Seabrook ]
 zruty
-	The zruty are wild and gigantic beings, living in the
-	wildernesses of the Tatra mountains.
+	즈루티는 타트라 산맥의 황야에 사는 야생의 거대한 존재이다.
 ##
 # Rank titles for the various roles.  Some of these keys won't reach here
 # because they'll have matched entries above.  The usual three letter role
@@ -5549,17 +5546,17 @@ spelunker
 speleologist
 collector
 curator
-	Archeologist ranks
-	  title            level
-	Digger            1 to 2
-	Field Worker      3 to 5
-	Investigator      6 to 9
-	Exhumer          10 to 13
-	Excavator        14 to 17
-	Spelunker        18 to 21
-	Speleologist     22 to 25
-	Collector        26 to 29
-	Curator             30
+	고고학자 계급
+	  칭호            레벨
+	발굴꾼            1~2
+	현장 연구원       3~5
+	조사관            6~9
+	발굴자            10~13
+	굴착자            14~17
+	동굴 탐험가       18~21
+	동굴학자          22~25
+	수집가            26~29
+	큐레이터          30
 bar* ranks
 barbarian
 plunder?*
@@ -5571,20 +5568,17 @@ reaver
 slayer
 chieftain*
 conquer*
-	Barbarian ranks
-	  title            level
-	Plunderer,
-	 Plunderess       1 to 2
-	Pillager          3 to 5
-	Bandit            6 to 9
-	Brigand          10 to 13
-	Raider           14 to 17
-	Reaver           18 to 21
-	Slayer           22 to 25
-	Chieftain,
-	 Chieftainess    26 to 29
-	Conqueror,
-	 Conqueress         30
+	야만인 계급
+	  칭호            레벨
+	약탈자            1~2
+	노략자            3~5
+	산적              6~9
+	강도              10~13
+	습격자            14~17
+	약탈자            18~21
+	학살자            22~25
+	족장/여족장       26~29
+	정복자            30
 cav* ranks
 caveman
 cavewoman
@@ -5598,17 +5592,17 @@ roamer
 nomad
 rover
 pioneer
-	Caveman/Cavewoman/Cave Dweller ranks
-	  title            level
-	Troglodyte        1 to 2
-	Aborigine         3 to 5
-	Wanderer          6 to 9
-	Vagrant          10 to 13
-	Wayfarer         14 to 17
-	Roamer           18 to 21
-	Nomad            22 to 25
-	Rover            26 to 29
-	Pioneer             30
+	원시인 계급
+	  칭호            레벨
+	혈거인            1~2
+	원주민            3~5
+	방랑자            6~9
+	부랑자            10~13
+	나그네            14~17
+	떠돌이            18~21
+	유목민            22~25
+	유랑자            26~29
+	개척자            30
 hea* ranks
 healer
 rhizotomist
@@ -5621,19 +5615,17 @@ magister
 magistra
 physician
 chirurgeon
-	Healer ranks
-	  title            level
-	Rhizotomist       1 to 2
-	Empiric           3 to 5
-	Embalmer          6 to 9
-	Dresser          10 to 13
-	Medicus ossium,
-	 Medica ossium   14 to 17
-	Herbalist        18 to 21
-	Magister,
-	 Magistra        22 to 25
-	Physician        26 to 29
-	Chirurgeon          30
+	치유사 계급
+	  칭호            레벨
+	약초꾼            1~2
+	경험의            3~5
+	방부처리사        6~9
+	붕대사            10~13
+	접골사            14~17
+	약초학자          18~21
+	마기스테르/마기스트라  22~25
+	내과의            26~29
+	외과의            30
 kni* ranks
 knight
 gallant
@@ -5646,19 +5638,17 @@ chevalier*
 seignieur
 dame
 paladin
-	Knight ranks
-	  title            level
-	Gallant           1 to 2
-	Esquire           3 to 5
-	Bachelor          6 to 9
-	Sergeant         10 to 13
-	Knight           14 to 17
-	Banneret         18 to 21
-	Chevalier,
-	 Chevaliere      22 to 25
-	Seignieur,
-	 Dame            26 to 29
-	Paladin             30
+	기사 계급
+	  칭호            레벨
+	기사 견습         1~2
+	종자              3~5
+	하급 기사         6~9
+	하사관            10~13
+	기사              14~17
+	기수 기사         18~21
+	슈발리에          22~25
+	영주/귀부인       26~29
+	성기사            30
 mon* ranks
 monk
 candidate
@@ -5670,18 +5660,17 @@ student of metals
 student of winds
 student of fire
 master
-	Monk ranks
-	  title            level
-	Candidate         1 to 2
-	Novice            3 to 5
-	Initiate          6 to 9
-	Student
-	  of Stones      10 to 13
-	  of Waters      14 to 17
-	  of Metals      18 to 21
-	  of Winds       22 to 25
-	  of Fire        26 to 29
-	Master              30
+	수도사 계급
+	  칭호            레벨
+	후보자            1~2
+	수련생            3~5
+	입문자            6~9
+	돌의 수련생       10~13
+	물의 수련생       14~17
+	금속의 수련생     18~21
+	바람의 수련생     22~25
+	불의 수련생       26~29
+	마스터            30
 pri* ranks
 priest*
 aspirant
@@ -5693,21 +5682,17 @@ canon*
 lama
 ?atriarch
 high priest*
-	Priest/Priestess/Cleric ranks
-	  title            level
-	Aspirant          1 to 2
-	Acolyte           3 to 5
-	Adept             6 to 9
-	Priest,
-	 Priestess       10 to 13
-	Curate           14 to 17
-	Canon,
-	 Canoness        18 to 21
-	Lama             22 to 25
-	Patriarch,
-	 Matriarch       26 to 29
-	High Priest,
-	 High Priestess     30
+	사제/여사제/성직자 계급
+	  칭호            레벨
+	지원자            1~2
+	시종              3~5
+	숙련자            6~9
+	사제/여사제       10~13
+	보좌 신부         14~17
+	참사              18~21
+	라마              22~25
+	총대주교/여총대주교  26~29
+	대사제/여대사제   30
 ran* ranks
 ranger
 tenderfoot
@@ -5719,19 +5704,17 @@ arbalester
 archer
 sharpshooter
 marks*man
-	Ranger ranks
-	  title            level
-	Tenderfoot        1 to 2
-	Lookout           3 to 5
-	Trailblazer       6 to 9
-	Reconnoiterer,
-	 Reconnoiteress  10 to 13
-	Scout            14 to 17
-	Arbalester       18 to 21
-	Archer           22 to 25
-	Sharpshooter     26 to 29
-	Marksman,
-	 Markswoman         30
+	레인저 계급
+	  칭호            레벨
+	풋내기            1~2
+	감시병            3~5
+	길잡이            6~9
+	정찰병            10~13
+	척후병            14~17
+	석궁병            18~21
+	궁수              22~25
+	명사수            26~29
+	사수              30
 rog* ranks
 rogue
 footpad
@@ -5743,18 +5726,17 @@ burglar
 filcher
 mags*man
 thief
-	Rogue ranks
-	  title            level
-	Footpad           1 to 2
-	Cutpurse          3 to 5
-	Rogue             6 to 9
-	Pilferer         10 to 13
-	Robber           14 to 17
-	Burglar          18 to 21
-	Filcher          22 to 25
-	Magsman,
-	 Magswoman       26 to 29
-	Thief               30
+	도적 계급
+	  칭호            레벨
+	노상강도          1~2
+	소매치기          3~5
+	도적              6~9
+	좀도둑            10~13
+	강도              14~17
+	빈집털이          18~21
+	날치기            22~25
+	사기꾼            26~29
+	대도              30
 sam* ranks
 samurai
 hatamoto
@@ -5767,18 +5749,17 @@ kokushu
 daimyo
 kuge
 shogun
-	Samurai ranks
-	  title            level
-	Hatamoto          1 to 2
-	Ronin             3 to 5
-	Ninja,
-	 Kunoichi         6 to 9
-	Joshu            10 to 13
-	Ryoshu           14 to 17
-	Kokushu          18 to 21
-	Daimyo           22 to 25
-	Kuge             26 to 29
-	Shogun              30
+	사무라이 계급
+	  칭호            레벨
+	하타모토          1~2
+	낭인              3~5
+	닌자/구노이치     6~9
+	조슈              10~13
+	료슈              14~17
+	고쿠슈            18~21
+	다이묘            22~25
+	구게              26~29
+	쇼군              30
 tou* ranks
 tourist
 rambler
@@ -5790,18 +5771,17 @@ journeyer
 voyager
 explorer
 adventurer
-	Tourist ranks
-	  title            level
-	Rambler           1 to 2
-	Sightseer         3 to 5
-	Excursionist      6 to 9
-	Peregrinator,
-	 Peregrinatrix   10 to 13
-	Traveler         14 to 17
-	Journeyer        18 to 21
-	Voyager          22 to 25
-	Explorer         26 to 29
-	Adventurer          30
+	관광객 계급
+	  칭호            레벨
+	산책자            1~2
+	관광객            3~5
+	소풍객            6~9
+	순례자            10~13
+	여행자            14~17
+	여행가            18~21
+	항해자            22~25
+	탐험가            26~29
+	모험가            30
 val* ranks
 valkyrie
 stripling
@@ -5815,20 +5795,17 @@ heroine
 champion
 lord
 lady
-	Valkyrie ranks
-	  title            level
-	Stripling         1 to 2
-	Skirmisher        3 to 5
-	Fighter           6 to 9
-	Man-at-arms,
-	 Woman-at-arms   10 to 13
-	Warrior          14 to 17
-	Swashbuckler     18 to 21
-	Hero,
-	 Heroine         22 to 25
-	Champion         26 to 29
-	Lord,
-	 Lady               30
+	발키리 계급
+	  칭호            레벨
+	애송이            1~2
+	척후병            3~5
+	투사              6~9
+	중무장병          10~13
+	전사              14~17
+	검객              18~21
+	영웅/여걸         22~25
+	챔피언            26~29
+	군주/여군주       30
 wiz* ranks
 wizard
 evoker
@@ -5841,19 +5818,17 @@ sorcerer
 sorceress
 necromancer
 mage
-	Wizard ranks
-	  title            level
-	Evoker            1 to 2
-	Conjurer          3 to 5
-	Thaumaturge       6 to 9
-	Magician         10 to 13
-	Enchanter,
-	 Enchantress     14 to 17
-	Sorcerer,
-	 Sorceress       18 to 21
-	Necromancer      22 to 25
-	Wizard           26 to 29
-	Mage                30
+	마법사 계급
+	  칭호            레벨
+	환술사            1~2
+	소환술사          3~5
+	기적술사          6~9
+	마술사            10~13
+	마법부여사        14~17
+	소서러/소서리스   18~21
+	강령술사          22~25
+	마법사            26~29
+	메이지            30
 ##
 # list the titles for all the Discworld novels (3.6 tribute);
 # the extra leading spaces are intentional--tty displays the whole list
@@ -5863,8 +5838,8 @@ mage
 novel
 paperback book
 discworld novel*
-	  Discworld novel titles
-	    by Sir Terry Pratchett
+	  디스크월드 소설 제목
+	    테리 프래쳇 경 지음
 	  The Colour of Magic
 	  The Light Fantastic
 	  Equal Rites
