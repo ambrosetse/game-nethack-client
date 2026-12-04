@@ -302,7 +302,26 @@ func _draw() -> void:
 				draw_texture_rect_region(tex, rect, atlas.region(floor_glyph),
 						Color(mod.r, mod.g, mod.b))
 			mod.a = SEE_THROUGH
-		draw_texture_rect_region(tex, rect, atlas.region(g), mod)
+		var kind: int = idle_kind(g) if animate and mod == Color.WHITE else Idle.NONE
+		if kind == Idle.NONE:
+			draw_texture_rect_region(tex, rect, atlas.region(g), mod)
+			continue
+		moving += 1
+		var lift: float = idle_lift(kind, anim_time, c) * px_scale
+		if whole_px:
+			lift = roundf(lift)
+		var src: Rect2 = atlas.region(g)
+		var cut := split
+		var src_cut := split * src.size.y / size.y
+		# the feet (and any floor baked into the tile) stay; the rest stretches up
+		draw_texture_rect_region(tex,
+				Rect2(rect.position + Vector2(0, cut), Vector2(size.x, size.y - cut)),
+				Rect2(src.position + Vector2(0, src_cut), Vector2(src.size.x, src.size.y - src_cut)),
+				mod)
+		draw_texture_rect_region(tex,
+				Rect2(rect.position - Vector2(0, lift), Vector2(size.x, cut + lift)),
+				Rect2(src.position, Vector2(src.size.x, src_cut)), mod)
+	animated_cells = moving
 
 
 ## The room floor's glyph, or -1 without a glyph table that names it.
