@@ -9,6 +9,12 @@ extends Node2D
 ## covers what stands behind it.  Raised terrain (walls, doors, trees) just in
 ## front of the hero is drawn see-through so the hero is never hidden.
 ##
+## Creatures, pets and the hero breathe, and floating ones hover, while
+## `animate` is on (Options > Animations): the part of their sprite above the
+## floor diamond's back corner is stretched upward by a few pixels on a slow
+## wave, each cell at its own phase.  Only this view does it, from the
+## sprites every isometric set already has; no frames are added.
+##
 ## Clicks pick the cell whose drawn pixel is under the mouse, front to back,
 ## so the top of a raised wall picks the wall and not the floor behind it;
 ## where nothing is drawn, the diamond under the mouse.  Left = step/travel,
@@ -32,6 +38,16 @@ const REFERENCE_STEP := 32.0
 ## whole level in a small window.
 const MIN_ZOOM := 0.25
 const MAX_ZOOM := 3.0
+## Idle motion: redraws a second while a creature is in view, and the
+## period (seconds) and height (pixels of a 64 px cell) of each wave.
+const ANIM_FPS := 15.0
+const BREATH_PERIOD := 2.8
+const BREATH_PX := 1.5
+const HOVER_PERIOD := 1.8
+const HOVER_PX := 3.5
+## Monster classes that float or fly and so hover rather than breathe.
+const HOVERING := ["S_EYE", "S_LIGHT", "S_VORTEX", "S_BAT", "S_GHOST"]
+enum Idle { NONE, BREATHE, HOVER }
 
 var model
 var atlas
@@ -45,6 +61,18 @@ var _floor_glyph := -2
 var _order: Array[Vector2i] = []
 ## atlas cell -> true when its sprite rises above its floor diamond
 var _raised := {}
+## Options > Animations.
+var animate := true:
+	set(on):
+		animate = on
+		queue_redraw()
+## Seconds of idle motion so far, and since the last idle redraw.
+var anim_time := 0.0
+var _anim_wait := 0.0
+## Cells drawn with idle motion in the last draw: none means no redraws.
+var animated_cells := 0
+## glyph -> Idle, from the glyph table
+var _idle := {}
 
 
 func setup(p_model, p_atlas, p_glyph_table: Dictionary) -> void:
@@ -80,6 +108,7 @@ func set_atlas(p_atlas) -> void:
 func set_glyph_table(p_glyph_table: Dictionary) -> void:
 	glyph_table = p_glyph_table
 	_raised.clear()
+	_idle.clear()
 	_floor_glyph = -2
 	queue_redraw()
 
@@ -199,6 +228,49 @@ static func covers_hero(hero: Vector2i, cell: Vector2i) -> bool:
 		and d.x <= 2 and d.y <= 2
 
 
+## How far (pixels of a 64 px cell) the top of a creature's sprite is
+## raised at time t: a smooth wave from 0 to the class's height, its phase
+## taken from the cell so neighbours do not move together.
+static func idle_lift(kind: int, t: float, cell: Vector2i) -> float:
+	if kind == Idle.NONE:
+		return 0.0
+	var period := HOVER_PERIOD if kind == Idle.HOVER else BREATH_PERIOD
+	var height := HOVER_PX if kind == Idle.HOVER else BREATH_PX
+	var phase := cell_phase(cell)
+	return height * (0.5 - 0.5 * cos(TAU * (t / period + phase)))
+
+
+## A fixed pseudo-random phase in [0, 1) for a map cell.
+static func cell_phase(cell: Vector2i) -> float:
+	var h := (cell.x * 73856093) ^ (cell.y * 19349663)
+	return float(posmod(h, 997)) / 997.0
+
+
+## Idle kind of glyph g: creatures (also pets, detected and ridden ones, and
+## the hero, who is drawn with a creature glyph) breathe or hover.
+func idle_kind(g: int) -> int:
+	if _idle.has(g):
+		return _idle[g]
+	var kind := Idle.NONE
+	var cats: PackedInt32Array = glyph_table.get("category", PackedInt32Array())
+	var syms: PackedStringArray = glyph_table.get("symname", PackedStringArray())
+	if g >= 0 and g < cats.size() and cats[g] in [NhConst.Category.MONSTER,
+			NhConst.Category.PET, NhConst.Category.DETECTED, NhConst.Category.RIDDEN]:
+		kind = Idle.HOVER if g < syms.size() and syms[g] in HOVERING else Idle.BREATHE
+	_idle[g] = kind
+	return kind
+
+
+func _process(delta: float) -> void:
+	if not visible or not animate or animated_cells == 0:
+		return
+	anim_time += delta
+	_anim_wait += delta
+	if _anim_wait >= 1.0 / ANIM_FPS:
+		_anim_wait = 0.0
+		queue_redraw()
+
+
 # --- drawing --------------------------------------------------------------
 
 func _draw() -> void:
@@ -210,6 +282,11 @@ func _draw() -> void:
 	if bg.a > 0:
 		# far past any map and any zoom, so panning never shows its edge
 		draw_rect(Rect2(-BACKDROP, -BACKDROP, 2 * BACKDROP, 2 * BACKDROP), bg)
+	# the idle stretch: above `split` in a cell, in that cell's pixels
+	var split: float = atlas.iso.footprint_origin.y
+	var px_scale: float = size.y / 64.0
+	var whole_px := texture_filter != TEXTURE_FILTER_LINEAR
+	var moving := 0
 	for c in _order:
 		var g: int = model.glyph_at(c.x, c.y)
 		if atlas.cell_of(g) < 0:
