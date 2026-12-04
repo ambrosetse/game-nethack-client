@@ -22,7 +22,8 @@ import make_rltiles_iso_tileset as rl  # noqa: E402
 
 ROOT = os.path.dirname(TOOLS)
 TILES = os.path.join(ROOT, "godot", "assets", "tiles")
-KINDS = {"iso", "wall", "floor", "dc", "flat", "gothic", "blank"}
+KINDS = {"iso", "wall", "floor", "dc", "flat", "doll", "gothic", "blank"}
+CC_BY = "https://creativecommons.org/licenses/by/3.0/"
 MODS = {"tint", "dark", "engraved"}
 
 
@@ -36,6 +37,7 @@ class MappingTable(unittest.TestCase):
     def setUpClass(cls):
         cls.mons, cls.objs, cls.cmap, cls.expl = rl.read_map()
         cls.src = rl.Sources(TILES)
+        cls.dolls = rl.read_dolls()
 
     def rows(self):
         return self.mons + self.objs + self.cmap + self.expl
@@ -64,6 +66,17 @@ class MappingTable(unittest.TestCase):
                     self.assertIn(arg, styles)
                 elif kind in ("dc", "flat"):
                     self.assertIn(arg, dc)
+                elif kind == "doll":
+                    self.assertIn((arg, "m"), self.dolls)
+                    self.assertIn((arg, "f"), self.dolls)
+
+    def test_doll_layers_exist(self):
+        names = set(self.src.dc.namelist())
+        for (role, sex), layers in self.dolls.items():
+            for path in layers:
+                with self.subTest(role=role, sex=sex, layer=path):
+                    self.assertIn(rl.DC_ROOT + path + ".png", names)
+            self.assertIn("player/base/human_%s" % sex, layers)
 
     def test_walls_join_by_neighbour_mask(self):
         # 1 west, 2 north, 4 south, 8 east: the arms each wall glyph draws
@@ -94,6 +107,15 @@ class CommittedSet(unittest.TestCase):
         self.assertEqual(ours["tileset"], "rltiles")
         self.assertEqual(ours["background"], list(rl.BACKGROUND))
 
+    def test_every_role_and_gender_has_its_own_tile(self):
+        gmap = load_map("rltiles")
+        mons = rl.read_map()[0]
+        roles = [i for i, m in enumerate(mons) if m[2].startswith("doll:")]
+        self.assertEqual(len(roles), 13)
+        # the monster block holds every male form, then every female one
+        cells = [gmap["cells"][base + m] for base in (0, rl.MONSTERS) for m in roles]
+        self.assertEqual(len(set(cells)), 26)
+
     def test_fallbacks_are_listed_glyphs(self):
         gmap = load_map("rltiles")
         fb = gmap["fallback"]
@@ -112,6 +134,18 @@ class Credits(unittest.TestCase):
         with open(path, encoding="utf-8") as fh:
             m = re.search(r'RLTILES_ATTRIBUTION := "(.*)"', fh.read())
         self.assertEqual(m.group(1).replace("\\n", "\n"), text)
+
+    def test_licence_uri_shown_with_the_attribution(self):
+        path = os.path.join(ROOT, "godot", "scripts", "ui", "credits.gd")
+        with open(path, encoding="utf-8") as fh:
+            self.assertIn('RLTILES_LICENCE := "CC-BY 3.0: %s"' % CC_BY, fh.read())
+        with open(os.path.join(ROOT, "assets", "LICENSES.md"), encoding="utf-8") as fh:
+            self.assertIn(CC_BY, fh.read())
+        locale = os.path.join(ROOT, "godot", "locale")
+        for po in sorted(f for f in os.listdir(locale) if f.endswith(".po")):
+            with open(os.path.join(locale, po), encoding="utf-8") as fh:
+                entry = fh.read().split('msgid "CREDITS_DUNGEON"')[1].split("msgid")[0]
+            self.assertIn(CC_BY, entry, po)
 
 
 if __name__ == "__main__":

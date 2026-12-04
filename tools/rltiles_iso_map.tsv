@@ -10,6 +10,8 @@
 #   dc:PATH          Dungeon Crawl 32x32 tile (crawl-tiles-Oct-5-2010.zip), stood upright on
 #                    the diamond with a shadow: creatures 2x, items 1x (nearest neighbour)
 #   flat:PATH        Dungeon Crawl tile laid flat on the floor diamond
+#   doll:ROLE        a player role composed from Crawl's player/ doll layers, male or female
+#                    as the glyph is (tools/rltiles_iso_dolls.tsv)
 #   gothic           fallback: the AI Theme (gothic) cell, scaled to 64 px
 #   blank            nothing drawn
 #   +floor:STYLE / +floor   drawn on that floor (default: normal)
@@ -345,19 +347,19 @@ mon	S_LIZARD	chameleon	dc:dc-mon/glowing_shapeshifter
 mon	S_LIZARD	crocodile	dc:dc-mon/animals/crocodile	
 mon	S_LIZARD	salamander	dc:dc-mon/animals/salamander	
 mon	S_WORM_TAIL	long worm tail	dc:dc-mon/animals/rock_worm|tint	
-mon	S_HUMAN	archeologist	dc:dc-mon/unique/eustachio	
-mon	S_HUMAN	barbarian	dc:dc-mon/unique/norris	
-mon	S_HUMAN	caveman	iso:162	
-mon	S_HUMAN	healer	dc:dc-mon/unique/josephine	
-mon	S_HUMAN	knight	dc:dc-mon/unique/norbert	
-mon	S_HUMAN	monk	dc:dc-mon/unique/joseph	
-mon	S_HUMAN	priest	dc:dc-mon/unique/mara	
-mon	S_HUMAN	ranger	dc:dc-mon/deep_elf_master_archer	
-mon	S_HUMAN	rogue	dc:dc-mon/unique/maurice	
-mon	S_HUMAN	samurai	dc:dc-mon/unique/frances	
-mon	S_HUMAN	tourist	dc:dc-mon/unique/frederick	
-mon	S_HUMAN	valkyrie	dc:dc-mon/unique/maud	
-mon	S_HUMAN	wizard	dc:dc-mon/wizard	
+mon	S_HUMAN	archeologist	doll:archeologist	
+mon	S_HUMAN	barbarian	doll:barbarian	
+mon	S_HUMAN	caveman	doll:caveman	
+mon	S_HUMAN	healer	doll:healer	
+mon	S_HUMAN	knight	doll:knight	
+mon	S_HUMAN	monk	doll:monk	
+mon	S_HUMAN	priest	doll:priest	
+mon	S_HUMAN	ranger	doll:ranger	
+mon	S_HUMAN	rogue	doll:rogue	
+mon	S_HUMAN	samurai	doll:samurai	
+mon	S_HUMAN	tourist	doll:tourist	
+mon	S_HUMAN	valkyrie	doll:valkyrie	
+mon	S_HUMAN	wizard	doll:wizard	
 mon	S_HUMAN	Lord Carnarvon	dc:dc-mon/unique/eustachio|tint	
 mon	S_HUMAN	Pelias	dc:dc-mon/unique/rupert	
 mon	S_HUMAN	Shaman Karnov	dc:dc-mon/unique/crazy_yiuf	

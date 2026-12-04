@@ -46,6 +46,7 @@ DC_ZIP = os.path.join(ROOT, "assets", "third_party", "dungeon-crawl-32x32",
                       "crawl-tiles-Oct-5-2010.zip")
 DC_ROOT = "crawl-tiles Oct-5-2010/"
 MAP_TSV = os.path.join(HERE, "rltiles_iso_map.tsv")
+DOLLS_TSV = os.path.join(HERE, "rltiles_iso_dolls.tsv")
 AI_DIR = os.path.join(ROOT, "godot", "assets", "tiles")
 
 CELL = 64
@@ -293,6 +294,18 @@ def read_map(path=MAP_TSV):
     return mons, objs, cmap, expl
 
 
+def read_dolls(path=DOLLS_TSV):
+    """{(role, "m" or "f"): [player/ layer paths, back to front]}"""
+    dolls = {}
+    with open(path, encoding="utf-8") as fh:
+        for ln in fh:
+            if ln.startswith("#") or not ln.strip():
+                continue
+            role, sex, layers = ln.rstrip("\n").split("\t")[:3]
+            dolls[(role, sex)] = ["player/" + p for p in layers.split()]
+    return dolls
+
+
 def parse(src):
     """'dc:path|tint+floor:lair' -> (kind, arg, mods, floor style or None)."""
     floor = None
@@ -312,6 +325,7 @@ class Painter:
         self.src = src
         self.cache = {}
         self.mons, self.objs, cmap, expl = read_map()
+        self.dolls = read_dolls()
         self.expl = [e[2] for e in expl]
         if len(self.mons) != MONSTERS:
             raise SystemExit("rltiles_iso_map.tsv: %d monsters, expected %d" % (len(self.mons), MONSTERS))
@@ -329,6 +343,7 @@ class Painter:
         # object number of every object glyph (piles are a later block of
         # glyphs, offset by object number like the plain ones)
         self.index = {}
+        self.female = set()         # creature, corpse and statue glyphs of a second form
         seen = {}
         first_pile = None
         for r in rows:
@@ -341,6 +356,8 @@ class Painter:
                 k = seen.get((cat, pile), 0)
                 seen[(cat, pile)] = k + 1
                 self.index[g] = k % MONSTERS
+                if k // MONSTERS % 2:
+                    self.female.add(g)
         self.fallback = set()       # glyphs drawn with an AI Theme cell
         self._floor = {}
         self._ai_floor = None
@@ -365,11 +382,13 @@ class Painter:
     # creatures
 
     def figure(self, mon, color, glyph):
-        """(64 px figure with its own shadow, from the AI Theme?) for monster number mon."""
-        key = ("fig", mon, color)
+        """(64 px figure with its own shadow, from the AI Theme?) for monster number mon;
+        player roles (doll:ROLE) get their female figure on female glyphs."""
+        kind, arg, mods, _ = parse(self.mons[mon][2])
+        sex = "f" if kind == "doll" and glyph in self.female else "m"
+        key = ("fig", mon, color, sex)
         if key in self.cache:
             return self.cache[key]
-        kind, arg, mods, _ = parse(self.mons[mon][2])
         ai = False
         if kind == "iso":
             fig = self.src.iso_tile(int(arg))
@@ -377,17 +396,25 @@ class Painter:
             t = self.src.dc_tile(arg)
             if "tint" in mods:
                 t = tinted(t, PALETTE[color % 16])
-            fig = blank()
-            box = bbox(t)
-            lift_px = min(8, 2 * box[1]) if box else 0
-            ellipse(fig, CELL // 2, min(CELL - 6, 2 * (box[3] if box else 30) - lift_px - 1),
-                    15, 5, (0, 0, 0, 110))
-            over(fig, scale_up(t, 2), (CELL - 2 * t.width) // 2, CELL - 2 * t.height - lift_px)
+            fig = stand(t)
+        elif kind == "doll":
+            fig = stand(self.doll(arg, sex))
         else:
             fig = self.ai_figure(self.first[MONSTER] + mon)
             ai = True
         self.cache[key] = (fig, ai)
         return self.cache[key]
+
+    def doll(self, role, sex):
+        """The 32 px figure for a player role, its Crawl doll layers drawn in order."""
+        layers = self.dolls.get((role, sex))
+        if not layers:
+            raise SystemExit("rltiles_iso_dolls.tsv has no %s %s" % (role, sex))
+        t = self.src.dc_tile(layers[0])
+        out = Image(t.width, t.height)
+        for path in layers:
+            over(out, self.src.dc_tile(path))
+        return out
 
     def mon_index(self, glyph, cat):
         return self.index[glyph]
@@ -528,13 +555,13 @@ class Painter:
         color = int(row["color"])
         pile = "(pile)" in row["name"]
         if cat in (MONSTER, PET, DETECTED, RIDDEN):
-            key = ("c", cat, self.mon_index(g, cat), color)
+            key = ("c", cat, self.mon_index(g, cat), color, g in self.female)
             return self._cached(key, g, lambda: self.creature(g, cat, color))
         if cat == BODY:
-            key = ("b", self.mon_index(g, BODY), color, pile)
+            key = ("b", self.mon_index(g, BODY), color, pile, g in self.female)
             return self._cached(key, g, lambda: self.body(g, color, pile))
         if cat == STATUE:
-            key = ("s", self.mon_index(g, STATUE), pile)
+            key = ("s", self.mon_index(g, STATUE), pile, g in self.female)
             return self._cached(key, g, lambda: self.statue(g, pile))
         if cat == OBJECT:
             return self._cached(("o", g), g, lambda: self.obj(g, color, pile))
@@ -557,6 +584,17 @@ class Painter:
         if fell:
             self.fallback.add(glyph)
         return data
+
+
+def stand(t):
+    """A 32 px Dungeon Crawl figure scaled 2x and stood on the diamond, with a shadow."""
+    fig = blank()
+    box = bbox(t)
+    lift_px = min(8, 2 * box[1]) if box else 0
+    ellipse(fig, CELL // 2, min(CELL - 6, 2 * (box[3] if box else 30) - lift_px - 1),
+            15, 5, (0, 0, 0, 110))
+    over(fig, scale_up(t, 2), (CELL - 2 * t.width) // 2, CELL - 2 * t.height - lift_px)
+    return fig
 
 
 def heart(img, x, y):
