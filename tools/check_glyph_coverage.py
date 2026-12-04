@@ -5,8 +5,9 @@
 
 For each tileset found in TILES_DIR (tiles.png + glyph_map.json, and
 tiles_classic.png + glyph_map_classic.json, tiles_illustrated.png +
-glyph_map_illustrated.json, tiles_isometric.png + glyph_map_isometric.json and
-tiles_gothic.png + glyph_map_gothic.json when present) check that
+glyph_map_illustrated.json, tiles_isometric.png + glyph_map_isometric.json,
+tiles_gothic.png + glyph_map_gothic.json and tiles_rltiles.png +
+glyph_map_rltiles.json when present) check that
 
   * the map lists exactly as many glyphs as the core reports,
   * every glyph's cell lies inside the atlas,
@@ -68,7 +69,8 @@ def main(argv):
     for png, gmap in (("tiles_classic.png", "glyph_map_classic.json"),
                       ("tiles_illustrated.png", "glyph_map_illustrated.json"),
                       ("tiles_isometric.png", "glyph_map_isometric.json"),
-                      ("tiles_gothic.png", "glyph_map_gothic.json")):
+                      ("tiles_gothic.png", "glyph_map_gothic.json"),
+                      ("tiles_rltiles.png", "glyph_map_rltiles.json")):
         if os.path.exists(os.path.join(argv[2], gmap)):
             sets.append((png, gmap))
     failed = False

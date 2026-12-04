@@ -138,8 +138,29 @@ msgstr "插画"
 msgid "OPTIONS_ISO_TILESET"
 msgstr "等角图块"
 
+msgid "OPTIONS_ISO_TILESET_DUNGEON"
+msgstr "地牢（RLTiles）"
+
 msgid "OPTIONS_ISO_TILESET_GOTHIC"
-msgstr "哥特式（火炬照明）"
+msgstr "AI 主题"
+
+msgid "OPTIONS_ANIMATIONS"
+msgstr "动画"
+
+msgid "OPTIONS_CREDITS"
+msgstr "制作人员"
+
+msgid "CREDITS_DUNGEON"
+msgstr "地牢等角图块：取自 Dungeon Crawl X11 的 RLTiles 64x64 等角图块，由 RLTiles 美术作者们制作（维护者 Mitsuhiro Itakura；作者名单见 rltiles.sourceforge.net/author.html），采用 CC-BY 3.0（https://creativecommons.org/licenses/by/3.0/） 许可。"
+
+msgid "CREDITS_CRAWL"
+msgstr "地牢主题中的生物与物品：Dungeon Crawl Stone Soup 开发与美术团队的 Dungeon Crawl 32x32 图块（维护者 Chris Hamons），CC0 1.0，取自 opengameart.org。"
+
+msgid "CREDITS_OWN"
+msgstr "其他图块集（包括 AI 主题）及地牢主题的其余图块：NetHack-Godot 贡献者，CC0 1.0。"
+
+msgid "CREDITS_NETHACK"
+msgstr "NetHack 由 NetHack DevTeam 制作，依 NetHack 通用公共许可证发布。"
 
 msgid "OPTIONS_ISO_TILESET_BRIGHT"
 msgstr "明亮"

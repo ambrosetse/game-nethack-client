@@ -6,8 +6,9 @@ extends RefCounted
 ## tried in ORDER, and when all are missing a flat-colour atlas is built
 ## from the core's glyph table so the game stays playable.
 ##
-## The isometric sets (tools/make_gothic_tileset.py, the default, and
-## tools/make_isometric_tileset.py) are loaded only by load_isometric() for
+## The isometric sets (tools/make_rltiles_iso_tileset.py, the default,
+## tools/make_gothic_tileset.py and tools/make_isometric_tileset.py) are
+## loaded only by load_isometric() for
 ## the isometric view.  They are not in SETS or ORDER, so they are never a
 ## fallback for the 2D or 3D views, which draw square tiles.
 
@@ -22,11 +23,12 @@ const SETS := {
 const ORDER := ["illustrated", "original", "classic"]
 const ISOMETRIC := ["tiles_isometric.png", "glyph_map_isometric.json"]
 const ISO_SETS := {
+	"rltiles": ["tiles_rltiles.png", "glyph_map_rltiles.json"],
 	"gothic": ["tiles_gothic.png", "glyph_map_gothic.json"],
 	"isometric": ISOMETRIC,
 }
 ## Tried in this order after the preferred isometric set.
-const ISO_ORDER := ["gothic", "isometric"]
+const ISO_ORDER := ["rltiles", "gothic", "isometric"]
 ## The alpha from which a pixel counts as drawn, in `mask`.
 const OPAQUE := 0.5
 
@@ -70,7 +72,7 @@ static func load_preferred(preferred: String, glyph_table: Dictionary) -> RefCou
 ## The preferred isometric atlas (Settings.iso_tileset), else the other
 ## isometric set, else flat diamonds built from the glyph table when none
 ## loads or its glyph map lacks the projection fields.
-static func load_isometric(glyph_table: Dictionary, preferred := "gothic") -> RefCounted:
+static func load_isometric(glyph_table: Dictionary, preferred := "rltiles") -> RefCounted:
 	var order := [preferred]
 	for name in ISO_ORDER:
 		if name != preferred:

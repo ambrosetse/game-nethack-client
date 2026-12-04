@@ -1,0 +1,1021 @@
+# Glyph -> source tile for the "Dungeon" isometric theme (tools/make_rltiles_iso_tileset.py).
+# Columns: kind, id, name, source, note.  One row per monster (male form; the female
+# form, pet, detected, ridden, corpse and statue glyphs follow it), per object (in
+# glyph order), per map feature and per explosion kind.
+# Sources:
+#   iso:N            tile N of assets/third_party/rltiles-iso64/64x64.png (row * 16 + column)
+#   wall:STYLE:N     tile N of STYLE.png in rltiles-pack.zip (0-15 walls by neighbour mask
+#                    1 west + 2 north + 4 south + 8 east, 16-19 doors, 20 floor)
+#   floor:STYLE      that style's floor tile (wall:STYLE:20)
+#   dc:PATH          Dungeon Crawl 32x32 tile (crawl-tiles-Oct-5-2010.zip), stood upright on
+#                    the diamond with a shadow: creatures 2x, items 1x (nearest neighbour)
+#   flat:PATH        Dungeon Crawl tile laid flat on the floor diamond
+#   doll:ROLE        a player role composed from Crawl's player/ doll layers, male or female
+#                    as the glyph is (tools/rltiles_iso_dolls.tsv)
+#   gothic           fallback: the AI Theme (gothic) cell, scaled to 64 px
+#   blank            nothing drawn
+#   +floor:STYLE / +floor   drawn on that floor (default: normal)
+#   |tint  recoloured towards the glyph's NetHack colour   |dark  darkened   |engraved  scratched
+mon	S_ANT	giant ant	dc:dc-mon/animals/giant_ant	
+mon	S_ANT	killer bee	dc:dc-mon/animals/killer_bee	
+mon	S_ANT	soldier ant	dc:dc-mon/animals/soldier_ant	
+mon	S_ANT	fire ant	dc:dc-mon/animals/giant_ant|tint	
+mon	S_ANT	giant beetle	dc:dc-mon/animals/giant_beetle	
+mon	S_ANT	queen bee	dc:dc-mon/animals/queen_bee	
+mon	S_BLOB	acid blob	dc:dc-mon/acid_blob	
+mon	S_BLOB	quivering blob	dc:dc-mon/pulsating_lump	
+mon	S_BLOB	gelatinous cube	dc:dc-mon/giant_amoeba|tint	
+mon	S_COCKATRICE	chickatrice	gothic	
+mon	S_COCKATRICE	cockatrice	gothic	
+mon	S_COCKATRICE	pyrolisk	gothic	
+mon	S_DOG	jackal	dc:dc-mon/animals/jackal	
+mon	S_DOG	fox	dc:dc-mon/animals/jackal|tint	
+mon	S_DOG	coyote	dc:dc-mon/animals/jackal|tint	
+mon	S_DOG	werejackal	dc:dc-mon/animals/jackal	
+mon	S_DOG	little dog	dc:dc-mon/animals/hound	
+mon	S_DOG	dingo	dc:dc-mon/animals/jackal|tint	
+mon	S_DOG	dog	dc:dc-mon/animals/hound	
+mon	S_DOG	large dog	dc:dc-mon/animals/war_dog	
+mon	S_DOG	wolf	dc:dc-mon/animals/wolf	
+mon	S_DOG	werewolf	dc:dc-mon/animals/wolf	
+mon	S_DOG	winter wolf cub	dc:dc-mon/animals/wolf|tint	
+mon	S_DOG	warg	dc:dc-mon/animals/warg	
+mon	S_DOG	winter wolf	dc:dc-mon/animals/warg|tint	
+mon	S_DOG	hell hound pup	dc:dc-mon/animals/hell_hound	
+mon	S_DOG	hell hound	dc:dc-mon/animals/hell_hound	
+mon	S_EYE	gas spore	dc:dc-mon/fungi_plants/giant_spore	
+mon	S_EYE	floating eye	dc:dc-mon/giant_eyeball	
+mon	S_EYE	freezing sphere	dc:dc-mon/nonliving/orb_of_destruction1|tint	
+mon	S_EYE	flaming sphere	dc:dc-mon/nonliving/orb_of_fire	
+mon	S_EYE	shocking sphere	dc:dc-mon/nonliving/ball_lightning	
+mon	S_FELINE	kitten	gothic	
+mon	S_FELINE	housecat	gothic	
+mon	S_FELINE	jaguar	gothic	
+mon	S_FELINE	lynx	gothic	
+mon	S_FELINE	panther	gothic	
+mon	S_FELINE	large cat	gothic	
+mon	S_FELINE	tiger	gothic	
+mon	S_FELINE	displacer beast	dc:dc-mon/demons/beast|tint	
+mon	S_GREMLIN	gremlin	iso:124	
+mon	S_GREMLIN	gargoyle	dc:dc-mon/nonliving/gargoyle	
+mon	S_GREMLIN	winged gargoyle	dc:dc-mon/nonliving/metal_gargoyle	
+mon	S_HUMANOID	hobbit	dc:dc-mon/halfling	
+mon	S_HUMANOID	dwarf	dc:dc-mon/dwarf	
+mon	S_HUMANOID	bugbear	dc:dc-mon/gnoll	
+mon	S_HUMANOID	dwarf lord	dc:dc-mon/unique/wiglaf	
+mon	S_HUMANOID	dwarf king	dc:dc-mon/unique/wiglaf|tint	
+mon	S_HUMANOID	mind flayer	gothic	
+mon	S_HUMANOID	master mind flayer	gothic	
+mon	S_IMP	manes	dc:UNUSED/monsters/manes	
+mon	S_IMP	homunculus	dc:dc-mon/demons/white_imp|tint	
+mon	S_IMP	imp	dc:dc-mon/demons/imp	
+mon	S_IMP	lemure	dc:dc-mon/demons/lemure	
+mon	S_IMP	quasit	dc:dc-mon/demons/quasit	
+mon	S_IMP	tengu	dc:dc-mon/demons/shadow_imp|tint	
+mon	S_JELLY	blue jelly	dc:dc-mon/azure_jelly	
+mon	S_JELLY	spotted jelly	dc:dc-mon/jelly	
+mon	S_JELLY	ochre jelly	dc:dc-mon/brown_ooze	
+mon	S_KOBOLD	kobold	dc:dc-mon/kobold	
+mon	S_KOBOLD	large kobold	dc:dc-mon/big_kobold	
+mon	S_KOBOLD	kobold lord	dc:dc-mon/big_kobold|tint	
+mon	S_KOBOLD	kobold shaman	dc:dc-mon/kobold_demonologist	
+mon	S_LEPRECHAUN	leprechaun	gothic	
+mon	S_MIMIC	small mimic	gothic	
+mon	S_MIMIC	large mimic	gothic	
+mon	S_MIMIC	giant mimic	gothic	
+mon	S_NYMPH	wood nymph	dc:dc-mon/unique/kirke	
+mon	S_NYMPH	water nymph	dc:dc-mon/siren	
+mon	S_NYMPH	mountain nymph	dc:dc-mon/unique/psyche	
+mon	S_ORC	goblin	dc:dc-mon/goblin	
+mon	S_ORC	hobgoblin	dc:dc-mon/hobgoblin	
+mon	S_ORC	orc	dc:dc-mon/orc	
+mon	S_ORC	hill orc	dc:dc-mon/orc_warrior	
+mon	S_ORC	Mordor orc	dc:dc-mon/orc_knight	
+mon	S_ORC	Uruk-hai	dc:dc-mon/orc_warlord	
+mon	S_ORC	orc shaman	dc:dc-mon/orc_wizard	
+mon	S_ORC	orc-captain	dc:dc-mon/unique/saint_roka	
+mon	S_PIERCER	rock piercer	gothic	
+mon	S_PIERCER	iron piercer	gothic	
+mon	S_PIERCER	glass piercer	gothic	
+mon	S_QUADRUPED	rothe	dc:dc-mon/animals/yak|tint	
+mon	S_QUADRUPED	mumak	dc:dc-mon/animals/elephant	
+mon	S_QUADRUPED	leocrotta	iso:135	
+mon	S_QUADRUPED	wumpus	gothic	
+mon	S_QUADRUPED	titanothere	dc:dc-mon/animals/elephant_dire	
+mon	S_QUADRUPED	baluchitherium	dc:dc-mon/animals/elephant_dire|tint	
+mon	S_QUADRUPED	mastodon	dc:dc-mon/animals/elephant_dire	
+mon	S_RODENT	sewer rat	dc:dc-mon/animals/rat	
+mon	S_RODENT	giant rat	dc:dc-mon/animals/grey_rat	
+mon	S_RODENT	rabid rat	dc:dc-mon/animals/green_rat	
+mon	S_RODENT	wererat	dc:dc-mon/animals/orange_rat	
+mon	S_RODENT	rock mole	gothic	
+mon	S_RODENT	woodchuck	dc:dc-mon/animals/quokka	
+mon	S_SPIDER	cave spider	dc:dc-mon/animals/jumping_spider	
+mon	S_SPIDER	centipede	dc:dc-mon/animals/giant_centipede	
+mon	S_SPIDER	giant spider	iso:122	
+mon	S_SPIDER	scorpion	dc:dc-mon/animals/giant_scorpion	
+mon	S_TRAPPER	lurker above	gothic	
+mon	S_TRAPPER	trapper	gothic	
+mon	S_UNICORN	pony	gothic	
+mon	S_UNICORN	white unicorn	gothic	
+mon	S_UNICORN	gray unicorn	gothic	
+mon	S_UNICORN	black unicorn	gothic	
+mon	S_UNICORN	horse	gothic	
+mon	S_UNICORN	warhorse	gothic	
+mon	S_VORTEX	fog cloud	dc:dc-mon/nonliving/vapour	
+mon	S_VORTEX	dust vortex	dc:dc-mon/nonliving/spatial_vortex|tint	
+mon	S_VORTEX	ice vortex	dc:dc-mon/nonliving/spatial_vortex|tint	
+mon	S_VORTEX	energy vortex	dc:dc-mon/nonliving/spatial_vortex	
+mon	S_VORTEX	steam vortex	dc:dc-mon/nonliving/vapour|tint	
+mon	S_VORTEX	fire vortex	dc:dc-mon/nonliving/fire_vortex	
+mon	S_WORM	baby long worm	dc:dc-mon/animals/worm	
+mon	S_WORM	baby purple worm	dc:dc-mon/animals/worm|tint	
+mon	S_WORM	long worm	dc:dc-mon/animals/rock_worm	
+mon	S_WORM	purple worm	dc:dc-mon/animals/spiny_worm|tint	
+mon	S_XAN	grid bug	gothic	
+mon	S_XAN	xan	dc:dc-mon/animals/giant_mosquito	
+mon	S_LIGHT	yellow light	dc:dc-mon/nonliving/insubstantial_wisp|tint	
+mon	S_LIGHT	black light	dc:dc-mon/nonliving/insubstantial_wisp|tint	
+mon	S_ZRUTY	zruty	gothic	
+mon	S_ANGEL	couatl	dc:dc-mon/holy/eastern_dragon	
+mon	S_ANGEL	Aleax	dc:dc-mon/holy/paladin	
+mon	S_ANGEL	Angel	dc:dc-mon/angel	
+mon	S_ANGEL	ki-rin	iso:134	
+mon	S_ANGEL	Archon	dc:dc-mon/daeva	
+mon	S_BAT	bat	dc:dc-mon/animals/giant_bat|tint	
+mon	S_BAT	giant bat	dc:dc-mon/animals/giant_bat	
+mon	S_BAT	raven	gothic	
+mon	S_BAT	vampire bat	dc:dc-mon/animals/giant_bat|tint	
+mon	S_CENTAUR	plains centaur	dc:dc-mon/centaur	
+mon	S_CENTAUR	forest centaur	dc:dc-mon/centaur_warrior	
+mon	S_CENTAUR	mountain centaur	dc:dc-mon/unique/nessos	
+mon	S_DRAGON	baby gray dragon	dc:dc-mon/draco/draco-base-pale	
+mon	S_DRAGON	baby gold dragon	dc:dc-mon/draco/draco-base-yellow	
+mon	S_DRAGON	baby silver dragon	dc:dc-mon/draco/draco-base-white	
+mon	S_DRAGON	baby red dragon	dc:dc-mon/draco/draco-base-red	
+mon	S_DRAGON	baby white dragon	dc:dc-mon/draco/draco-base-white	
+mon	S_DRAGON	baby orange dragon	dc:dc-mon/draco/draco-base-red|tint	
+mon	S_DRAGON	baby black dragon	dc:dc-mon/draco/draco-base-black	
+mon	S_DRAGON	baby blue dragon	dc:dc-mon/draco/draco-base-purple|tint	
+mon	S_DRAGON	baby green dragon	dc:dc-mon/draco/draco-base-green	
+mon	S_DRAGON	baby yellow dragon	dc:dc-mon/draco/draco-base-yellow	
+mon	S_DRAGON	gray dragon	iso:149	
+mon	S_DRAGON	gold dragon	iso:147	
+mon	S_DRAGON	silver dragon	iso:150	
+mon	S_DRAGON	red dragon	iso:151	
+mon	S_DRAGON	white dragon	iso:148	
+mon	S_DRAGON	orange dragon	dc:dc-mon/fire_drake|tint	
+mon	S_DRAGON	black dragon	iso:152	
+mon	S_DRAGON	blue dragon	iso:154	
+mon	S_DRAGON	green dragon	iso:146	
+mon	S_DRAGON	yellow dragon	iso:155	
+mon	S_ELEMENTAL	stalker	dc:dc-mon/demons/unseen_horror	
+mon	S_ELEMENTAL	air elemental	dc:dc-mon/nonliving/air_elemental	
+mon	S_ELEMENTAL	fire elemental	dc:dc-mon/nonliving/fire_elemental	
+mon	S_ELEMENTAL	earth elemental	dc:dc-mon/nonliving/earth_elemental	
+mon	S_ELEMENTAL	water elemental	dc:dc-mon/nonliving/water_elemental	
+mon	S_FUNGUS	lichen	dc:dc-mon/fungi_plants/plant|tint	
+mon	S_FUNGUS	brown mold	dc:UNUSED/other/mold_large1	
+mon	S_FUNGUS	yellow mold	dc:UNUSED/other/mold_large2	
+mon	S_FUNGUS	green mold	dc:UNUSED/other/mold_large3	
+mon	S_FUNGUS	red mold	dc:UNUSED/other/mold_large4	
+mon	S_FUNGUS	shrieker	dc:dc-mon/fungi_plants/wandering_mushroom|tint	
+mon	S_FUNGUS	violet fungus	dc:dc-mon/fungi_plants/hyperactive_ballistomycete	
+mon	S_GNOME	gnome	dc:dc-mon/spriggan/spriggan	
+mon	S_GNOME	gnome lord	dc:dc-mon/spriggan/spriggan_defender	
+mon	S_GNOME	gnomish wizard	dc:dc-mon/spriggan/spriggan_druid	
+mon	S_GNOME	gnome king	dc:dc-mon/spriggan/spriggan_rider	
+mon	S_GIANT	giant	dc:dc-mon/hill_giant|tint	
+mon	S_GIANT	stone giant	iso:163	
+mon	S_GIANT	hill giant	dc:dc-mon/hill_giant	
+mon	S_GIANT	fire giant	iso:160	
+mon	S_GIANT	frost giant	iso:161	
+mon	S_GIANT	ettin	iso:159	
+mon	S_GIANT	storm giant	dc:dc-mon/titan	
+mon	S_GIANT	titan	iso:164	
+mon	S_GIANT	minotaur	iso:136	
+mon	S_JABBERWOCK	jabberwock	dc:dc-mon/demons/hellwing	
+mon	S_KOP	Keystone Kop	gothic	
+mon	S_KOP	Kop Sergeant	gothic	
+mon	S_KOP	Kop Lieutenant	gothic	
+mon	S_KOP	Kop Kaptain	gothic	
+mon	S_LICH	lich	dc:dc-mon/undead/lich	
+mon	S_LICH	demilich	dc:dc-mon/undead/zonguldrok_lich1	
+mon	S_LICH	master lich	dc:dc-mon/undead/ancient_lich	
+mon	S_LICH	arch-lich	dc:dc-mon/unique/boris	
+mon	S_MUMMY	kobold mummy	dc:dc-mon/undead/mummy|tint	
+mon	S_MUMMY	gnome mummy	dc:dc-mon/undead/mummy|tint	
+mon	S_MUMMY	orc mummy	dc:dc-mon/undead/mummy|tint	
+mon	S_MUMMY	dwarf mummy	dc:dc-mon/undead/mummy|tint	
+mon	S_MUMMY	elf mummy	dc:dc-mon/undead/mummy_priest	
+mon	S_MUMMY	human mummy	dc:dc-mon/undead/mummy	
+mon	S_MUMMY	ettin mummy	dc:dc-mon/undead/greater_mummy	
+mon	S_MUMMY	giant mummy	dc:dc-mon/undead/guardian_mummy	
+mon	S_NAGA	red naga hatchling	dc:UNUSED/monsters/yellow_snake|tint	
+mon	S_NAGA	black naga hatchling	dc:UNUSED/monsters/grey_snake|tint	
+mon	S_NAGA	golden naga hatchling	dc:UNUSED/monsters/yellow_snake	
+mon	S_NAGA	guardian naga hatchling	dc:UNUSED/monsters/grey_snake|tint	
+mon	S_NAGA	red naga	dc:dc-mon/naga_mage|tint	
+mon	S_NAGA	black naga	dc:dc-mon/naga_warrior|tint	
+mon	S_NAGA	golden naga	dc:dc-mon/greater_naga	
+mon	S_NAGA	guardian naga	dc:UNUSED/monsters/guardian_naga	
+mon	S_OGRE	ogre	dc:dc-mon/ogre	
+mon	S_OGRE	ogre lord	dc:dc-mon/ogre_mage	
+mon	S_OGRE	ogre king	dc:dc-mon/two_headed_ogre	
+mon	S_PUDDING	gray ooze	dc:dc-mon/ooze	
+mon	S_PUDDING	brown pudding	dc:dc-mon/brown_ooze|tint	
+mon	S_PUDDING	green slime	dc:dc-mon/undead/death_ooze|tint	
+mon	S_PUDDING	black pudding	dc:dc-mon/undead/death_ooze	
+mon	S_QUANTMECH	quantum mechanic	gothic	
+mon	S_QUANTMECH	genetic engineer	gothic	
+mon	S_RUSTMONST	rust monster	gothic	
+mon	S_RUSTMONST	disenchanter	gothic	
+mon	S_SNAKE	garter snake	dc:dc-mon/animals/small_snake	
+mon	S_SNAKE	snake	dc:dc-mon/animals/snake	
+mon	S_SNAKE	water moccasin	dc:dc-mon/animals/water_moccasin	
+mon	S_SNAKE	python	dc:dc-mon/animals/anaconda	
+mon	S_SNAKE	pit viper	dc:dc-mon/animals/viper	
+mon	S_SNAKE	cobra	dc:dc-mon/animals/black_mamba	
+mon	S_TROLL	troll	dc:dc-mon/troll	
+mon	S_TROLL	ice troll	dc:dc-mon/iron_troll|tint	
+mon	S_TROLL	rock troll	dc:dc-mon/rock_troll	
+mon	S_TROLL	water troll	dc:dc-mon/deep_troll	
+mon	S_TROLL	Olog-hai	dc:dc-mon/unique/snorg	
+mon	S_UMBER	umber hulk	gothic	
+mon	S_VAMPIRE	vampire	dc:dc-mon/undead/vampire	
+mon	S_VAMPIRE	vampire lord	iso:120	
+mon	S_VAMPIRE	Vlad the Impaler	dc:dc-mon/undead/vampire_knight	
+mon	S_WRAITH	barrow wight	dc:dc-mon/undead/wight	
+mon	S_WRAITH	wraith	iso:133	
+mon	S_WRAITH	Nazgul	dc:dc-mon/undead/shadow_wraith	
+mon	S_XORN	xorn	gothic	
+mon	S_YETI	monkey	gothic	
+mon	S_YETI	ape	gothic	
+mon	S_YETI	owlbear	gothic	
+mon	S_YETI	yeti	dc:dc-mon/ice_beast	
+mon	S_YETI	carnivorous ape	gothic	
+mon	S_YETI	sasquatch	gothic	
+mon	S_ZOMBIE	kobold zombie	dc:UNUSED/monsters/zombie_small|tint	
+mon	S_ZOMBIE	gnome zombie	dc:UNUSED/monsters/zombie_small|tint	
+mon	S_ZOMBIE	orc zombie	dc:UNUSED/monsters/zombie_small|tint	
+mon	S_ZOMBIE	dwarf zombie	dc:UNUSED/monsters/zombie_small|tint	
+mon	S_ZOMBIE	elf zombie	dc:UNUSED/monsters/zombie_small|tint	
+mon	S_ZOMBIE	human zombie	dc:dc-mon/undead/rotting_hulk|tint	
+mon	S_ZOMBIE	ettin zombie	dc:dc-mon/undead/rotting_hulk	
+mon	S_ZOMBIE	ghoul	dc:dc-mon/undead/ghoul	
+mon	S_ZOMBIE	giant zombie	dc:dc-mon/undead/rotting_hulk|tint	
+mon	S_ZOMBIE	skeleton	dc:dc-mon/undead/skeletal_warrior	
+mon	S_GOLEM	straw golem	dc:dc-mon/nonliving/wood_golem|tint	
+mon	S_GOLEM	paper golem	dc:dc-mon/nonliving/toenail_golem|tint	
+mon	S_GOLEM	rope golem	dc:dc-mon/nonliving/wood_golem|tint	
+mon	S_GOLEM	gold golem	iso:118	
+mon	S_GOLEM	leather golem	dc:dc-mon/nonliving/flesh_golem|tint	
+mon	S_GOLEM	wood golem	dc:dc-mon/nonliving/wood_golem	
+mon	S_GOLEM	flesh golem	dc:dc-mon/nonliving/flesh_golem	
+mon	S_GOLEM	clay golem	dc:dc-mon/nonliving/clay_golem	
+mon	S_GOLEM	stone golem	iso:137	
+mon	S_GOLEM	glass golem	dc:dc-mon/nonliving/crystal_golem	
+mon	S_GOLEM	iron golem	dc:dc-mon/nonliving/iron_golem	
+mon	S_HUMAN	human	dc:dc-mon/human	
+mon	S_HUMAN	wererat	dc:dc-mon/human|tint	
+mon	S_HUMAN	werejackal	dc:dc-mon/human|tint	
+mon	S_HUMAN	werewolf	dc:dc-mon/human|tint	
+mon	S_HUMAN	elf	dc:dc-mon/elf	
+mon	S_HUMAN	Woodland-elf	dc:dc-mon/deep_elf_fighter	
+mon	S_HUMAN	Green-elf	dc:dc-mon/deep_elf_soldier	
+mon	S_HUMAN	Grey-elf	dc:dc-mon/deep_elf_knight	
+mon	S_HUMAN	elf-lord	dc:dc-mon/deep_elf_blademaster	
+mon	S_HUMAN	Elvenking	dc:dc-mon/deep_elf_annihilator	
+mon	S_HUMAN	doppelganger	dc:dc-mon/shapeshifter	
+mon	S_HUMAN	shopkeeper	dc:dc-mon/unique/eustachio|tint	
+mon	S_HUMAN	guard	dc:dc-mon/vault_guard	
+mon	S_HUMAN	prisoner	dc:dc-mon/human_slave	
+mon	S_HUMAN	Oracle	iso:123	
+mon	S_HUMAN	priest	dc:dc-mon/unique/mara	
+mon	S_HUMAN	high priest	dc:dc-mon/deep_elf_high_priest	
+mon	S_HUMAN	soldier	dc:dc-mon/unique/duane	
+mon	S_HUMAN	sergeant	dc:dc-mon/unique/donald	
+mon	S_HUMAN	nurse	dc:dc-mon/unique/jessica	
+mon	S_HUMAN	lieutenant	dc:dc-mon/unique/jozef	
+mon	S_HUMAN	captain	dc:dc-mon/unique/norbert|tint	
+mon	S_HUMAN	watchman	dc:dc-mon/unique/joseph|tint	
+mon	S_HUMAN	watch captain	dc:dc-mon/unique/joseph	
+mon	S_HUMAN	Medusa	dc:dc-mon/unique/ilsuiw	
+mon	S_HUMAN	Wizard of Yendor	iso:157	
+mon	S_HUMAN	Croesus	dc:dc-mon/unique/eustachio	
+mon	S_GHOST	ghost	dc:dc-mon/undead/ghost	
+mon	S_GHOST	shade	dc:dc-mon/undead/shadow	
+mon	S_DEMON	water demon	iso:131	
+mon	S_DEMON	incubus	iso:128	
+mon	S_DEMON	horned devil	dc:dc-mon/demons/red_devil	
+mon	S_DEMON	erinys	dc:dc-mon/demons/fiend|tint	
+mon	S_DEMON	barbed devil	dc:dc-mon/demons/hairy_devil	
+mon	S_DEMON	marilith	dc:dc-mon/demons/rakshasa|tint	
+mon	S_DEMON	vrock	dc:dc-mon/demons/hellwing|tint	
+mon	S_DEMON	hezrou	iso:130	
+mon	S_DEMON	bone devil	dc:dc-mon/demons/rotting_devil	
+mon	S_DEMON	ice devil	iso:126	
+mon	S_DEMON	nalfeshnee	iso:127	
+mon	S_DEMON	pit fiend	iso:129	
+mon	S_DEMON	sandestin	dc:dc-mon/demons/sixfirhy	
+mon	S_DEMON	balrog	iso:125	
+mon	S_DEMON	Juiblex	dc:dc-mon/unique/dissolution	
+mon	S_DEMON	Yeenoghu	dc:dc-mon/unique/gloorx_vloq|tint	
+mon	S_DEMON	Orcus	dc:dc-mon/unique/cerebov|tint	
+mon	S_DEMON	Geryon	dc:dc-mon/unique/geryon	
+mon	S_DEMON	Dispater	dc:dc-mon/unique/dispater	
+mon	S_DEMON	Baalzebub	iso:117	
+mon	S_DEMON	Asmodeus	iso:132	
+mon	S_DEMON	Demogorgon	dc:dc-mon/unique/mnoleg|tint	
+mon	S_DEMON	Death	dc:dc-mon/demons/reaper	
+mon	S_DEMON	Pestilence	dc:dc-mon/undead/necrophage	
+mon	S_DEMON	Famine	dc:dc-mon/undead/hungry_ghost	
+mon	S_DEMON	mail daemon	dc:dc-mon/demons/white_imp	
+mon	S_DEMON	djinni	dc:dc-mon/demons/efreet|tint	
+mon	S_EEL	jellyfish	dc:dc-mon/animals/jellyfish	
+mon	S_EEL	piranha	dc:dc-mon/animals/big_fish|tint	
+mon	S_EEL	shark	dc:dc-mon/animals/shark	
+mon	S_EEL	giant eel	dc:dc-mon/animals/electric_eel|tint	
+mon	S_EEL	electric eel	dc:dc-mon/animals/electric_eel	
+mon	S_EEL	kraken	dc:dc-mon/animals/kraken_head	
+mon	S_LIZARD	newt	dc:dc-mon/animals/giant_newt	
+mon	S_LIZARD	gecko	dc:dc-mon/animals/giant_gecko	
+mon	S_LIZARD	iguana	dc:dc-mon/animals/iguana	
+mon	S_LIZARD	baby crocodile	dc:dc-mon/animals/alligator_baby	
+mon	S_LIZARD	lizard	dc:UNUSED/monsters/giant_lizard	
+mon	S_LIZARD	chameleon	dc:dc-mon/glowing_shapeshifter	
+mon	S_LIZARD	crocodile	dc:dc-mon/animals/crocodile	
+mon	S_LIZARD	salamander	dc:dc-mon/animals/salamander	
+mon	S_WORM_TAIL	long worm tail	dc:dc-mon/animals/rock_worm|tint	
+mon	S_HUMAN	archeologist	doll:archeologist	
+mon	S_HUMAN	barbarian	doll:barbarian	
+mon	S_HUMAN	caveman	doll:caveman	
+mon	S_HUMAN	healer	doll:healer	
+mon	S_HUMAN	knight	doll:knight	
+mon	S_HUMAN	monk	doll:monk	
+mon	S_HUMAN	priest	doll:priest	
+mon	S_HUMAN	ranger	doll:ranger	
+mon	S_HUMAN	rogue	doll:rogue	
+mon	S_HUMAN	samurai	doll:samurai	
+mon	S_HUMAN	tourist	doll:tourist	
+mon	S_HUMAN	valkyrie	doll:valkyrie	
+mon	S_HUMAN	wizard	doll:wizard	
+mon	S_HUMAN	Lord Carnarvon	dc:dc-mon/unique/eustachio|tint	
+mon	S_HUMAN	Pelias	dc:dc-mon/unique/rupert	
+mon	S_HUMAN	Shaman Karnov	dc:dc-mon/unique/crazy_yiuf	
+mon	S_HUMAN	Hippocrates	dc:dc-mon/unique/jessica|tint	
+mon	S_HUMAN	King Arthur	dc:dc-mon/holy/paladin|tint	
+mon	S_HUMAN	Grand Master	dc:dc-mon/unique/joseph|tint	
+mon	S_HUMAN	Arch Priest	dc:dc-mon/deep_elf_high_priest|tint	
+mon	S_HUMAN	Orion	dc:dc-mon/unique/nessos|tint	
+mon	S_HUMAN	Master of Thieves	dc:dc-mon/unique/sonja	
+mon	S_HUMAN	Lord Sato	dc:dc-mon/unique/frances|tint	
+mon	S_HUMAN	Twoflower	dc:dc-mon/unique/frederick|tint	
+mon	S_HUMAN	Norn	dc:dc-mon/unique/enchantress	
+mon	S_HUMAN	Neferet the Green	dc:dc-mon/unique/kirke|tint	
+mon	S_DEMON	Minion of Huhetotl	dc:dc-mon/demons/executioner	
+mon	S_HUMAN	Thoth Amon	dc:dc-mon/necromancer	
+mon	S_DRAGON	Chromatic Dragon	dc:dc-mon/unique/tiamat	
+mon	S_GIANT	Cyclops	dc:dc-mon/unique/polyphemus	
+mon	S_DRAGON	Ixoth	iso:156	
+mon	S_HUMAN	Master Kaen	dc:dc-mon/unique/joseph|tint	
+mon	S_DEMON	Nalzok	dc:dc-mon/demons/pit_fiend	
+mon	S_SPIDER	Scorpius	dc:dc-mon/animals/giant_scorpion|tint	
+mon	S_HUMAN	Master Assassin	dc:dc-mon/unique/sonja|tint	
+mon	S_HUMAN	Ashikaga Takauji	dc:dc-mon/unique/frances|tint	
+mon	S_GIANT	Lord Surtur	iso:160	
+mon	S_HUMAN	Dark One	iso:119	
+mon	S_HUMAN	student	dc:dc-mon/unique/eustachio|tint	
+mon	S_HUMAN	chieftain	dc:dc-mon/unique/rupert|tint	
+mon	S_HUMAN	neanderthal	iso:162	
+mon	S_HUMAN	attendant	dc:dc-mon/unique/jessica|tint	
+mon	S_HUMAN	page	dc:dc-mon/unique/norbert|tint	
+mon	S_HUMAN	abbot	dc:dc-mon/unique/joseph|tint	
+mon	S_HUMAN	acolyte	dc:dc-mon/unique/mara|tint	
+mon	S_HUMAN	hunter	dc:dc-mon/deep_elf_master_archer|tint	
+mon	S_HUMAN	thug	dc:dc-mon/unique/maurice|tint	
+mon	S_HUMAN	ninja	dc:dc-mon/unique/frances|tint	
+mon	S_HUMAN	roshi	dc:dc-mon/unique/frances|tint	
+mon	S_HUMAN	guide	dc:dc-mon/unique/frederick|tint	
+mon	S_HUMAN	warrior	dc:dc-mon/unique/maud|tint	
+mon	S_HUMAN	apprentice	dc:dc-mon/wizard|tint	
+obj	0	strange object	gothic	
+obj	1	strange / generic strange	gothic	
+obj	2	weapon / generic weapon	gothic	
+obj	3	armor / generic armor	gothic	
+obj	4	ring / generic ring	gothic	
+obj	5	amulet / generic amulet	gothic	
+obj	6	tool / generic tool	gothic	
+obj	7	food / generic food	gothic	
+obj	8	potion / generic potion	gothic	
+obj	9	scroll / generic scroll	gothic	
+obj	10	spellbook / generic spellbook	gothic	
+obj	11	wand / generic wand	gothic	
+obj	12	coin / generic coin	gothic	
+obj	13	gem / generic gem	gothic	
+obj	14	large rock / generic large rock	gothic	
+obj	15	iron ball / generic iron ball	gothic	
+obj	16	iron chain / generic iron chain	gothic	
+obj	17	venom / generic venom	gothic	
+obj	18	arrow	dc:UNUSED/weapons/elven_arrow|tint	
+obj	19	runed arrow / elven arrow	dc:UNUSED/weapons/elven_arrow	
+obj	20	crude arrow / orcish arrow	dc:UNUSED/weapons/orcish_arrow	
+obj	21	silver arrow	dc:UNUSED/weapons/silver_arrow	
+obj	22	bamboo arrow / ya	dc:UNUSED/weapons/elven_arrow|tint	
+obj	23	crossbow bolt	dc:UNUSED/weapons/orcish_arrow|tint	
+obj	24	dart	dc:effect/dart0	
+obj	25	throwing star / shuriken	dc:effect/needle0|tint	
+obj	26	boomerang	gothic	
+obj	27	spear	dc:item/weapon/spear2	
+obj	28	runed spear / elven spear	dc:item/weapon/spear1_elven	
+obj	29	crude spear / orcish spear	dc:item/weapon/spear2|tint	
+obj	30	stout spear / dwarvish spear	dc:item/weapon/spear2|tint	
+obj	31	silver spear	dc:UNUSED/weapons/spear	
+obj	32	throwing spear / javelin	dc:effect/javelin0	
+obj	33	trident	dc:item/weapon/trident1	
+obj	34	dagger	dc:item/weapon/dagger	
+obj	35	runed dagger / elven dagger	dc:item/weapon/elven_dagger	
+obj	36	crude dagger / orcish dagger	dc:item/weapon/orcish_dagger	
+obj	37	silver dagger	dc:item/weapon/dagger|tint	
+obj	38	athame	dc:item/weapon/dagger|tint	
+obj	39	scalpel	dc:item/weapon/knife|tint	
+obj	40	knife	dc:item/weapon/knife	
+obj	41	stiletto	dc:item/weapon/knife|tint	
+obj	42	worm tooth	dc:item/food/bone	
+obj	43	crysknife	dc:item/weapon/knife|tint	
+obj	44	axe	dc:UNUSED/weapons/axe	
+obj	45	double-headed axe / battle-axe	dc:item/weapon/battle_axe1	
+obj	46	short sword	dc:item/weapon/short_sword1	
+obj	47	runed short sword / elven short sword	dc:item/weapon/elven_short_sword	
+obj	48	crude short sword / orcish short sword	dc:item/weapon/orcish_short_sword	
+obj	49	broad short sword / dwarvish short sword	dc:item/weapon/short_sword2	
+obj	50	curved sword / scimitar	dc:item/weapon/scimitar1	
+obj	51	silver saber	dc:item/weapon/sabre1_silver	
+obj	52	broadsword	dc:item/weapon/falchion1	
+obj	53	runed broadsword / elven broadsword	dc:UNUSED/weapons/elven_broadsword	
+obj	54	long sword	dc:item/weapon/long_sword1	
+obj	55	two-handed sword	dc:UNUSED/weapons/two_handed_sword	
+obj	56	samurai sword / katana	dc:UNUSED/weapons/katana	
+obj	57	long samurai sword / tsurugi	dc:UNUSED/weapons/tsurugi	
+obj	58	runed broadsword / runesword	dc:UNUSED/weapons/ancient_sword	
+obj	59	vulgar polearm / partisan	dc:item/weapon/glaive2	
+obj	60	hilted polearm / ranseur	dc:item/weapon/trident2	
+obj	61	forked polearm / spetum	dc:item/weapon/trident2|tint	
+obj	62	single-edged polearm / glaive	dc:item/weapon/glaive1	
+obj	63	angled poleaxe / halberd	dc:item/weapon/halberd1	
+obj	64	long poleaxe / bardiche	dc:item/weapon/bardiche1	
+obj	65	pole cleaver / voulge	dc:item/weapon/bardiche2	
+obj	66	pole sickle / fauchard	dc:item/weapon/scythe1	
+obj	67	pruning hook / guisarme	dc:item/weapon/scythe2	
+obj	68	hooked polearm / bill-guisarme	dc:item/weapon/halberd2	
+obj	69	pronged polearm / lucern hammer	dc:UNUSED/weapons/lucern_hammer	
+obj	70	beaked polearm / bec de corbin	dc:item/weapon/halberd2|tint	
+obj	71	broad pick / dwarvish mattock	dc:item/weapon/broad_axe1	
+obj	72	lance	dc:item/weapon/spear2|tint	
+obj	73	mace	dc:item/weapon/mace1	
+obj	74	silver mace	dc:item/weapon/mace2	
+obj	75	morning star	dc:item/weapon/morningstar1	
+obj	76	war hammer	dc:UNUSED/weapons/war_hammer	
+obj	77	club	dc:item/weapon/club	
+obj	78	rubber hose	dc:item/weapon/bullwhip|tint	
+obj	79	staff / quarterstaff	dc:item/weapon/quarterstaff	
+obj	80	thonged club / aklys	dc:item/weapon/club|tint	
+obj	81	flail	dc:item/weapon/flail1	
+obj	82	bullwhip	dc:item/weapon/bullwhip	
+obj	83	bow	dc:item/weapon/ranged/bow1	
+obj	84	runed bow / elven bow	dc:item/weapon/ranged/bow2	
+obj	85	crude bow / orcish bow	dc:item/weapon/ranged/bow1|tint	
+obj	86	long bow / yumi	dc:item/weapon/ranged/longbow	
+obj	87	sling	dc:item/weapon/ranged/sling1	
+obj	88	crossbow	dc:item/weapon/ranged/crossbow1	
+obj	89	leather hat / elven leather helm	dc:item/armour/headgear/elven_leather_helm	
+obj	90	iron skull cap / orcish helm	dc:UNUSED/armour/cap1	
+obj	91	hard hat / dwarvish iron helm	dc:item/armour/headgear/helmet3	
+obj	92	fedora	dc:UNUSED/armour/cap2|tint	
+obj	93	conical hat / cornuthaum	dc:UNUSED/armour/cornuthaum	
+obj	94	conical hat / dunce cap	dc:item/armour/headgear/wizard_hat2	
+obj	95	dented pot	dc:UNUSED/armour/cap2	
+obj	96	crystal helmet / helm of brilliance	dc:item/armour/headgear/helmet2_etched|tint	
+obj	97	plumed helmet / helmet	dc:UNUSED/armour/plumed_helmet	
+obj	98	etched helmet / helm of caution	dc:item/armour/headgear/helmet2_etched	
+obj	99	crested helmet / helm of opposite alignment	dc:UNUSED/armour/crested_helmet	
+obj	100	visored helmet / helm of telepathy	dc:item/armour/headgear/helmet1_visored	
+obj	101	gray dragon scale mail	dc:item/armour/mottled_dragon_armour|tint	
+obj	102	gold dragon scale mail	dc:item/armour/gold_dragon_armour	
+obj	103	silver dragon scale mail	dc:item/armour/silver_dragon_scale_mail	
+obj	104	red dragon scale mail	dc:item/armour/mottled_dragon_armour|tint	
+obj	105	white dragon scale mail	dc:item/armour/ice_dragon_armour	
+obj	106	orange dragon scale mail	dc:item/armour/gold_dragon_armour|tint	
+obj	107	black dragon scale mail	dc:item/armour/swamp_dragon_armour|tint	
+obj	108	blue dragon scale mail	dc:item/armour/blue_dragon_scale_mail	
+obj	109	green dragon scale mail	dc:item/armour/green_dragon_scale_mail	
+obj	110	yellow dragon scale mail	dc:item/armour/gold_dragon_armour|tint	
+obj	111	gray dragon scales	dc:item/armour/mottled_dragon_hide|tint	
+obj	112	gold dragon scales	dc:item/armour/gold_dragon_hide	
+obj	113	silver dragon scales	dc:item/armour/silver_dragon_scales	
+obj	114	red dragon scales	dc:item/armour/mottled_dragon_hide|tint	
+obj	115	white dragon scales	dc:item/armour/ice_dragon_hide	
+obj	116	orange dragon scales	dc:item/armour/gold_dragon_hide|tint	
+obj	117	black dragon scales	dc:item/armour/swamp_dragon_hide|tint	
+obj	118	blue dragon scales	dc:item/armour/blue_dragon_scales	
+obj	119	green dragon scales	dc:item/armour/green_dragon_scales	
+obj	120	yellow dragon scales	dc:item/armour/gold_dragon_hide|tint	
+obj	121	plate mail	dc:item/armour/plate_mail1	
+obj	122	crystal plate mail	dc:item/armour/crystal_plate_mail	
+obj	123	bronze plate mail	dc:item/armour/plate_mail2|tint	
+obj	124	splint mail	dc:item/armour/splint_mail1	
+obj	125	banded mail	dc:item/armour/banded_mail1	
+obj	126	dwarvish mithril-coat	dc:item/armour/dwarven_ringmail	
+obj	127	elven mithril-coat	dc:item/armour/elven_ringmail	
+obj	128	chain mail	dc:item/armour/chain_mail1	
+obj	129	crude chain mail / orcish chain mail	dc:item/armour/orcish_chain_mail	
+obj	130	scale mail	dc:item/armour/scale_mail1	
+obj	131	studded leather armor	dc:UNUSED/armour/studded_leather_armor	
+obj	132	ring mail	dc:item/armour/ring_mail1	
+obj	133	crude ring mail / orcish ring mail	dc:item/armour/orcish_ringmail	
+obj	134	leather armor	dc:item/armour/leather_armour1	
+obj	135	leather jacket	dc:item/armour/leather_armour2	
+obj	136	Hawaiian shirt	dc:item/armour/robe2|tint	
+obj	137	T-shirt	dc:item/armour/robe3|tint	
+obj	138	mummy wrapping	dc:item/armour/robe1|tint	
+obj	139	faded pall / elven cloak	dc:item/armour/cloak2	
+obj	140	coarse mantelet / orcish cloak	dc:item/armour/cloak3	
+obj	141	hooded cloak / dwarvish cloak	dc:item/armour/cloak4	
+obj	142	slippery cloak / oilskin cloak	dc:item/armour/cloak2|tint	
+obj	143	robe	dc:item/armour/robe1	
+obj	144	apron / alchemy smock	dc:item/armour/robe3	
+obj	145	leather cloak	dc:item/armour/cloak1_leather	
+obj	146	tattered cape / cloak of protection	dc:item/armour/cloak3|tint	
+obj	147	opera cloak / cloak of invisibility	dc:item/armour/cloak4|tint	
+obj	148	ornamental cope / cloak of magic resistance	dc:item/armour/cloak2|tint	
+obj	149	piece of cloth / cloak of displacement	dc:item/armour/cloak1_leather|tint	
+obj	150	wooden shield / small shield	dc:item/armour/shields/buckler1	
+obj	151	wooden shield / shield of drain resistance	dc:item/armour/shields/buckler2	
+obj	152	wooden shield / shield of shock resistance	dc:item/armour/shields/buckler3	
+obj	153	blue and green shield / elven shield	dc:item/armour/shields/shield1_elven	
+obj	154	white-handed shield / Uruk-hai shield	dc:item/armour/shields/shield2_kite	
+obj	155	red-eyed shield / orcish shield	dc:UNUSED/armour/shield2	
+obj	156	large shield	dc:item/armour/shields/large_shield1	
+obj	157	large round shield / dwarvish roundshield	dc:item/armour/shields/shield3_round	
+obj	158	polished silver shield / shield of reflection	dc:UNUSED/armour/shield_of_reflection	
+obj	159	old gloves / leather gloves	dc:item/armour/glove1	
+obj	160	padded gloves / gauntlets of fumbling	dc:item/armour/glove2	
+obj	161	riding gloves / gauntlets of power	dc:item/armour/glove4_gauntlets	
+obj	162	fencing gloves / gauntlets of dexterity	dc:item/armour/glove3	
+obj	163	walking shoes / low boots	dc:UNUSED/armour/low_boots	
+obj	164	hard shoes / iron shoes	dc:UNUSED/armour/boots_iron2	
+obj	165	jackboots / high boots	dc:item/armour/boots2_jackboots	
+obj	166	combat boots / speed boots	dc:item/armour/boots3_stripe	
+obj	167	jungle boots / water walking boots	dc:item/armour/boots4_green	
+obj	168	hiking boots / jumping boots	dc:item/armour/boots1_brown	
+obj	169	mud boots / elven boots	dc:item/armour/boots4_green|tint	
+obj	170	buckled boots / kicking boots	dc:item/armour/boots1_brown|tint	
+obj	171	riding boots / fumble boots	dc:item/armour/boots3_stripe|tint	
+obj	172	snow boots / levitation boots	dc:item/armour/boots2_jackboots|tint	
+obj	173	wooden / adornment	dc:item/ring/wooden	
+obj	174	granite / gain strength	dc:item/ring/granite	
+obj	175	opal / gain constitution	dc:item/ring/opal	
+obj	176	clay / increase accuracy	dc:item/ring/clay	
+obj	177	coral / increase damage	dc:item/ring/coral	
+obj	178	black onyx / protection	dc:item/ring/plain_black	
+obj	179	moonstone / regeneration	dc:item/ring/moonstone	
+obj	180	tiger eye / searching	dc:item/ring/tiger_eye	
+obj	181	jade / stealth	dc:item/ring/jade	
+obj	182	bronze / sustain ability	dc:item/ring/bronze	
+obj	183	agate / levitation	dc:item/ring/agate	
+obj	184	topaz / hunger	dc:item/ring/plain_yellow	
+obj	185	sapphire / aggravate monster	dc:item/ring/gold_blue	
+obj	186	ruby / conflict	dc:item/ring/gold_red	
+obj	187	diamond / warning	dc:item/ring/diamond	
+obj	188	pearl / poison resistance	dc:item/ring/pearl	
+obj	189	iron / fire resistance	dc:item/ring/iron	
+obj	190	brass / cold resistance	dc:item/ring/brass	
+obj	191	copper / shock resistance	dc:item/ring/copper	
+obj	192	twisted / free action	dc:item/ring/steel|tint	
+obj	193	steel / slow digestion	dc:item/ring/steel	
+obj	194	silver / teleportation	dc:item/ring/silver	
+obj	195	gold / teleport control	dc:item/ring/gold	
+obj	196	ivory / polymorph	dc:item/ring/ivory	
+obj	197	emerald / polymorph control	dc:item/ring/emerald	
+obj	198	wire / invisibility	dc:item/ring/glass	
+obj	199	engagement / see invisible	dc:item/ring/gold_green	
+obj	200	shiny / protection from shape changers	dc:item/ring/plain_red	
+obj	201	circular / amulet of ESP	dc:item/amulet/ring_cyan	
+obj	202	spherical / amulet of life saving	dc:item/amulet/stone1_cyan	
+obj	203	oval / amulet of strangulation	dc:item/amulet/cameo_orange	
+obj	204	triangular / amulet of restful sleep	dc:item/amulet/penta_green	
+obj	205	pyramidal / amulet versus poison	dc:item/amulet/penta_orange	
+obj	206	square / amulet of change	dc:item/amulet/stone2_blue	
+obj	207	concave / amulet of unchanging	dc:item/amulet/celtic_blue	
+obj	208	hexagonal / amulet of reflection	dc:item/amulet/celtic_red	
+obj	209	octagonal / amulet of magical breathing	dc:item/amulet/celtic_yellow	
+obj	210	perforated / amulet of guarding	dc:item/amulet/eye_cyan	
+obj	211	cubical / amulet of flying	dc:item/amulet/crystal_white	
+obj	212	Amulet of Yendor / cheap plastic imitation of the Amulet of Yendor	dc:item/amulet/face1_gold	
+obj	213	Amulet of Yendor / Amulet of Yendor	dc:item/amulet/face1_gold	
+obj	214	large box	dc:UNUSED/other/large_box	
+obj	215	chest	dc:UNUSED/other/chest	
+obj	216	ice box	dc:UNUSED/other/chest2_closed|tint	
+obj	217	bag / sack	gothic	
+obj	218	bag / oilskin sack	gothic	
+obj	219	bag / bag of holding	gothic	
+obj	220	bag / bag of tricks	gothic	
+obj	221	key / skeleton key	dc:UNUSED/other/key	
+obj	222	lock pick	dc:UNUSED/other/key|tint	
+obj	223	credit card	gothic	
+obj	224	candle / tallow candle	gothic	
+obj	225	candle / wax candle	gothic	
+obj	226	brass lantern	dc:item/misc/misc_lantern	
+obj	227	lamp / oil lamp	dc:item/misc/misc_lamp	
+obj	228	lamp / magic lamp	dc:UNUSED/other/magic_lamp	
+obj	229	expensive camera	gothic	
+obj	230	looking glass / mirror	dc:UNUSED/other/mirror	
+obj	231	glass orb / crystal ball	dc:item/misc/misc_orb	
+obj	232	lenses	gothic	
+obj	233	blindfold	gothic	
+obj	234	towel	gothic	
+obj	235	saddle	gothic	
+obj	236	leash	gothic	
+obj	237	stethoscope	gothic	
+obj	238	tinning kit	gothic	
+obj	239	tin opener	gothic	
+obj	240	can of grease	gothic	
+obj	241	figurine	gothic	
+obj	242	magic marker	gothic	
+obj	243	land mine	gothic	
+obj	244	beartrap	gothic	
+obj	245	whistle / tin whistle	gothic	
+obj	246	whistle / magic whistle	gothic	
+obj	247	flute / wooden flute	gothic	
+obj	248	flute / magic flute	gothic	
+obj	249	horn / tooled horn	dc:item/misc/misc_horn	
+obj	250	horn / frost horn	dc:item/misc/misc_horn|tint	
+obj	251	horn / fire horn	dc:item/misc/misc_horn|tint	
+obj	252	horn / horn of plenty	dc:item/misc/misc_horn|tint	
+obj	253	harp / wooden harp	gothic	
+obj	254	harp / magic harp	gothic	
+obj	255	bell	gothic	
+obj	256	bugle	dc:item/misc/misc_horn|tint	
+obj	257	drum / leather drum	gothic	
+obj	258	drum / drum of earthquake	gothic	
+obj	259	pick-axe	dc:item/weapon/war_axe1	
+obj	260	grappling hook	gothic	
+obj	261	unicorn horn	gothic	
+obj	262	candelabrum / Candelabrum of Invocation	gothic	
+obj	263	silver bell / Bell of Opening	gothic	
+obj	264	tripe ration	dc:item/food/chunk	
+obj	265	corpse	dc:item/food/chunk	
+obj	266	egg	gothic	
+obj	267	meatball	dc:item/food/chunk|tint	
+obj	268	meat stick	dc:item/food/sausage	
+obj	269	enormous meatball	dc:item/food/chunk	
+obj	270	meat ring	dc:item/food/sausage|tint	
+obj	271	glob of gray ooze	dc:item/food/chunk_rotten|tint	
+obj	272	glob of brown pudding	dc:item/food/chunk_rotten|tint	
+obj	273	glob of green slime	dc:item/food/chunk_rotten|tint	
+obj	274	glob of black pudding	dc:item/food/chunk_rotten|tint	
+obj	275	kelp frond	gothic	
+obj	276	eucalyptus leaf	gothic	
+obj	277	apple	dc:item/food/apple	
+obj	278	orange	dc:item/food/orange	
+obj	279	pear	dc:item/food/pear	
+obj	280	melon	dc:item/food/choko	
+obj	281	banana	dc:item/food/banana	
+obj	282	carrot	gothic	
+obj	283	sprig of wolfsbane	gothic	
+obj	284	clove of garlic	gothic	
+obj	285	slime mold	dc:item/food/snozzcumber	
+obj	286	lump of royal jelly	dc:item/food/lump_of_royal_jelly	
+obj	287	cream pie	dc:item/food/pizza|tint	
+obj	288	candy bar	dc:item/food/beef_jerky|tint	
+obj	289	fortune cookie	dc:item/food/cheese|tint	
+obj	290	pancake	dc:item/food/pizza|tint	
+obj	291	lembas wafer	dc:item/food/bread_ration|tint	
+obj	292	cram ration	dc:item/food/bread_ration	
+obj	293	food ration	dc:item/food/meat_ration	
+obj	294	K-ration	dc:item/food/bread_ration|tint	
+obj	295	C-ration	dc:item/food/bread_ration|tint	
+obj	296	tin	gothic	
+obj	297	ruby / gain ability	dc:item/potion/ruby	
+obj	298	pink / restore ability	dc:item/potion/pink	
+obj	299	orange / confusion	dc:item/potion/orange	
+obj	300	yellow / blindness	dc:item/potion/yellow	
+obj	301	emerald / paralysis	dc:item/potion/emerald	
+obj	302	dark green / speed	dc:item/potion/emerald|tint	
+obj	303	cyan / levitation	dc:item/potion/cyan	
+obj	304	sky blue / hallucination	dc:item/potion/cyan|tint	
+obj	305	brilliant blue / invisibility	dc:item/potion/brilliant_blue	
+obj	306	magenta / see invisible	dc:item/potion/magenta	
+obj	307	purple-red / healing	dc:item/potion/ruby|tint	
+obj	308	puce / extra healing	dc:item/potion/pink|tint	
+obj	309	milky / gain level	dc:item/potion/white|tint	
+obj	310	swirly / enlightenment	dc:item/potion/silver	
+obj	311	bubbly / monster detection	dc:item/potion/clear|tint	
+obj	312	smoky / object detection	dc:item/potion/dark|tint	
+obj	313	cloudy / gain energy	dc:item/potion/white	
+obj	314	effervescent / sleeping	dc:item/potion/clear|tint	
+obj	315	black / full healing	dc:item/potion/black	
+obj	316	golden / polymorph	dc:item/potion/yellow|tint	
+obj	317	brown / booze	dc:item/potion/brown	
+obj	318	fizzy / sickness	dc:item/potion/clear|tint	
+obj	319	dark / fruit juice	dc:item/potion/dark	
+obj	320	white / acid	dc:item/potion/white|tint	
+obj	321	murky / oil	dc:item/potion/brown|tint	
+obj	322	clear / water	dc:item/potion/clear	
+obj	323	ZELGO MER / enchant armor	dc:item/scroll/scroll	
+obj	324	JUYED AWK YACC / destroy armor	dc:item/scroll/scroll	
+obj	325	NR 9 / confuse monster	dc:item/scroll/scroll	
+obj	326	XIXAXA XOXAXA XUXAXA / scare monster	dc:item/scroll/scroll	
+obj	327	PRATYAVAYAH / remove curse	dc:item/scroll/scroll	
+obj	328	DAIYEN FOOELS / enchant weapon	dc:item/scroll/scroll	
+obj	329	LEP GEX VEN ZEA / create monster	dc:item/scroll/scroll	
+obj	330	PRIRUTSENIE / taming	dc:item/scroll/scroll	
+obj	331	ELBIB YLOH / genocide	dc:item/scroll/scroll	
+obj	332	VERR YED HORRE / light	dc:item/scroll/scroll	
+obj	333	VENZAR BORGAVVE / teleportation	dc:item/scroll/scroll	
+obj	334	THARR / gold detection	dc:item/scroll/scroll	
+obj	335	YUM YUM / food detection	dc:item/scroll/scroll	
+obj	336	KERNOD WEL / identify	dc:item/scroll/scroll	
+obj	337	ELAM EBOW / magic mapping	dc:item/scroll/scroll	
+obj	338	DUAM XNAHT / amnesia	dc:item/scroll/scroll	
+obj	339	ANDOVA BEGARIN / fire	dc:item/scroll/scroll	
+obj	340	KIRJE / earth	dc:item/scroll/scroll	
+obj	341	VE FORBRYDERNE / punishment	dc:item/scroll/scroll	
+obj	342	HACKEM MUCHE / charging	dc:item/scroll/scroll	
+obj	343	VELOX NEB / stinking cloud	dc:item/scroll/scroll	
+obj	344	FOOBIE BLETCH	dc:item/scroll/scroll	
+obj	345	TEMOV	dc:item/scroll/scroll	
+obj	346	GARVEN DEH	dc:item/scroll/scroll	
+obj	347	READ ME	dc:item/scroll/scroll	
+obj	348	ETAOIN SHRDLU	dc:item/scroll/scroll	
+obj	349	LOREM IPSUM	dc:item/scroll/scroll	
+obj	350	FNORD	dc:item/scroll/scroll	
+obj	351	KO BATE	dc:item/scroll/scroll	
+obj	352	ABRA KA DABRA	dc:item/scroll/scroll	
+obj	353	ASHPD SODALG	dc:item/scroll/scroll	
+obj	354	ZLORFIK	dc:item/scroll/scroll	
+obj	355	GNIK SISI VLE	dc:item/scroll/scroll	
+obj	356	HAPAX LEGOMENON	dc:item/scroll/scroll	
+obj	357	EIRIS SAZUN IDISI	dc:item/scroll/scroll	
+obj	358	PHOL ENDE WODAN	dc:item/scroll/scroll	
+obj	359	GHOTI	dc:item/scroll/scroll	
+obj	360	MAPIRO MAHAMA DIROMAT	dc:item/scroll/scroll	
+obj	361	VAS CORP BET MANI	dc:item/scroll/scroll	
+obj	362	XOR OTA	dc:item/scroll/scroll	
+obj	363	STRC PRST SKRZ KRK	dc:item/scroll/scroll	
+obj	364	stamped / mail	dc:item/scroll/scroll	
+obj	365	unlabeled / blank paper	dc:item/scroll/blank_paper	
+obj	366	parchment / dig	dc:item/book/parchment	
+obj	367	vellum / magic missile	dc:item/book/artefact/vellum	
+obj	368	ragged / fireball	dc:item/book/dark_brown	
+obj	369	dog eared / cone of cold	dc:item/book/light_brown	
+obj	370	mottled / sleep	dc:item/book/plaid|tint	
+obj	371	stained / finger of death	dc:item/book/tan	
+obj	372	cloth / light	dc:item/book/cloth	
+obj	373	leathery / detect monsters	dc:item/book/leather	
+obj	374	white / healing	dc:item/book/white	
+obj	375	pink / knock	dc:item/book/pink	
+obj	376	red / force bolt	dc:item/book/red	
+obj	377	orange / confuse monster	dc:item/book/copper	
+obj	378	yellow / cure blindness	dc:item/book/yellow	
+obj	379	velvet / drain life	dc:item/book/artefact/velvet	
+obj	380	light green / slow monster	dc:item/book/light_green	
+obj	381	dark green / wizard lock	dc:item/book/dark_green	
+obj	382	turquoise / create monster	dc:item/book/turquoise	
+obj	383	cyan / detect food	dc:item/book/cyan	
+obj	384	light blue / cause fear	dc:item/book/light_blue	
+obj	385	dark blue / clairvoyance	dc:item/book/dark_blue	
+obj	386	indigo / cure sickness	dc:item/book/metal_blue	
+obj	387	magenta / charm monster	dc:item/book/magenta	
+obj	388	purple / haste self	dc:item/book/purple	
+obj	389	violet / detect unseen	dc:item/book/purple|tint	
+obj	390	tan / levitation	dc:item/book/tan|tint	
+obj	391	plaid / extra healing	dc:item/book/plaid	
+obj	392	light brown / restore ability	dc:item/book/light_brown|tint	
+obj	393	dark brown / invisibility	dc:item/book/dark_brown|tint	
+obj	394	gray / detect treasure	dc:item/book/dark_gray	
+obj	395	wrinkled / remove curse	dc:item/book/artefact/wrinkled	
+obj	396	dusty / magic mapping	dc:item/book/light_gray	
+obj	397	bronze / identify	dc:item/book/bronze	
+obj	398	copper / turn undead	dc:item/book/copper|tint	
+obj	399	silver / polymorph	dc:item/book/silver	
+obj	400	gold / teleport away	dc:item/book/gold	
+obj	401	glittering / create familiar	dc:item/book/glittering	
+obj	402	shining / cancellation	dc:item/book/metal_cyan	
+obj	403	dull / protection	dc:item/book/dark_gray|tint	
+obj	404	thin / jumping	dc:item/book/artefact/thin	
+obj	405	thick / stone to flesh	dc:item/book/artefact/thick	
+obj	406	checkered / chain lightning	dc:item/book/plaid|tint	
+obj	407	plain / blank paper	dc:item/book/parchment|tint	
+obj	408	paperback / novel	dc:item/book/light_gray|tint	
+obj	409	papyrus / Book of the Dead	dc:item/book/book_of_the_dead	
+obj	410	glass / light	dc:item/wand/gem_glass	
+obj	411	balsa / secret door detection	dc:item/wand/gem_wood|tint	
+obj	412	crystal / enlightenment	dc:item/wand/gem_glass|tint	
+obj	413	maple / create monster	dc:item/wand/gem_wood	
+obj	414	pine / wishing	dc:item/wand/gem_wood|tint	
+obj	415	redwood / stasis	dc:item/wand/gem_wood|tint	
+obj	416	oak / nothing	dc:item/wand/gem_wood|tint	
+obj	417	ebony / striking	dc:item/wand/gem_wood|tint	
+obj	418	marble / make invisible	dc:item/wand/gem_ivory	
+obj	419	tin / slow monster	dc:item/wand/gem_lead	
+obj	420	brass / speed monster	dc:item/wand/gem_brass	
+obj	421	copper / undead turning	dc:item/wand/gem_copper	
+obj	422	silver / polymorph	dc:item/wand/gem_silver	
+obj	423	platinum / cancellation	dc:item/wand/gem_silver|tint	
+obj	424	iridium / teleportation	dc:item/wand/gem_iron|tint	
+obj	425	zinc / opening	dc:item/wand/gem_lead|tint	
+obj	426	aluminum / locking	dc:item/wand/gem_silver|tint	
+obj	427	uranium / probing	dc:item/wand/gem_plastic	
+obj	428	iron / digging	dc:item/wand/gem_iron	
+obj	429	steel / magic missile	dc:item/wand/gem_iron|tint	
+obj	430	hexagonal / fire	dc:item/wand/gem_bone|tint	
+obj	431	short / cold	dc:item/wand/gem_bone|tint	
+obj	432	runed / sleep	dc:item/wand/gem_bone|tint	
+obj	433	long / death	dc:item/wand/gem_bone|tint	
+obj	434	curved / lightning	dc:item/wand/gem_bone|tint	
+obj	435	forked	dc:item/wand/gem_bronze	
+obj	436	spiked	dc:item/wand/gem_iron|tint	
+obj	437	jeweled	dc:item/wand/gem_gold	
+obj	438	gold piece	dc:item/misc/gold_pile	
+obj	439	white / dilithium crystal	dc:item/misc/misc_crystal|tint	
+obj	440	white / diamond	dc:item/misc/misc_crystal|tint	
+obj	441	red / ruby	dc:item/misc/misc_crystal|tint	
+obj	442	orange / jacinth	dc:item/misc/misc_crystal|tint	
+obj	443	blue / sapphire	dc:item/misc/misc_crystal|tint	
+obj	444	black / black opal	dc:item/misc/misc_crystal|tint	
+obj	445	green / emerald	dc:item/misc/misc_crystal|tint	
+obj	446	green / turquoise	dc:item/misc/misc_crystal|tint	
+obj	447	yellow / citrine	dc:item/misc/misc_crystal|tint	
+obj	448	green / aquamarine	dc:item/misc/misc_crystal|tint	
+obj	449	yellowish brown / amber	dc:item/misc/misc_crystal|tint	
+obj	450	yellowish brown / topaz	dc:item/misc/misc_crystal|tint	
+obj	451	black / jet	dc:item/misc/misc_crystal|tint	
+obj	452	white / opal	dc:item/misc/misc_crystal|tint	
+obj	453	yellow / chrysoberyl	dc:item/misc/misc_crystal|tint	
+obj	454	red / garnet	dc:item/misc/misc_crystal|tint	
+obj	455	violet / amethyst	dc:item/misc/misc_crystal|tint	
+obj	456	red / jasper	dc:item/misc/misc_crystal|tint	
+obj	457	violet / fluorite	dc:item/misc/misc_crystal|tint	
+obj	458	black / obsidian	dc:item/misc/misc_crystal|tint	
+obj	459	orange / agate	dc:item/misc/misc_crystal|tint	
+obj	460	green / jade	dc:item/misc/misc_crystal|tint	
+obj	461	white / worthless piece of white glass	dc:item/misc/misc_crystal|tint	
+obj	462	blue / worthless piece of blue glass	dc:item/misc/misc_crystal|tint	
+obj	463	red / worthless piece of red glass	dc:item/misc/misc_crystal|tint	
+obj	464	yellowish brown / worthless piece of yellowish brown glass	dc:item/misc/misc_crystal|tint	
+obj	465	orange / worthless piece of orange glass	dc:item/misc/misc_crystal|tint	
+obj	466	yellow / worthless piece of yellow glass	dc:item/misc/misc_crystal|tint	
+obj	467	black / worthless piece of black glass	dc:item/misc/misc_crystal|tint	
+obj	468	green / worthless piece of green glass	dc:item/misc/misc_crystal|tint	
+obj	469	violet / worthless piece of violet glass	dc:item/misc/misc_crystal|tint	
+obj	470	gray / luckstone	dc:item/misc/misc_stone|tint	
+obj	471	gray / loadstone	dc:item/misc/misc_stone|tint	
+obj	472	gray / touchstone	dc:item/misc/misc_stone|tint	
+obj	473	gray / flint	dc:item/misc/misc_stone|tint	
+obj	474	rock	dc:item/weapon/ranged/rock	
+obj	475	boulder	dc:UNUSED/other/boulder	
+obj	476	statue	iso:68	
+obj	477	heavy iron ball	gothic	
+obj	478	iron chain	gothic	
+obj	479	splash of venom / splash of blinding venom	dc:UNUSED/other/acid_venom|tint	
+obj	480	splash of venom / splash of acid venom	dc:UNUSED/other/acid_venom	
+cmap	S_stone	stone	floor:tunnel|dark	
+cmap	S_vwall	wall	wall:normal:6	
+cmap	S_hwall	wall	wall:normal:9	
+cmap	S_tlcorn	wall	wall:normal:12	
+cmap	S_trcorn	wall	wall:normal:5	
+cmap	S_blcorn	wall	wall:normal:10	
+cmap	S_brcorn	wall	wall:normal:3	
+cmap	S_crwall	wall	wall:normal:15	
+cmap	S_tuwall	wall	wall:normal:11	
+cmap	S_tdwall	wall	wall:normal:13	
+cmap	S_tlwall	wall	wall:normal:7	
+cmap	S_trwall	wall	wall:normal:14	
+cmap	S_vwall	wall (mines)	wall:tunnel:6	
+cmap	S_hwall	wall (mines)	wall:tunnel:9	
+cmap	S_tlcorn	wall (mines)	wall:tunnel:12	
+cmap	S_trcorn	wall (mines)	wall:tunnel:5	
+cmap	S_blcorn	wall (mines)	wall:tunnel:10	
+cmap	S_brcorn	wall (mines)	wall:tunnel:3	
+cmap	S_crwall	wall (mines)	wall:tunnel:15	
+cmap	S_tuwall	wall (mines)	wall:tunnel:11	
+cmap	S_tdwall	wall (mines)	wall:tunnel:13	
+cmap	S_tlwall	wall (mines)	wall:tunnel:7	
+cmap	S_trwall	wall (mines)	wall:tunnel:14	
+cmap	S_vwall	wall (gehennom)	wall:gehena:6	
+cmap	S_hwall	wall (gehennom)	wall:gehena:9	
+cmap	S_tlcorn	wall (gehennom)	wall:gehena:12	
+cmap	S_trcorn	wall (gehennom)	wall:gehena:5	
+cmap	S_blcorn	wall (gehennom)	wall:gehena:10	
+cmap	S_brcorn	wall (gehennom)	wall:gehena:3	
+cmap	S_crwall	wall (gehennom)	wall:gehena:15	
+cmap	S_tuwall	wall (gehennom)	wall:gehena:11	
+cmap	S_tdwall	wall (gehennom)	wall:gehena:13	
+cmap	S_tlwall	wall (gehennom)	wall:gehena:7	
+cmap	S_trwall	wall (gehennom)	wall:gehena:14	
+cmap	S_vwall	wall (knox)	wall:pandem6:6	
+cmap	S_hwall	wall (knox)	wall:pandem6:9	
+cmap	S_tlcorn	wall (knox)	wall:pandem6:12	
+cmap	S_trcorn	wall (knox)	wall:pandem6:5	
+cmap	S_blcorn	wall (knox)	wall:pandem6:10	
+cmap	S_brcorn	wall (knox)	wall:pandem6:3	
+cmap	S_crwall	wall (knox)	wall:pandem6:15	
+cmap	S_tuwall	wall (knox)	wall:pandem6:11	
+cmap	S_tdwall	wall (knox)	wall:pandem6:13	
+cmap	S_tlwall	wall (knox)	wall:pandem6:7	
+cmap	S_trwall	wall (knox)	wall:pandem6:14	
+cmap	S_vwall	wall (sokoban)	wall:lapis:6	
+cmap	S_hwall	wall (sokoban)	wall:lapis:9	
+cmap	S_tlcorn	wall (sokoban)	wall:lapis:12	
+cmap	S_trcorn	wall (sokoban)	wall:lapis:5	
+cmap	S_blcorn	wall (sokoban)	wall:lapis:10	
+cmap	S_brcorn	wall (sokoban)	wall:lapis:3	
+cmap	S_crwall	wall (sokoban)	wall:lapis:15	
+cmap	S_tuwall	wall (sokoban)	wall:lapis:11	
+cmap	S_tdwall	wall (sokoban)	wall:lapis:13	
+cmap	S_tlwall	wall (sokoban)	wall:lapis:7	
+cmap	S_trwall	wall (sokoban)	wall:lapis:14	
+cmap	S_ndoor	doorway	floor:normal	
+cmap	S_vodoor	open door	wall:normal:18	
+cmap	S_hodoor	open door	wall:normal:19	
+cmap	S_vcdoor	closed door	wall:normal:16	
+cmap	S_hcdoor	closed door	wall:normal:17	
+cmap	S_bars	iron bars	gothic	
+cmap	S_tree	tree	dc:dc-dngn/wall/tree1_red+floor:lair	
+cmap	S_room	floor of a room	floor:normal	
+cmap	S_darkroom	dark part of a room	floor:normal|dark	
+cmap	S_engroom	engraving	floor:normal|engraved	
+cmap	S_corr	corridor	floor:catacomb|dark	
+cmap	S_litcorr	lit corridor	floor:catacomb	
+cmap	S_engrcorr	engraving	floor:catacomb|engraved	
+cmap	S_upstair	staircase up	iso:85+floor	
+cmap	S_dnstair	staircase down	iso:81+floor	
+cmap	S_upladder	ladder up	iso:86+floor	
+cmap	S_dnladder	ladder down	iso:82+floor	
+cmap	S_brupstair	branch staircase up	iso:90+floor	
+cmap	S_brdnstair	branch staircase down	iso:89+floor	
+cmap	S_brupladder	branch ladder up	iso:90+floor	
+cmap	S_brdnladder	branch ladder down	iso:89+floor	
+cmap	S_altar	altar 0	iso:105	
+cmap	S_altar	altar 1	iso:107	
+cmap	S_altar	altar 2	iso:104	
+cmap	S_altar	altar 3	iso:110	
+cmap	S_altar	altar 4	iso:111	
+cmap	S_grave	grave	iso:115	
+cmap	S_throne	opulent throne	iso:113	
+cmap	S_sink	sink	iso:114	
+cmap	S_fountain	fountain	iso:67+floor	
+cmap	S_pool	water	iso:72	
+cmap	S_ice	ice	floor:cocutos	
+cmap	S_lava	molten lava	iso:71	
+cmap	S_lavawall	wall of lava	wall:gehena:15	
+cmap	S_vodbridge	lowered drawbridge	floor:brick6	
+cmap	S_hodbridge	lowered drawbridge	floor:brick6	
+cmap	S_vcdbridge	raised drawbridge	wall:brick6:6	
+cmap	S_hcdbridge	raised drawbridge	wall:brick6:9	
+cmap	S_air	air	gothic	
+cmap	S_cloud	cloud	iso:177	
+cmap	S_water	water	iso:72	
+cmap	S_arrow_trap	arrow trap	flat:dc-dngn/dngn_trap_arrow	
+cmap	S_dart_trap	dart trap	flat:dc-dngn/dngn_trap_dart	
+cmap	S_falling_rock_trap	falling rock trap	flat:dc-dngn/dngn_trap_bolt	
+cmap	S_squeaky_board	squeaky board	flat:dc-dngn/dngn_trap_alarm	
+cmap	S_bear_trap	bear trap	iso:78+floor	
+cmap	S_land_mine	land mine	flat:dc-dngn/dngn_trap_needle	
+cmap	S_rolling_boulder_trap	rolling boulder trap	flat:dc-dngn/dngn_trap_axe	
+cmap	S_sleeping_gas_trap	sleeping gas trap	flat:UNUSED/features/dngn_trap_magical	
+cmap	S_rust_trap	rust trap	flat:UNUSED/features/dngn_trap_mechanical	
+cmap	S_fire_trap	fire trap	flat:dc-dngn/dngn_trap_zot|tint	
+cmap	S_pit	pit	flat:dc-dngn/dngn_trap_shaft	
+cmap	S_spiked_pit	spiked pit	flat:dc-dngn/dngn_trap_spear	
+cmap	S_hole	hole	flat:dc-dngn/dngn_trap_shaft|dark	
+cmap	S_trap_door	trap door	flat:dc-dngn/dngn_trap_blade	
+cmap	S_teleportation_trap	teleportation trap	iso:79+floor	
+cmap	S_level_teleporter	level teleporter	iso:80+floor	
+cmap	S_magic_portal	magic portal	iso:101	
+cmap	S_web	web	flat:dc-dngn/dngn_trap_net	
+cmap	S_statue_trap	statue trap	iso:68+floor	
+cmap	S_magic_trap	magic trap	flat:dc-dngn/dngn_trap_zot	
+cmap	S_anti_magic_trap	anti-magic field	flat:dc-dngn/dngn_trap_teleport|tint	
+cmap	S_polymorph_trap	polymorph trap	flat:dc-dngn/dngn_trap_teleport	
+cmap	S_vibrating_square	vibrating square	iso:165+floor	
+cmap	S_trapped_door	trapped door	wall:normal:16	
+cmap	S_trapped_chest	trapped chest	dc:UNUSED/other/chest	
+cmap	S_digbeam	S_digbeam	gothic	
+cmap	S_flashbeam	S_flashbeam	gothic	
+cmap	S_boomleft	S_boomleft	gothic	
+cmap	S_boomright	S_boomright	gothic	
+cmap	S_ss1	S_ss1	gothic	
+cmap	S_ss2	S_ss2	gothic	
+cmap	S_ss3	S_ss3	gothic	
+cmap	S_ss4	S_ss4	gothic	
+cmap	S_poisoncloud	poison cloud	iso:174	
+cmap	S_goodpos	valid position	iso:165	
+expl	0	dark	iso:180	
+expl	1	noxious	iso:175	
+expl	2	muddy	iso:177	
+expl	3	wet	iso:178	
+expl	4	magical	iso:181	
+expl	5	fiery	iso:169	
+expl	6	frosty	iso:172	

@@ -28,11 +28,12 @@ extends SceneTree
 ##    "illustrated" once while a later explicit choice is kept;
 ## 10. renderer: isometric is the default, settings saved with "2d" by an
 ##     older build move to "isometric" once, F2 cycles 2D -> isometric -> 3D;
-##     the isometric tileset is "gothic" by default, settings saved before the
-##     choice existed move to it once, and a later choice of the bright set is
-##     kept;
-## 11. isometric view: both isometric atlases load with their projection
-##     fields (the gothic one by default), screen <->
+##     the isometric tileset is "rltiles" (Dungeon) by default, settings saved
+##     before it existed move to it once, and a later choice of another set,
+##     like animations turned off, is kept;
+## 11. isometric view: every isometric atlas loads with its projection
+##     fields (the Dungeon one by default), creatures idle (breathe or hover,
+##     out of step, only while animations are on), screen <->
 ##     cell picking round-trips on every cell and diamond edge, a raised wall
 ##     top picks the wall, cells draw back to front, and in the game scene the
 ##     view follows the hero and its clicks step, travel and inspect;
@@ -414,22 +415,27 @@ func _check_renderer_settings() -> void:
 	_check_iso_tileset_settings()
 
 
-## 10. the isometric tileset: "gothic" by default; a file saved before the
-## choice existed moves to it once, and a later choice is kept.
+## 10. the isometric tileset: "rltiles" (Dungeon) by default; a file saved
+## before it existed moves to it once, and a later choice is kept.
 func _check_iso_tileset_settings() -> void:
 	var SettingsScript := load(SETTINGS) as GDScript
 	var fresh: Node = SettingsScript.new()
-	if fresh.iso_tileset != "gothic":
-		_fail("default isometric tileset is %s, want gothic" % fresh.iso_tileset)
+	if fresh.iso_tileset != "rltiles":
+		_fail("default isometric tileset is %s, want rltiles" % fresh.iso_tileset)
+	if not fresh.animations:
+		_fail("animations are off by default")
 	fresh.free()
 	# [version, saved iso_tileset or "" for none, iso_tileset after loading]
 	var cases := [
-		[0, "", "gothic"],
-		[3, "", "gothic"],
-		[3, "isometric", "gothic"],
-		[4, "isometric", "isometric"],
-		[4, "gothic", "gothic"],
-		[4, "bogus", "gothic"],
+		[0, "", "rltiles"],
+		[3, "", "rltiles"],
+		[3, "isometric", "rltiles"],
+		[4, "isometric", "rltiles"],
+		[4, "gothic", "rltiles"],
+		[5, "isometric", "isometric"],
+		[5, "gothic", "gothic"],
+		[5, "rltiles", "rltiles"],
+		[5, "bogus", "rltiles"],
 	]
 	for c in cases:
 		var old := ConfigFile.new()
@@ -446,9 +452,11 @@ func _check_iso_tileset_settings() -> void:
 			_fail("settings %s loaded as iso_tileset %s renderer %s, want %s 3d"
 					% [c, s.iso_tileset, s.renderer, c[2]])
 		s.free()
-	# The move was saved; choosing the bright set afterwards is kept.
+	# The move was saved; choosing the AI Theme afterwards is kept, and so is
+	# turning animations off.
 	var old := ConfigFile.new()
-	old.set_value("meta", "version", 3)
+	old.set_value("meta", "version", 4)
+	old.set_value("ui", "iso_tileset", "gothic")
 	old.save(TEST_SETTINGS)
 	var first: Node = SettingsScript.new()
 	first.path = TEST_SETTINGS
@@ -456,22 +464,25 @@ func _check_iso_tileset_settings() -> void:
 	first.free()
 	var saved := ConfigFile.new()
 	saved.load(TEST_SETTINGS)
-	if saved.get_value("ui", "iso_tileset", "") != "gothic":
+	if saved.get_value("ui", "iso_tileset", "") != "rltiles":
 		_fail("isometric tileset migration not saved")
 	var again: Node = SettingsScript.new()
 	again.path = TEST_SETTINGS
 	again.load_settings()
-	again.iso_tileset = "isometric"
+	again.iso_tileset = "gothic"
+	again.animations = false
 	again.save_settings()
 	again.free()
 	var chosen: Node = SettingsScript.new()
 	chosen.path = TEST_SETTINGS
 	chosen.load_settings()
-	if chosen.iso_tileset != "isometric":
-		_fail("explicit 'isometric' tileset not kept (got %s)" % chosen.iso_tileset)
+	if chosen.iso_tileset != "gothic":
+		_fail("explicit 'gothic' tileset not kept (got %s)" % chosen.iso_tileset)
+	if chosen.animations:
+		_fail("animations turned off were not kept")
 	chosen.free()
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(TEST_SETTINGS))
-	print("isometric tileset: default gothic, migration once, choice kept")
+	print("isometric tileset: default rltiles, migration once, choice kept; animations kept")
 
 
 ## 11. the isometric atlases, picking and draw order (no scene needed).
@@ -500,18 +511,18 @@ func _check_isometric() -> void:
 			_fail("%s atlas keeps no picking mask of its size" % set_name)
 		elif "image" in each:
 			_fail("%s atlas keeps a CPU copy of its pixels" % set_name)
-		# the gothic set gives the view a dark backdrop; the bright one none
+		# the gothic and Dungeon sets give the view a dark backdrop; the bright one none
 		var bg: Color = fields.background
-		if (bg.a > 0) != (set_name == "gothic") or (bg.a > 0 and bg.get_luminance() > 0.1):
+		if (bg.a > 0) != (set_name != "isometric") or (bg.a > 0 and bg.get_luminance() > 0.1):
 			_fail("%s background is %s" % [set_name, bg])
 	var fallback = TileAtlas.load_preferred("no-such-set", {})
 	if TileAtlas.ISO_SETS.has(fallback.source):
 		_fail("load_preferred fell back to the %s atlas" % fallback.source)
-	if TileAtlas.load_isometric({}, "no-such-set").source != "gothic":
-		_fail("an unknown isometric tileset does not fall back to gothic")
+	if TileAtlas.load_isometric({}, "no-such-set").source != "rltiles":
+		_fail("an unknown isometric tileset does not fall back to rltiles")
 	var atlas = TileAtlas.load_isometric({})
-	if atlas.source != "gothic":
-		_fail("default isometric tileset is %s, want gothic" % atlas.source)
+	if atlas.source != "rltiles":
+		_fail("default isometric tileset is %s, want rltiles" % atlas.source)
 		return
 	var iso: Dictionary = atlas.iso
 	var w := NhConst.COLNO
@@ -656,6 +667,7 @@ func _check_iso_view(gr: Node, session: Node, fake) -> void:
 	if view._see_through(Vector2i(11, 6), pet):
 		_fail("a pet in front of the hero is see-through")
 	model.set_glyph(11, 6, wall, 7, wall)
+	await _check_idle(view, model, cats, syms, pet, floor_g)
 	view.set_glyph_table(kept)
 	# every set opens at the scale of a 64 px cell, and zooms out to a level
 	var scale: float = MapViewIso.REFERENCE_STEP / iso.step_x.x
@@ -703,6 +715,67 @@ func _check_iso_view(gr: Node, session: Node, fake) -> void:
 	if view._order != MapViewIso.draw_order(model.width, model.height):
 		_fail("isometric view does not draw in draw_order")
 	print("isometric view: shown, follows the hero, %d clicks" % cases.size())
+
+
+## Idle motion: creatures breathe, floaters hover, neighbours move out of
+## step, and with animations off nothing moves and nothing keeps redrawing.
+func _check_idle(view: Node2D, model, cats: PackedInt32Array,
+		syms: PackedStringArray, pet: int, floor_g: int) -> void:
+	var eye := _iso_glyph("floating eye")
+	cats[eye] = NhConst.Category.MONSTER
+	syms[eye] = "S_EYE"
+	syms[pet] = "S_FELINE"
+	view.set_glyph_table({"category": cats, "symname": syms})
+	if view.idle_kind(pet) != MapViewIso.Idle.BREATHE \
+			or view.idle_kind(eye) != MapViewIso.Idle.HOVER \
+			or view.idle_kind(floor_g) != MapViewIso.Idle.NONE:
+		_fail("idle kinds: pet %d eye %d floor %d"
+				% [view.idle_kind(pet), view.idle_kind(eye), view.idle_kind(floor_g)])
+	var lo := 1e9
+	var hi := -1e9
+	for i in 60:
+		var v := MapViewIso.idle_lift(MapViewIso.Idle.BREATHE, i * 0.05, Vector2i(3, 4))
+		lo = minf(lo, v)
+		hi = maxf(hi, v)
+	if lo < 0.0 or hi > MapViewIso.BREATH_PX + 1e-4 or hi - lo < MapViewIso.BREATH_PX * 0.5:
+		_fail("breathing lifts %s..%s, want within 0..%s and moving" % [lo, hi, MapViewIso.BREATH_PX])
+	if MapViewIso.idle_lift(MapViewIso.Idle.NONE, 1.0, Vector2i(3, 4)) != 0.0:
+		_fail("a glyph that does not idle is lifted")
+	var same := 0
+	for x in 10:
+		if absf(MapViewIso.cell_phase(Vector2i(x, 5)) - MapViewIso.cell_phase(Vector2i(x + 1, 5))) < 0.05:
+			same += 1
+	if same > 1:
+		_fail("neighbouring cells idle in step (%d of 10)" % same)
+	model.set_glyph(12, 7, pet, 7, floor_g)
+	model.set_glyph(13, 7, eye, 7, floor_g)
+	var seen: PackedByteArray = model.visible.duplicate()
+	model.visible[model.index(12, 7)] = 1
+	model.visible[model.index(13, 7)] = 1
+	view.animate = true
+	view.queue_redraw()
+	await process_frame
+	await process_frame
+	if view.animated_cells < 2:
+		_fail("%d animated cells drawn with a pet and an eye in view" % view.animated_cells)
+	var t0: float = view.anim_time
+	await process_frame
+	await process_frame
+	if view.anim_time <= t0:
+		_fail("idle time does not advance with animations on")
+	view.animate = false
+	await process_frame
+	await process_frame
+	var t1: float = view.anim_time
+	await process_frame
+	if view.animated_cells != 0 or view.anim_time != t1:
+		_fail("animations off: %d animated cells, time %s -> %s"
+				% [view.animated_cells, t1, view.anim_time])
+	view.animate = true
+	model.visible = seen
+	model.set_glyph(12, 7, floor_g, 7, floor_g)
+	model.set_glyph(13, 7, floor_g, 7, floor_g)
+	print("isometric idle: breathe and hover, out of step, still when disabled")
 
 
 ## 10. F2 in the game scene cycles 2D -> isometric -> 3D and shows that view.

@@ -1,0 +1,33 @@
+# Player-role figures for the "Dungeon" isometric theme (tools/make_rltiles_iso_tileset.py),
+# composed from the Dungeon Crawl 32x32 pack's player/ doll layers.  A monster row of
+# tools/rltiles_iso_map.tsv with source doll:ROLE uses these: the male (m) layers for the
+# first form of the monster, the female (f) layers for the second.
+# Columns: role, gender, layers in draw order (back to front), each a path under player/
+# without .png.  Crawl's own doll order is cloak, base, boots, legs, body, gloves, hand1,
+# hand2, hair, beard, head.
+archeologist	m	base/human_m legs/pants_brown boots/middle_brown body/leather_jacket hand1/pick_axe hair/short_black head/straw
+archeologist	f	base/human_f legs/pants_brown boots/middle_brown body/leather_jacket hand1/pick_axe hair/ponytail_yellow head/straw
+barbarian	m	cloak/ratskin base/human_m legs/loincloth_red boots/short_brown body/belt1 hand1/axe_double hair/long_black beard/short_black
+barbarian	f	cloak/ratskin base/human_f legs/loincloth_red boots/short_brown body/animal_skin hand1/axe_double hair/long_red
+caveman	m	base/human_m legs/pants_short_brown body/animal_skin hand1/giant_club hair/long_black beard/long_black
+caveman	f	base/human_f legs/pants_short_brown body/animal_skin hand1/giant_club hair/fem_black
+healer	m	base/human_m legs/pants_l_white boots/short_brown body/robe_white_green gloves/glove_white hand1/misc/bottle hair/short_white head/healer
+healer	f	base/human_f legs/pants_l_white boots/short_brown body/robe_white_green gloves/glove_white hand1/misc/bottle hair/fem_white head/healer
+knight	m	cloak/blue base/human_m legs/leg_armor01 boots/mesh_white body/plate gloves/gauntlet_blue hand1/lance hand2/shield_knight_blue head/helm_plume
+knight	f	cloak/blue base/human_f legs/leg_armor01 boots/mesh_white body/plate gloves/gauntlet_blue hand1/lance hand2/shield_knight_blue hair/long_yellow head/helm_plume
+monk	m	base/human_m legs/pants_orange body/monk_blue head/band_white
+monk	f	base/human_f legs/pants_orange body/monk_blue hair/knot_red
+priest	m	base/human_m boots/short_brown body/robe_white2 hand1/mace hand2/misc/book_white hair/short_black
+priest	f	base/human_f boots/short_brown body/robe_white2 hand1/mace hand2/misc/book_white hair/fem_black head/hood_white
+ranger	m	cloak/green base/human_m legs/pants_darkgreen boots/middle_brown body/leather_green hand1/bow hair/short_yellow head/hood_green
+ranger	f	cloak/green base/human_f legs/pants_darkgreen boots/middle_brown body/leather_green hand1/bow hair/fem_yellow head/hood_green
+rogue	m	cloak/black base/human_m legs/pants_black boots/short_brown body/leather_stud hand1/dagger hand2/misc/dagger hair/short_red head/hood_black2
+rogue	f	cloak/black base/human_f legs/pants_black boots/short_brown body/leather_stud hand1/dagger hand2/misc/dagger hair/fem_red head/hood_black2
+samurai	m	base/human_m legs/pants_black boots/short_brown body/china_red hand1/katana hair/short_black head/iron_red
+samurai	f	base/human_f legs/pants_black boots/short_brown body/china_red2 hand1/katana hair/fem_black head/iron_red
+tourist	m	base/human_m legs/pants_short_brown boots/short_red body/shirt_hawaii hand1/misc/box hair/short_yellow head/straw
+tourist	f	base/human_f legs/skirt_white boots/short_red body/shirt_hawaii hand1/misc/box hair/pigtails_yellow head/straw
+valkyrie	m	base/human_m legs/leg_armor02 boots/long_white body/chainmail hand1/long_sword hand2/shield_round2 hair/long_yellow beard/short_yellow head/fhelm_horn2
+valkyrie	f	base/human_f legs/leg_armor02 boots/long_white body/chainmail hand1/long_sword hand2/shield_round2 hair/long_yellow head/fhelm_horn2
+wizard	m	base/human_m boots/short_purple body/robe_blue hand1/staff_mage hair/long_white beard/long_white head/wizard_blue
+wizard	f	base/human_f boots/short_purple body/robe_purple hand1/staff_mage hair/fem_white head/wizard_purple

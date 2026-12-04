@@ -1,6 +1,6 @@
 extends SceneTree
-## Checks an exported build's resources: the illustrated tileset and both
-## isometric tilesets (gothic, the default, and the bright one) load from the
+## Checks an exported build's resources: the illustrated tileset and every
+## isometric tileset (TileAtlas.ISO_ORDER, the default first) load from the
 ## .pck (imported texture, no raw PNG) without falling back.  tests/ is
 ## excluded from the export, so CI runs this file by its filesystem path:
 ##

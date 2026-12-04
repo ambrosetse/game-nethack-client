@@ -138,8 +138,29 @@ msgstr "일러스트"
 msgid "OPTIONS_ISO_TILESET"
 msgstr "아이소메트릭 타일"
 
+msgid "OPTIONS_ISO_TILESET_DUNGEON"
+msgstr "던전 (RLTiles)"
+
 msgid "OPTIONS_ISO_TILESET_GOTHIC"
-msgstr "고딕 (횃불 조명)"
+msgstr "AI 테마"
+
+msgid "OPTIONS_ANIMATIONS"
+msgstr "애니메이션"
+
+msgid "OPTIONS_CREDITS"
+msgstr "크레딧"
+
+msgid "CREDITS_DUNGEON"
+msgstr "던전 아이소메트릭 타일: Dungeon Crawl X11의 RLTiles 64x64 아이소메트릭 타일, RLTiles 아티스트들 제작 (관리자 Mitsuhiro Itakura, 작가 목록 rltiles.sourceforge.net/author.html), CC-BY 3.0 (https://creativecommons.org/licenses/by/3.0/)."
+
+msgid "CREDITS_CRAWL"
+msgstr "던전 테마의 생물과 아이템: Dungeon Crawl Stone Soup 개발자와 아티스트들의 Dungeon Crawl 32x32 타일 (관리자 Chris Hamons), CC0 1.0, opengameart.org 제공."
+
+msgid "CREDITS_OWN"
+msgstr "기타 타일셋(AI 테마 포함)과 던전 테마의 나머지 타일: NetHack-Godot 기여자, CC0 1.0."
+
+msgid "CREDITS_NETHACK"
+msgstr "NetHack은 NetHack DevTeam이 만들었으며 NetHack 일반 공중 사용 허가서를 따릅니다."
 
 msgid "OPTIONS_ISO_TILESET_BRIGHT"
 msgstr "밝은 색조"
