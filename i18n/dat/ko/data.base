@@ -4439,10 +4439,9 @@ shuriken
 	kill her, but she wouldn't be fighting anyone for a while.
 		[ Jhereg, by Steven Brust ]
 skeleton
-	A skeleton is a magically animated undead creature.  Unlike
-	shades, only a humanoid creature can be used to create a
-	skeleton.  No one knows why this is true, but it has become
-	an accepted fact amongst the practitioners of the black arts.
+	해골은 마법으로 움직이는 언데드 생물이다. 그림자 망령과 달리,
+	해골은 인간형 생물로만 만들 수 있다. 그 이유는 아무도 모르지만,
+	흑마법을 다루는 이들 사이에서는 이미 정설로 받아들여지고 있다.
 slasher
 	"That dog belonged to a settler who tried to build his cabin
 	on the bank of the river a few miles south of the fort,"
@@ -4540,14 +4539,12 @@ sokoban
 sergeant
 lieutenant
 captain
-	The soldiers of Yendor are well-trained in the art of war,
-	many trained by the Wizard himself.  Some say the soldiers
-	are explorers who were unfortunate enough to be captured,
-	and put under the Wizard's spell.  Those who have survived
-	encounters with soldiers say they travel together in platoons,
-	and are fierce fighters.  Because of the load of their combat
-	gear, however, one can usually run away from them, and doing
-	so is considered a wise thing.
+	옌더의 병사들은 전쟁 기술을 잘 훈련받았으며, 그중 상당수는
+	마법사가 직접 훈련시켰다. 어떤 이들은 이 병사들이 운 나쁘게 붙잡혀
+	마법사의 주문에 걸린 탐험가들이라고 말한다. 병사들과 마주치고
+	살아남은 자들은 그들이 소대를 이루어 함께 다니며 사납게 싸운다고
+	전한다. 하지만 무거운 전투 장비 탓에 대개는 그들에게서 달아날 수
+	있으며, 그렇게 하는 것이 현명한 일로 여겨진다.
 *spear
 javelin
 	- they come together with great random, and a spear is brast,
@@ -4633,11 +4630,10 @@ squeaky board
 	water, as the queen pin falls in a game of bowls.
 		[ The Merry Adventures of Robin Hood, by Howard Pyle ]
 *staff of aesculapius
-	This staff is considered sacred to all healers, as it truly
-	holds the powers of life and death.  When wielded, it
-	protects its user from all life draining attacks, and
-	additionally gives the wielder the power of regeneration.
-	When invoked it performs healing magic.
+	이 지팡이는 진정으로 삶과 죽음의 힘을 지니고 있기에 모든
+	치유사에게 신성하게 여겨진다. 손에 들면 생명력을 흡수하는 모든
+	공격으로부터 사용자를 보호하며, 재생 능력까지 부여한다. 발동하면
+	치유 마법을 펼친다.
 stair*
 branch stair*
 	Up he went -- very quickly at first -- then more slowly -- then
