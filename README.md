@@ -113,6 +113,7 @@ python3 tools/make_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/make_illustrated_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/make_isometric_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/make_gothic_tileset.py build/GLYPHS.tsv godot/assets/tiles
+python3 tools/make_rltiles_iso_tileset.py build/GLYPHS.tsv godot/assets/tiles
 python3 tools/convert_share_tiles.py build/GLYPHS.tsv thirdparty/NetHack/win/share godot/assets/tiles
 ```
 
@@ -182,9 +183,18 @@ The map has three views, cycled with F2 (2D → isometric → 3D) or chosen
 under Options → Renderer. The choice is saved.
 
 - **Isometric**, the default: the map seen from the south-east and above,
-  drawn from one of its own two tilesets, chosen under Options → Isometric
+  drawn from one of its own three tilesets, chosen under Options → Isometric
   tiles:
-  - **Gothic (torch-lit)**, the default: a dark dungeon at 128px cells
+  - **Dungeon (RLTiles)**, the default: 64px cells built by
+    `tools/make_rltiles_iso_tileset.py` from two third-party packs, the
+    RLTiles 64x64 isometric tiles (CC-BY 3.0) for walls, floors, doors,
+    stairs, altars, fountains and some creatures, and the Dungeon Crawl
+    32x32 tiles (CC0) for most creatures and items; the rest come from the
+    AI Theme. Ordinary rooms use one wall style; the Gnomish Mines, Sokoban,
+    Fort Ludios and Gehennom get their own, and corridors and ice their own
+    floors. Which tile each glyph gets is the reviewable table
+    `tools/rltiles_iso_map.tsv`;
+  - **AI Theme**: a dark, torch-lit dungeon at 128px cells
     (`tiles_gothic.png`, made by `tools/make_gothic_tileset.py`) —
     weathered flagstones, heavy mossy walls, iron-banded doors, torches on
     the back corners of rooms, warm light on the squares the hero sees and
@@ -196,13 +206,16 @@ under Options → Renderer. The choice is saved.
 
   The view takes the projection from the tileset's glyph map: where each
   cell's diamond sits, how cells step across the screen and the draw order,
-  so both sets draw the same way. Both open at the same map scale (the
-  gothic set's larger cells are drawn scaled down, and show their detail as
+  so every set draws the same way. All open at the same map scale (the
+  AI Theme's larger cells are drawn scaled down, and show their detail as
   you zoom in), and the mouse wheel zooms out far enough to show a whole
   level. Walls and doors are raised blocks; raised
   terrain just in front of the hero turns see-through so the hero stays
   visible.
   Clicking the top of a wall picks the wall, not the floor behind it.
+  Creatures, pets and the hero idle in place: a slow breath, out of step
+  with their neighbours, and a hover for floating things such as eyes,
+  lights, vortices, bats and ghosts. Options → Animations turns it off.
 - **2D**: flat square tiles, using the tileset chosen under Options → Tileset
   (illustrated, original or classic).
 - **3D**: meshes for walls and floors, with monsters and items as sprites
@@ -211,8 +224,8 @@ under Options → Renderer. The choice is saved.
 The isometric tilesets are used only by the isometric view; the 2D and 3D
 views never fall back to them. Settings saved by a build from before the
 isometric view with the 2D view selected switch to isometric once; choosing 2D
-again afterwards is kept. Settings saved before the gothic set existed move to
-it once; choosing the bright set afterwards is kept.
+again afterwards is kept. Settings saved before the Dungeon set existed move
+to it once; choosing another set afterwards is kept.
 
 ## Controls
 
@@ -312,13 +325,16 @@ a compatible licence and record it in `assets/LICENSES.md`.
 | Worn engravings stay valid UTF-8 | `build/<platform>/nethack_native_test --wipeout` |
 | Tool unit tests (`tools/test_*.py`) | `python3 -m unittest discover -s tools -p "test_*.py"` |
 | Godot-side checks (translations, core text and its parity with the native matcher, CJK font, atlases, tileset and view settings, isometric picking and draw order, mouse controls against the engine's command table) | `godot --headless --path godot --import`<br>`godot --headless --path godot --script res://tests/run_tests.gd` |
-| Exported build loads the illustrated tileset and both isometric tilesets | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
+| Exported build loads the illustrated tileset and every isometric tileset | `godot --headless --main-pack <export dir>/NetHackGodot.pck --script "$PWD/godot/tests/check_export.gd"` |
 
 ## Licensing
 
 The combined program links the NetHack core, so it is distributed under the
 NetHack General Public License (`thirdparty/NetHack/dat/license`). godot-cpp
 and Godot are MIT. Every asset, with its source and licence, is listed in
-[`assets/LICENSES.md`](assets/LICENSES.md). The illustrated, original, isometric and gothic
+[`assets/LICENSES.md`](assets/LICENSES.md). The illustrated, original, isometric and AI Theme
 tilesets and the 3D materials are CC0. The classic tileset is converted from NetHack's
-`win/share` tiles (NGPL). The CJK font is under the SIL OFL 1.1.
+`win/share` tiles (NGPL). The Dungeon isometric tileset is built from the RLTiles 64x64
+isometric tiles (CC-BY 3.0, by Mitsuhiro Itakura and the RLTiles artists; credited in
+game under Options → Credits) and the Dungeon Crawl 32x32 tiles (CC0, by the Crawl Stone
+Soup developers and artists). The CJK font is under the SIL OFL 1.1.
